@@ -34,7 +34,7 @@ check(study.includes("982.69"), "study shows Abbott Ondo 982.69");
 check(!/loses 108/.test(study), "study does not claim a realised loss for Oracle");
 
 const home = read("web/index.html");
-check(home.includes("What comes back?"), "home has the question as its title");
+check(home.includes("Same company."), "home leads with the issuer line");
 check(home.includes("chart"), "home renders the distribution chart");
 
 const evidencePage = read("web/evidence/index.html");

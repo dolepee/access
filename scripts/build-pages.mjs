@@ -408,7 +408,7 @@ const boardHtml = panelCompanies.map((r) => `<tr>
   <td class="num">${r.gap == null ? "—" : r.gap.toFixed(2) + " pp"}</td>
 </tr>`).join("");
 
-writeFileSync(join(OUT, "index.html"), `${head("What comes back?")}
+writeFileSync(join(OUT, "index.html"), `${head("Market intelligence")}
 <main id="main">
   <section class="lede">
     <p class="kicker">Solana · tokenised stocks · 12 Dec 2026</p>
