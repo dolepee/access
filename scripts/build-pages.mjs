@@ -316,9 +316,16 @@ const chartSvg = `<figure class="chart">
 // ---------- index ----------
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, "assets"), { recursive: true });
-for (const f of readdirSync("web-src/assets")) {
-  writeFileSync(join(OUT, "assets", f), readFileSync(`web-src/assets/${f}`));
-}
+const copyTree = (from, to) => {
+  mkdirSync(to, { recursive: true });
+  for (const f of readdirSync(from, { withFileTypes: true })) {
+    const src = join(from, f.name);
+    const dst = join(to, f.name);
+    if (f.isDirectory()) copyTree(src, dst);
+    else writeFileSync(dst, readFileSync(src));
+  }
+};
+copyTree("web-src/assets", join(OUT, "assets"));
 
 const panelCompanies = [...byCompany.entries()]
   .filter(([, v]) => v.items.some((i) => i.at1000.state === "TWO_WAY"))
@@ -644,6 +651,15 @@ writeFileSync(join(OUT, "evidence/index.html"), `${head("Evidence", "../")}
     </table>
   </div>
 
+  <h2 class="sub-title">Share one finding</h2>
+  <p>Three cards, one number each, sized for a post. The underlying rows are in the panel evidence and can be re-run with
+    <code>node pipeline/check.mjs &lt;company&gt; 1000</code>.</p>
+  <div class="cards">
+    ${[["abbott", "Abbott on xStocks returns 12.54 USDC from a 1,000 USDC round trip; Ondo returns 982.69."],
+       ["accenture", "Accenture on xStocks returns 74.97 USDC; Ondo returns 957.64."],
+       ["oracle", "Oracle on xStocks quoted 89.18% at 1,000 and 0.17% at 2,000."]].map(([slug, alt]) => `<a class="card" href="../assets/cards/${slug}.png"><img src="../assets/cards/${slug}.png" alt="${esc(alt)}" loading="lazy" width="1200" height="630"><span>${esc(slug[0].toUpperCase() + slug.slice(1))} · open full size</span></a>`).join("")}
+  </div>
+
   <h2 class="sub-title">Why a panel quote is missing</h2>
   <ul class="states">${Object.entries(reasons).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<li>${esc(stateText(k))} — ${v}</li>`).join("") || "<li>None in this run.</li>"}</ul>
   <h2 class="sub-title">Files</h2>
@@ -711,6 +727,13 @@ writeFileSync(join(OUT, "study/index.html"), `${head("Saturday: what came back",
     <li>Two sequential quotes cannot measure how a real first leg would move the market, nor network fees or eligibility.</li>
     <li>Extreme returns usually indicate a thin or mispriced pool. Route and pool depth are on every row so the reader can judge.</li>
   </ul>
+
+  <h2 class="sub-title">Share one finding</h2>
+  <div class="cards">
+    ${[["abbott", "Abbott on xStocks returns 12.54 USDC from a 1,000 USDC round trip; Ondo returns 982.69."],
+       ["accenture", "Accenture on xStocks returns 74.97 USDC; Ondo returns 957.64."],
+       ["oracle", "Oracle on xStocks quoted 89.18% at 1,000 and 0.17% at 2,000."]].map(([slug, alt]) => `<a class="card" href="../assets/cards/${slug}.png"><img src="../assets/cards/${slug}.png" alt="${esc(alt)}" loading="lazy" width="1200" height="630"><span>${esc(slug[0].toUpperCase() + slug.slice(1))} · open full size</span></a>`).join("")}
+  </div>
 
   <p class="legend">Permalink: <code>/study/</code> · evidence: <a href="../evidence/">provenance</a> ·
     rebuild: <code>node pipeline/panel.mjs</code></p>
