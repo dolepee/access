@@ -62,3 +62,64 @@ document.addEventListener("click", async (e) => {
     btn.disabled = false;
   }
 });
+
+// ---- first-screen headline: reader-selected size and threshold ----
+(() => {
+  const ROWS = window.__PANEL__ || [];
+  if (!ROWS.length) return;
+  const st = { size: 1000, th: 99 };
+
+  const excluded = (r) => false; // above-supply rows are excluded in the data build
+  function calc() {
+    const byCompany = new Map();
+    let met = 0, both = 0, unknownCompanies = 0, unknownQuotes = 0;
+    for (const r of ROWS) {
+      if (r.s !== st.size) continue;
+      if (!byCompany.has(r.n)) byCompany.set(r.n, { quoted: false, unknown: 0, met: 0 });
+      const c = byCompany.get(r.n);
+      if (r.st === "TWO_WAY" && r.r != null) {
+        c.quoted = true;
+        if (r.r >= st.th) c.met++;
+      } else {
+        c.unknown++; unknownQuotes++;
+      }
+    }
+    for (const [, c] of byCompany) {
+      if (c.met >= 1) met++;
+      if (c.met >= 2) both++;
+      if (!c.quoted) unknownCompanies++;
+    }
+    return { total: byCompany.size, met, both, unknownCompanies, unknownQuotes };
+  }
+
+  function draw() {
+    const c = calc();
+    document.getElementById("hl-count").textContent = `${c.met}`;
+    document.querySelector(".hl-of").textContent = `of ${c.total} companies`;
+    document.getElementById("hl-say").textContent =
+      `returned at least ${st.th}% of a ${st.size.toLocaleString()} USDC round trip`;
+    document.getElementById("hl-meta").textContent =
+      `${c.both} did so on both issuers · ${c.unknownQuotes} quotes unknown · sample ${c.total} companies, ${c.total * 2} mints · observed 12 Dec 2026, 11:40 UTC`;
+    const p = new URLSearchParams(location.search);
+    p.set("size", String(st.size)); p.set("th", String(st.th));
+    history.replaceState(null, "", `?${p}`);
+  }
+
+  document.querySelectorAll("[data-hl-size]").forEach((b) => b.addEventListener("click", () => {
+    st.size = Number(b.dataset.hlSize);
+    document.querySelectorAll("[data-hl-size]").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    draw();
+  }));
+  document.querySelectorAll("[data-hl-th]").forEach((b) => b.addEventListener("click", () => {
+    st.th = Number(b.dataset.hlTh);
+    document.querySelectorAll("[data-hl-th]").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    draw();
+  }));
+
+  const p = new URLSearchParams(location.search);
+  if (p.get("size")) st.size = Number(p.get("size"));
+  if (p.get("th")) st.th = Number(p.get("th"));
+  document.querySelectorAll("[data-hl-size]").forEach((x) => x.classList.toggle("on", Number(x.dataset.hlSize) === st.size));
+  document.querySelectorAll("[data-hl-th]").forEach((x) => x.classList.toggle("on", Number(x.dataset.hlTh) === st.th));
+  draw();
+})();

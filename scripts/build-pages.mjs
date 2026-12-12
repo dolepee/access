@@ -11,6 +11,8 @@ import { join } from "node:path";
 
 const census = JSON.parse(readFileSync("evidence/census-saturday.json", "utf8"));
 const panel = JSON.parse(readFileSync("evidence/panel-saturday.json", "utf8"));
+let facts = {};
+try { facts = JSON.parse(readFileSync("evidence/mint-facts.json", "utf8")); } catch {}
 const OUT = "web";
 
 const issuerOf = (c) => {
@@ -38,7 +40,18 @@ for (const r of panel.rows) panelOf.set(`${r.mint}:${r.size_usdc}`, r);
 
 const slot = (c, size) => {
   const p = panelOf.get(`${c.mint}:${size}`);
-  if (p) return { state: p.state, back: p.back_usdc, ret: p.return_pct, route: p.buy?.route ?? null, routing: p.routing_test ?? null, at: p.quoted_at };
+  if (p) {
+    const f = facts[c.mint] || {};
+    const buyUnits = p.buy?.out_raw && f.decimals != null ? Number(p.buy.out_raw) / 10 ** f.decimals : null;
+    const aboveSupply = buyUnits != null && f.supply_ui != null && buyUnits > f.supply_ui;
+    return {
+      state: p.state, back: p.back_usdc, ret: p.return_pct,
+      route: p.buy?.route ?? null, reverseRoute: p.reverse?.route ?? null,
+      routing: p.routing_test ?? null, at: p.quoted_at,
+      buyUnits, aboveSupply,
+      warning: aboveSupply ? "quoted buy output exceeds observed supply — excluded from threshold counts" : null,
+    };
+  }
   const q = size === 100 ? c.v2_100 : c.v2_1000;
   return { state: "NOT_IN_PANEL", back: null, ret: null, route: q?.route ?? null, routing: null, at: c.checked_at };
 };
@@ -106,6 +119,10 @@ const boardRows = assets
     s1: a.at100.state, s2: a.at1000.state,
     r1: a.at100.ret, r2: a.at1000.ret,
   }));
+
+const firstScreen = panel.rows.map((r) => ({
+  n: r.company, i: r.issuer, s: r.size_usdc, st: r.state, r: r.return_pct,
+}));
 
 const searchIndex = [...byCompany.entries()].map(([k, v]) => ({
   n: v.name, u: `c/${slug(v.name)}/`,
@@ -218,6 +235,24 @@ writeFileSync(join(OUT, "index.html"), `${head("What comes back?")}
     <p class="disclaimer">Quotes only. Nothing executed. Two sequential quotes cannot measure how a real first leg would move the market.</p>
   </section>
 
+  <section class="headline" id="headline">
+    <p class="hl-figure"><span id="hl-count">—</span> <span class="hl-of">of 12 companies</span></p>
+    <p class="hl-say" id="hl-say">returned at least 99% of a 1,000 USDC round trip</p>
+    <p class="hl-meta" id="hl-meta">sample 12 companies · 24 mints · observed 12 Dec 2026, 11:40 UTC</p>
+    <div class="hl-controls">
+      <div class="segmented" role="group" aria-label="Ticket size">
+        <button type="button" data-hl-size="100" aria-pressed="false">100 USDC</button>
+        <button type="button" data-hl-size="1000" class="on" aria-pressed="true">1,000 USDC</button>
+      </div>
+      <div class="segmented" role="group" aria-label="Return threshold">
+        <button type="button" data-hl-th="95" aria-pressed="false">95%</button>
+        <button type="button" data-hl-th="98" aria-pressed="false">98%</button>
+        <button type="button" data-hl-th="99" class="on" aria-pressed="true">99%</button>
+        <button type="button" data-hl-th="99.5" aria-pressed="false">99.5%</button>
+      </div>
+    </div>
+  </section>
+
   <section class="controls">
     <div class="search">
       <label for="q" class="visually-hidden">Company or ticker</label>
@@ -247,7 +282,7 @@ writeFileSync(join(OUT, "index.html"), `${head("What comes back?")}
       A missing quote is unknown, never zero. An extreme return usually means a thin or mispriced pool.</p>
   </section>
 </main>
-<script>window.__INDEX__=${JSON.stringify(searchIndex)};</script>
+<script>window.__INDEX__=${JSON.stringify(searchIndex)};window.__PANEL__=${JSON.stringify(firstScreen)};window.__OBS__="${esc(panel.quoted_at)}";</script>
 <script src="assets/app.js"></script>
 ${foot()}`);
 
@@ -308,7 +343,10 @@ for (const a of assets) {
   <dl class="facts">
     <div><dt>Mint</dt><dd><code>${esc(a.mint)}</code></dd></div>
     <div><dt>Pools</dt><dd>${a.pools ?? "—"}${a.reserve ? ` · deepest $${a.reserve.toLocaleString()}` : ""}</dd></div>
-    <div><dt>Supply</dt><dd>${a.supply == null ? "—" : a.supply.toLocaleString()}</dd></div>
+    <div><dt>Supply</dt><dd>${(facts[a.mint]?.supply_ui ?? a.supply) == null ? "—" : Number(facts[a.mint]?.supply_ui ?? a.supply).toLocaleString()}</dd></div>
+    <div><dt>Token program</dt><dd>${facts[a.mint] ? (facts[a.mint].token_2022 ? "Token-2022" : "SPL Token") : "not checked"}</dd></div>
+    <div><dt>Decimals</dt><dd>${facts[a.mint]?.decimals ?? "—"}</dd></div>
+    <div><dt>Scaled UI amount</dt><dd>${facts[a.mint] ? (facts[a.mint].scaled_multiplier ? "configured — display multiplier applies" : "none") : "not checked"}</dd></div>
   </dl>
 
   <div class="table-wrap">

@@ -222,3 +222,14 @@ main a.refresh, main a.button { border-bottom: 0; }
   h1 { font-size: clamp(32px, 9vw, 48px); }
   .chart .axis.company { font-size: 11px; }
 }
+
+/* first-screen headline */
+.headline { padding: 26px 0 22px; border-bottom: 1px solid var(--rule); }
+.hl-figure {
+  font-family: ui-serif, Charter, Georgia, serif; font-size: clamp(44px, 7vw, 74px);
+  line-height: 1; margin: 0; letter-spacing: -.02em;
+}
+.hl-of { font-size: 20px; color: var(--muted); letter-spacing: 0; }
+.hl-say { font-size: 17px; margin: 8px 0 4px; }
+.hl-meta { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
+.hl-controls { display: flex; gap: 12px; flex-wrap: wrap; }
