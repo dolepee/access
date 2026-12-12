@@ -205,7 +205,7 @@ function card(a, size) {
     <p class="meta">${quoted ? `${pct(v.ret)} of the starting amount` : esc(stateText(v.state))}</p>
     <p class="meta"><span class="chip ${quoted ? "ok" : (v.state === "NOT_IN_PANEL" || v.state === "BUY_ONLY") ? "" : "unknown"}">${quoted ? "quoted" : (v.state === "NOT_IN_PANEL" || v.state === "BUY_ONLY") ? "not measured" : "unknown"}</span>${v.route ? ` · ${esc(v.route)}` : ""}${pools}</p>
     ${routing}
-    <p class="meta"><a href="../../a/${a.mint}/">evidence for ${esc(a.symbol)}</a></p>
+    <p class="meta"><a href="../../a/${a.mint}/">evidence for ${esc(a.symbol)}</a> · <code class="mint">${esc(a.mint.slice(0, 8))}…${esc(a.mint.slice(-4))}</code></p>
   </article>`;
 }
 
