@@ -49,6 +49,9 @@ const panelOf = new Map();
 for (const r of panel.rows) panelOf.set(`${r.mint}:${r.size_usdc}`, r);
 
 const slot = (c, size) => {
+  const f = facts[c.mint] || {};
+  const supplyUi = f.supply_ui ?? c.supply ?? null;
+  if (supplyUi === 0) return { state: "ZERO_SUPPLY", back: null, ret: null, route: null, routing: null, at: c.checked_at, warning: "mint exists with zero supply" };
   const p = panelOf.get(`${c.mint}:${size}`);
   if (p) {
     const f = facts[c.mint] || {};
@@ -63,7 +66,10 @@ const slot = (c, size) => {
     };
   }
   const q = size === 100 ? c.v2_100 : c.v2_1000;
-  return { state: "NOT_IN_PANEL", back: null, ret: null, route: q?.route ?? null, routing: null, at: c.checked_at };
+  return q && q.ok
+    ? { state: "BUY_ONLY", back: null, ret: null, route: q.route ?? null, routing: null, at: c.checked_at,
+        warning: "buy quoted; no exit leg measured outside the panel" }
+    : { state: "NO_BUY_QUOTE", back: null, ret: null, route: null, routing: null, at: c.checked_at };
 };
 
 const assets = census.map((c) => {
@@ -110,6 +116,8 @@ const stateText = (s) => ({
   UNKNOWN_RATE_LIMIT: "unknown — rate limited",
   NO_ROUTE: "no route", ZERO_SUPPLY: "zero supply",
   NOT_IN_PANEL: "not measured",
+  BUY_ONLY: "buy quoted, exit not measured",
+  NO_BUY_QUOTE: "no buy quote",
 }[s] || "unknown");
 
 const head = (title, rel = "") => `<!doctype html>
@@ -174,7 +182,7 @@ function card(a, size) {
     <h3><a href="${"../../a/" + a.mint + "/"}">${esc(a.symbol)}</a></h3>
     <p class="big">${quoted ? usd(v.back) : "Unknown"}${quoted ? `<small> USDC back on ${size.toLocaleString()}</small>` : ""}</p>
     <p class="meta">${quoted ? `${pct(v.ret)} of the starting amount` : esc(stateText(v.state))}</p>
-    <p class="meta"><span class="chip ${quoted ? "ok" : v.state === "NOT_IN_PANEL" ? "" : "unknown"}">${quoted ? "quoted" : v.state === "NOT_IN_PANEL" ? "not measured" : "unknown"}</span>${v.route ? ` · ${esc(v.route)}` : ""}${pools}</p>
+    <p class="meta"><span class="chip ${quoted ? "ok" : (v.state === "NOT_IN_PANEL" || v.state === "BUY_ONLY") ? "" : "unknown"}">${quoted ? "quoted" : (v.state === "NOT_IN_PANEL" || v.state === "BUY_ONLY") ? "not measured" : "unknown"}</span>${v.route ? ` · ${esc(v.route)}` : ""}${pools}</p>
     ${routing}
     <p class="meta"><a href="../../a/${a.mint}/">evidence for ${esc(a.symbol)}</a></p>
   </article>`;
@@ -412,7 +420,7 @@ writeFileSync(join(OUT, "board/index.html"), `${head("Full board", "../")}
     <input id="f" type="search" placeholder="Filter by company, ticker or mint" />
     <select id="issuer"><option value="">All issuers</option><option value="xstock">xStocks</option><option value="ondo">Ondo</option><option value="securitize">Securitize</option></select>
     <select id="typef"><option value="">All types</option><option value="stock">Stocks</option><option value="etf">ETFs</option><option value="commodity">Commodities</option><option value="other">Other</option></select>
-    <select id="statef"><option value="">All states</option><option value="TWO_WAY">Quoted</option><option value="UNKNOWN">Unknown</option><option value="NOT_IN_PANEL">Not measured</option></select>
+    <select id="statef"><option value="">All states</option><option value="TWO_WAY">Quoted both ways</option><option value="BUY_ONLY">Buy quoted, no exit</option><option value="NO_BUY_QUOTE">No buy quote</option><option value="ZERO_SUPPLY">Zero supply</option><option value="UNKNOWN">Unknown</option></select>
   </div>
   <div class="table-wrap">
     <table id="census">
@@ -579,6 +587,17 @@ writeFileSync(join(OUT, "duplicates/index.html"), `${head("One company, several 
     eligibility, redemption routes and exit liquidity — which is the whole point of the study.</p>
 </main>
 ${foot("../")}`);
+
+// ---------- 404 ----------
+writeFileSync(join(OUT, "404.html"), `${head("Not found")}
+<main id="main">
+  <p class="kicker">404</p>
+  <h1 class="page-title">That page isn't here</h1>
+  <p class="standfirst">Try the board, or search a company from the home page. If a mint exists in the census, its page is under
+    <code>/a/&lt;mint&gt;</code>.</p>
+  <p><a class="button" href="/">Back to Access</a></p>
+</main>
+${foot("")}`);
 
 // ---------- write payloads ----------
 writeFileSync(join(OUT, "assets", "board.json"), JSON.stringify(boardRows));

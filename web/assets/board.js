@@ -17,6 +17,8 @@ const label = (s) => ({
   UNKNOWN_RATE_LIMIT: "unknown — rate limit",
   NO_ROUTE: "no route", ZERO_SUPPLY: "zero supply",
   NOT_IN_PANEL: "not measured",
+  BUY_ONLY: "buy quoted, exit not measured",
+  NO_BUY_QUOTE: "no buy quote",
 }[s] || "unknown");
 
 function cell(r) {

@@ -26,8 +26,8 @@
     <p class="issuer">xStocks</p>
     <h3><a href="../../a/Xsza1ZaAjp3SfM5ejn7BPdNCJePtSh7iLK58rqF4i1z/">wuxibx</a></h3>
     <p class="big">Unknown</p>
-    <p class="meta">not measured</p>
-    <p class="meta"><span class="chip ">not measured</span> · 0 pools</p>
+    <p class="meta">no buy quote</p>
+    <p class="meta"><span class="chip unknown">unknown</span> · 0 pools</p>
     
     <p class="meta"><a href="../../a/Xsza1ZaAjp3SfM5ejn7BPdNCJePtSh7iLK58rqF4i1z/">evidence for wuxibx</a></p>
   </article>
@@ -35,7 +35,7 @@
   <p class="legend">Quotes only. Nothing executed. Each card links to the evidence for that mint.</p>
 </main>
 <script>
-  const cards = [{"a":{"mint":"Xsza1ZaAjp3SfM5ejn7BPdNCJePtSh7iLK58rqF4i1z","symbol":"wuxibx","name":"WuXi Biologics xStock","company":"WuXi Biologics","issuer":"xstock","type":"stock","pools":0,"reserve":0,"supply":1692609.15636803,"at100":{"state":"NOT_IN_PANEL","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T11:12:49.947Z"},"at1000":{"state":"NOT_IN_PANEL","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T11:12:49.947Z"}},"c100":"<article class=\"card unknown\">\n    <p class=\"issuer\">xStocks</p>\n    <h3><a href=\"../../a/Xsza1ZaAjp3SfM5ejn7BPdNCJePtSh7iLK58rqF4i1z/\">wuxibx</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">not measured</p>\n    <p class=\"meta\"><span class=\"chip \">not measured</span> · 0 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/Xsza1ZaAjp3SfM5ejn7BPdNCJePtSh7iLK58rqF4i1z/\">evidence for wuxibx</a></p>\n  </article>","c1000":"<article class=\"card unknown\">\n    <p class=\"issuer\">xStocks</p>\n    <h3><a href=\"../../a/Xsza1ZaAjp3SfM5ejn7BPdNCJePtSh7iLK58rqF4i1z/\">wuxibx</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">not measured</p>\n    <p class=\"meta\"><span class=\"chip \">not measured</span> · 0 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/Xsza1ZaAjp3SfM5ejn7BPdNCJePtSh7iLK58rqF4i1z/\">evidence for wuxibx</a></p>\n  </article>"}];
+  const cards = [{"a":{"mint":"Xsza1ZaAjp3SfM5ejn7BPdNCJePtSh7iLK58rqF4i1z","symbol":"wuxibx","name":"WuXi Biologics xStock","company":"WuXi Biologics","issuer":"xstock","type":"stock","pools":0,"reserve":0,"supply":1692609.15636803,"at100":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T11:12:49.947Z"},"at1000":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T11:12:49.947Z"}},"c100":"<article class=\"card unknown\">\n    <p class=\"issuer\">xStocks</p>\n    <h3><a href=\"../../a/Xsza1ZaAjp3SfM5ejn7BPdNCJePtSh7iLK58rqF4i1z/\">wuxibx</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">no buy quote</p>\n    <p class=\"meta\"><span class=\"chip unknown\">unknown</span> · 0 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/Xsza1ZaAjp3SfM5ejn7BPdNCJePtSh7iLK58rqF4i1z/\">evidence for wuxibx</a></p>\n  </article>","c1000":"<article class=\"card unknown\">\n    <p class=\"issuer\">xStocks</p>\n    <h3><a href=\"../../a/Xsza1ZaAjp3SfM5ejn7BPdNCJePtSh7iLK58rqF4i1z/\">wuxibx</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">no buy quote</p>\n    <p class=\"meta\"><span class=\"chip unknown\">unknown</span> · 0 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/Xsza1ZaAjp3SfM5ejn7BPdNCJePtSh7iLK58rqF4i1z/\">evidence for wuxibx</a></p>\n  </article>"}];
   const box = document.getElementById("company-cards");
   document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll("[data-company] button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });

@@ -26,8 +26,8 @@
     <p class="issuer">xStocks</p>
     <h3><a href="../../a/XsxnZRxni2PYV3KTmfqJmZHFK1z55DV4pigWDuMZH8i/">kunlx</a></h3>
     <p class="big">Unknown</p>
-    <p class="meta">not measured</p>
-    <p class="meta"><span class="chip ">not measured</span> · 0 pools</p>
+    <p class="meta">no buy quote</p>
+    <p class="meta"><span class="chip unknown">unknown</span> · 0 pools</p>
     
     <p class="meta"><a href="../../a/XsxnZRxni2PYV3KTmfqJmZHFK1z55DV4pigWDuMZH8i/">evidence for kunlx</a></p>
   </article>
@@ -35,7 +35,7 @@
   <p class="legend">Quotes only. Nothing executed. Each card links to the evidence for that mint.</p>
 </main>
 <script>
-  const cards = [{"a":{"mint":"XsxnZRxni2PYV3KTmfqJmZHFK1z55DV4pigWDuMZH8i","symbol":"kunlx","name":"Kunlun Energy xStock","company":"Kunlun Energy","issuer":"xstock","type":"stock","pools":0,"reserve":0,"supply":10705608.98815143,"at100":{"state":"NOT_IN_PANEL","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T11:01:41.237Z"},"at1000":{"state":"NOT_IN_PANEL","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T11:01:41.237Z"}},"c100":"<article class=\"card unknown\">\n    <p class=\"issuer\">xStocks</p>\n    <h3><a href=\"../../a/XsxnZRxni2PYV3KTmfqJmZHFK1z55DV4pigWDuMZH8i/\">kunlx</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">not measured</p>\n    <p class=\"meta\"><span class=\"chip \">not measured</span> · 0 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/XsxnZRxni2PYV3KTmfqJmZHFK1z55DV4pigWDuMZH8i/\">evidence for kunlx</a></p>\n  </article>","c1000":"<article class=\"card unknown\">\n    <p class=\"issuer\">xStocks</p>\n    <h3><a href=\"../../a/XsxnZRxni2PYV3KTmfqJmZHFK1z55DV4pigWDuMZH8i/\">kunlx</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">not measured</p>\n    <p class=\"meta\"><span class=\"chip \">not measured</span> · 0 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/XsxnZRxni2PYV3KTmfqJmZHFK1z55DV4pigWDuMZH8i/\">evidence for kunlx</a></p>\n  </article>"}];
+  const cards = [{"a":{"mint":"XsxnZRxni2PYV3KTmfqJmZHFK1z55DV4pigWDuMZH8i","symbol":"kunlx","name":"Kunlun Energy xStock","company":"Kunlun Energy","issuer":"xstock","type":"stock","pools":0,"reserve":0,"supply":10705608.98815143,"at100":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T11:01:41.237Z"},"at1000":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T11:01:41.237Z"}},"c100":"<article class=\"card unknown\">\n    <p class=\"issuer\">xStocks</p>\n    <h3><a href=\"../../a/XsxnZRxni2PYV3KTmfqJmZHFK1z55DV4pigWDuMZH8i/\">kunlx</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">no buy quote</p>\n    <p class=\"meta\"><span class=\"chip unknown\">unknown</span> · 0 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/XsxnZRxni2PYV3KTmfqJmZHFK1z55DV4pigWDuMZH8i/\">evidence for kunlx</a></p>\n  </article>","c1000":"<article class=\"card unknown\">\n    <p class=\"issuer\">xStocks</p>\n    <h3><a href=\"../../a/XsxnZRxni2PYV3KTmfqJmZHFK1z55DV4pigWDuMZH8i/\">kunlx</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">no buy quote</p>\n    <p class=\"meta\"><span class=\"chip unknown\">unknown</span> · 0 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/XsxnZRxni2PYV3KTmfqJmZHFK1z55DV4pigWDuMZH8i/\">evidence for kunlx</a></p>\n  </article>"}];
   const box = document.getElementById("company-cards");
   document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll("[data-company] button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
