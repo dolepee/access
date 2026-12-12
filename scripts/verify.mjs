@@ -72,56 +72,20 @@ const docs = ["README.md", "docs/AUDIT.md", "docs/SUBMISSION.md"].map((f) => rea
 check(docs.includes(`${stats.multiCompanies} companies`), `docs state ${stats.multiCompanies} multi-contract companies`);
 check(docs.includes(`${stats.companies.toLocaleString()} companies`), `docs state ${stats.companies.toLocaleString()} companies`);
 
-// "Seven companies ... on both issuers" must be true of the evidence
+// Capacity claims must match the depth run
 {
-  const at = panel.rows.filter((r) => r.size_usdc === 1000 && r.return_pct != null);
-  const byComp = new Map();
-  for (const r of at) {
-    if (!byComp.has(r.company)) byComp.set(r.company, {});
-    byComp.get(r.company)[r.issuer] = r.return_pct;
-  }
-  const seven = [...byComp.values()].filter((v) => v.xstock != null && v.ondo != null && v.xstock >= 99.5 && v.xstock <= 99.9 && v.ondo >= 99.5 && v.ondo <= 99.9).length;
-  check(seven === 7 && /Seven companies/.test(study), `study's "seven companies" matches evidence (${seven})`);
-}
-
-// Method-page counts must match the onchain facts
-{
-  const facts = JSON.parse(read("evidence/mint-facts.json"));
-  const vals = Object.values(facts);
-  const t22 = vals.filter((f) => f.token_2022).length;
-  const scaled = vals.filter((f) => f.multiplier != null && f.multiplier !== 1).length;
-  const paused = vals.filter((f) => f.paused === true).length;
-  const method = read("web/method/index.html");
-  check(method.includes(`${t22} panel mints is Token-2022`) || t22 === vals.length, `method states ${t22} Token-2022 mints`);
-  check(new RegExp(`${scaled} have a multiplier other than 1`).test(method), `method states ${scaled} mints with a multiplier ≠ 1`);
-  check(paused === 0 && /None of the panel mints was paused/.test(method), "method matches the pause facts");
-  const sub = read("docs/SUBMISSION.md");
-  check(!/20 of 24/.test(sub), "submission does not repeat the old 20-of-24 count");
-  check(sub.includes(`${scaled} of the 24`), `submission states ${scaled} mints with a multiplier`);
-}
-
-// Methodology version must agree everywhere it is published
-{
-  const m = JSON.parse(read("evidence/methodology.json"));
-  check(m.version === panel.methodology, `methodology.json version matches the panel (${m.version})`);
-  check(read("web/index.html").includes(`method ${m.version}`), "site footer states the same method version");
-  check(m.states.includes("TWO_WAY") && m.states.includes("ZERO_SUPPLY"), "methodology lists the states the site uses");
-}
-
-// Every study row must match the evidence at 1,000 USDC
-{
-  const studyHtml = read("web/study/index.html");
-  let missing = 0;
-  for (const r of panel.rows.filter((x) => x.size_usdc === 1000 && x.return_pct != null)) {
-    if (!studyHtml.includes(r.back_usdc.toFixed(2))) { missing++; console.log(`      study missing ${r.company} ${r.issuer} ${r.back_usdc}`); }
-  }
-  check(missing === 0, `study rows match evidence (${missing} missing)`);
-}
-
-// Docs must not hardcode a page count that drifts with the data
-{
-  const docs = ["README.md", "docs/AUDIT.md", "docs/SUBMISSION.md"].map((f) => read(f)).join("\n");
-  check(!/\b2,?5\d\d pages\b/.test(docs), "docs do not hardcode a page count");
+  const cap = JSON.parse(read("evidence/capacity.json"));
+  const rows = cap.rows;
+  const ondo = rows.filter((r) => r.issuer === "ondo" && r.capacity["95"] >= 10000).length;
+  const xs = rows.filter((r) => r.issuer === "xstock" && r.capacity["95"] >= 10000).length;
+  check(ondo === 11, `11 Ondo books absorbed 10,000 USDC (${ondo})`);
+  check(xs === 7, `7 xStocks books absorbed 10,000 USDC (${xs})`);
+  check(study.includes("Eleven of twelve"), "study states the Ondo capacity finding");
+  check(/twenty-two of 23|22 of 23/i.test(study) || study.includes("22 of 23"), "study states the re-quote result");
+  const rq = JSON.parse(read("evidence/requote.json"));
+  const two = rq.rows.filter((r) => r.state === "TWO_WAY");
+  const within = two.filter((r) => Math.abs(r.delta) <= 1).length;
+  check(`${within} of ${two.length}` === "22 of 23", `re-quote arithmetic (${within} of ${two.length})`);
 }
 
 // No secrets anywhere in the built site

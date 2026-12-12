@@ -1,0 +1,447 @@
+{
+ "thresholds": [
+  99,
+  95,
+  90
+ ],
+ "sizes": [
+  10,
+  100,
+  1000,
+  10000
+ ],
+ "rows": [
+  {
+   "company": "Abbott",
+   "issuer": "ondo",
+   "symbol": "abton",
+   "mint": "129gRoHKhVg7CvPMrqVsEB4uYZo6zV4yDZX6NBg9ondo",
+   "reserve_usd": 0,
+   "returns": {
+    "10": null,
+    "100": 98.27,
+    "1000": 98.269,
+    "10000": 98.269
+   },
+   "capacity": {
+    "90": 10000,
+    "95": 10000,
+    "99": null
+   }
+  },
+  {
+   "company": "Abbott",
+   "issuer": "xstock",
+   "symbol": "abtx",
+   "mint": "XsHtf5RpxsQ7jeJ9ivNewouZKJHbPxhPoEy6yYvULr7",
+   "reserve_usd": 1822,
+   "returns": {
+    "10": 97.5,
+    "100": 94.68,
+    "1000": 1.254,
+    "10000": 0.126
+   },
+   "capacity": {
+    "90": 100,
+    "95": 10,
+    "99": null
+   }
+  },
+  {
+   "company": "Accenture",
+   "issuer": "ondo",
+   "symbol": "acnon",
+   "mint": "12LxMMJYVSf4LoeqjFE47BQQNRciaH9E3nbDfjH4ondo",
+   "reserve_usd": 0,
+   "returns": {
+    "10": null,
+    "100": 95.76,
+    "1000": 95.764,
+    "10000": 95.764
+   },
+   "capacity": {
+    "90": 10000,
+    "95": 10000,
+    "99": null
+   }
+  },
+  {
+   "company": "Accenture",
+   "issuer": "xstock",
+   "symbol": "acnx",
+   "mint": "Xs5UJzmCRQ8DWZjskExdSQDnbE6iLkRu2jjrRAB1JSU",
+   "reserve_usd": 342,
+   "returns": {
+    "10": 92.9,
+    "100": 65.01,
+    "1000": 7.497,
+    "10000": 0.759
+   },
+   "capacity": {
+    "90": 10,
+    "95": null,
+    "99": null
+   }
+  },
+  {
+   "company": "Amazon",
+   "issuer": "ondo",
+   "symbol": "amznon",
+   "mint": "14Tqdo8V1FhzKsE3W2pFsZCzYPQxxupXRcqw9jv6ondo",
+   "reserve_usd": 0,
+   "returns": {
+    "10": 99.5,
+    "100": 99.52,
+    "1000": 99.548,
+    "10000": 99.54
+   },
+   "capacity": {
+    "90": 10000,
+    "95": 10000,
+    "99": 10000
+   }
+  },
+  {
+   "company": "Amazon",
+   "issuer": "xstock",
+   "symbol": "amznx",
+   "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg",
+   "reserve_usd": 415176,
+   "returns": {
+    "10": 99.7,
+    "100": 99.71,
+    "1000": 99.704,
+    "10000": 99.704
+   },
+   "capacity": {
+    "90": 10000,
+    "95": 10000,
+    "99": 10000
+   }
+  },
+  {
+   "company": "AMD",
+   "issuer": "ondo",
+   "symbol": "amdon",
+   "mint": "14diAn5z8kjrKwSC8WLqvBqqe5YmihJhjxRxd8Z6ondo",
+   "reserve_usd": 1232,
+   "returns": {
+    "10": 99.5,
+    "100": 99.52,
+    "1000": 99.548,
+    "10000": 99.54
+   },
+   "capacity": {
+    "90": 10000,
+    "95": 10000,
+    "99": 10000
+   }
+  },
+  {
+   "company": "AMD",
+   "issuer": "xstock",
+   "symbol": "amdx",
+   "mint": "XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF",
+   "reserve_usd": 11426,
+   "returns": {
+    "10": 99,
+    "100": 98.94,
+    "1000": 98.053,
+    "10000": 11.749
+   },
+   "capacity": {
+    "90": 1000,
+    "95": 1000,
+    "99": 10
+   }
+  },
+  {
+   "company": "Apple",
+   "issuer": "ondo",
+   "symbol": "aaplon",
+   "mint": "123mYEnRLM2LLYsJW3K6oyYh8uP1fngj732iG638ondo",
+   "reserve_usd": 1614,
+   "returns": {
+    "10": 99.5,
+    "100": 99.52,
+    "1000": 99.549,
+    "10000": 99.543
+   },
+   "capacity": {
+    "90": 10000,
+    "95": 10000,
+    "99": 10000
+   }
+  },
+  {
+   "company": "Apple",
+   "issuer": "xstock",
+   "symbol": "aaplx",
+   "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+   "reserve_usd": 283345,
+   "returns": {
+    "10": 99.8,
+    "100": 99.76,
+    "1000": 99.744,
+    "10000": 99.744
+   },
+   "capacity": {
+    "90": 10000,
+    "95": 10000,
+    "99": 10000
+   }
+  },
+  {
+   "company": "Coinbase",
+   "issuer": "ondo",
+   "symbol": "coinon",
+   "mint": "5u6KDiNJXxX4rGMfYT4BApZQC5CuDNrG6MHkwp1ondo",
+   "reserve_usd": 0,
+   "returns": {
+    "10": 99.5,
+    "100": 99.52,
+    "1000": 99.548,
+    "10000": 99.54
+   },
+   "capacity": {
+    "90": 10000,
+    "95": 10000,
+    "99": 10000
+   }
+  },
+  {
+   "company": "Coinbase",
+   "issuer": "xstock",
+   "symbol": "coinx",
+   "mint": "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu",
+   "reserve_usd": 813075,
+   "returns": {
+    "10": 99.8,
+    "100": 99.79,
+    "1000": 99.772,
+    "10000": 99.696
+   },
+   "capacity": {
+    "90": 10000,
+    "95": 10000,
+    "99": 10000
+   }
+  },
+  {
+   "company": "Intel",
+   "issuer": "ondo",
+   "symbol": "intcon",
+   "mint": "cJpUMp5R7rZ6fGeLHbHhrRuJzK9mkyKDjZqNpT3ondo",
+   "reserve_usd": 177,
+   "returns": {
+    "10": 99.5,
+    "100": 99.53,
+    "1000": 99.555,
+    "10000": 99.553
+   },
+   "capacity": {
+    "90": 10000,
+    "95": 10000,
+    "99": 10000
+   }
+  },
+  {
+   "company": "Intel",
+   "issuer": "xstock",
+   "symbol": "intcx",
+   "mint": "XshPgPdXFRWB8tP1j82rebb2Q9rPgGX37RuqzohmArM",
+   "reserve_usd": 101314,
+   "returns": {
+    "10": 99.7,
+    "100": 99.77,
+    "1000": 99.74,
+    "10000": 99.698
+   },
+   "capacity": {
+    "90": 10000,
+    "95": 10000,
+    "99": 10000
+   }
+  },
+  {
+   "company": "Microsoft",
+   "issuer": "ondo",
+   "symbol": "msfton",
+   "mint": "FRmH6iRkMr33DLG6zVLR7EM4LojBFAuq6NtFzG6ondo",
+   "reserve_usd": 5,
+   "returns": {
+    "10": 99.5,
+    "100": 99.52,
+    "1000": 99.549,
+    "10000": 99.54
+   },
+   "capacity": {
+    "90": 10000,
+    "95": 10000,
+    "99": 10000
+   }
+  },
+  {
+   "company": "Microsoft",
+   "issuer": "xstock",
+   "symbol": "msftx",
+   "mint": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX",
+   "reserve_usd": 328199,
+   "returns": {
+    "10": 99.8,
+    "100": 99.76,
+    "1000": 99.741,
+    "10000": 99.741
+   },
+   "capacity": {
+    "90": 10000,
+    "95": 10000,
+    "99": 10000
+   }
+  },
+  {
+   "company": "Netflix",
+   "issuer": "ondo",
+   "symbol": "nflxon",
+   "mint": "g4KnPrxPLeeKkwvDmZFMtYQPM64eHeShbD55vK6ondo",
+   "reserve_usd": 0,
+   "returns": {
+    "10": null,
+    "100": null,
+    "1000": null,
+    "10000": null
+   },
+   "capacity": {
+    "90": null,
+    "95": null,
+    "99": null
+   }
+  },
+  {
+   "company": "Netflix",
+   "issuer": "xstock",
+   "symbol": "nflxx",
+   "mint": "XsEH7wWfJJu2ZT3UCFeVfALnVA6CP5ur7Ee11KmzVpL",
+   "reserve_usd": 11996,
+   "returns": {
+    "10": 97.8,
+    "100": 97.4,
+    "1000": 93.939,
+    "10000": null
+   },
+   "capacity": {
+    "90": 1000,
+    "95": 100,
+    "99": null
+   }
+  },
+  {
+   "company": "NVIDIA",
+   "issuer": "ondo",
+   "symbol": "nvdaon",
+   "mint": "gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo",
+   "reserve_usd": 6923,
+   "returns": {
+    "10": 99.5,
+    "100": 99.66,
+    "1000": 99.637,
+    "10000": 99.546
+   },
+   "capacity": {
+    "90": 10000,
+    "95": 10000,
+    "99": 10000
+   }
+  },
+  {
+   "company": "NVIDIA",
+   "issuer": "xstock",
+   "symbol": "nvdax",
+   "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+   "reserve_usd": 2362855,
+   "returns": {
+    "10": 99.8,
+    "100": 99.78,
+    "1000": 99.758,
+    "10000": 99.635
+   },
+   "capacity": {
+    "90": 10000,
+    "95": 10000,
+    "99": 10000
+   }
+  },
+  {
+   "company": "Oracle",
+   "issuer": "ondo",
+   "symbol": "orclon",
+   "mint": "GmDADFpfwjfzZq9MfCafMDTS69MgVjtzD7Fd9a4ondo",
+   "reserve_usd": 0,
+   "returns": {
+    "10": 99.5,
+    "100": 99.52,
+    "1000": 99.545,
+    "10000": 99.541
+   },
+   "capacity": {
+    "90": 10000,
+    "95": 10000,
+    "99": 10000
+   }
+  },
+  {
+   "company": "Oracle",
+   "issuer": "xstock",
+   "symbol": "orclx",
+   "mint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL",
+   "reserve_usd": 10366,
+   "returns": {
+    "10": 97.4,
+    "100": 99.35,
+    "1000": 0.168,
+    "10000": 0.017
+   },
+   "capacity": {
+    "90": 100,
+    "95": 100,
+    "99": 100
+   }
+  },
+  {
+   "company": "Tesla",
+   "issuer": "ondo",
+   "symbol": "tslaon",
+   "mint": "KeGv7bsfR4MheC1CkmnAVceoApjrkvBhHYjWb67ondo",
+   "reserve_usd": 2152,
+   "returns": {
+    "10": 99.5,
+    "100": 99.56,
+    "1000": 99.574,
+    "10000": 99.571
+   },
+   "capacity": {
+    "90": 10000,
+    "95": 10000,
+    "99": 10000
+   }
+  },
+  {
+   "company": "Tesla",
+   "issuer": "xstock",
+   "symbol": "tslax",
+   "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+   "reserve_usd": 1911102,
+   "returns": {
+    "10": 99.9,
+    "100": 99.86,
+    "1000": 99.855,
+    "10000": 99.82
+   },
+   "capacity": {
+    "90": 10000,
+    "95": 10000,
+    "99": 10000
+   }
+  }
+ ]
+}

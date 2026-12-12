@@ -11,6 +11,10 @@ import { join } from "node:path";
 
 const census = JSON.parse(readFileSync("evidence/census-saturday.json", "utf8"));
 const panel = JSON.parse(readFileSync("evidence/panel-saturday.json", "utf8"));
+let depth = null, capacity = null, requote = null;
+try { depth = JSON.parse(readFileSync("evidence/depth-depth.json", "utf8")); } catch {}
+try { capacity = JSON.parse(readFileSync("evidence/capacity.json", "utf8")); } catch {}
+try { requote = JSON.parse(readFileSync("evidence/requote.json", "utf8")); } catch {}
 let facts = {};
 try { facts = JSON.parse(readFileSync("evidence/mint-facts.json", "utf8")); } catch {}
 const OUT = "web";
@@ -141,6 +145,9 @@ const poolsLabel = (mint) => {
   return String(f.pools_exact);
 };
 
+const panelMints = new Set(panel.rows.map((r) => r.mint));
+let comparison = null;
+
 const embed = (v) => JSON.stringify(v).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -177,7 +184,7 @@ const head = (title, rel = "") => `<!doctype html>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href="${rel}./">Access</a>
-  <nav><a href="${rel}study/">Study</a><a href="${rel}compare/">Compare</a><a href="${rel}board/">Board</a><a href="${rel}method/">Method</a><a href="${rel}evidence/">Evidence</a></nav>
+  <nav><a href="${rel}study/">Study</a>${comparison ? `<a href="${rel}compare/">Compare</a>` : ""}<a href="${rel}board/">Board</a><a href="${rel}method/">Method</a><a href="${rel}evidence/">Evidence</a></nav>
 </header>`;
 
 const foot = (rel = "") => `<footer>
@@ -237,12 +244,12 @@ function card(a, size, level = "h3") {
     : a.pools == null ? "" : ` · ${a.pools} pool${a.pools === 1 ? "" : "s"}`;
   return `<article class="card ${quoted ? "" : "unknown"}">
     <p class="issuer">${esc(ISSUER_LABEL[a.issuer] || a.issuer)}</p>
-    <${level}><a href="${"../../a/" + a.mint + "/"}">${esc(a.symbol)}</a></${level}>
+    <${level}>${panelMints.has(a.mint) ? `<a href="../../a/${a.mint}/">${esc(a.symbol)}</a>` : esc(a.symbol)}</${level}>
     <p class="big">${quoted ? usd(v.back) : "Unknown"}${quoted ? `<small> USDC back on ${size.toLocaleString()}</small>` : ""}</p>
     <p class="meta">${quoted ? `${pct(v.ret)} of the starting amount` : esc(stateText(v.state))}</p>
     <p class="meta"><span class="chip ${quoted ? "ok" : (v.state === "NOT_IN_PANEL" || v.state === "BUY_ONLY") ? "" : "unknown"}">${quoted ? "quoted" : (v.state === "NOT_IN_PANEL" || v.state === "BUY_ONLY") ? "not measured" : "unknown"}</span>${v.route ? ` · buy ${esc(v.route)}` : ""}${v.reverseRoute ? ` · exit ${esc(v.reverseRoute)}` : ""}${pools}</p>
     ${routing}
-    <p class="meta"><a href="../../a/${a.mint}/">evidence for ${esc(a.symbol)}</a> · <code class="mint">${esc(a.mint.slice(0, 8))}…${esc(a.mint.slice(-4))}</code></p>
+    <p class="meta">${panelMints.has(a.mint) ? `<a href="../../a/${a.mint}/">evidence for ${esc(a.symbol)}</a> · ` : ""}<code class="mint">${esc(a.mint.slice(0, 8))}…${esc(a.mint.slice(-4))}</code></p>
   </article>`;
 }
 
@@ -312,6 +319,39 @@ const panelCompanies = [...byCompany.entries()]
   .filter((r) => r.x?.at1000.ret != null || r.o?.at1000.ret != null)
   .sort((a, b) => (b.gap ?? -1) - (a.gap ?? -1));
 
+const capLabel = (v) => v == null ? "none" : v >= 10000 ? "≥ 10,000" : v.toLocaleString();
+const capRows = (() => {
+  if (!capacity) return [];
+  const comps = [...new Set(capacity.rows.map((r) => r.company))].sort();
+  return comps.map((c) => ({
+    company: c,
+    x: capacity.rows.find((r) => r.company === c && r.issuer === "xstock"),
+    o: capacity.rows.find((r) => r.company === c && r.issuer === "ondo"),
+  }));
+})();
+const capOndo = capRows.filter((r) => r.o?.capacity["95"] >= 10000).length;
+const capX = capRows.filter((r) => r.x?.capacity["95"] >= 10000).length;
+const capCollapsed = capRows.filter((r) => r.x?.capacity["95"] != null && r.x.capacity["95"] < 1000).map((r) => r.company);
+const capBlock = capRows.length ? `
+  <section class="board">
+    <div class="board-head">
+      <h2>Where the books run out</h2>
+      <p>Largest ticket at which the round trip still returned at least 95%, tested at 10, 100, 1,000 and 10,000 USDC.
+        At 10 USDC no company's two issuers differed by more than five points; the gap opens as size grows.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Company</th><th scope="col" class="num">xStocks capacity</th><th scope="col" class="num">Ondo capacity</th></tr></thead>
+        <tbody>${capRows.map((r) => `<tr>
+          <td><a href="c/${slug(r.company)}/">${esc(r.company)}</a></td>
+          <td class="num">${capLabel(r.x?.capacity["95"])}</td>
+          <td class="num">${capLabel(r.o?.capacity["95"])}</td></tr>`).join("")}</tbody>
+      </table>
+    </div>
+    <p class="legend">${capOndo} of ${capRows.length} Ondo books absorbed 10,000 USDC at 95%+; ${capX} of ${capRows.length} xStocks books did.
+      ${capCollapsed.length ? `${capCollapsed.join(", ")} collapsed above 100 USDC on xStocks while the Ondo twin still absorbed 10,000.` : ""}</p>
+  </section>` : "";
+
 const boardHtml = panelCompanies.map((r) => `<tr>
   <td><a href="c/${slug(r.name)}/">${esc(r.name)}</a></td>
   <td>${r.x?.at1000.ret != null ? `${usd(r.x.at1000.back)} <span class="small">(${pct(r.x.at1000.ret)})</span>` : `<span class="small">${esc(stateText(r.x?.at1000.state || "NOT_IN_PANEL"))}</span>`}</td>
@@ -324,8 +364,8 @@ writeFileSync(join(OUT, "index.html"), `${head("What comes back?")}
   <section class="lede">
     <p class="kicker">Solana · tokenised stocks · 12 Dec 2026</p>
     <h1>What comes back?</h1>
-    <p class="standfirst">Two issuers list the same company on the same chain, and the exit is not the same.
-      We quote a buy at one representation, quote the way out at another, and publish what comes back —
+    <p class="standfirst">Two issuers list the same company on the same chain. At small size both are fine; at real size the books run out at
+      different points. We quote the round trip at four sizes, publish what comes back, and show where each book dies —
       with the route, the pool depth and the provider's own words attached.</p>
     <p class="disclaimer">Quotes only. Nothing executed. Two sequential quotes cannot measure how a real first leg would move the market.</p>
   </section>
@@ -360,6 +400,7 @@ writeFileSync(join(OUT, "index.html"), `${head("What comes back?")}
   <section id="result" class="result" hidden></section>
 
   ${chartSvg}
+  ${capBlock}
 
   <section class="board">
     <div class="board-head">
@@ -430,7 +471,7 @@ ${foot("../../")}`);
 }
 
 // ---------- asset pages ----------
-for (const a of assets) {
+for (const a of assets.filter((x) => panelMints.has(x.mint))) {
   const dir = join(OUT, "a", a.mint);
   mkdirSync(dir, { recursive: true });
   const f = facts[a.mint] || {};
@@ -580,6 +621,14 @@ const studyRows = dist.map((r) => `<tr>
   <td><a href="../c/${slug(r.name)}/">${esc(r.name)}</a></td>
   <td>${r.x == null ? '<span class="small">no quote</span>' : `${usd(r.x ? (1000 * r.x / 100) : null)} <span class="small">(${pct(r.x)})</span>`}</td>
   <td>${r.o == null ? '<span class="small">no quote</span>' : `${usd(r.o ? (1000 * r.o / 100) : null)} <span class="small">(${pct(r.o)})</span>`}</td>
+  <td class="small">${(() => {
+    if (!requote) return "—";
+    const q = requote.rows.find((x) => x.company === r.name && x.issuer === "xstock");
+    if (!q) return "—";
+    if (q.now == null) return q.state.toLowerCase().replace(/_/g, " ");
+    const d = q.delta;
+    return `${usd(q.now)} (${d > 0 ? "+" : ""}${d}pp)`;
+  })()}</td>
 </tr>`).join("");
 
 writeFileSync(join(OUT, "study/index.html"), `${head("Saturday: what came back", "../")}
@@ -591,18 +640,18 @@ writeFileSync(join(OUT, "study/index.html"), `${head("Saturday: what came back",
 
   <div class="table-wrap">
     <table>
-      <thead><tr><th scope="col">Company</th><th scope="col">xStocks — USDC back</th><th scope="col">Ondo — USDC back</th></tr></thead>
+      <thead><tr><th scope="col">Company</th><th scope="col">xStocks — USDC back</th><th scope="col">Ondo — USDC back</th><th scope="col">xStocks re-quote, 3h later</th></tr></thead>
       <tbody>${studyRows}</tbody>
     </table>
   </div>
 
   <h2 class="sub-title">What the numbers show</h2>
   <ul class="files">
-    <li>Seven companies quote back between 99.5% and 99.9% on both issuers. For the majors, the issuer barely matters.</li>
-    <li>Abbott quotes back <strong>12.54 USDC</strong> on xStocks and 982.69 on Ondo. Accenture: <strong>74.97</strong> against 957.64. Same company, same chain, same minute.</li>
-    <li>Oracle's xStocks exit quotes 891.82 against 995.49 on Ondo — a 108 USDC gap on the same entry.</li>
+    <li><strong>The gap is capacity, not issuer quality.</strong> At 10 USDC no company's two issuers differ by more than five points. At 1,000 they diverge sharply. The difference appears as size grows, which is a statement about depth.</li>
+    <li><strong>Eleven of twelve Ondo books absorbed 10,000 USDC and still returned 95%; seven xStocks books did.</strong> Abbott, Accenture and Oracle collapsed above 100 USDC on xStocks while their Ondo twins still took 10,000.</li>
+    <li>At 1,000 the raw figures: Abbott <strong>12.54</strong> against 982.69; Accenture <strong>74.97</strong> against 957.64; Oracle 891.82 against 995.49.</li>
+    <li><strong>Thin books do not just cost more, they stop quoting.</strong> Re-quoting the panel three hours later returned 22 of 23 rows within one point; Oracle xStocks had gone from 89.18% to 0.17% and Abbott's book has swung by an order of magnitude across checks.</li>
     <li>Every Ondo buy was also requested with <code>excludeRouters=jupiterz</code>: the quote disappeared — market hours or no market maker — and returned when the default was restored. Both attempts are in the evidence file.</li>
-    <li>These are point-in-time quotes. Re-quoting the same panel later the same day returned 22 of the 23 two-way rows within one percentage point; Oracle's xStocks exit had fallen from 89.18% to 59.69%, because the pool it routes through had moved. The timestamps are on every row for exactly this reason.</li>
   </ul>
 
   <h2 class="sub-title">What it does not show</h2>
@@ -619,7 +668,7 @@ ${foot("../")}`);
 
 
 // ---------- comparison ----------
-const comparison = (() => {
+comparison = (() => {
   try { return JSON.parse(readFileSync("evidence/comparison.json", "utf8")); } catch { return null; }
 })();
 mkdirSync(join(OUT, "compare"), { recursive: true });
@@ -665,7 +714,7 @@ writeFileSync(join(OUT, "duplicates/index.html"), `${head("One company, several 
         <td><a href="../c/${slug(v.name)}/">${esc(v.name)}</a></td>
         <td>${esc(ISSUER_LABEL[a.issuer] || a.issuer)}</td>
         <td>${esc(a.symbol)}</td>
-        <td class="small"><a href="../a/${a.mint}/">${esc(a.mint.slice(0, 12))}…</a></td>
+        <td class="small">${panelMints.has(a.mint) ? `<a href="../a/${a.mint}/">${esc(a.mint.slice(0, 12))}…</a>` : `<code class="mint">${esc(a.mint.slice(0, 12))}…</code>`}</td>
         <td class="small">${esc(a.type)}</td></tr>`).join("")).join("")}
       </tbody>
     </table>
@@ -697,7 +746,7 @@ writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: https:
 
 const urls = ["/", "/study/", "/compare/", "/board/", "/method/", "/evidence/", "/duplicates/",
   ...[...byCompany.values()].map((v) => `/c/${slug(v.name)}/`),
-  ...assets.map((a) => `/a/${a.mint}/`)];
+  ...assets.filter((a) => panelMints.has(a.mint)).map((a) => `/a/${a.mint}/`)];
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>https://access.dolepee.com${u}</loc><lastmod>2026-12-12</lastmod></url>`).join("\n")}
@@ -726,4 +775,4 @@ writeFileSync(join(OUT, "assets", "stats.json"), JSON.stringify({
 writeFileSync(join(OUT, "assets", "search.json"), JSON.stringify(searchIndex));
 writeFileSync(join(OUT, "assets", "panel.json"), JSON.stringify(firstScreen));
 
-console.log(`pages: ${pageCount} (1 index + ${byCompany.size} companies + ${assets.length} mints + board/method/evidence)`);
+console.log(`pages: ${pageCount} (1 index + ${byCompany.size} companies + ${panelMints.size} panel mint pages + board/method/evidence)`);

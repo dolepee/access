@@ -16,7 +16,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href=".././">Access</a>
-  <nav><a href="../study/">Study</a><a href="../compare/">Compare</a><a href="../board/">Board</a><a href="../method/">Method</a><a href="../evidence/">Evidence</a></nav>
+  <nav><a href="../study/">Study</a><a href="../board/">Board</a><a href="../method/">Method</a><a href="../evidence/">Evidence</a></nav>
 </header>
 <main id="main">
   <p class="kicker">Study · Saturday 12 December 2026, 11:40 UTC · quotes only</p>
@@ -26,66 +26,78 @@
 
   <div class="table-wrap">
     <table>
-      <thead><tr><th scope="col">Company</th><th scope="col">xStocks — USDC back</th><th scope="col">Ondo — USDC back</th></tr></thead>
+      <thead><tr><th scope="col">Company</th><th scope="col">xStocks — USDC back</th><th scope="col">Ondo — USDC back</th><th scope="col">xStocks re-quote, 3h later</th></tr></thead>
       <tbody><tr>
   <td><a href="../c/abbott/">Abbott</a></td>
   <td>12.54 <span class="small">(1.25%)</span></td>
   <td>982.69 <span class="small">(98.27%)</span></td>
+  <td class="small">1.25 (0pp)</td>
 </tr><tr>
   <td><a href="../c/accenture/">Accenture</a></td>
   <td>74.97 <span class="small">(7.50%)</span></td>
   <td>957.64 <span class="small">(95.76%)</span></td>
+  <td class="small">7.50 (0pp)</td>
 </tr><tr>
   <td><a href="../c/oracle/">Oracle</a></td>
   <td>891.82 <span class="small">(89.18%)</span></td>
   <td>995.49 <span class="small">(99.55%)</span></td>
+  <td class="small">0.17 (-89.01pp)</td>
 </tr><tr>
   <td><a href="../c/netflix/">Netflix</a></td>
   <td>939.40 <span class="small">(93.94%)</span></td>
   <td><span class="small">no quote</span></td>
+  <td class="small">93.94 (0pp)</td>
 </tr><tr>
   <td><a href="../c/amd/">AMD</a></td>
   <td>982.93 <span class="small">(98.29%)</span></td>
   <td>995.49 <span class="small">(99.55%)</span></td>
+  <td class="small">98.31 (+0.02pp)</td>
 </tr><tr>
   <td><a href="../c/apple/">Apple</a></td>
   <td>997.47 <span class="small">(99.75%)</span></td>
   <td>995.48 <span class="small">(99.55%)</span></td>
+  <td class="small">99.74 (-0.01pp)</td>
 </tr><tr>
   <td><a href="../c/tesla/">Tesla</a></td>
   <td>998.27 <span class="small">(99.83%)</span></td>
   <td>995.48 <span class="small">(99.55%)</span></td>
+  <td class="small">99.85 (+0.02pp)</td>
 </tr><tr>
   <td><a href="../c/amazon/">Amazon</a></td>
   <td>997.16 <span class="small">(99.72%)</span></td>
   <td>995.49 <span class="small">(99.55%)</span></td>
+  <td class="small">99.71 (-0.01pp)</td>
 </tr><tr>
   <td><a href="../c/intel/">Intel</a></td>
   <td>997.47 <span class="small">(99.75%)</span></td>
   <td>995.49 <span class="small">(99.55%)</span></td>
+  <td class="small">99.73 (-0.02pp)</td>
 </tr><tr>
   <td><a href="../c/microsoft/">Microsoft</a></td>
   <td>997.46 <span class="small">(99.75%)</span></td>
   <td>995.49 <span class="small">(99.55%)</span></td>
+  <td class="small">99.74 (-0.01pp)</td>
 </tr><tr>
   <td><a href="../c/coinbase/">Coinbase</a></td>
   <td>997.28 <span class="small">(99.73%)</span></td>
   <td>995.70 <span class="small">(99.57%)</span></td>
+  <td class="small">99.78 (+0.05pp)</td>
 </tr><tr>
   <td><a href="../c/nvidia/">NVIDIA</a></td>
   <td>997.54 <span class="small">(99.75%)</span></td>
   <td>996.50 <span class="small">(99.65%)</span></td>
+  <td class="small">99.77 (+0.02pp)</td>
 </tr></tbody>
     </table>
   </div>
 
   <h2 class="sub-title">What the numbers show</h2>
   <ul class="files">
-    <li>Seven companies quote back between 99.5% and 99.9% on both issuers. For the majors, the issuer barely matters.</li>
-    <li>Abbott quotes back <strong>12.54 USDC</strong> on xStocks and 982.69 on Ondo. Accenture: <strong>74.97</strong> against 957.64. Same company, same chain, same minute.</li>
-    <li>Oracle's xStocks exit quotes 891.82 against 995.49 on Ondo — a 108 USDC gap on the same entry.</li>
+    <li><strong>The gap is capacity, not issuer quality.</strong> At 10 USDC no company's two issuers differ by more than five points. At 1,000 they diverge sharply. The difference appears as size grows, which is a statement about depth.</li>
+    <li><strong>Eleven of twelve Ondo books absorbed 10,000 USDC and still returned 95%; seven xStocks books did.</strong> Abbott, Accenture and Oracle collapsed above 100 USDC on xStocks while their Ondo twins still took 10,000.</li>
+    <li>At 1,000 the raw figures: Abbott <strong>12.54</strong> against 982.69; Accenture <strong>74.97</strong> against 957.64; Oracle 891.82 against 995.49.</li>
+    <li><strong>Thin books do not just cost more, they stop quoting.</strong> Re-quoting the panel three hours later returned 22 of 23 rows within one point; Oracle xStocks had gone from 89.18% to 0.17% and Abbott's book has swung by an order of magnitude across checks.</li>
     <li>Every Ondo buy was also requested with <code>excludeRouters=jupiterz</code>: the quote disappeared — market hours or no market maker — and returned when the default was restored. Both attempts are in the evidence file.</li>
-    <li>These are point-in-time quotes. Re-quoting the same panel later the same day returned 22 of the 23 two-way rows within one percentage point; Oracle's xStocks exit had fallen from 89.18% to 59.69%, because the pool it routes through had moved. The timestamps are on every row for exactly this reason.</li>
   </ul>
 
   <h2 class="sub-title">What it does not show</h2>

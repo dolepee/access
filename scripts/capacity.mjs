@@ -1,0 +1,54 @@
+// Capacity: the largest tested ticket at which the round trip still returns a threshold.
+import { readFileSync, writeFileSync } from "node:fs";
+const depth = JSON.parse(readFileSync("evidence/depth-depth.json", "utf8"));
+const facts = JSON.parse(readFileSync("evidence/mint-facts.json", "utf8"));
+const THRESHOLDS = [99, 95, 90];
+const sizes = depth.sizes;
+
+const byKey = new Map();
+for (const r of depth.rows) {
+  const k = `${r.company}|${r.issuer}`;
+  if (!byKey.has(k)) byKey.set(k, []);
+  byKey.get(k).push(r);
+}
+
+const rows = [];
+for (const [k, list] of byKey) {
+  const [company, issuer] = k.split("|");
+  const sorted = list.sort((a, b) => a.size_usdc - b.size_usdc);
+  const capacity = (th) => {
+    let best = null;
+    for (const r of sorted) if (r.return_pct != null && r.return_pct >= th) best = r.size_usdc;
+    return best;
+  };
+  const mint = sorted[0].mint;
+  rows.push({
+    company, issuer, symbol: sorted[0].symbol, mint,
+    reserve_usd: facts[mint]?.deepest_reserve_usd ?? null,
+    returns: Object.fromEntries(sorted.map((r) => [r.size_usdc, r.return_pct])),
+    capacity: Object.fromEntries(THRESHOLDS.map((t) => [t, capacity(t)])),
+  });
+}
+
+rows.sort((a, b) => (a.company + a.issuer).localeCompare(b.company + b.issuer));
+writeFileSync("evidence/capacity.json", JSON.stringify({ thresholds: THRESHOLDS, sizes, rows }, null, 1));
+
+// headline arithmetic
+const comps = [...new Set(rows.map((r) => r.company))];
+const small = 10, big = 1000;
+let gapSmall = 0, gapBig = 0, both = 0;
+for (const c of comps) {
+  const x = rows.find((r) => r.company === c && r.issuer === "xstock");
+  const o = rows.find((r) => r.company === c && r.issuer === "ondo");
+  if (!x || !o) continue;
+  const gs = x.returns[small] != null && o.returns[small] != null ? Math.abs(x.returns[small] - o.returns[small]) : null;
+  const gb = x.returns[big] != null && o.returns[big] != null ? Math.abs(x.returns[big] - o.returns[big]) : null;
+  if (gs == null || gb == null) continue;
+  both++;
+  if (gs > 5) gapSmall++;
+  if (gb > 5) gapBig++;
+}
+const collapses = rows.filter((r) => r.capacity[99] === small && r.returns[big] != null && r.returns[big] < 90).length;
+console.log(`companies with both quotes at both sizes: ${both}`);
+console.log(`issuer gaps >5pp at ${small} USDC: ${gapSmall}; at ${big} USDC: ${gapBig}`);
+console.log(`books that hold 99% at ${small} but collapse below 90% at ${big}: ${collapses}`);

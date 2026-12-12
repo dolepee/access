@@ -16,7 +16,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href="../.././">Access</a>
-  <nav><a href="../../study/">Study</a><a href="../../compare/">Compare</a><a href="../../board/">Board</a><a href="../../method/">Method</a><a href="../../evidence/">Evidence</a></nav>
+  <nav><a href="../../study/">Study</a><a href="../../board/">Board</a><a href="../../method/">Method</a><a href="../../evidence/">Evidence</a></nav>
 </header>
 <main id="main">
   <p class="kicker"><a href="../../board/">Board</a> · company</p>
@@ -29,18 +29,18 @@
   <div class="cards" id="company-cards">
     <article class="card unknown">
     <p class="issuer">xStocks</p>
-    <h2><a href="../../a/XstuBvLo7soZzj3beCCPonHpR3eUfPNSeQzw35Swons/">smhx</a></h2>
+    <h2>smhx</h2>
     <p class="big">Unknown</p>
     <p class="meta">no buy quote</p>
     <p class="meta"><span class="chip unknown">unknown</span> · 2 pools</p>
     
-    <p class="meta"><a href="../../a/XstuBvLo7soZzj3beCCPonHpR3eUfPNSeQzw35Swons/">evidence for smhx</a> · <code class="mint">XstuBvLo…wons</code></p>
+    <p class="meta"><code class="mint">XstuBvLo…wons</code></p>
   </article>
   </div>
   <p class="legend">Quotes only. Nothing executed. Each card links to the evidence for that mint.</p>
 </main>
 <script>
-  const cards = [{"a":{"mint":"XstuBvLo7soZzj3beCCPonHpR3eUfPNSeQzw35Swons","symbol":"smhx","name":"VanEck Semiconductor ETF xStock","company":"VanEck Semiconductor ETF","issuer":"xstock","type":"stock","pools":2,"reserve":0,"supply":22999.99998114,"at100":{"state":"BUY_ONLY","back":null,"ret":null,"route":"FluxBeam","routing":null,"at":"2026-12-12T11:11:18.068Z","warning":"buy quoted; no exit leg measured outside the panel"},"at1000":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T11:11:18.068Z"}},"c100":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">xStocks\u003c/p>\n    \u003ch2>\u003ca href=\"../../a/XstuBvLo7soZzj3beCCPonHpR3eUfPNSeQzw35Swons/\">smhx\u003c/a>\u003c/h2>\n    \u003cp class=\"big\">Unknown\u003c/p>\n    \u003cp class=\"meta\">buy quoted, exit not measured\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip \">not measured\u003c/span> · buy FluxBeam · 2 pools\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ca href=\"../../a/XstuBvLo7soZzj3beCCPonHpR3eUfPNSeQzw35Swons/\">evidence for smhx\u003c/a> · \u003ccode class=\"mint\">XstuBvLo…wons\u003c/code>\u003c/p>\n  \u003c/article>","c1000":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">xStocks\u003c/p>\n    \u003ch2>\u003ca href=\"../../a/XstuBvLo7soZzj3beCCPonHpR3eUfPNSeQzw35Swons/\">smhx\u003c/a>\u003c/h2>\n    \u003cp class=\"big\">Unknown\u003c/p>\n    \u003cp class=\"meta\">no buy quote\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip unknown\">unknown\u003c/span> · 2 pools\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ca href=\"../../a/XstuBvLo7soZzj3beCCPonHpR3eUfPNSeQzw35Swons/\">evidence for smhx\u003c/a> · \u003ccode class=\"mint\">XstuBvLo…wons\u003c/code>\u003c/p>\n  \u003c/article>"}];
+  const cards = [{"a":{"mint":"XstuBvLo7soZzj3beCCPonHpR3eUfPNSeQzw35Swons","symbol":"smhx","name":"VanEck Semiconductor ETF xStock","company":"VanEck Semiconductor ETF","issuer":"xstock","type":"stock","pools":2,"reserve":0,"supply":22999.99998114,"at100":{"state":"BUY_ONLY","back":null,"ret":null,"route":"FluxBeam","routing":null,"at":"2026-12-12T11:11:18.068Z","warning":"buy quoted; no exit leg measured outside the panel"},"at1000":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T11:11:18.068Z"}},"c100":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">xStocks\u003c/p>\n    \u003ch2>smhx\u003c/h2>\n    \u003cp class=\"big\">Unknown\u003c/p>\n    \u003cp class=\"meta\">buy quoted, exit not measured\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip \">not measured\u003c/span> · buy FluxBeam · 2 pools\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ccode class=\"mint\">XstuBvLo…wons\u003c/code>\u003c/p>\n  \u003c/article>","c1000":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">xStocks\u003c/p>\n    \u003ch2>smhx\u003c/h2>\n    \u003cp class=\"big\">Unknown\u003c/p>\n    \u003cp class=\"meta\">no buy quote\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip unknown\">unknown\u003c/span> · 2 pools\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ccode class=\"mint\">XstuBvLo…wons\u003c/code>\u003c/p>\n  \u003c/article>"}];
   const box = document.getElementById("company-cards");
   const setSize = (size, push) => {
     document.querySelectorAll("[data-company] button").forEach((x) => {

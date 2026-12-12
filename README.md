@@ -4,6 +4,16 @@
 
 Quotes only. Nothing is signed, executed or settled. A quoted amount is not proceeds.
 
+## The finding
+
+At 10 USDC, no company's two issuers differ by more than five points. At 1,000 they diverge, and at 10,000 the split is stark:
+
+- **11 of 12 Ondo books absorbed 10,000 USDC and still returned 95%+**
+- **7 of 12 xStocks books did**
+- Abbott, Accenture and Oracle collapse above 100 USDC on xStocks while their Ondo twins still take 10,000
+
+So the difference between issuers is mostly **capacity**, not issuer quality — and thin books do not merely cost more, they stop quoting: re-quoting three hours later, Oracle xStocks had gone from 89.18% to 0.17%.
+
 ## The question
 
 If two issuers list the same company, can you buy at one and get your money back at the other — and does the answer change when you change the router?
@@ -48,6 +58,7 @@ Onchain reads only; no wallet, no signing, no contracts:
 4. Repeat every Ondo buy with `excludeRouters=jupiterz`, then repeat the default, and record what the endpoint said each time.
 5. Return = exit USDC ÷ initial USDC. Missing exit is unknown, never zero.
 6. Flag a buy whose output exceeds observed supply and exclude it from headline counts.
+7. Capacity: repeat the round trip at 10, 100, 1,000 and 10,000 USDC and record the largest ticket still returning 95%.
 7. Freeze roster, parameters, per-leg timestamps, denominators, exclusions and provider errors.
 
 ## States
@@ -98,7 +109,7 @@ Generated, not hand-written. `node scripts/build-pages.mjs` emits the whole thin
 - `/compare/` Saturday against Monday — empty until the US open, and says so
 - `/board/` all 1,338 mints, filters for issuer, type and state, 50 rows a page
 - `/c/<company>/` every representation of one company, both ticket sizes, `?size=` in the URL
-- `/a/<mint>/` supply, decimals, program, multiplier, pause, both routes, premium, live refresh
+- `/a/<mint>/` for the 24 panel mints only: supply, decimals, program, multiplier, pause, both routes, premium, live refresh
 - `/method/` what was measured, what was recorded but unused, what this is not
 - `/evidence/` state counts, reasons for missing quotes, issuer clusters, file list, rebuild commands
 - `/duplicates/` 193 companies that trade as more than one contract

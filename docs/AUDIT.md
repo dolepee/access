@@ -7,6 +7,7 @@ Checklist derived from `Access-v3.md` (the revised plan), the measurement contra
 | Requirement | Status | Where |
 |---|---|---|
 | Count of stocks where ≥1 issuer met a reader-selected threshold | done | `/` headline, e.g. 9 of 12 at 99% |
+| Capacity table (10/100/1,000/10,000) | done | home, from `evidence/capacity.json` |
 | Sample size beside the count | done | "sample 12 companies, 24 mints" |
 | Timestamp beside the count | done | "observed 12 Dec 2026, 11:40 UTC" |
 | Unknown count beside the count | done | "1 quotes unknown" |
