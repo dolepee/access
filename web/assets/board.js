@@ -36,8 +36,10 @@ function apply() {
   const q = ($("#f")?.value || "").trim().toLowerCase();
   const iss = $("#issuer")?.value || "";
   const st = $("#statef")?.value || "";
+  const ty = $("#typef")?.value || "";
   view = ROWS.filter((r) => {
     if (iss && r.i !== iss) return false;
+    if (ty && r.t !== ty) return false;
     if (st === "UNKNOWN" && !String(r.s2).startsWith("UNKNOWN")) return false;
     if (st && st !== "UNKNOWN" && r.s2 !== st) return false;
     if (!q) return true;
@@ -61,6 +63,7 @@ function draw() {
 $("#f")?.addEventListener("input", apply);
 $("#issuer")?.addEventListener("change", apply);
 $("#statef")?.addEventListener("change", apply);
+$("#typef")?.addEventListener("change", apply);
 $("#prev")?.addEventListener("click", () => { page = Math.max(0, page - 1); draw(); });
 $("#next")?.addEventListener("click", () => { page++; draw(); });
 

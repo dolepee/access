@@ -75,6 +75,7 @@ document.addEventListener("click", async (e) => {
     let met = 0, both = 0, unknownCompanies = 0, unknownQuotes = 0;
     for (const r of ROWS) {
       if (r.s !== st.size) continue;
+      if (r.ex) continue; // quoted buy output above observed supply is excluded
       if (!byCompany.has(r.n)) byCompany.set(r.n, { quoted: false, unknown: 0, met: 0 });
       const c = byCompany.get(r.n);
       if (r.st === "TWO_WAY" && r.r != null) {

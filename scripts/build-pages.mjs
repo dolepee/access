@@ -33,6 +33,16 @@ const companyOf = (name = "") => name
   .replace(/\s*\(Securitize Tokenized Stock\)/i, "")
   .trim();
 
+const assetType = (name = "") => {
+  const n = name.toLowerCase();
+  if (/\b(etf|fund|trust|shares)\b/.test(n) && !/stock/.test(n)) {
+    if (/(gold|silver|platinum|palladium|copper|oil|crude|natural gas|commodity)/.test(n)) return "commodity";
+    return "etf";
+  }
+  if (/(gold|silver|platinum|palladium|copper|crude oil|natural gas)/.test(n) && !/stock|inc|corp|company/.test(n)) return "commodity";
+  return "stock";
+};
+
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "unknown";
 
 const panelOf = new Map();
@@ -61,10 +71,20 @@ const assets = census.map((c) => {
   return {
     mint: c.mint, symbol: c.symbol, name,
     company: companyOf(name), issuer: issuerOf(c),
+    type: assetType(name),
     pools: c.pools ?? null, reserve: c.reserve_usd ?? null, supply: c.supply ?? null,
     at100: slot(c, 100), at1000: slot(c, 1000),
   };
 });
+
+const bySymbol = new Map();
+for (const a of assets) {
+  const k = String(a.symbol || "").toLowerCase();
+  if (!k) continue;
+  if (!bySymbol.has(k)) bySymbol.set(k, []);
+  bySymbol.get(k).push(a);
+}
+const duplicateTickers = [...bySymbol.entries()].filter(([, v]) => new Set(v.map((x) => x.mint)).size > 1);
 
 const byCompany = new Map();
 for (const a of assets) {
@@ -118,11 +138,15 @@ const boardRows = assets
     p: a.pools, r: a.reserve,
     s1: a.at100.state, s2: a.at1000.state,
     r1: a.at100.ret, r2: a.at1000.ret,
+    t: a.type, ex: Boolean(a.at1000.aboveSupply),
   }));
 
-const firstScreen = panel.rows.map((r) => ({
-  n: r.company, i: r.issuer, s: r.size_usdc, st: r.state, r: r.return_pct,
-}));
+const firstScreen = panel.rows.map((r) => {
+  const f = facts[r.mint] || {};
+  const units = r.buy?.out_raw && f.decimals != null ? Number(r.buy.out_raw) / 10 ** f.decimals : null;
+  const above = units != null && f.supply_ui != null && units > f.supply_ui;
+  return { n: r.company, i: r.issuer, s: r.size_usdc, st: r.state, r: r.return_pct, ex: Boolean(above) };
+});
 
 const searchIndex = [...byCompany.entries()].map(([k, v]) => ({
   n: v.name, u: `c/${slug(v.name)}/`,
@@ -382,6 +406,7 @@ writeFileSync(join(OUT, "board/index.html"), `${head("Full board", "../")}
   <div class="controls">
     <input id="f" type="search" placeholder="Filter by company, ticker or mint" />
     <select id="issuer"><option value="">All issuers</option><option value="xstock">xStocks</option><option value="ondo">Ondo</option><option value="securitize">Securitize</option></select>
+    <select id="typef"><option value="">All types</option><option value="stock">Stocks</option><option value="etf">ETFs</option><option value="commodity">Commodities</option><option value="other">Other</option></select>
     <select id="statef"><option value="">All states</option><option value="TWO_WAY">Quoted</option><option value="UNKNOWN">Unknown</option><option value="NOT_IN_PANEL">Not measured</option></select>
   </div>
   <div class="table-wrap">
@@ -439,6 +464,7 @@ writeFileSync(join(OUT, "evidence/index.html"), `${head("Evidence", "../")}
     <li><a href="https://github.com/dolepee/access/blob/main/evidence/census-saturday.json">evidence/census-saturday.json</a> — per-mint buy quotes, pools, supply</li>
     <li><a href="https://github.com/dolepee/access/blob/main/evidence/methodology.json">evidence/methodology.json</a> — thresholds and rules</li>
     <li><a href="https://github.com/dolepee/access/blob/main/pipeline/panel.mjs">pipeline/panel.mjs</a> — regenerates the panel</li>
+    <li><a href="../duplicates/">Same ticker, different contracts</a> — ${duplicateTickers.length} tickers map to more than one mint</li>
   </ul>
   <h2 class="sub-title">Rebuild</h2>
   <pre class="code">git clone https://github.com/dolepee/access
@@ -521,6 +547,27 @@ writeFileSync(join(OUT, "compare/index.html"), `${head("Saturday vs Monday", "..
     ? "Every leg quoted again at 14:45 UTC. A change is only claimed where both runs returned a number; anything else is listed as unresolved with its reason."
     : "On Saturday, several Ondo instruments returned nothing because they trade 24/5. Monday re-runs the identical panel during US hours and this page shows what moved, what did not, and what stayed unknown."}</p>
   ${cmpBody}
+</main>
+${foot("../")}`);
+
+// ---------- duplicates ----------
+mkdirSync(join(OUT, "duplicates"), { recursive: true });
+writeFileSync(join(OUT, "duplicates/index.html"), `${head("Same ticker, different contracts", "../")}
+<main id="main">
+  <p class="kicker">Identity check</p>
+  <h1 class="page-title">Same ticker, different contracts</h1>
+  <p class="standfirst">Tickers repeat across issuers and chains. These are the cases in our census where one ticker maps to more than one
+    Solana mint, so a reader never assumes two identical symbols mean the same instrument.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Ticker</th><th>Issuer</th><th>Name</th><th>Mint</th></tr></thead>
+      <tbody>${duplicateTickers.slice(0, 200).map(([sym, list]) => list.map((a) => `<tr>
+        <td>${esc(sym)}</td><td>${esc(ISSUER_LABEL[a.issuer] || a.issuer)}</td>
+        <td>${esc(a.name)}</td><td class="small"><a href="../a/${a.mint}/">${esc(a.mint.slice(0, 12))}…</a></td></tr>`).join("")).join("")}
+      </tbody>
+    </table>
+  </div>
+  <p class="legend">${duplicateTickers.length} tickers map to more than one mint. Matching tickers are not evidence of matching instruments.</p>
 </main>
 ${foot("../")}`);
 
