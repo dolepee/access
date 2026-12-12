@@ -158,7 +158,12 @@ const head = (title, rel = "") => `<!doctype html>
 <meta property="og:title" content="${esc(title)} · Access"/>
 <meta property="og:description" content="Two-way quotes for tokenised stocks on Solana, by issuer and routing source. Quotes only, nothing executed."/>
 <meta property="og:type" content="article"/>
+<meta property="og:image" content="https://access.dolepee.com/assets/og.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://access.dolepee.com/assets/og.png"/>
+<meta name="theme-color" content="#fbf9f5"/>
 <meta name="description" content="Two-way quotes for tokenised stocks on Solana, by issuer and routing source. Quotes only, nothing executed."/>
+<link rel="icon" href="${rel}assets/favicon.svg" type="image/svg+xml"/>
 <link rel="stylesheet" href="${rel}assets/style.css"/>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -485,10 +490,10 @@ writeFileSync(join(OUT, "board/index.html"), `${head("Full board", "../")}
   <p class="standfirst">Buy-side quotes at both sizes. Only the matched panel has a reverse leg, so only those rows carry a
     return; everything else shows its state and stays out of the ranking.</p>
   <div class="controls">
-    <input id="f" type="search" placeholder="Filter by company, ticker or mint" />
-    <select id="issuer"><option value="">All issuers</option><option value="xstock">xStocks</option><option value="ondo">Ondo</option><option value="securitize">Securitize</option></select>
-    <select id="typef"><option value="">All types</option><option value="stock">Stocks</option><option value="etf">ETFs</option><option value="commodity">Commodities</option><option value="other">Other</option></select>
-    <select id="statef"><option value="">All states</option><option value="TWO_WAY">Quoted both ways</option><option value="BUY_ONLY">Buy quoted, no exit</option><option value="NO_BUY_QUOTE">No buy quote</option><option value="ZERO_SUPPLY">Zero supply</option><option value="UNKNOWN">Unknown</option></select>
+    <input id="f" type="search" aria-label="Filter by company, ticker or mint" placeholder="Filter by company, ticker or mint" />
+    <select id="issuer" aria-label="Filter by issuer"><option value="">All issuers</option><option value="xstock">xStocks</option><option value="ondo">Ondo</option><option value="securitize">Securitize</option></select>
+    <select id="typef" aria-label="Filter by asset type"><option value="">All types</option><option value="stock">Stocks</option><option value="etf">ETFs</option><option value="commodity">Commodities</option><option value="other">Other</option></select>
+    <select id="statef" aria-label="Filter by state"><option value="">All states</option><option value="TWO_WAY">Quoted both ways</option><option value="BUY_ONLY">Buy quoted, no exit</option><option value="NO_BUY_QUOTE">No buy quote</option><option value="ZERO_SUPPLY">Zero supply</option><option value="UNKNOWN">Unknown</option></select>
   </div>
   <div class="table-wrap">
     <table id="census">
@@ -670,6 +675,34 @@ writeFileSync(join(OUT, "404.html"), `${head("Not found")}
   <p><a class="button" href="/">Back to Access</a></p>
 </main>
 ${foot("")}`);
+
+// ---------- deploy surface ----------
+writeFileSync(join(OUT, "assets/favicon.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#1a1917"/>
+  <path d="M18 46 L32 18 L46 46" fill="none" stroke="#fbf9f5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="38" r="3.4" fill="#8a3a12"/>
+</svg>`);
+
+writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: https://access.dolepee.com/sitemap.xml\n`);
+
+const urls = ["/", "/study/", "/compare/", "/board/", "/method/", "/evidence/", "/duplicates/",
+  ...[...byCompany.values()].map((v) => `/c/${slug(v.name)}/`),
+  ...assets.map((a) => `/a/${a.mint}/`)];
+writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>https://access.dolepee.com${u}</loc><lastmod>2026-12-12</lastmod></url>`).join("\n")}
+</urlset>`);
+
+writeFileSync(join(OUT, "_headers"), `/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+/assets/*
+  Cache-Control: public, max-age=3600
+/a/*
+  Cache-Control: public, max-age=600
+`);
 
 // ---------- write payloads ----------
 writeFileSync(join(OUT, "assets", "board.json"), JSON.stringify(boardRows));

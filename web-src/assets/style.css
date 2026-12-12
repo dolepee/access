@@ -235,3 +235,5 @@ main a.refresh, main a.button { border-bottom: 0; }
 .hl-controls { display: flex; gap: 12px; flex-wrap: wrap; }
 .controls input[type="search"] { min-width: 260px; flex: 1 1 260px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 4px; font-size: 14px; background: #fff; }
 .mint { font-size: 11px; color: var(--muted); }
+.segmented button { min-height: 40px; }
+.pager button, .refresh { min-height: 40px; }
