@@ -27,11 +27,19 @@ const issuerOf = (c) => {
 };
 const ISSUER_LABEL = { ondo: "Ondo", xstock: "xStocks", securitize: "Securitize", dinari: "Dinari", backed: "Backed", other: "Other" };
 
-const companyOf = (name = "") => name
-  .replace(/\s*\(Ondo Tokenized[^)]*\)|\s*\(Ondo Tokenized\)/i, "")
-  .replace(/\s*xStock$/i, "")
-  .replace(/\s*\(Securitize Tokenized Stock\)/i, "")
-  .trim();
+const companyOf = (name = "") => {
+  const cleaned = name
+    .replace(/\s*\(Ondo Tokenized[^)]*\)|\s*\(Ondo Tokenized\)/i, "")
+    .replace(/\s*xStock$/i, "")
+    .replace(/\s*\(Securitize Tokenized Stock\)/i, "")
+    .replace(/\s*\((?:Tokenized|Ondo)[^)]*\)/i, "")
+    .trim();
+  // corporate suffixes are not part of the company's identity for grouping
+  return cleaned
+    .replace(/[,\s]+(?:Inc\.?|Incorporated|Corp\.?|Corporation|Company|Co\.|Ltd\.?|Limited|PLC|plc|N\.V\.|NV|SE|AG|S\.A\.|SA|Holdings|Group|Technologies|Technology)$/i, "")
+    .replace(/\s+Class\s+[A-Z]$/i, "")
+    .trim();
+};
 
 const assetType = (name = "") => {
   const n = name.toLowerCase();
@@ -706,6 +714,13 @@ writeFileSync(join(OUT, "_headers"), `/*
 
 // ---------- write payloads ----------
 writeFileSync(join(OUT, "assets", "board.json"), JSON.stringify(boardRows));
+writeFileSync(join(OUT, "assets", "stats.json"), JSON.stringify({
+  mints: assets.length,
+  companies: byCompany.size,
+  multiCompanies: multi.length,
+  panel: { companies: new Set(panel.rows.map((r) => r.company)).size, observations: panel.rows.length },
+  generated_at: new Date().toISOString(),
+}, null, 1));
 writeFileSync(join(OUT, "assets", "search.json"), JSON.stringify(searchIndex));
 writeFileSync(join(OUT, "assets", "panel.json"), JSON.stringify(firstScreen));
 

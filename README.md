@@ -23,7 +23,7 @@ Same company, same chain, same minute. The majors return almost everything on bo
 
 ## How CoinGecko is used
 
-- **Identity and grouping** — the RWA id list and token mappings decide which mints represent which company, so the study compares like with like, and so the site can say which 165 companies trade as more than one contract.
+- **Identity and grouping** — the RWA id list and token mappings decide which mints represent which company, so the study compares like with like, and so the site can say which 193 companies trade as more than one contract.
 - **Reference price** — `/simple/token_price/solana`, converted to a unit price using the mint's decimals and its Token-2022 multiplier, and compared against the quoted acquisition price. No reference, no premium: it is left blank rather than guessed.
 - **Pool observations** — pool count and deepest reserve per mint, shown beside a result so a thin pool is visible rather than asserted.
 - **Attribution** — "Data by CoinGecko API" wherever its data appears.
@@ -101,7 +101,7 @@ Generated, not hand-written. `node scripts/build-pages.mjs` emits the whole thin
 - `/a/<mint>/` supply, decimals, program, multiplier, pause, both routes, premium, live refresh
 - `/method/` what was measured, what was recorded but unused, what this is not
 - `/evidence/` state counts, reasons for missing quotes, issuer clusters, file list, rebuild commands
-- `/duplicates/` 165 companies that trade as more than one contract
+- `/duplicates/` 193 companies that trade as more than one contract
 
 Assets live in `web-src/assets/`. `functions/api/asset.js` is the only server-side code: a Cloudflare Pages Function for `GET /api/asset?mint=…&size=100|1000`, holding `COINGECKO_API_KEY` as a Pages secret, cached five minutes, returning provider reasons rather than guessing.
 

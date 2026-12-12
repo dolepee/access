@@ -54,7 +54,8 @@ const abbott = read("web/c/abbott/index.html");
 check(abbott.includes("982.69") && abbott.includes("12.54"), "Abbott page shows both exits");
 check(abbott.includes("97.02"), "Abbott page states the 97.02 pp gap");
 const identity = read("web/duplicates/index.html");
-check(/\b165 companies\b/.test(identity), "identity page counts 165 companies with multiple contracts");
+const stats = JSON.parse(read("web/assets/stats.json"));
+check(identity.includes(`${stats.multiCompanies} companies`), `identity page counts ${stats.multiCompanies} companies with multiple contracts`);
 
 // Compare page must be honest while empty
 const compare = read("web/compare/index.html");
@@ -65,6 +66,11 @@ check(/14:45 UTC on Monday/.test(compare), "compare page states when it fills");
 const method = read("web/method/index.html");
 check(/not an execution|Nothing is signed/i.test(method), "method page states nothing is executed");
 check(/multiplier/i.test(method), "method page explains how the scaled multiplier is handled");
+
+// Documentation must agree with the generated statistics
+const docs = ["README.md", "docs/AUDIT.md", "docs/SUBMISSION.md"].map((f) => readFileSync(f, "utf8")).join("\n");
+check(docs.includes(`${stats.multiCompanies} companies`), `docs state ${stats.multiCompanies} multi-contract companies`);
+check(docs.includes(`${stats.companies.toLocaleString()} companies`), `docs state ${stats.companies.toLocaleString()} companies`);
 
 // No secrets anywhere in the built site
 const { execSync } = await import("node:child_process");

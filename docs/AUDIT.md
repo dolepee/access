@@ -13,7 +13,7 @@ Checklist derived from `Access-v3.md` (the revised plan), the measurement contra
 | Switch between 100 and 1,000 USDC | done | headline and company pages |
 | Threshold 99% with 99.5, 98, 95 alternatives | done | headline control |
 | No safety score, no "best buy" badge | done | none exists |
-| Search a company | done | autocomplete over 1,167 companies |
+| Search a company | done | autocomplete over 1,136 companies |
 | Shareable dated state | done | `?size=` and `?th=` on `/`, `?size=` on company pages |
 
 ## Per-row detail
@@ -38,7 +38,7 @@ Checklist derived from `Access-v3.md` (the revised plan), the measurement contra
 | Pause state | done | live `paused` flag read per mint; none paused on 12 Dec |
 | Token-2022 multiplier | done | read per mint (13 of 24 differ from 1), applied to unit prices; premium computed with it |
 | Separate ETFs, commodities, verified contracts | done | types on board filter and identity page |
-| Duplicate addresses / identical tickers | done | `/duplicates/` — 165 companies with more than one contract |
+| Duplicate addresses / identical tickers | done | `/duplicates/` — 193 companies with more than one contract |
 | No taker in quotes | done | `pipeline/lib.mjs` |
 | Exact raw output passed to reverse | done | `pipeline/panel.mjs` |
 | Return = reverse ÷ initial | done | same |
