@@ -538,7 +538,7 @@ writeFileSync(join(OUT, "evidence/index.html"), `${head("Evidence", "../")}
     <div><dt>Observation</dt><dd>${esc(panel.quoted_at)}</dd></div>
     <div><dt>Mints</dt><dd>${assets.length.toLocaleString()}</dd></div>
     <div><dt>Companies</dt><dd>${byCompany.size.toLocaleString()}</dd></div>
-    <div><dt>Panel</dt><dd>12 companies · 24 mints · 48 observations</dd></div>
+    <div><dt>Panel</dt><dd>${new Set(panel.rows.map((r) => r.company)).size} companies · ${new Set(panel.rows.map((r) => r.mint)).size} mints · ${panel.rows.length} observations</dd></div>
   </dl>
   <h2 class="sub-title">States at 100 and 1,000 USDC</h2>
   <div class="table-wrap">
