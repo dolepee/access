@@ -8,96 +8,105 @@ Quotes only. Nothing is signed, executed or settled. A quoted amount is not proc
 
 If two issuers list the same company, can you buy at one and get your money back at the other — and does the answer change when you change the router?
 
-Example from the Saturday run (12 Dec 2026, 1,000 USDC in, quoted back):
+Saturday 12 December 2026, 1,000 USDC in, quoted back:
 
 | Company | xStocks | Ondo |
 |---|---|---|
-| Amazon | 997.13 | 995.49 |
-| AMD | 980.85 | 995.49 |
-| Amgen | 1.94 | no quote |
-| Accenture | 7.5 | 955.8 |
+| Tesla | 998.27 | 995.48 |
+| Amazon | 997.16 | 995.49 |
+| AMD | 982.93 | 995.49 |
+| Oracle | 891.82 | 995.49 |
+| Accenture | 74.97 | 957.64 |
+| Abbott | 12.54 | 982.69 |
 
-Same company, same venue, same size. One representation returns almost everything; another returns almost nothing.
+Same company, same chain, same minute. The majors return almost everything on both issuers; the tail does not.
 
 ## How CoinGecko is used
 
-- **Identity and grouping** — the RWA id list and token mappings decide which mints represent which company, so the study compares like with like.
-- **Reference price** — `/simple/token_price/solana`, unit-matched to the token's decimals, used to compute the effective acquisition premium. The premium is suppressed rather than guessed when the mark is missing, stale or ambiguous.
-- **Pool observations** — pool count and deepest reserve per mint, used to explain an answer rather than to make the claim.
-- **Attribution** — "Data by CoinGecko API" appears wherever its data is shown.
+- **Identity and grouping** — the RWA id list and token mappings decide which mints represent which company, so the study compares like with like, and so the site can say which 165 companies trade as more than one contract.
+- **Reference price** — `/simple/token_price/solana`, converted to a unit price using the mint's decimals and its Token-2022 multiplier, and compared against the quoted acquisition price. No reference, no premium: it is left blank rather than guessed.
+- **Pool observations** — pool count and deepest reserve per mint, shown beside a result so a thin pool is visible rather than asserted.
+- **Attribution** — "Data by CoinGecko API" wherever its data appears.
+
+Remove CoinGecko and the product cannot group mints by company, cannot value a quote against a reference, and cannot tell you which companies repeat across issuers. The comparison is the product.
 
 ## How Solana is used
 
-Onchain reads only, no wallet and no signing:
+Onchain reads only; no wallet, no signing, no contracts:
 
-- `getTokenSupply` — decimals and supply; zero-supply mints are a separate state.
-- `getAccountInfo` — mint owner, so SPL Token and Token-2022 are distinguished.
-- Jupiter V2 `order` — the buy and the reverse quote, with no taker, exact raw output passed back as the reverse input.
-- Jupiter V1 `quote` — diagnostic only; a V1 failure is never evidence that a route is absent.
+- `getTokenSupply` — decimals and supply. Zero-supply mints are their own state.
+- `getAccountInfo` — mint owner (SPL Token versus Token-2022), mint and freeze authority, permanent delegate, transfer hook, pausable extension, scaled-UI multiplier.
+- **Issuer identity** — the panel's 24 mints fall into two mint-authority clusters of twelve, one per issuer. CoinGecko says which company a mint represents; the chain confirms which issuer issued it.
+- Jupiter V2 `order` — both legs, no taker, exact raw output passed back to the exit quote.
+- Jupiter V1 `quote` — diagnostic only. A V1 failure is never evidence that a route is absent.
 
 ## Method
 
-1. Universe: CoinGecko coin list, Solana mints, RWA families.
-2. Matched panel: companies with more than one representation, one mint per issuer.
-3. Buy at 100 and 1,000 USDC on V2, then feed the exact output into the reverse quote.
-4. Repeat the Ondo buy with `excludeRouters=jupiterz` and record what the endpoint says.
-5. Return = reverse USDC ÷ initial USDC. Missing reverse is unknown, never zero.
-6. Freeze roster, parameters, per-leg timestamps, denominators, exclusions and errors.
+1. Universe: CoinGecko coin list, Solana mints, RWA families — 1,338 mints.
+2. Matched panel: companies with a representation from more than one issuer — 12 companies, 24 mints.
+3. Buy at 100 and 1,000 USDC on Jupiter V2, then feed the exact `outAmount` into the exit quote.
+4. Repeat every Ondo buy with `excludeRouters=jupiterz`, then repeat the default, and record what the endpoint said each time.
+5. Return = exit USDC ÷ initial USDC. Missing exit is unknown, never zero.
+6. Flag a buy whose output exceeds observed supply and exclude it from headline counts.
+7. Freeze roster, parameters, per-leg timestamps, denominators, exclusions and provider errors.
 
 ## States
 
-`ROUTE_OK` · `ROUTE_COSTLY` · `ROUTE_ANOMALOUS` · `NO_ROUTE` (two explicit no-route responses) · `UNKNOWN` (rate limit, market hours, unsupported mint, non-computable premium) · `ZERO_SUPPLY`.
+| State | Meaning |
+|---|---|
+| `TWO_WAY` | both legs quoted; a return exists |
+| `BUY_ONLY` | a buy quoted, no exit leg measured (outside the panel) |
+| `NO_BUY_QUOTE` | no buy quote returned |
+| `ZERO_SUPPLY` | the mint exists with zero supply |
+| `NO_ROUTE` | both V1 and V2 returned an explicit no-route response |
+| `UNKNOWN_MARKET_HOURS` | provider said trading is unavailable outside market hours |
+| `UNKNOWN_NO_MAKER` | provider said no market maker quoted the swap |
+| `UNKNOWN_NO_QUOTE_RETURNED` | provider returned no quote and no reason |
+| `UNKNOWN_RATE_LIMIT` | provider rate limit |
 
-Issuer access is a separate dimension: `dex`, `issuer-platform`, `both`, `unknown`.
+Issuer access (dex versus issuer platform) is **not** classified in this release: issuer catalogues were not consulted, so the site never claims an asset requires KYC.
 
 ## Reproduce
 
 ```bash
 cp .env.example .env            # COINGECKO_API_KEY, optional SOLANA_RPC
-node pipeline/census.mjs        # evidence/census-<label>.json  (+ raw jsonl)
+node pipeline/census.mjs        # evidence/census-<label>.json (+ raw jsonl)
 node pipeline/panel.mjs         # evidence/panel-<label>.json
-node scripts/enrich.mjs         # evidence/mint-facts.json (RPC: supply, program, extensions)
-node scripts/build-pages.mjs    # web/ — every page
-node scripts/verify.mjs         # audits published numbers against the evidence
-node scripts/linkcheck.mjs      # internal link check
+node scripts/enrich.mjs         # evidence/mint-facts.json — RPC facts, pools, prices
+node scripts/build-pages.mjs    # web/ — 2,506 pages
+node scripts/verify.mjs         # audits every published number against the evidence
+node scripts/linkcheck.mjs      # internal links
+node scripts/htmlcheck.mjs      # one h1, lang, title, description, unique ids
 ```
 
-Defaults: census label `saturday`, panel 12 companies. Override with `RUN_LABEL`, `PANEL_LIST`, `PANEL_SIZE`, `LIMIT` (census smoke test).
+Defaults: census label `saturday`, panel 12 companies. Override with `RUN_LABEL`, `PANEL_LIST`, `PANEL_SIZE`, and `LIMIT` for a census smoke test.
 
 ## Caveats
 
-- Saturday, outside US market hours: Ondo instruments run a 24/5 schedule, so weekday availability differs. Monday's re-run is the comparison.
-- Two sequential quotes cannot measure how a real first leg moves the market, network fees, or eligibility.
+- Saturday, outside US market hours: Ondo instruments run a 24/5 schedule, so weekday availability differs. The identical panel re-runs Monday at 14:45 UTC and is published beside this one.
+- Two sequential quotes cannot measure how a real first leg would move the market, network fees, or eligibility.
 - A quote is not an execution.
-- Distinct issuers may share a router, so "issuer" differences can be routing differences.
-
-## Licence and data
-
-Code is provided for the Long Tail submission. CoinGecko data is used under the hackathon key under its terms; raw feeds are not redistributed.
-
-## Panel size
-
-The Saturday panel is **12 companies, 24 mints, 48 observations** — both ticket sizes for every mint. Companies whose representations could not be matched on both issuers are excluded from the panel and remain in the wider census, labelled `NOT_IN_PANEL`.
+- Distinct issuers may share a router, so an "issuer" difference can be a routing difference.
+- Pause state is a point-in-time read from the mint's extension, not a subscription.
 
 ## Site
 
-The site is generated, not hand-written: `node scripts/build-pages.mjs` emits 2,506 pages — an index, a paginated board over all 1,338 mints, one page per company, one page per mint, plus method and evidence pages.
+Generated, not hand-written. `node scripts/build-pages.mjs` emits the whole thing:
 
-- `/` research summary and the issuer-gap board
-- `/board/` every mint, filterable and paginated 50 at a time
-- `/c/<company>/` all representations of one company, both ticket sizes
-- `/a/<mint>/` one mint: supply, pools, both sizes, provider states, live refresh
-- `/method/` rules, thresholds and limits
-- `/evidence/` provenance, state counts and rebuild instructions
+- `/` headline for a reader-chosen size and threshold, return distribution, issuer-gap table
+- `/study/` the dated finding, permalinkable
+- `/compare/` Saturday against Monday — empty until the US open, and says so
+- `/board/` all 1,338 mints, filters for issuer, type and state, 50 rows a page
+- `/c/<company>/` every representation of one company, both ticket sizes, `?size=` in the URL
+- `/a/<mint>/` supply, decimals, program, multiplier, pause, both routes, premium, live refresh
+- `/method/` what was measured, what was recorded but unused, what this is not
+- `/evidence/` state counts, reasons for missing quotes, issuer clusters, file list, rebuild commands
+- `/duplicates/` 165 companies that trade as more than one contract
 
-Assets live in `web-src/assets/` and are copied by the generator. `functions/api/asset.js` is the only server-side code.
+Assets live in `web-src/assets/`. `functions/api/asset.js` is the only server-side code: a Cloudflare Pages Function for `GET /api/asset?mint=…&size=100|1000`, holding `COINGECKO_API_KEY` as a Pages secret, cached five minutes, returning provider reasons rather than guessing.
 
-`web/` is a static site — no build step, no framework, no keys in the client.
+Deploy: output directory `web`, functions from `functions/`, environment secret `COINGECKO_API_KEY`. Nothing else.
 
-- `index.html` — lookup and board, reading `app-data.json` (regenerate with `node scripts/build-data.mjs`).
-- `method.html` — rules, limits, caveats.
-- `functions/api/asset.js` — Cloudflare Pages Function, `GET /api/asset?mint=…&size=100|1000`. Holds `COINGECKO_API_KEY` as a Pages secret, caches five minutes, returns provider reasons rather than guessing.
+## Licence and data
 
-Deploy: Pages → build output directory `web`, functions from `functions/`, environment secret `COINGECKO_API_KEY`. No other configuration. On Vercel the same route ports to an API route unchanged.
-
-Readers can bookmark `?q=tesla&size=1000&th=99` to restore a study.
+Code is provided for the Long Tail submission. CoinGecko data is used under the hackathon key under its terms; raw feeds are not redistributed — only per-mint facts needed to explain a result.
