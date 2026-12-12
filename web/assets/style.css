@@ -92,7 +92,7 @@ h1 {
   font-family: ui-serif, Charter, Georgia, serif;
   font-size: 40px; line-height: 1.1; margin: 12px 0 2px; letter-spacing: -.01em;
 }
-.big small { font-size: 15px; color: var(--muted); font-family: inherit; }
+.big small { font-size: 15px; color: var(--muted); font-family: inherit; margin-left: .25em; }
 .meta { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
 .card.unknown .big { color: var(--muted); font-size: 24px; }
 

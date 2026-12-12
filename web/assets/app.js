@@ -21,6 +21,13 @@ function stateLabel(s) {
   return "unknown";
 }
 
+function poolLabel(row, v) {
+  const rfq = v && v.route && /jupiterz|rfq|dflow/i.test(v.route);
+  if (rfq && !row.pools) return " · RFQ route, no pool";
+  if (row.pools == null) return "";
+  return ` · ${row.pools} pool${row.pools === 1 ? "" : "s"}`;
+}
+
 function pick(row) {
   return state.size === 1000 ? row.at1000 : row.at100;
 }
@@ -58,7 +65,7 @@ function renderResult() {
           <p class="big">${quoted ? fmtUsd(v.back_usdc) : "Unknown"}<small>${quoted ? ` USDC back on ${state.size.toLocaleString()}` : ""}</small></p>
           <p class="meta">${quoted ? `${fmtPct(v.return_pct)} of the starting amount · ${meets ? "above" : "below"} the ${state.threshold}% filter` : stateLabel(v && v.state)}</p>
           <p class="meta"><span class="chip ${quoted ? "ok" : "unknown"}">${quoted ? "quoted" : "unknown"}</span>
-            ${v && v.route ? ` · ${v.route}` : ""}${r.pools != null ? ` · ${r.pools} pool${r.pools === 1 ? "" : "s"}` : ""}</p>
+            ${v && v.route ? ` · ${v.route}` : ""}${poolLabel(r, v)}</p>
         </article>`;
     }).join("");
 

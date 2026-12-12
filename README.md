@@ -72,6 +72,10 @@ The committed `evidence/panel-saturday.json` is the raw output of the Saturday r
 
 Code is provided for the Long Tail submission. CoinGecko data is used under the hackathon key under its terms; raw feeds are not redistributed.
 
+## Panel size
+
+The Saturday panel is **12 companies, 24 mints, 48 observations** — both ticket sizes for every mint. Companies whose representations could not be matched on both issuers are excluded from the panel and remain in the wider census, labelled `NOT_IN_PANEL`.
+
 ## Site
 
 `web/` is a static site — no build step, no framework, no keys in the client.
