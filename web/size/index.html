@@ -65,9 +65,9 @@
     }
     if (best && worst && best.issuer !== worst.issuer) {
       const gap = (best.back - worst.back).toFixed(2);
-      verdict.textContent = `${co.value} at ${Number(s).toLocaleString()} USDC comes back best on ${label[best.issuer] || best.issuer} (${best.pct.toFixed(2)}%), ${gap} USDC more than ${label[worst.issuer] || worst.issuer}. If you hold the weaker mint, that gap is what your mark is missing.`;
+      verdict.textContent = `${co.value} at ${Number(s).toLocaleString()} USDC comes back best on ${label[best.issuer] || best.issuer} (${best.pct.toFixed(2)}%), ${gap} USDC more than ${label[worst.issuer] || worst.issuer}. These are sequential quotes. Nothing was executed.`;
     } else if (best) {
-      verdict.textContent = `${co.value} at ${Number(s).toLocaleString()} USDC quotes within a fraction of a point on both issuers; at this size the issuer choice does not change the mark.`;
+      verdict.textContent = `${co.value} at ${Number(s).toLocaleString()} USDC · ${Object.values(c.issuers).filter(sizes => sizes[s]?.pct != null).length > 1 ? "Both issuers quoted the same percentage." : "Only " + (label[best.issuer] || best.issuer) + " returned a two-way quote. The other result is unknown."}`;
     } else {
       verdict.textContent = `No usable quote for ${co.value} at ${Number(s).toLocaleString()} USDC. Unknown, not zero.`;
     }
