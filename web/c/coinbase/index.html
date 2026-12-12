@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Coinbase · Access</title>
+<meta name="description" content="Two-way quotes for tokenised stocks on Solana, by issuer and routing source. Quotes only, nothing executed."/>
+<link rel="stylesheet" href="../../assets/style.css"/>
+</head><body>
+<header class="masthead">
+  <a class="wordmark" href="../.././">Access</a>
+  <nav><a href="../../board/">Board</a><a href="../../method/">Method</a><a href="../../evidence/">Evidence</a></nav>
+</header>
+<main>
+  <p class="kicker"><a href="../../board/">Board</a> · company</p>
+  <h1 class="page-title">Coinbase</h1>
+  <p class="standfirst">2 representations on Solana · 0.16 percentage points between the best and worst quoted exit at 1,000 USDC.</p>
+  <div class="segmented" role="group" aria-label="Ticket size" data-company>
+    <button type="button" data-size="100">100 USDC</button>
+    <button type="button" data-size="1000" class="on">1,000 USDC</button>
+  </div>
+  <div class="cards" id="company-cards">
+    <article class="card ">
+    <p class="issuer">xStocks</p>
+    <h3><a href="../../a/Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu/">coinx</a></h3>
+    <p class="big">997.28<small> USDC back on 1,000</small></p>
+    <p class="meta">99.73% of the starting amount</p>
+    <p class="meta"><span class="chip ok">quoted</span> · JupiterZ · 20 pools</p>
+    
+    <p class="meta"><a href="../../a/Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu/">evidence for coinx</a></p>
+  </article><article class="card ">
+    <p class="issuer">Ondo</p>
+    <h3><a href="../../a/5u6KDiNJXxX4rGMfYT4BApZQC5CuDNrG6MHkwp1ondo/">coinon</a></h3>
+    <p class="big">995.70<small> USDC back on 1,000</small></p>
+    <p class="meta">99.57% of the starting amount</p>
+    <p class="meta"><span class="chip ok">quoted</span> · JupiterZ · 2 pools</p>
+    <p class="meta routing">Router test · JupiterZ excluded: <strong>unknown — no market maker</strong>
+       · default retry: <strong>quoted</strong></p>
+    <p class="meta"><a href="../../a/5u6KDiNJXxX4rGMfYT4BApZQC5CuDNrG6MHkwp1ondo/">evidence for coinon</a></p>
+  </article>
+  </div>
+  <p class="legend">Quotes only. Nothing executed. Each card links to the evidence for that mint.</p>
+</main>
+<script>
+  const cards = [{"a":{"mint":"Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu","symbol":"coinx","name":"Coinbase xStock","company":"Coinbase","issuer":"xstock","pools":20,"reserve":812622,"supply":191003.76956871,"at100":{"state":"TWO_WAY","back":99.71,"ret":99.71,"route":"JupiterZ","routing":null,"at":"2026-12-12T11:39:39.547Z"},"at1000":{"state":"TWO_WAY","back":997.28,"ret":99.728,"route":"JupiterZ","routing":null,"at":"2026-12-12T11:39:40.949Z"}},"c100":"<article class=\"card \">\n    <p class=\"issuer\">xStocks</p>\n    <h3><a href=\"../../a/Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu/\">coinx</a></h3>\n    <p class=\"big\">99.71<small> USDC back on 100</small></p>\n    <p class=\"meta\">99.71% of the starting amount</p>\n    <p class=\"meta\"><span class=\"chip ok\">quoted</span> · JupiterZ · 20 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu/\">evidence for coinx</a></p>\n  </article>","c1000":"<article class=\"card \">\n    <p class=\"issuer\">xStocks</p>\n    <h3><a href=\"../../a/Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu/\">coinx</a></h3>\n    <p class=\"big\">997.28<small> USDC back on 1,000</small></p>\n    <p class=\"meta\">99.73% of the starting amount</p>\n    <p class=\"meta\"><span class=\"chip ok\">quoted</span> · JupiterZ · 20 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu/\">evidence for coinx</a></p>\n  </article>"},{"a":{"mint":"5u6KDiNJXxX4rGMfYT4BApZQC5CuDNrG6MHkwp1ondo","symbol":"coinon","name":"Coinbase (Ondo Tokenized Stock)","company":"Coinbase","issuer":"ondo","pools":2,"reserve":0,"supply":104.206229829,"at100":{"state":"TWO_WAY","back":99.56,"ret":99.56,"route":"JupiterZ","routing":{"restricted":{"state":"UNKNOWN_NO_MAKER","body":"{\"requestId\":\"01a26a0d-3d7d-7561-999b-36b2f1a6e007\",\"error\":\"No market maker quoted this Ondo swap\"}"},"default_retry":{"quoted":true}},"at":"2026-12-12T11:39:42.454Z"},"at1000":{"state":"TWO_WAY","back":995.7,"ret":99.57,"route":"JupiterZ","routing":{"restricted":{"state":"UNKNOWN_NO_MAKER","body":"{\"requestId\":\"01a26a0d-4f8d-7049-bb2b-86b5508ea867\",\"error\":\"No market maker quoted this Ondo swap\"}"},"default_retry":{"quoted":true}},"at":"2026-12-12T11:39:47.116Z"}},"c100":"<article class=\"card \">\n    <p class=\"issuer\">Ondo</p>\n    <h3><a href=\"../../a/5u6KDiNJXxX4rGMfYT4BApZQC5CuDNrG6MHkwp1ondo/\">coinon</a></h3>\n    <p class=\"big\">99.56<small> USDC back on 100</small></p>\n    <p class=\"meta\">99.56% of the starting amount</p>\n    <p class=\"meta\"><span class=\"chip ok\">quoted</span> · JupiterZ · 2 pools</p>\n    <p class=\"meta routing\">Router test · JupiterZ excluded: <strong>unknown — no market maker</strong>\n       · default retry: <strong>quoted</strong></p>\n    <p class=\"meta\"><a href=\"../../a/5u6KDiNJXxX4rGMfYT4BApZQC5CuDNrG6MHkwp1ondo/\">evidence for coinon</a></p>\n  </article>","c1000":"<article class=\"card \">\n    <p class=\"issuer\">Ondo</p>\n    <h3><a href=\"../../a/5u6KDiNJXxX4rGMfYT4BApZQC5CuDNrG6MHkwp1ondo/\">coinon</a></h3>\n    <p class=\"big\">995.70<small> USDC back on 1,000</small></p>\n    <p class=\"meta\">99.57% of the starting amount</p>\n    <p class=\"meta\"><span class=\"chip ok\">quoted</span> · JupiterZ · 2 pools</p>\n    <p class=\"meta routing\">Router test · JupiterZ excluded: <strong>unknown — no market maker</strong>\n       · default retry: <strong>quoted</strong></p>\n    <p class=\"meta\"><a href=\"../../a/5u6KDiNJXxX4rGMfYT4BApZQC5CuDNrG6MHkwp1ondo/\">evidence for coinon</a></p>\n  </article>"}];
+  const box = document.getElementById("company-cards");
+  document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-company] button").forEach((x) => x.classList.toggle("on", x === b));
+    box.innerHTML = cards.map((x) => Number(b.dataset.size) === 100 ? x.c100 : x.c1000).join("");
+  }));
+</script>
+<footer>
+  <p>Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko. Onchain reads over Solana RPC.
+     Nothing signed, nothing executed.</p>
+  <p class="small">Data by CoinGecko API · method 0.2.0 · observation 2026-12-12 11:40 UTC ·
+     <a href="../../method/">method and limits</a></p>
+</footer></body></html>

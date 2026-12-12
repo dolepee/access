@@ -1,0 +1,346 @@
+// Static site generator. Emits real pages, not a single document:
+//   index.html          research summary + panel board
+//   board/index.html    full census, filterable, paginated client-side
+//   c/<slug>/           one page per company
+//   a/<mint>/           one page per mint, with evidence and live refresh
+//   method/ evidence/   method and provenance
+// Inputs: evidence/census-saturday.json, evidence/panel-saturday.json
+
+import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+
+const census = JSON.parse(readFileSync("evidence/census-saturday.json", "utf8"));
+const panel = JSON.parse(readFileSync("evidence/panel-saturday.json", "utf8"));
+const OUT = "web";
+
+const issuerOf = (c) => {
+  const id = String(c.coingecko_id || "").toLowerCase();
+  const n = String(c.name || "").toLowerCase();
+  if (id.includes("ondo") || n.includes("ondo tokenized")) return "ondo";
+  if (id.includes("xstock") || n.endsWith("xstock")) return "xstock";
+  if (id.includes("securitize") || n.includes("securitize")) return "securitize";
+  if (id.includes("dinari")) return "dinari";
+  if (id.includes("backed")) return "backed";
+  return "other";
+};
+const ISSUER_LABEL = { ondo: "Ondo", xstock: "xStocks", securitize: "Securitize", dinari: "Dinari", backed: "Backed", other: "Other" };
+
+const companyOf = (name = "") => name
+  .replace(/\s*\(Ondo Tokenized[^)]*\)|\s*\(Ondo Tokenized\)/i, "")
+  .replace(/\s*xStock$/i, "")
+  .replace(/\s*\(Securitize Tokenized Stock\)/i, "")
+  .trim();
+
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "unknown";
+
+const panelOf = new Map();
+for (const r of panel.rows) panelOf.set(`${r.mint}:${r.size_usdc}`, r);
+
+const slot = (c, size) => {
+  const p = panelOf.get(`${c.mint}:${size}`);
+  if (p) return { state: p.state, back: p.back_usdc, ret: p.return_pct, route: p.buy?.route ?? null, routing: p.routing_test ?? null, at: p.quoted_at };
+  const q = size === 100 ? c.v2_100 : c.v2_1000;
+  return { state: "NOT_IN_PANEL", back: null, ret: null, route: q?.route ?? null, routing: null, at: c.checked_at };
+};
+
+const assets = census.map((c) => {
+  const name = c.name || c.symbol || "";
+  return {
+    mint: c.mint, symbol: c.symbol, name,
+    company: companyOf(name), issuer: issuerOf(c),
+    pools: c.pools ?? null, reserve: c.reserve_usd ?? null, supply: c.supply ?? null,
+    at100: slot(c, 100), at1000: slot(c, 1000),
+  };
+});
+
+const byCompany = new Map();
+for (const a of assets) {
+  const k = a.company.toLowerCase();
+  if (!byCompany.has(k)) byCompany.set(k, { name: a.company, items: [] });
+  byCompany.get(k).items.push(a);
+}
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+const usd = (n) => n == null ? "—" : n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pct = (n) => n == null ? "—" : `${n.toFixed(2)}%`;
+
+const stateText = (s) => ({
+  TWO_WAY: "quoted", QUOTED: "quoted",
+  UNKNOWN_MARKET_HOURS: "unknown — market hours",
+  UNKNOWN_NO_MAKER: "unknown — no market maker",
+  UNKNOWN_NO_QUOTE_RETURNED: "unknown — no quote returned",
+  UNKNOWN_RATE_LIMIT: "unknown — rate limited",
+  NO_ROUTE: "no route", ZERO_SUPPLY: "zero supply",
+  NOT_IN_PANEL: "not measured",
+}[s] || "unknown");
+
+const head = (title, rel = "") => `<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>${esc(title)} · Access</title>
+<meta name="description" content="Two-way quotes for tokenised stocks on Solana, by issuer and routing source. Quotes only, nothing executed."/>
+<link rel="stylesheet" href="${rel}assets/style.css"/>
+</head><body>
+<header class="masthead">
+  <a class="wordmark" href="${rel}./">Access</a>
+  <nav><a href="${rel}board/">Board</a><a href="${rel}method/">Method</a><a href="${rel}evidence/">Evidence</a></nav>
+</header>`;
+
+const foot = (rel = "") => `<footer>
+  <p>Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko. Onchain reads over Solana RPC.
+     Nothing signed, nothing executed.</p>
+  <p class="small">Data by CoinGecko API · method ${esc(panel.methodology)} · observation ${esc(panel.quoted_at.slice(0, 16).replace("T", " "))} UTC ·
+     <a href="${rel}method/">method and limits</a></p>
+</footer></body></html>`;
+
+// ---------- data payloads ----------
+const boardRows = assets
+  .filter((a) => a.pools != null || a.at100.state !== "NOT_IN_PANEL")
+  .map((a) => ({
+    c: a.company, s: a.symbol, m: a.mint, i: a.issuer,
+    p: a.pools, r: a.reserve,
+    s1: a.at100.state, s2: a.at1000.state,
+    r1: a.at100.ret, r2: a.at1000.ret,
+  }));
+
+const searchIndex = [...byCompany.entries()].map(([k, v]) => ({
+  n: v.name, u: `c/${slug(v.name)}/`,
+  i: [...new Set(v.items.map((x) => x.symbol))].slice(0, 6),
+  x: v.items.length,
+}));
+
+// ---------- render helpers ----------
+function card(a, size) {
+  const v = size === 1000 ? a.at1000 : a.at100;
+  const quoted = v.state === "TWO_WAY" && v.ret != null;
+  const routing = v.routing
+    ? `<p class="meta routing">Router test · JupiterZ excluded: <strong>${esc(v.routing.restricted?.quoted ? "quoted" : stateText(v.routing.restricted?.state))}</strong>
+       · default retry: <strong>${esc(v.routing.default_retry?.quoted ? "quoted" : stateText(v.routing.default_retry?.state))}</strong></p>`
+    : "";
+  const pools = v.route && /jupiterz|rfq|dflow/i.test(v.route) && !a.pools ? " · RFQ route, no pool"
+    : a.pools == null ? "" : ` · ${a.pools} pool${a.pools === 1 ? "" : "s"}`;
+  return `<article class="card ${quoted ? "" : "unknown"}">
+    <p class="issuer">${esc(ISSUER_LABEL[a.issuer] || a.issuer)}</p>
+    <h3><a href="${"../../a/" + a.mint + "/"}">${esc(a.symbol)}</a></h3>
+    <p class="big">${quoted ? usd(v.back) : "Unknown"}${quoted ? `<small> USDC back on ${size.toLocaleString()}</small>` : ""}</p>
+    <p class="meta">${quoted ? `${pct(v.ret)} of the starting amount` : esc(stateText(v.state))}</p>
+    <p class="meta"><span class="chip ${quoted ? "ok" : v.state === "NOT_IN_PANEL" ? "" : "unknown"}">${quoted ? "quoted" : v.state === "NOT_IN_PANEL" ? "not measured" : "unknown"}</span>${v.route ? ` · ${esc(v.route)}` : ""}${pools}</p>
+    ${routing}
+    <p class="meta"><a href="../../a/${a.mint}/">evidence for ${esc(a.symbol)}</a></p>
+  </article>`;
+}
+
+// ---------- index ----------
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(join(OUT, "assets"), { recursive: true });
+for (const f of readdirSync("web-src/assets")) {
+  writeFileSync(join(OUT, "assets", f), readFileSync(`web-src/assets/${f}`));
+}
+
+const panelCompanies = [...byCompany.entries()]
+  .filter(([, v]) => v.items.some((i) => i.at1000.state === "TWO_WAY"))
+  .map(([, v]) => {
+    const x = v.items.find((i) => i.issuer === "xstock");
+    const o = v.items.find((i) => i.issuer === "ondo");
+    const gap = x?.at1000.ret != null && o?.at1000.ret != null ? Math.abs(x.at1000.ret - o.at1000.ret) : null;
+    return { name: v.name, x, o, gap };
+  })
+  .filter((r) => r.x?.at1000.ret != null || r.o?.at1000.ret != null)
+  .sort((a, b) => (b.gap ?? -1) - (a.gap ?? -1));
+
+const boardHtml = panelCompanies.map((r) => `<tr>
+  <td><a href="c/${slug(r.name)}/">${esc(r.name)}</a></td>
+  <td>${r.x?.at1000.ret != null ? `${usd(r.x.at1000.back)} <span class="small">(${pct(r.x.at1000.ret)})</span>` : `<span class="small">${esc(stateText(r.x?.at1000.state || "NOT_IN_PANEL"))}</span>`}</td>
+  <td>${r.o?.at1000.ret != null ? `${usd(r.o.at1000.back)} <span class="small">(${pct(r.o.at1000.ret)})</span>` : `<span class="small">${esc(stateText(r.o?.at1000.state || "NOT_IN_PANEL"))}</span>`}</td>
+  <td class="num">${r.gap == null ? "—" : r.gap.toFixed(2) + " pp"}</td>
+</tr>`).join("");
+
+writeFileSync(join(OUT, "index.html"), `${head("What comes back?")}
+<main>
+  <section class="lede">
+    <p class="kicker">Solana · tokenised stocks · 12 Dec 2026</p>
+    <h1>What comes back?</h1>
+    <p class="standfirst">Two issuers can list the same company on the same chain and behave nothing alike.
+      We quote a buy at one issuer, quote the exit at another, and publish what the exit returns — with the route,
+      the pool depth and the provider's own errors attached.</p>
+    <p class="disclaimer">Quotes only. Nothing executed. Two sequential quotes cannot measure how a real first leg would move the market.</p>
+  </section>
+
+  <section class="controls">
+    <div class="search">
+      <label for="q" class="visually-hidden">Company or ticker</label>
+      <input id="q" type="search" placeholder="Search ${searchIndex.length.toLocaleString()} companies — Tesla, Abbott, Oracle" autocomplete="off" />
+      <div id="ac" class="autocomplete" hidden></div>
+    </div>
+    <a class="button" href="board/">Open the full board →</a>
+  </section>
+
+  <section id="result" class="result" hidden></section>
+
+  <section class="board">
+    <div class="board-head">
+      <h2>Where the issuers disagree</h2>
+      <p>At 1,000 USDC. Only companies with a quote on both issuers are ranked; everything else keeps its state in the
+        <a href="board/">full board</a>.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Company</th><th>xStocks</th><th>Ondo</th><th class="num">Gap</th></tr></thead>
+        <tbody>${boardHtml}</tbody>
+      </table>
+    </div>
+    <p class="legend"><span class="chip ok">quoted</span> <span class="chip unknown">unknown</span>
+      A missing quote is unknown, never zero. An extreme return usually means a thin or mispriced pool.</p>
+  </section>
+</main>
+<script>window.__INDEX__=${JSON.stringify(searchIndex)};</script>
+<script src="assets/app.js"></script>
+${foot()}`);
+
+// ---------- company pages ----------
+let pageCount = 1;
+for (const [k, v] of byCompany) {
+  const dir = join(OUT, "c", slug(v.name));
+  mkdirSync(dir, { recursive: true });
+  const items = v.items.sort((a, b) => (b.at1000.ret ?? -1) - (a.at1000.ret ?? -1));
+  const gapRow = (() => {
+    const x = items.find((i) => i.issuer === "xstock")?.at1000.ret;
+    const o = items.find((i) => i.issuer === "ondo")?.at1000.ret;
+    return x != null && o != null ? Math.abs(x - o).toFixed(2) : null;
+  })();
+
+  writeFileSync(join(dir, "index.html"), `${head(v.name, "../../")}
+<main>
+  <p class="kicker"><a href="../../board/">Board</a> · company</p>
+  <h1 class="page-title">${esc(v.name)}</h1>
+  <p class="standfirst">${items.length} representation${items.length === 1 ? "" : "s"} on Solana${gapRow ? ` · ${gapRow} percentage points between the best and worst quoted exit at 1,000 USDC` : ""}.</p>
+  <div class="segmented" role="group" aria-label="Ticket size" data-company>
+    <button type="button" data-size="100">100 USDC</button>
+    <button type="button" data-size="1000" class="on">1,000 USDC</button>
+  </div>
+  <div class="cards" id="company-cards">
+    ${items.map((a) => card(a, 1000)).join("")}
+  </div>
+  <p class="legend">Quotes only. Nothing executed. Each card links to the evidence for that mint.</p>
+</main>
+<script>
+  const cards = ${JSON.stringify(items.map((a) => ({ a, c100: card(a, 100), c1000: card(a, 1000) })))};
+  const box = document.getElementById("company-cards");
+  document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-company] button").forEach((x) => x.classList.toggle("on", x === b));
+    box.innerHTML = cards.map((x) => Number(b.dataset.size) === 100 ? x.c100 : x.c1000).join("");
+  }));
+</script>
+${foot("../../")}`);
+  pageCount++;
+}
+
+// ---------- asset pages ----------
+for (const a of assets) {
+  const dir = join(OUT, "a", a.mint);
+  mkdirSync(dir, { recursive: true });
+  const rows = [100, 1000].map((size) => {
+    const v = size === 100 ? a.at100 : a.at1000;
+    return `<tr><td>${size.toLocaleString()} USDC</td><td>${usd(v.back)}</td><td>${pct(v.ret)}</td>
+      <td>${esc(stateText(v.state))}</td><td>${esc(v.route || "—")}</td><td class="small">${esc((v.at || "").slice(0, 19).replace("T", " "))}</td></tr>`;
+  }).join("");
+
+  writeFileSync(join(dir, "index.html"), `${head(a.symbol, "../../")}
+<main>
+  <p class="kicker"><a href="../../board/">Board</a> · <a href="../../c/${slug(a.company)}/">${esc(a.company)}</a> · mint</p>
+  <h1 class="page-title">${esc(a.symbol)}</h1>
+  <p class="standfirst">${esc(a.name)} · ${esc(ISSUER_LABEL[a.issuer] || a.issuer)}</p>
+
+  <dl class="facts">
+    <div><dt>Mint</dt><dd><code>${esc(a.mint)}</code></dd></div>
+    <div><dt>Pools</dt><dd>${a.pools ?? "—"}${a.reserve ? ` · deepest $${a.reserve.toLocaleString()}` : ""}</dd></div>
+    <div><dt>Supply</dt><dd>${a.supply == null ? "—" : a.supply.toLocaleString()}</dd></div>
+  </dl>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Size</th><th>Back (USDC)</th><th>Return</th><th>State</th><th>Buy route</th><th>Quoted at</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>
+
+  <div class="actions">
+    <button class="refresh" type="button" data-mint="${a.mint}" data-size="1000">Refresh live quote</button>
+    <span class="refresh-note" aria-live="polite"></span>
+  </div>
+
+  <p class="legend">Quotes only. Nothing executed. A missing quote is unknown, never zero.</p>
+  <p class="small"><a href="https://solscan.io/token/${a.mint}" rel="noopener">Mint on Solscan</a> ·
+     <a href="https://jup.ag/swap/USDC-${a.mint}" rel="noopener">Quote on Jupiter</a> ·
+     <a href="https://github.com/dolepee/access/blob/main/evidence/panel-saturday.json" rel="noopener">Evidence file</a></p>
+</main>
+<script src="../../assets/app.js"></script>
+${foot("../../")}`);
+  pageCount++;
+}
+
+// ---------- board ----------
+mkdirSync(join(OUT, "board"), { recursive: true });
+writeFileSync(join(OUT, "board/index.html"), `${head("Full board", "../")}
+<main>
+  <p class="kicker">Full census · ${assets.length.toLocaleString()} mints</p>
+  <h1 class="page-title">Every mint we checked</h1>
+  <p class="standfirst">Buy-side quotes at both sizes. Only the matched panel has a reverse leg, so only those rows carry a
+    return; everything else shows its state and stays out of the ranking.</p>
+  <div class="controls">
+    <input id="f" type="search" placeholder="Filter by company, ticker or mint" />
+    <select id="issuer"><option value="">All issuers</option><option value="xstock">xStocks</option><option value="ondo">Ondo</option><option value="securitize">Securitize</option></select>
+    <select id="statef"><option value="">All states</option><option value="TWO_WAY">Quoted</option><option value="UNKNOWN">Unknown</option><option value="NOT_IN_PANEL">Not measured</option></select>
+  </div>
+  <div class="table-wrap">
+    <table id="census">
+      <thead><tr><th>Company</th><th>Ticker</th><th>Issuer</th><th class="num">Pools</th><th>100</th><th>1,000</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="pager"><button id="prev">← Previous</button><span id="count"></span><button id="next">Next →</button></div>
+</main>
+<script src="../assets/board.js"></script>
+${foot("../")}`);
+
+// ---------- method ----------
+mkdirSync(join(OUT, "method"), { recursive: true });
+try { writeFileSync(join(OUT, "method/index.html"), readFileSync("docs/method.html", "utf8")); } catch {}
+
+// ---------- evidence ----------
+const states = {};
+for (const a of assets) states[a.at1000.state] = (states[a.at1000.state] || 0) + 1;
+mkdirSync(join(OUT, "evidence"), { recursive: true });
+writeFileSync(join(OUT, "evidence/index.html"), `${head("Evidence", "../")}
+<main>
+  <p class="kicker">Provenance</p>
+  <h1 class="page-title">Evidence</h1>
+  <p class="standfirst">Every number on this site comes from files in the repository. This page lists what exists, what it contains and how to rebuild it.</p>
+  <dl class="facts">
+    <div><dt>Method version</dt><dd>${esc(panel.methodology)}</dd></div>
+    <div><dt>Observation</dt><dd>${esc(panel.quoted_at)}</dd></div>
+    <div><dt>Mints</dt><dd>${assets.length.toLocaleString()}</dd></div>
+    <div><dt>Companies</dt><dd>${byCompany.size.toLocaleString()}</dd></div>
+    <div><dt>Panel</dt><dd>12 companies · 24 mints · 48 observations</dd></div>
+  </dl>
+  <h2 class="sub-title">States at 1,000 USDC</h2>
+  <ul class="states">${Object.entries(states).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<li><span class="chip ${k === "TWO_WAY" ? "ok" : "unknown"}">${esc(stateText(k))}</span> ${v.toLocaleString()}</li>`).join("")}</ul>
+  <h2 class="sub-title">Files</h2>
+  <ul class="files">
+    <li><a href="https://github.com/dolepee/access/blob/main/evidence/panel-saturday.json">evidence/panel-saturday.json</a> — every panel row, both legs, timestamps, provider errors</li>
+    <li><a href="https://github.com/dolepee/access/blob/main/evidence/census-saturday.json">evidence/census-saturday.json</a> — per-mint buy quotes, pools, supply</li>
+    <li><a href="https://github.com/dolepee/access/blob/main/evidence/methodology.json">evidence/methodology.json</a> — thresholds and rules</li>
+    <li><a href="https://github.com/dolepee/access/blob/main/pipeline/panel.mjs">pipeline/panel.mjs</a> — regenerates the panel</li>
+  </ul>
+  <h2 class="sub-title">Rebuild</h2>
+  <pre class="code">git clone https://github.com/dolepee/access
+cd access
+node pipeline/panel.mjs
+node scripts/build-pages.mjs</pre>
+</main>
+${foot("../")}`);
+
+// ---------- write payloads ----------
+writeFileSync(join(OUT, "assets", "board.json"), JSON.stringify(boardRows));
+
+console.log(`pages: ${pageCount} (1 index + ${byCompany.size} companies + ${assets.length} mints + board/method/evidence)`);

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Evidence · Access</title>
+<meta name="description" content="Two-way quotes for tokenised stocks on Solana, by issuer and routing source. Quotes only, nothing executed."/>
+<link rel="stylesheet" href="../assets/style.css"/>
+</head><body>
+<header class="masthead">
+  <a class="wordmark" href=".././">Access</a>
+  <nav><a href="../board/">Board</a><a href="../method/">Method</a><a href="../evidence/">Evidence</a></nav>
+</header>
+<main>
+  <p class="kicker">Provenance</p>
+  <h1 class="page-title">Evidence</h1>
+  <p class="standfirst">Every number on this site comes from files in the repository. This page lists what exists, what it contains and how to rebuild it.</p>
+  <dl class="facts">
+    <div><dt>Method version</dt><dd>0.2.0</dd></div>
+    <div><dt>Observation</dt><dd>2026-12-12T11:40:17.320Z</dd></div>
+    <div><dt>Mints</dt><dd>1,338</dd></div>
+    <div><dt>Companies</dt><dd>1,167</dd></div>
+    <div><dt>Panel</dt><dd>12 companies · 24 mints · 48 observations</dd></div>
+  </dl>
+  <h2 class="sub-title">States at 1,000 USDC</h2>
+  <ul class="states"><li><span class="chip unknown">not measured</span> 1,314</li><li><span class="chip ok">quoted</span> 23</li><li><span class="chip unknown">unknown — market hours</span> 1</li></ul>
+  <h2 class="sub-title">Files</h2>
+  <ul class="files">
+    <li><a href="https://github.com/dolepee/access/blob/main/evidence/panel-saturday.json">evidence/panel-saturday.json</a> — every panel row, both legs, timestamps, provider errors</li>
+    <li><a href="https://github.com/dolepee/access/blob/main/evidence/census-saturday.json">evidence/census-saturday.json</a> — per-mint buy quotes, pools, supply</li>
+    <li><a href="https://github.com/dolepee/access/blob/main/evidence/methodology.json">evidence/methodology.json</a> — thresholds and rules</li>
+    <li><a href="https://github.com/dolepee/access/blob/main/pipeline/panel.mjs">pipeline/panel.mjs</a> — regenerates the panel</li>
+  </ul>
+  <h2 class="sub-title">Rebuild</h2>
+  <pre class="code">git clone https://github.com/dolepee/access
+cd access
+node pipeline/panel.mjs
+node scripts/build-pages.mjs</pre>
+</main>
+<footer>
+  <p>Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko. Onchain reads over Solana RPC.
+     Nothing signed, nothing executed.</p>
+  <p class="small">Data by CoinGecko API · method 0.2.0 · observation 2026-12-12 11:40 UTC ·
+     <a href="../method/">method and limits</a></p>
+</footer></body></html>

@@ -78,6 +78,17 @@ The Saturday panel is **12 companies, 24 mints, 48 observations** — both ticke
 
 ## Site
 
+The site is generated, not hand-written: `node scripts/build-pages.mjs` emits 2,506 pages — an index, a paginated board over all 1,338 mints, one page per company, one page per mint, plus method and evidence pages.
+
+- `/` research summary and the issuer-gap board
+- `/board/` every mint, filterable and paginated 50 at a time
+- `/c/<company>/` all representations of one company, both ticket sizes
+- `/a/<mint>/` one mint: supply, pools, both sizes, provider states, live refresh
+- `/method/` rules, thresholds and limits
+- `/evidence/` provenance, state counts and rebuild instructions
+
+Assets live in `web-src/assets/` and are copied by the generator. `functions/api/asset.js` is the only server-side code.
+
 `web/` is a static site — no build step, no framework, no keys in the client.
 
 - `index.html` — lookup and board, reading `app-data.json` (regenerate with `node scripts/build-data.mjs`).

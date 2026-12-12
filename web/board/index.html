@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Full board · Access</title>
+<meta name="description" content="Two-way quotes for tokenised stocks on Solana, by issuer and routing source. Quotes only, nothing executed."/>
+<link rel="stylesheet" href="../assets/style.css"/>
+</head><body>
+<header class="masthead">
+  <a class="wordmark" href=".././">Access</a>
+  <nav><a href="../board/">Board</a><a href="../method/">Method</a><a href="../evidence/">Evidence</a></nav>
+</header>
+<main>
+  <p class="kicker">Full census · 1,338 mints</p>
+  <h1 class="page-title">Every mint we checked</h1>
+  <p class="standfirst">Buy-side quotes at both sizes. Only the matched panel has a reverse leg, so only those rows carry a
+    return; everything else shows its state and stays out of the ranking.</p>
+  <div class="controls">
+    <input id="f" type="search" placeholder="Filter by company, ticker or mint" />
+    <select id="issuer"><option value="">All issuers</option><option value="xstock">xStocks</option><option value="ondo">Ondo</option><option value="securitize">Securitize</option></select>
+    <select id="statef"><option value="">All states</option><option value="TWO_WAY">Quoted</option><option value="UNKNOWN">Unknown</option><option value="NOT_IN_PANEL">Not measured</option></select>
+  </div>
+  <div class="table-wrap">
+    <table id="census">
+      <thead><tr><th>Company</th><th>Ticker</th><th>Issuer</th><th class="num">Pools</th><th>100</th><th>1,000</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="pager"><button id="prev">← Previous</button><span id="count"></span><button id="next">Next →</button></div>
+</main>
+<script src="../assets/board.js"></script>
+<footer>
+  <p>Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko. Onchain reads over Solana RPC.
+     Nothing signed, nothing executed.</p>
+  <p class="small">Data by CoinGecko API · method 0.2.0 · observation 2026-12-12 11:40 UTC ·
+     <a href="../method/">method and limits</a></p>
+</footer></body></html>
