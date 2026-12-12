@@ -77,6 +77,8 @@ function renderResult() {
           <p class="meta"><span class="chip ${quoted ? "ok" : (v && v.state === "NOT_IN_PANEL" ? "" : "unknown")}">${quoted ? "quoted" : (v && v.state === "NOT_IN_PANEL" ? "not measured" : "unknown")}</span>
             ${v && v.route ? ` · ${v.route}` : ""}${v && v.state === "NOT_IN_PANEL" ? "" : poolLabel(r, v)}</p>
           ${routingLine(v)}
+          <button class="refresh" type="button" data-mint="${r.mint}" data-size="${state.size}">Refresh live quote</button>
+          <span class="refresh-note" aria-live="polite"></span>
         </article>`;
     }).join("");
 
@@ -146,7 +148,31 @@ function renderAll() {
   renderCoverage();
 }
 
+async function refresh(mint, size, btn) {
+  const note = btn.nextElementSibling;
+  btn.disabled = true;
+  note.textContent = "asking Jupiter…";
+  try {
+    const res = await fetch(`/api/asset?mint=${mint}&size=${size}`);
+    if (!res.ok) throw new Error(String(res.status));
+    const j = await res.json();
+    if (j.state === "TWO_WAY") {
+      note.textContent = `live: ${j.back_usdc.toFixed(2)} USDC back (${j.return_pct.toFixed(2)}%) at ${new Date().toLocaleTimeString()}`;
+    } else {
+      note.textContent = `live: ${stateLabel(j.state)}`;
+    }
+  } catch {
+    note.textContent = "live quotes need the deployed endpoint";
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 function wire() {
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".refresh");
+    if (b) refresh(b.dataset.mint, Number(b.dataset.size), b);
+  });
   document.querySelectorAll('[data-size]').forEach((b) => b.addEventListener("click", () => {
     state.size = +b.dataset.size;
     document.querySelectorAll('[data-size]').forEach((x) => x.classList.toggle("on", x === b));

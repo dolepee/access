@@ -126,3 +126,11 @@ footer {
 footer a { color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.refresh {
+  margin-top: 12px; appearance: none; background: transparent; border: 1px solid var(--rule);
+  color: var(--muted); font-size: 12px; padding: 6px 10px; border-radius: 3px; cursor: pointer;
+}
+.refresh:hover { color: var(--ink); border-color: #cfc8ba; }
+.refresh[disabled] { opacity: .5; cursor: progress; }
+.refresh-note { display: block; font-size: 12px; color: var(--muted); margin-top: 8px; min-height: 1em; }
