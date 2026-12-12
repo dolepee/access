@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Saturday vs Monday · Access</title>
+<meta property="og:title" content="Saturday vs Monday · Access"/>
+<meta property="og:description" content="Two-way quotes for tokenised stocks on Solana, by issuer and routing source. Quotes only, nothing executed."/>
+<meta property="og:type" content="article"/>
+<meta name="description" content="Two-way quotes for tokenised stocks on Solana, by issuer and routing source. Quotes only, nothing executed."/>
+<link rel="stylesheet" href="../assets/style.css"/>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href=".././">Access</a>
+  <nav><a href="../study/">Study</a><a href="../compare/">Compare</a><a href="../board/">Board</a><a href="../method/">Method</a><a href="../evidence/">Evidence</a></nav>
+</header>
+<main id="main">
+  <p class="kicker">Comparison · pending</p>
+  <h1 class="page-title">Same panel, market open</h1>
+  <p class="standfirst">On Saturday, several Ondo instruments returned nothing because they trade 24/5. Monday re-runs the identical panel during US hours and this page shows what moved, what did not, and what stayed unknown.</p>
+  <p class="standfirst">The weekday comparison fills at <strong>14:45 UTC on Monday 14 December</strong>, after the US market opens.
+      Until then this page says nothing rather than guessing.</p>
+     <p class="legend">Method: identical panel, identical parameters, one command —
+       <code>node pipeline/panel.mjs</code> then <code>node scripts/compare.mjs evidence/panel-saturday.json evidence/panel-monday.json</code>.</p>
+</main>
+<footer>
+  <p>Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko. Onchain reads over Solana RPC.
+     Nothing signed, nothing executed.</p>
+  <p class="small">Data by CoinGecko API · method 0.2.0 · observation 2026-12-12 11:40 UTC ·
+     <a href="../method/">method and limits</a></p>
+</footer></body></html>

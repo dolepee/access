@@ -87,7 +87,7 @@ const head = (title, rel = "") => `<!doctype html>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href="${rel}./">Access</a>
-  <nav><a href="${rel}study/">Study</a><a href="${rel}board/">Board</a><a href="${rel}method/">Method</a><a href="${rel}evidence/">Evidence</a></nav>
+  <nav><a href="${rel}study/">Study</a><a href="${rel}compare/">Compare</a><a href="${rel}board/">Board</a><a href="${rel}method/">Method</a><a href="${rel}evidence/">Evidence</a></nav>
 </header>`;
 
 const foot = (rel = "") => `<footer>
@@ -212,9 +212,9 @@ writeFileSync(join(OUT, "index.html"), `${head("What comes back?")}
   <section class="lede">
     <p class="kicker">Solana · tokenised stocks · 12 Dec 2026</p>
     <h1>What comes back?</h1>
-    <p class="standfirst">Two issuers can list the same company on the same chain and behave nothing alike.
-      We quote a buy at one issuer, quote the exit at another, and publish what the exit returns — with the route,
-      the pool depth and the provider's own errors attached.</p>
+    <p class="standfirst">Two issuers list the same company on the same chain, and the exit is not the same.
+      We quote a buy at one representation, quote the way out at another, and publish what comes back —
+      with the route, the pool depth and the provider's own words attached.</p>
     <p class="disclaimer">Quotes only. Nothing executed. Two sequential quotes cannot measure how a real first leg would move the market.</p>
   </section>
 
@@ -421,7 +421,7 @@ const studyRows = dist.map((r) => `<tr>
 
 writeFileSync(join(OUT, "study/index.html"), `${head("Saturday: what came back", "../")}
 <main id="main">
-  <p class="kicker">Study · observation 12 December 2026, 11:40 UTC</p>
+  <p class="kicker">Study · Saturday 12 December 2026, 11:40 UTC · quotes only</p>
   <h1 class="page-title">Twelve companies. Forty-eight quotes.</h1>
   <p class="standfirst">A fixed panel of companies listed by both xStocks and Ondo on Solana. We quoted a 1,000 USDC buy at
     each representation, passed the exact output into the exit quote, and recorded what came back. Nothing executed.</p>
@@ -450,6 +450,39 @@ writeFileSync(join(OUT, "study/index.html"), `${head("Saturday: what came back",
 
   <p class="legend">Permalink: <code>/study/</code> · evidence: <a href="../evidence/">provenance</a> ·
     rebuild: <code>node pipeline/panel.mjs</code></p>
+</main>
+${foot("../")}`);
+
+
+// ---------- comparison ----------
+const comparison = (() => {
+  try { return JSON.parse(readFileSync("evidence/comparison.json", "utf8")); } catch { return null; }
+})();
+mkdirSync(join(OUT, "compare"), { recursive: true });
+const cmpBody = comparison
+  ? `<div class="table-wrap"><table>
+      <thead><tr><th>Company</th><th>Ticker</th><th>Size</th><th class="num">${esc(comparison.from.label)}</th><th class="num">${esc(comparison.to.label)}</th><th>Status</th></tr></thead>
+      <tbody>${comparison.rows.map((r) => `<tr>
+        <td>${esc(r.company)}</td><td>${esc(r.symbol)}</td><td>${r.size_usdc.toLocaleString()}</td>
+        <td class="num">${r.before == null ? "—" : r.before.toFixed(2) + "%"}</td>
+        <td class="num">${r.after == null ? "—" : r.after.toFixed(2) + "%"}</td>
+        <td class="small">${esc(r.status)}</td></tr>`).join("")}</tbody>
+    </table></div>
+    <h2 class="sub-title">Counts</h2>
+    <ul class="states">${Object.entries(comparison.counts).map(([k, v]) => `<li>${esc(k)} — ${v}</li>`).join("")}</ul>`
+  : `<p class="standfirst">The weekday comparison fills at <strong>14:45 UTC on Monday 14 December</strong>, after the US market opens.
+      Until then this page says nothing rather than guessing.</p>
+     <p class="legend">Method: identical panel, identical parameters, one command —
+       <code>node pipeline/panel.mjs</code> then <code>node scripts/compare.mjs evidence/panel-saturday.json evidence/panel-monday.json</code>.</p>`;
+
+writeFileSync(join(OUT, "compare/index.html"), `${head("Saturday vs Monday", "../")}
+<main id="main">
+  <p class="kicker">Comparison${comparison ? ` · ${esc(comparison.from.label)} → ${esc(comparison.to.label)}` : " · pending"}</p>
+  <h1 class="page-title">${comparison ? "What changed when the market opened" : "Same panel, market open"}</h1>
+  <p class="standfirst">${comparison
+    ? "Every leg quoted again at 14:45 UTC. A change is only claimed where both runs returned a number; anything else is listed as unresolved with its reason."
+    : "On Saturday, several Ondo instruments returned nothing because they trade 24/5. Monday re-runs the identical panel during US hours and this page shows what moved, what did not, and what stayed unknown."}</p>
+  ${cmpBody}
 </main>
 ${foot("../")}`);
 
