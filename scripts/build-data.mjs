@@ -38,6 +38,7 @@ const slot = (c, size) => {
       return_pct: p.return_pct,
       route: p.buy?.route ?? null,
       routing_test: p.routing_test ?? null,
+      quoted_at: p.quoted_at ?? null,
     };
   }
   const q = size === 100 ? c.v2_100 : c.v2_1000;

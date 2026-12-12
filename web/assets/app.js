@@ -28,6 +28,16 @@ function poolLabel(row, v) {
   return ` · ${row.pools} pool${row.pools === 1 ? "" : "s"}`;
 }
 
+function routingLine(v) {
+  const t = v && v.routing_test;
+  if (!t) return "";
+  const r = t.restricted || {};
+  const d = t.default_retry || {};
+  const rl = r.quoted ? "quoted" : stateLabel(r.state);
+  const dl = d.quoted ? "quoted" : stateLabel(d.state);
+  return `<p class="meta routing">Router test · JupiterZ excluded: <strong>${rl}</strong> · default retry: <strong>${dl}</strong></p>`;
+}
+
 function pick(row) {
   return state.size === 1000 ? row.at1000 : row.at100;
 }
@@ -64,8 +74,9 @@ function renderResult() {
           <h3>${r.symbol}</h3>
           <p class="big">${quoted ? fmtUsd(v.back_usdc) : "Unknown"}<small>${quoted ? ` USDC back on ${state.size.toLocaleString()}` : ""}</small></p>
           <p class="meta">${quoted ? `${fmtPct(v.return_pct)} of the starting amount · ${meets ? "above" : "below"} the ${state.threshold}% filter` : stateLabel(v && v.state)}</p>
-          <p class="meta"><span class="chip ${quoted ? "ok" : "unknown"}">${quoted ? "quoted" : "unknown"}</span>
-            ${v && v.route ? ` · ${v.route}` : ""}${poolLabel(r, v)}</p>
+          <p class="meta"><span class="chip ${quoted ? "ok" : (v && v.state === "NOT_IN_PANEL" ? "" : "unknown")}">${quoted ? "quoted" : (v && v.state === "NOT_IN_PANEL" ? "not measured" : "unknown")}</span>
+            ${v && v.route ? ` · ${v.route}` : ""}${v && v.state === "NOT_IN_PANEL" ? "" : poolLabel(r, v)}</p>
+          ${routingLine(v)}
         </article>`;
     }).join("");
 
