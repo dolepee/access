@@ -118,6 +118,12 @@ check(docs.includes(`${stats.companies.toLocaleString()} companies`), `docs stat
   check(missing === 0, `study rows match evidence (${missing} missing)`);
 }
 
+// Docs must not hardcode a page count that drifts with the data
+{
+  const docs = ["README.md", "docs/AUDIT.md", "docs/SUBMISSION.md"].map((f) => read(f)).join("\n");
+  check(!/\b2,?5\d\d pages\b/.test(docs), "docs do not hardcode a page count");
+}
+
 // No secrets anywhere in the built site
 const { execSync } = await import("node:child_process");
 const hits = execSync("grep -rl 'CG-' web || true").toString().trim();

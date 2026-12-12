@@ -73,7 +73,7 @@ cp .env.example .env            # COINGECKO_API_KEY, optional SOLANA_RPC
 node pipeline/census.mjs        # evidence/census-<label>.json (+ raw jsonl)
 node pipeline/panel.mjs         # evidence/panel-<label>.json
 node scripts/enrich.mjs         # evidence/mint-facts.json — RPC facts, pools, prices
-node scripts/build-pages.mjs    # web/ — 2,506 pages
+node scripts/build-pages.mjs    # web/ — one page per company and per mint
 node scripts/verify.mjs         # audits every published number against the evidence
 node scripts/linkcheck.mjs      # internal links
 node scripts/htmlcheck.mjs      # one h1, lang, title, description, unique ids
