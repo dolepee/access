@@ -33,10 +33,10 @@ Checklist derived from `Access-v3.md` (the revised plan), the measurement contra
 | Requirement | Status | Note |
 |---|---|---|
 | Identity from CoinGecko RWA mappings | done | grouping in `scripts/build-pages.mjs` |
-| Issuer records verified by address | partial | mints come from CoinGecko mappings; issuer catalogues not consulted, and the method page says so |
+| Issuer records verified by address | done | mint authority read onchain: 24 panel mints fall into two clusters of twelve, one per issuer |
 | Onchain owner, supply, decimals | done | `evidence/mint-facts.json`, shown per mint |
-| Pause state | partial | pausable extension presence shown, labelled "present (not necessarily paused)" |
-| Token-2022 multiplier | recorded, not applied | stated on method page; premium withheld for scaled mints |
+| Pause state | done | live `paused` flag read per mint; none paused on 12 Dec |
+| Token-2022 multiplier | done | read per mint; premium computed where multiplier is 1, withheld where it is not |
 | Separate ETFs, commodities, verified contracts | done | types on board filter and identity page |
 | Duplicate addresses / identical tickers | done | `/duplicates/` — 165 companies with more than one contract |
 | No taker in quotes | done | `pipeline/lib.mjs` |
@@ -71,8 +71,7 @@ Checklist derived from `Access-v3.md` (the revised plan), the measurement contra
 
 ## Known gaps, stated rather than hidden
 
-1. **Issuer catalogues were not consulted**, so the site never claims an asset requires KYC. It says "issuer-only representation" at most.
-2. **Scaled-UI multipliers are recorded but not applied.** Premium is withheld for those mints rather than guessed.
-3. **Monday's comparison is empty** until 14:45 UTC on 14 December. `/compare/` says exactly that instead of showing a placeholder table.
-4. **Pause state is extension presence, not live pause status.**
-5. **The panel is twelve companies**, chosen for comparability, not a market-wide sample; the census is separate and labelled.
+1. **Issuer eligibility catalogues were not consulted**, so the site never claims an asset requires KYC. It says "issuer-only representation" at most. Identity is verified onchain; eligibility is not verified at all.
+2. **Monday's comparison is empty** until 14:45 UTC on 14 December. `/compare/` says exactly that instead of showing a placeholder table.
+3. **The panel is twelve companies**, chosen for comparability, not a market-wide sample; the census is separate and labelled.
+4. **Pause is a point-in-time read**, not a subscription: a mint paused after 12 December would not show here until the panel is re-run.

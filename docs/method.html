@@ -33,8 +33,9 @@
 
   <h2 class="sub-title">What we record but do not use</h2>
   <ul class="files">
-    <li><strong>Scaled-amount multipliers.</strong> 20 of the 24 panel mints are Token-2022 with a scaled UI amount configured. We display the configuration per mint but apply no multiplier to any published figure. All arithmetic uses raw base units on both legs, so the USDC return is unaffected — but a reader comparing displayed token quantities should know the multiplier exists.</li>
-    <li><strong>Mint authority and pause state.</strong> Read where available, shown on asset pages, not used in any classification.</li>
+    <li><strong>Scaled-amount multipliers.</strong> Every panel mint is Token-2022; 20 carry a scaled-UI config, of which 13 have a multiplier other than 1. The multiplier is read from the mint and shown per asset. Where it is 1, the reference premium is computed; where it is not, the premium is withheld rather than adjusted by guesswork. The USDC return is unaffected in both cases because all arithmetic uses raw base units.</li>
+    <li><strong>Issuer identity.</strong> Mints come from CoinGecko's RWA mappings, then the mint authority is read onchain. The 24 panel mints fall into exactly two authority clusters of twelve, one per issuer, which is recorded on every asset page and on the evidence page.</li>
+    <li><strong>Pause state.</strong> Read live from each mint's pausable extension and shown as yes or no. None of the panel mints was paused on 12 December.</li>
     <li><strong>Issuer eligibility rules.</strong> Not verified against issuer catalogues for this run. We therefore say "issuer-only representation" at most, never "requires KYC", unless the issuer's own catalogue was checked.</li>
   </ul>
 

@@ -104,6 +104,25 @@ const multi = [...byCompany.entries()]
   .filter((v) => new Set(v.items.map((i) => i.mint)).size > 1)
   .sort((a, b) => b.items.length - a.items.length);
 
+const authorityClusters = (() => {
+  const m = {};
+  for (const [mint, f] of Object.entries(facts)) {
+    const k = f.mint_authority || "none";
+    (m[k] ||= []).push(mint);
+  }
+  return m;
+})();
+
+const clusterOf = (mint) => {
+  const a = facts[mint]?.mint_authority;
+  if (!a) return null;
+  const group = authorityClusters[a] || [];
+  if (group.length < 3) return null;
+  // name the cluster by the issuers its mints belong to
+  const issuers = new Set(group.map((m) => issuerOf(census.find((c) => c.mint === m) || {})));
+  return { authority: a, size: group.length, issuers: [...issuers] };
+};
+
 const poolsLabel = (mint) => {
   const f = facts[mint] || {};
   if (f.pools_exact == null) return "not checked";
@@ -398,7 +417,7 @@ for (const a of assets) {
   mkdirSync(dir, { recursive: true });
   const f = facts[a.mint] || {};
   const premium = (size, v) => {
-    if (f.scaled_multiplier) return "not computed (scaled UI amount)";
+    if (f.scaled_effective) return `not computed (multiplier ${f.multiplier})`;
     if (!v.buyUnits || !f.reference_price_usd) return "—";
     const effective = size / v.buyUnits;
     return `${(((effective / f.reference_price_usd) - 1) * 100).toFixed(2)}%`;
@@ -417,14 +436,17 @@ for (const a of assets) {
   <h1 class="page-title">${esc(a.symbol)}</h1>
   <p class="standfirst">${esc(a.name)} · ${esc(ISSUER_LABEL[a.issuer] || a.issuer)}</p>
 
+  ${(() => { const c = clusterOf(a.mint); return c ? `<p class="legend">Issuer identity: this mint shares its mint authority with ${c.size - 1} other mints in the census (${c.size} in total) (${c.issuers.map((i) => ISSUER_LABEL[i] || i).join(", ")}), checked onchain at ${esc((facts[a.mint].extensions_checked_at || "").slice(0, 16).replace("T", " "))} UTC.</p>` : ""; })()}
   <dl class="facts">
     <div><dt>Mint</dt><dd><code>${esc(a.mint)}</code></dd></div>
     <div><dt>Pools</dt><dd>${poolsLabel(a.mint)}${f.deepest_reserve_usd ? ` · deepest $${f.deepest_reserve_usd.toLocaleString()}` : ""}</dd></div>
     <div><dt>Supply</dt><dd>${(facts[a.mint]?.supply_ui ?? a.supply) == null ? "—" : Number(facts[a.mint]?.supply_ui ?? a.supply).toLocaleString()}</dd></div>
     <div><dt>Token program</dt><dd>${facts[a.mint] ? (facts[a.mint].token_2022 ? "Token-2022" : "SPL Token") : "not checked"}</dd></div>
     <div><dt>Decimals</dt><dd>${facts[a.mint]?.decimals ?? "—"}</dd></div>
-    <div><dt>Scaled UI amount</dt><dd>${facts[a.mint] ? (facts[a.mint].scaled_multiplier ? "configured — display multiplier applies" : "none") : "not checked"}</dd></div>
-    <div><dt>Pausable extension</dt><dd>${facts[a.mint] ? (facts[a.mint].paused ? "present (not necessarily paused)" : "not present") : "not checked"}</dd></div>
+    <div><dt>Scaled UI amount</dt><dd>${facts[a.mint]?.multiplier == null ? "none" : facts[a.mint].multiplier === 1 ? "configured, multiplier 1 (no effect)" : `configured, multiplier ${facts[a.mint].multiplier}`}</dd></div>
+    <div><dt>Paused</dt><dd>${facts[a.mint]?.paused == null ? "not checked" : facts[a.mint].paused ? "yes" : "no"}</dd></div>
+    <div><dt>Scale multiplier</dt><dd>${facts[a.mint]?.multiplier == null ? "none" : facts[a.mint].multiplier}</dd></div>
+    <div><dt>Mint authority</dt><dd><code class="mint">${facts[a.mint]?.mint_authority ? facts[a.mint].mint_authority.slice(0, 6) + "…" + facts[a.mint].mint_authority.slice(-4) : "—"}</code></dd></div>
     <div><dt>Reference price</dt><dd>${f.reference_price_usd ? `$${f.reference_price_usd.toLocaleString(undefined, { maximumFractionDigits: 6 })}` : "—"}</dd></div>
   </dl>
 
@@ -511,6 +533,10 @@ writeFileSync(join(OUT, "evidence/index.html"), `${head("Evidence", "../")}
         <td class="num">${(states[k] || 0).toLocaleString()}</td></tr>`).join("")}</tbody>
     </table>
   </div>
+  <h2 class="sub-title">How issuer identity was checked</h2>
+  <p>Mints were taken from CoinGecko's RWA mappings, then grouped onchain by mint authority. The panel's 24 mints fall into two clusters of twelve, matching the two issuers — evidence that the mapping and the chain agree. Pause status and scale multipliers were read from each mint's Token-2022 extensions at ${esc((Object.values(facts)[0]?.extensions_checked_at || "").slice(0, 16).replace("T", " "))} UTC.</p>
+  <ul class="states">${Object.entries(authorityClusters).map(([auth, mints]) => `<li><code class="mint">${esc(auth.slice(0, 8))}…${esc(auth.slice(-4))}</code> — ${mints.length} mints</li>`).join("")}</ul>
+
   <h2 class="sub-title">Why a panel quote is missing</h2>
   <ul class="states">${Object.entries(reasons).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<li>${esc(stateText(k))} — ${v}</li>`).join("") || "<li>None in this run.</li>"}</ul>
   <h2 class="sub-title">Files</h2>

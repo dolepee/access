@@ -5,7 +5,7 @@
   "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "token_2022": true,
   "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
-  "paused": true,
+  "paused": false,
   "scaled_multiplier": "{\"authority\":\"S7vYFFWH6BjJyEsdrPQpqpYTqLTrPRK6KW3VwsJuRaS\",\"multiplier\":\"1\",\"newMultiplier\":\"1\",\"newMultiplierEffectiveT",
   "checked_at": "2026-12-12T12:48:57.581Z",
   "pools_exact": 200,
@@ -13,7 +13,24 @@
   "pools_pages": 11,
   "reference_price_usd": 351.9,
   "priced_at": "2026-12-12T13:10:13.531Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+  "permanent_delegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+  "transfer_hook_program": null,
+  "multiplier": 1,
+  "new_multiplier": 1,
+  "scaled_effective": false,
+  "extensions": [
+   "metadataPointer",
+   "permanentDelegate",
+   "defaultAccountState",
+   "scaledUiAmountConfig",
+   "pausableConfig",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:19.699Z"
  },
  "KeGv7bsfR4MheC1CkmnAVceoApjrkvBhHYjWb67ondo": {
   "decimals": 9,
@@ -21,7 +38,7 @@
   "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "token_2022": true,
   "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
-  "paused": true,
+  "paused": false,
   "scaled_multiplier": "{\"authority\":\"9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD\",\"multiplier\":\"1\",\"newMultiplier\":\"1\",\"newMultiplierEffective",
   "checked_at": "2026-12-12T12:48:57.732Z",
   "pools_exact": 4,
@@ -29,7 +46,23 @@
   "pools_pages": 1,
   "reference_price_usd": 351.69,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+  "permanent_delegate": null,
+  "transfer_hook_program": null,
+  "multiplier": 1,
+  "new_multiplier": 1,
+  "scaled_effective": false,
+  "extensions": [
+   "scaledUiAmountConfig",
+   "metadataPointer",
+   "pausableConfig",
+   "defaultAccountState",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:19.823Z"
  },
  "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh": {
   "decimals": 8,
@@ -37,7 +70,7 @@
   "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "token_2022": true,
   "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
-  "paused": true,
+  "paused": false,
   "scaled_multiplier": "{\"authority\":\"S7vYFFWH6BjJyEsdrPQpqpYTqLTrPRK6KW3VwsJuRaS\",\"multiplier\":\"1.001701196801074\",\"newMultiplier\":\"1.002820094",
   "checked_at": "2026-12-12T12:48:57.897Z",
   "pools_exact": 200,
@@ -45,7 +78,24 @@
   "pools_pages": 11,
   "reference_price_usd": 127.84,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+  "permanent_delegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+  "transfer_hook_program": null,
+  "multiplier": 1.001701196801074,
+  "new_multiplier": 1.0028200945446666,
+  "scaled_effective": true,
+  "extensions": [
+   "metadataPointer",
+   "permanentDelegate",
+   "defaultAccountState",
+   "scaledUiAmountConfig",
+   "pausableConfig",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:19.946Z"
  },
  "gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo": {
   "decimals": 9,
@@ -53,7 +103,7 @@
   "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "token_2022": true,
   "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
-  "paused": true,
+  "paused": false,
   "scaled_multiplier": "{\"authority\":\"9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD\",\"multiplier\":\"1.0028331738274692\",\"newMultiplier\":\"1.0028331",
   "checked_at": "2026-12-12T12:48:58.067Z",
   "pools_exact": 5,
@@ -61,7 +111,23 @@
   "pools_pages": 1,
   "reference_price_usd": 128,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+  "permanent_delegate": null,
+  "transfer_hook_program": null,
+  "multiplier": 1.0028331738274692,
+  "new_multiplier": 1.0028331738274692,
+  "scaled_effective": true,
+  "extensions": [
+   "scaledUiAmountConfig",
+   "metadataPointer",
+   "pausableConfig",
+   "defaultAccountState",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:20.098Z"
  },
  "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp": {
   "decimals": 8,
@@ -69,7 +135,7 @@
   "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "token_2022": true,
   "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
-  "paused": true,
+  "paused": false,
   "scaled_multiplier": "{\"authority\":\"S7vYFFWH6BjJyEsdrPQpqpYTqLTrPRK6KW3VwsJuRaS\",\"multiplier\":\"1.0032690125398187\",\"newMultiplier\":\"1.00380230",
   "checked_at": "2026-12-12T12:48:58.246Z",
   "pools_exact": 200,
@@ -77,7 +143,24 @@
   "pools_pages": 11,
   "reference_price_usd": 340.98,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+  "permanent_delegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+  "transfer_hook_program": null,
+  "multiplier": 1.0032690125398187,
+  "new_multiplier": 1.0038023030588032,
+  "scaled_effective": true,
+  "extensions": [
+   "metadataPointer",
+   "permanentDelegate",
+   "defaultAccountState",
+   "scaledUiAmountConfig",
+   "pausableConfig",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:20.232Z"
  },
  "123mYEnRLM2LLYsJW3K6oyYh8uP1fngj732iG638ondo": {
   "decimals": 9,
@@ -85,7 +168,7 @@
   "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "token_2022": true,
   "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
-  "paused": true,
+  "paused": false,
   "scaled_multiplier": "{\"authority\":\"9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD\",\"multiplier\":\"1.0039083015136119\",\"newMultiplier\":\"1.0039083",
   "checked_at": "2026-12-12T12:48:58.411Z",
   "pools_exact": 5,
@@ -93,7 +176,23 @@
   "pools_pages": 1,
   "reference_price_usd": 340.5,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+  "permanent_delegate": null,
+  "transfer_hook_program": null,
+  "multiplier": 1.0039083015136119,
+  "new_multiplier": 1.0039083015136119,
+  "scaled_effective": true,
+  "extensions": [
+   "scaledUiAmountConfig",
+   "metadataPointer",
+   "pausableConfig",
+   "defaultAccountState",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:20.360Z"
  },
  "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX": {
   "decimals": 8,
@@ -101,7 +200,7 @@
   "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "token_2022": true,
   "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
-  "paused": true,
+  "paused": false,
   "scaled_multiplier": "{\"authority\":\"S7vYFFWH6BjJyEsdrPQpqpYTqLTrPRK6KW3VwsJuRaS\",\"multiplier\":\"1.0059033904787456\",\"newMultiplier\":\"1.00726098",
   "checked_at": "2026-12-12T12:48:58.579Z",
   "pools_exact": 200,
@@ -109,7 +208,24 @@
   "pools_pages": 11,
   "reference_price_usd": 442.48,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+  "permanent_delegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+  "transfer_hook_program": null,
+  "multiplier": 1.0059033904787456,
+  "new_multiplier": 1.0072609810787718,
+  "scaled_effective": true,
+  "extensions": [
+   "metadataPointer",
+   "permanentDelegate",
+   "defaultAccountState",
+   "scaledUiAmountConfig",
+   "pausableConfig",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:20.493Z"
  },
  "FRmH6iRkMr33DLG6zVLR7EM4LojBFAuq6NtFzG6ondo": {
   "decimals": 9,
@@ -117,7 +233,7 @@
   "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "token_2022": true,
   "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
-  "paused": true,
+  "paused": false,
   "scaled_multiplier": "{\"authority\":\"9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD\",\"multiplier\":\"1.007075889996227\",\"newMultiplier\":\"1.00707588",
   "checked_at": "2026-12-12T12:48:58.783Z",
   "pools_exact": 3,
@@ -125,7 +241,23 @@
   "pools_pages": 1,
   "reference_price_usd": 442.63,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+  "permanent_delegate": null,
+  "transfer_hook_program": null,
+  "multiplier": 1.007075889996227,
+  "new_multiplier": 1.007075889996227,
+  "scaled_effective": true,
+  "extensions": [
+   "scaledUiAmountConfig",
+   "metadataPointer",
+   "pausableConfig",
+   "defaultAccountState",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:20.631Z"
  },
  "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg": {
   "decimals": 8,
@@ -133,7 +265,7 @@
   "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "token_2022": true,
   "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
-  "paused": true,
+  "paused": false,
   "scaled_multiplier": "{\"authority\":\"S7vYFFWH6BjJyEsdrPQpqpYTqLTrPRK6KW3VwsJuRaS\",\"multiplier\":\"1\",\"newMultiplier\":\"1\",\"newMultiplierEffectiveT",
   "checked_at": "2026-12-12T12:48:59.007Z",
   "pools_exact": 200,
@@ -141,7 +273,24 @@
   "pools_pages": 11,
   "reference_price_usd": 253.62,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+  "permanent_delegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+  "transfer_hook_program": null,
+  "multiplier": 1,
+  "new_multiplier": 1,
+  "scaled_effective": false,
+  "extensions": [
+   "metadataPointer",
+   "permanentDelegate",
+   "defaultAccountState",
+   "scaledUiAmountConfig",
+   "pausableConfig",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:20.817Z"
  },
  "14Tqdo8V1FhzKsE3W2pFsZCzYPQxxupXRcqw9jv6ondo": {
   "decimals": 9,
@@ -149,7 +298,7 @@
   "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "token_2022": true,
   "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
-  "paused": true,
+  "paused": false,
   "scaled_multiplier": "{\"authority\":\"9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD\",\"multiplier\":\"1\",\"newMultiplier\":\"1\",\"newMultiplierEffective",
   "checked_at": "2026-12-12T12:48:59.188Z",
   "pools_exact": 1,
@@ -157,7 +306,23 @@
   "pools_pages": 1,
   "reference_price_usd": 253.46,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+  "permanent_delegate": null,
+  "transfer_hook_program": null,
+  "multiplier": 1,
+  "new_multiplier": 1,
+  "scaled_effective": false,
+  "extensions": [
+   "scaledUiAmountConfig",
+   "metadataPointer",
+   "pausableConfig",
+   "defaultAccountState",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:20.951Z"
  },
  "XsEH7wWfJJu2ZT3UCFeVfALnVA6CP5ur7Ee11KmzVpL": {
   "decimals": 8,
@@ -165,7 +330,7 @@
   "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "token_2022": true,
   "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
-  "paused": true,
+  "paused": false,
   "scaled_multiplier": "{\"authority\":\"S7vYFFWH6BjJyEsdrPQpqpYTqLTrPRK6KW3VwsJuRaS\",\"multiplier\":\"1\",\"newMultiplier\":\"10\",\"newMultiplierEffective",
   "checked_at": "2026-12-12T12:48:59.364Z",
   "pools_exact": 24,
@@ -173,7 +338,24 @@
   "pools_pages": 2,
   "reference_price_usd": 62.13,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+  "permanent_delegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+  "transfer_hook_program": null,
+  "multiplier": 1,
+  "new_multiplier": 10,
+  "scaled_effective": false,
+  "extensions": [
+   "metadataPointer",
+   "permanentDelegate",
+   "defaultAccountState",
+   "scaledUiAmountConfig",
+   "pausableConfig",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:21.086Z"
  },
  "g4KnPrxPLeeKkwvDmZFMtYQPM64eHeShbD55vK6ondo": {
   "decimals": 9,
@@ -181,7 +363,7 @@
   "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "token_2022": true,
   "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
-  "paused": true,
+  "paused": false,
   "scaled_multiplier": "{\"authority\":\"9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD\",\"multiplier\":\"10\",\"newMultiplier\":\"10\",\"newMultiplierEffecti",
   "checked_at": "2026-12-12T12:48:59.533Z",
   "pools_exact": 1,
@@ -189,7 +371,23 @@
   "pools_pages": 1,
   "reference_price_usd": 623.2,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+  "permanent_delegate": null,
+  "transfer_hook_program": null,
+  "multiplier": 10,
+  "new_multiplier": 10,
+  "scaled_effective": true,
+  "extensions": [
+   "scaledUiAmountConfig",
+   "metadataPointer",
+   "pausableConfig",
+   "defaultAccountState",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:21.219Z"
  },
  "XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF": {
   "decimals": 8,
@@ -197,7 +395,7 @@
   "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "token_2022": true,
   "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
-  "paused": true,
+  "paused": false,
   "scaled_multiplier": "{\"authority\":\"S7vYFFWH6BjJyEsdrPQpqpYTqLTrPRK6KW3VwsJuRaS\",\"multiplier\":\"1\",\"newMultiplier\":\"1\",\"newMultiplierEffectiveT",
   "checked_at": "2026-12-12T12:48:59.702Z",
   "pools_exact": 27,
@@ -205,7 +403,24 @@
   "pools_pages": 2,
   "reference_price_usd": 422.13,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+  "permanent_delegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+  "transfer_hook_program": null,
+  "multiplier": 1,
+  "new_multiplier": 1,
+  "scaled_effective": false,
+  "extensions": [
+   "metadataPointer",
+   "permanentDelegate",
+   "defaultAccountState",
+   "scaledUiAmountConfig",
+   "pausableConfig",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:21.352Z"
  },
  "14diAn5z8kjrKwSC8WLqvBqqe5YmihJhjxRxd8Z6ondo": {
   "decimals": 9,
@@ -213,7 +428,7 @@
   "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "token_2022": true,
   "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
-  "paused": true,
+  "paused": false,
   "scaled_multiplier": "{\"authority\":\"9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD\",\"multiplier\":\"1\",\"newMultiplier\":\"1\",\"newMultiplierEffective",
   "checked_at": "2026-12-12T12:48:59.876Z",
   "pools_exact": 3,
@@ -221,7 +436,23 @@
   "pools_pages": 1,
   "reference_price_usd": 422.13,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+  "permanent_delegate": null,
+  "transfer_hook_program": null,
+  "multiplier": 1,
+  "new_multiplier": 1,
+  "scaled_effective": false,
+  "extensions": [
+   "scaledUiAmountConfig",
+   "metadataPointer",
+   "pausableConfig",
+   "defaultAccountState",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:21.486Z"
  },
  "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu": {
   "decimals": 8,
@@ -229,7 +460,7 @@
   "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "token_2022": true,
   "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
-  "paused": true,
+  "paused": false,
   "scaled_multiplier": "{\"authority\":\"S7vYFFWH6BjJyEsdrPQpqpYTqLTrPRK6KW3VwsJuRaS\",\"multiplier\":\"1\",\"newMultiplier\":\"1\",\"newMultiplierEffectiveT",
   "checked_at": "2026-12-12T12:49:00.044Z",
   "pools_exact": 200,
@@ -237,7 +468,24 @@
   "pools_pages": 11,
   "reference_price_usd": 99.63,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+  "permanent_delegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+  "transfer_hook_program": null,
+  "multiplier": 1,
+  "new_multiplier": 1,
+  "scaled_effective": false,
+  "extensions": [
+   "metadataPointer",
+   "permanentDelegate",
+   "defaultAccountState",
+   "scaledUiAmountConfig",
+   "pausableConfig",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:21.613Z"
  },
  "5u6KDiNJXxX4rGMfYT4BApZQC5CuDNrG6MHkwp1ondo": {
   "decimals": 9,
@@ -245,7 +493,7 @@
   "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "token_2022": true,
   "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
-  "paused": true,
+  "paused": false,
   "scaled_multiplier": "{\"authority\":\"9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD\",\"multiplier\":\"1\",\"newMultiplier\":\"1\",\"newMultiplierEffective",
   "checked_at": "2026-12-12T12:49:00.208Z",
   "pools_exact": 2,
@@ -253,7 +501,23 @@
   "pools_pages": 1,
   "reference_price_usd": 99.76,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+  "permanent_delegate": null,
+  "transfer_hook_program": null,
+  "multiplier": 1,
+  "new_multiplier": 1,
+  "scaled_effective": false,
+  "extensions": [
+   "scaledUiAmountConfig",
+   "metadataPointer",
+   "pausableConfig",
+   "defaultAccountState",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:21.750Z"
  },
  "XshPgPdXFRWB8tP1j82rebb2Q9rPgGX37RuqzohmArM": {
   "decimals": 8,
@@ -261,7 +525,7 @@
   "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "token_2022": true,
   "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
-  "paused": true,
+  "paused": false,
   "scaled_multiplier": "{\"authority\":\"S7vYFFWH6BjJyEsdrPQpqpYTqLTrPRK6KW3VwsJuRaS\",\"multiplier\":\"1\",\"newMultiplier\":\"1\",\"newMultiplierEffectiveT",
   "checked_at": "2026-12-12T12:49:00.373Z",
   "pools_exact": 200,
@@ -269,7 +533,24 @@
   "pools_pages": 11,
   "reference_price_usd": 54.78,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+  "permanent_delegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+  "transfer_hook_program": null,
+  "multiplier": 1,
+  "new_multiplier": 1,
+  "scaled_effective": false,
+  "extensions": [
+   "metadataPointer",
+   "permanentDelegate",
+   "defaultAccountState",
+   "scaledUiAmountConfig",
+   "pausableConfig",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:21.885Z"
  },
  "cJpUMp5R7rZ6fGeLHbHhrRuJzK9mkyKDjZqNpT3ondo": {
   "decimals": 9,
@@ -277,7 +558,7 @@
   "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "token_2022": true,
   "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
-  "paused": true,
+  "paused": false,
   "scaled_multiplier": "{\"authority\":\"9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD\",\"multiplier\":\"1\",\"newMultiplier\":\"1\",\"newMultiplierEffective",
   "checked_at": "2026-12-12T12:49:00.621Z",
   "pools_exact": 2,
@@ -285,7 +566,23 @@
   "pools_pages": 1,
   "reference_price_usd": 54.85,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+  "permanent_delegate": null,
+  "transfer_hook_program": null,
+  "multiplier": 1,
+  "new_multiplier": 1,
+  "scaled_effective": false,
+  "extensions": [
+   "scaledUiAmountConfig",
+   "metadataPointer",
+   "pausableConfig",
+   "defaultAccountState",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:22.029Z"
  },
  "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL": {
   "decimals": 8,
@@ -293,7 +590,7 @@
   "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "token_2022": true,
   "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
-  "paused": true,
+  "paused": false,
   "scaled_multiplier": "{\"authority\":\"S7vYFFWH6BjJyEsdrPQpqpYTqLTrPRK6KW3VwsJuRaS\",\"multiplier\":\"1.009318667481834\",\"newMultiplier\":\"1.011922113",
   "checked_at": "2026-12-12T12:49:00.795Z",
   "pools_exact": 12,
@@ -301,7 +598,24 @@
   "pools_pages": 1,
   "reference_price_usd": 99.99,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+  "permanent_delegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+  "transfer_hook_program": null,
+  "multiplier": 1.009318667481834,
+  "new_multiplier": 1.0119221130831109,
+  "scaled_effective": true,
+  "extensions": [
+   "metadataPointer",
+   "permanentDelegate",
+   "defaultAccountState",
+   "scaledUiAmountConfig",
+   "pausableConfig",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:22.212Z"
  },
  "GmDADFpfwjfzZq9MfCafMDTS69MgVjtzD7Fd9a4ondo": {
   "decimals": 9,
@@ -309,7 +623,7 @@
   "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "token_2022": true,
   "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
-  "paused": true,
+  "paused": false,
   "scaled_multiplier": "{\"authority\":\"9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD\",\"multiplier\":\"1.0105254076566088\",\"newMultiplier\":\"1.0105254",
   "checked_at": "2026-12-12T12:49:00.970Z",
   "pools_exact": 1,
@@ -317,14 +631,30 @@
   "pools_pages": 1,
   "reference_price_usd": 99.67,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+  "permanent_delegate": null,
+  "transfer_hook_program": null,
+  "multiplier": 1.0105254076566088,
+  "new_multiplier": 1.0105254076566088,
+  "scaled_effective": true,
+  "extensions": [
+   "scaledUiAmountConfig",
+   "metadataPointer",
+   "pausableConfig",
+   "defaultAccountState",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:22.488Z"
  },
  "XsHtf5RpxsQ7jeJ9ivNewouZKJHbPxhPoEy6yYvULr7": {
   "decimals": null,
   "supply_ui": null,
   "program": null,
   "token_2022": false,
-  "mint_authority": null,
+  "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
   "paused": false,
   "scaled_multiplier": null,
   "checked_at": "2026-12-12T12:49:01.190Z",
@@ -333,14 +663,31 @@
   "pools_pages": 1,
   "reference_price_usd": 105.56,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+  "permanent_delegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+  "transfer_hook_program": null,
+  "multiplier": 1.0174717786699443,
+  "new_multiplier": 1.021829407633889,
+  "scaled_effective": true,
+  "extensions": [
+   "metadataPointer",
+   "permanentDelegate",
+   "defaultAccountState",
+   "scaledUiAmountConfig",
+   "pausableConfig",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:22.632Z"
  },
  "129gRoHKhVg7CvPMrqVsEB4uYZo6zV4yDZX6NBg9ondo": {
   "decimals": null,
   "supply_ui": null,
   "program": null,
   "token_2022": false,
-  "mint_authority": null,
+  "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
   "paused": false,
   "scaled_multiplier": null,
   "checked_at": "2026-12-12T12:49:01.434Z",
@@ -349,14 +696,30 @@
   "pools_pages": 1,
   "reference_price_usd": 104.64,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+  "permanent_delegate": null,
+  "transfer_hook_program": null,
+  "multiplier": 1.0203476572784933,
+  "new_multiplier": 1.0203476572784933,
+  "scaled_effective": true,
+  "extensions": [
+   "scaledUiAmountConfig",
+   "metadataPointer",
+   "pausableConfig",
+   "defaultAccountState",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:22.768Z"
  },
  "Xs5UJzmCRQ8DWZjskExdSQDnbE6iLkRu2jjrRAB1JSU": {
   "decimals": null,
   "supply_ui": null,
   "program": null,
   "token_2022": false,
-  "mint_authority": null,
+  "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
   "paused": false,
   "scaled_multiplier": null,
   "checked_at": "2026-12-12T12:49:01.694Z",
@@ -365,14 +728,31 @@
   "pools_pages": 1,
   "reference_price_usd": 237.94,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+  "permanent_delegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq",
+  "transfer_hook_program": null,
+  "multiplier": 1.0282231285426122,
+  "new_multiplier": 1.0343603099190533,
+  "scaled_effective": true,
+  "extensions": [
+   "metadataPointer",
+   "permanentDelegate",
+   "defaultAccountState",
+   "scaledUiAmountConfig",
+   "pausableConfig",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:22.957Z"
  },
  "12LxMMJYVSf4LoeqjFE47BQQNRciaH9E3nbDfjH4ondo": {
   "decimals": null,
   "supply_ui": null,
   "program": null,
   "token_2022": false,
-  "mint_authority": null,
+  "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
   "paused": false,
   "scaled_multiplier": null,
   "checked_at": "2026-12-12T12:49:01.950Z",
@@ -381,6 +761,22 @@
   "pools_pages": 1,
   "reference_price_usd": 247.47,
   "priced_at": "2026-12-12T13:10:13.532Z",
-  "pools_complete": true
+  "pools_complete": true,
+  "freeze_authority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+  "permanent_delegate": null,
+  "transfer_hook_program": null,
+  "multiplier": 1.039113427320996,
+  "new_multiplier": 1.039113427320996,
+  "scaled_effective": true,
+  "extensions": [
+   "scaledUiAmountConfig",
+   "metadataPointer",
+   "pausableConfig",
+   "defaultAccountState",
+   "confidentialTransferMint",
+   "transferHook",
+   "tokenMetadata"
+  ],
+  "extensions_checked_at": "2026-12-12T13:14:23.088Z"
  }
 }
