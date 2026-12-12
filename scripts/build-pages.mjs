@@ -479,7 +479,7 @@ for (const a of assets) {
     <span class="refresh-note" aria-live="polite"></span>
   </div>
 
-  <p class="legend">Quotes only. Nothing executed. A missing quote is unknown, never zero.</p>
+  <p class="legend">Quotes only. Nothing executed. A missing quote is unknown, never zero. Quotes decay: the refresh button above asks again and may return a different number.</p>
   <p class="small"><a href="https://solscan.io/token/${a.mint}" rel="noopener">Mint on Solscan</a> ·
      <a href="https://jup.ag/swap/USDC-${a.mint}" rel="noopener">Quote on Jupiter</a> ·
      <a href="https://github.com/dolepee/access/blob/main/evidence/panel-saturday.json" rel="noopener">Evidence file</a></p>
@@ -601,6 +601,7 @@ writeFileSync(join(OUT, "study/index.html"), `${head("Saturday: what came back",
     <li>Abbott quotes back <strong>12.54 USDC</strong> on xStocks and 982.69 on Ondo. Accenture: <strong>74.97</strong> against 957.64. Same company, same chain, same minute.</li>
     <li>Oracle's xStocks exit quotes 891.82 against 995.49 on Ondo — a 108 USDC gap on the same entry.</li>
     <li>Every Ondo buy was also requested with <code>excludeRouters=jupiterz</code>: the quote disappeared — market hours or no market maker — and returned when the default was restored. Both attempts are in the evidence file.</li>
+    <li>These are point-in-time quotes. Re-quoting the same panel later the same day returned 22 of the 23 two-way rows within one percentage point; Oracle's xStocks exit had fallen from 89.18% to 59.69%, because the pool it routes through had moved. The timestamps are on every row for exactly this reason.</li>
   </ul>
 
   <h2 class="sub-title">What it does not show</h2>
