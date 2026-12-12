@@ -11,10 +11,11 @@ import { join } from "node:path";
 
 const census = JSON.parse(readFileSync("evidence/census-saturday.json", "utf8"));
 const panel = JSON.parse(readFileSync("evidence/panel-saturday.json", "utf8"));
-let depth = null, capacity = null, requote = null;
+let depth = null, capacity = null, requote = null, holders = {};
 try { depth = JSON.parse(readFileSync("evidence/depth-depth.json", "utf8")); } catch {}
 try { capacity = JSON.parse(readFileSync("evidence/capacity.json", "utf8")); } catch {}
 try { requote = JSON.parse(readFileSync("evidence/requote.json", "utf8")); } catch {}
+try { holders = JSON.parse(readFileSync("evidence/holders.json", "utf8")); } catch {}
 let facts = {};
 try { facts = JSON.parse(readFileSync("evidence/mint-facts.json", "utf8")); } catch {}
 const OUT = "web";
@@ -538,6 +539,7 @@ for (const a of assets.filter((x) => panelMints.has(x.mint))) {
     <div><dt>Paused</dt><dd>${facts[a.mint]?.paused == null ? "not checked" : facts[a.mint].paused ? "yes" : "no"}</dd></div>
     <div><dt>Scale multiplier</dt><dd>${facts[a.mint]?.multiplier == null ? "none" : Number(facts[a.mint].multiplier.toPrecision(6))}</dd></div>
     <div><dt>Mint authority</dt><dd><code class="mint">${facts[a.mint]?.mint_authority ? facts[a.mint].mint_authority.slice(0, 6) + "…" + facts[a.mint].mint_authority.slice(-4) : "—"}</code></dd></div>
+    <div><dt>Top-10 holders</dt><dd>${holders[a.mint]?.ok ? `${holders[a.mint].top10_pct}% of supply` : "not available"}</dd></div>
     <div><dt>Reference price</dt><dd>${f.reference_price_usd ? `$${f.reference_price_usd.toLocaleString(undefined, { maximumFractionDigits: 6 })}` : "—"}</dd></div>
   </dl>
 
@@ -699,6 +701,7 @@ writeFileSync(join(OUT, "study/index.html"), `${head("Saturday: what came back",
     <li><strong>Eleven of twelve Ondo books absorbed 10,000 USDC and still returned 95%; seven xStocks books did.</strong> Abbott, Accenture and Oracle collapsed above 100 USDC on xStocks while their Ondo twins still took 10,000.</li>
     <li>At 1,000 the raw figures: Abbott <strong>12.54</strong> against 982.69; Accenture <strong>74.97</strong> against 957.64; Oracle 891.82 against 995.49.</li>
     <li><strong>Thin books do not just cost more, they stop quoting.</strong> Re-quoting the panel three hours later returned 22 of 23 rows within one point; Oracle xStocks had gone from 89.18% to 0.17% and Abbott's book has swung by an order of magnitude across checks.</li>
+    <li>Supply is concentrated: across the 24 panel mints the median top-10 holder share is <strong>95.3%</strong>. These are custodied instruments, not distributed floats — the capacity measured here is the issuer's book, which is why it can vanish between quotes.</li>
     <li>Every Ondo buy was also requested with <code>excludeRouters=jupiterz</code>. All 24 returned no quote: 18 said "No market maker quoted this Ondo swap", 6 said trading is not available outside market hours. Restoring defaults brought the quote back. The provider's exact words are on the <a href="../evidence/">evidence page</a>.</li>
   </ul>
 

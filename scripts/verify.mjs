@@ -88,6 +88,15 @@ check(docs.includes(`${stats.companies.toLocaleString()} companies`), `docs stat
   check(`${within} of ${two.length}` === "22 of 23", `re-quote arithmetic (${within} of ${two.length})`);
 }
 
+// Holder concentration claim must match the file
+{
+  const h = JSON.parse(read("evidence/holders.json"));
+  const ok = Object.values(h).filter((x) => x.ok).map((x) => x.top10_pct).sort((a, b) => a - b);
+  const median = ok[Math.floor(ok.length / 2)];
+  check(Math.abs(median - 95.31) < 0.1, `median top-10 holder share matches (${median})`);
+  check(read("web/study/index.html").includes("95.3%"), "study states the holder concentration");
+}
+
 // No secrets anywhere in the built site
 const { execSync } = await import("node:child_process");
 const hits = execSync("grep -rl 'CG-' web || true").toString().trim();
