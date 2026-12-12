@@ -1,0 +1,1236 @@
+{
+ "run": "saturday-baseline",
+ "methodology": "0.1.0-sat",
+ "quoted_at": "2026-12-12T11:30Z",
+ "ticket_sizes_usd": [
+  100,
+  1000
+ ],
+ "note": "Jupiter V2 order, no taker, exact buy output passed to the reverse quote. Quotes only; nothing executed.",
+ "rows": [
+  {
+   "company": "Abbott",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "XsHtf5RpxsQ7jeJ9ivNewouZKJHbPxhPoEy6yYvULr7",
+   "size": 100,
+   "buy": {
+    "ok": true,
+    "out": "92154774",
+    "impact": -0.9623390093414964,
+    "route": "Raydium CLMM",
+    "ms": 96,
+    "at": "2026-12-12T11:29:04.520Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "94680974",
+    "impact": -4.399020480773913,
+    "route": "Raydium CLMM",
+    "ms": 67,
+    "at": "2026-12-12T11:29:04.587Z"
+   },
+   "back": 94.68,
+   "restricted": null,
+   "ret": 94.68
+  },
+  {
+   "company": "Abbott",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "XsHtf5RpxsQ7jeJ9ivNewouZKJHbPxhPoEy6yYvULr7",
+   "size": 1000,
+   "buy": {
+    "ok": true,
+    "out": "789786410",
+    "impact": -15.122575496078788,
+    "route": "Raydium CLMM",
+    "ms": 65,
+    "at": "2026-12-12T11:29:06.060Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "12536502",
+    "impact": -98.52298746418481,
+    "route": "Raydium CLMM",
+    "ms": 86,
+    "at": "2026-12-12T11:29:06.146Z"
+   },
+   "back": 12.54,
+   "restricted": null,
+   "ret": 1.25
+  },
+  {
+   "company": "Abbott",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "129gRoHKhVg7CvPMrqVsEB4uYZo6zV4yDZX6NBg9ondo",
+   "size": 100,
+   "buy": {
+    "ok": true,
+    "out": "924868091",
+    "impact": -0.7496362821514533,
+    "route": "JupiterZ",
+    "ms": 157,
+    "at": "2026-12-12T11:29:07.705Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "98268712",
+    "impact": -0.9890661163108763,
+    "route": "JupiterZ",
+    "ms": 357,
+    "at": "2026-12-12T11:29:08.063Z"
+   },
+   "back": 98.27,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 42,
+    "at": "2026-12-12T11:29:08.105Z"
+   },
+   "ret": 98.27
+  },
+  {
+   "company": "Abbott",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "129gRoHKhVg7CvPMrqVsEB4uYZo6zV4yDZX6NBg9ondo",
+   "size": 1000,
+   "buy": {
+    "ok": true,
+    "out": "9248680902",
+    "impact": -0.7496363680018518,
+    "route": "JupiterZ",
+    "ms": 161,
+    "at": "2026-12-12T11:29:09.668Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "982687119",
+    "impact": -0.9890661314228796,
+    "route": "JupiterZ",
+    "ms": 339,
+    "at": "2026-12-12T11:29:10.007Z"
+   },
+   "back": 982.69,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 39,
+    "at": "2026-12-12T11:29:10.046Z"
+   },
+   "ret": 98.27
+  },
+  {
+   "company": "AbbVie",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "XswbinNKyPmzTa5CskMbCPvMW6G5CMnZXZEeQSSQoie",
+   "size": 100,
+   "buy": {
+    "ok": true,
+    "out": "11945",
+    "impact": -99.96428024623056,
+    "route": "FluxBeam",
+    "ms": 152,
+    "at": "2026-12-12T11:29:11.609Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "35682",
+    "impact": -0.10569437204605715,
+    "route": "OKX DEX Router",
+    "ms": 67,
+    "at": "2026-12-12T11:29:11.676Z"
+   },
+   "back": 0.04,
+   "restricted": null,
+   "ret": 0.04
+  },
+  {
+   "company": "AbbVie",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "XswbinNKyPmzTa5CskMbCPvMW6G5CMnZXZEeQSSQoie",
+   "size": 1000,
+   "buy": {
+    "ok": false,
+    "status": 400,
+    "error": "Failed to get quotes",
+    "ms": 82,
+    "at": "2026-12-12T11:29:13.159Z"
+   },
+   "rev": null,
+   "back": null,
+   "restricted": null,
+   "ret": null
+  },
+  {
+   "company": "AbbVie",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "MFerpBVGKZh2jXN7cbJdXRXQTp6j6pbSnSZrfWrondo",
+   "size": 100,
+   "buy": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 158,
+    "at": "2026-12-12T11:29:14.726Z"
+   },
+   "rev": null,
+   "back": null,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 132,
+    "at": "2026-12-12T11:29:14.858Z"
+   },
+   "ret": null
+  },
+  {
+   "company": "AbbVie",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "MFerpBVGKZh2jXN7cbJdXRXQTp6j6pbSnSZrfWrondo",
+   "size": 1000,
+   "buy": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 313,
+    "at": "2026-12-12T11:29:16.574Z"
+   },
+   "rev": null,
+   "back": null,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 100,
+    "at": "2026-12-12T11:29:16.674Z"
+   },
+   "ret": null
+  },
+  {
+   "company": "Accenture",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "Xs5UJzmCRQ8DWZjskExdSQDnbE6iLkRu2jjrRAB1JSU",
+   "size": 100,
+   "buy": {
+    "ok": true,
+    "out": "27378083",
+    "impact": -32.18504494630171,
+    "route": "Manifest",
+    "ms": 52,
+    "at": "2026-12-12T11:29:18.126Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "65005070",
+    "impact": -4.143459287812432,
+    "route": "Manifest",
+    "ms": 46,
+    "at": "2026-12-12T11:29:18.172Z"
+   },
+   "back": 65.01,
+   "restricted": null,
+   "ret": 65.01
+  },
+  {
+   "company": "Accenture",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "Xs5UJzmCRQ8DWZjskExdSQDnbE6iLkRu2jjrRAB1JSU",
+   "size": 1000,
+   "buy": {
+    "ok": true,
+    "out": "31575171",
+    "impact": -92.17889432880368,
+    "route": "Manifest",
+    "ms": 70,
+    "at": "2026-12-12T11:29:19.647Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "74970414",
+    "impact": -4.143458544356409,
+    "route": "Manifest",
+    "ms": 38,
+    "at": "2026-12-12T11:29:19.685Z"
+   },
+   "back": 74.97,
+   "restricted": null,
+   "ret": 7.5
+  },
+  {
+   "company": "Accenture",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "12LxMMJYVSf4LoeqjFE47BQQNRciaH9E3nbDfjH4ondo",
+   "size": 100,
+   "buy": {
+    "ok": true,
+    "out": "392290050",
+    "impact": -2.3840366690696153,
+    "route": "JupiterZ",
+    "ms": 173,
+    "at": "2026-12-12T11:29:21.261Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "95764417",
+    "impact": -1.8967659261358856,
+    "route": "JupiterZ",
+    "ms": 310,
+    "at": "2026-12-12T11:29:21.571Z"
+   },
+   "back": 95.76,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 45,
+    "at": "2026-12-12T11:29:21.616Z"
+   },
+   "ret": 95.76
+  },
+  {
+   "company": "Accenture",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "12LxMMJYVSf4LoeqjFE47BQQNRciaH9E3nbDfjH4ondo",
+   "size": 1000,
+   "buy": {
+    "ok": true,
+    "out": "3922900493",
+    "impact": -2.3840368432549544,
+    "route": "JupiterZ",
+    "ms": 429,
+    "at": "2026-12-12T11:29:23.455Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "957644166",
+    "impact": -1.8967661608501052,
+    "route": "JupiterZ",
+    "ms": 155,
+    "at": "2026-12-12T11:29:23.610Z"
+   },
+   "back": 957.64,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 38,
+    "at": "2026-12-12T11:29:23.648Z"
+   },
+   "ret": 95.76
+  },
+  {
+   "company": "Adobe",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "XsDZMGEU8zadWFCkTtPBoPWYcUX3JHVmghnwf2Mve2q",
+   "size": 100,
+   "buy": {
+    "ok": true,
+    "out": "148265",
+    "impact": -99.69164962762204,
+    "route": "FluxBeam",
+    "ms": 87,
+    "at": "2026-12-12T11:29:25.135Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "334877",
+    "impact": 8.60275517667387,
+    "route": "FluxBeam",
+    "ms": 65,
+    "at": "2026-12-12T11:29:25.200Z"
+   },
+   "back": 0.33,
+   "restricted": null,
+   "ret": 0.33
+  },
+  {
+   "company": "Adobe",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "XsDZMGEU8zadWFCkTtPBoPWYcUX3JHVmghnwf2Mve2q",
+   "size": 1000,
+   "buy": {
+    "ok": true,
+    "out": "149166",
+    "impact": -99.96897757957296,
+    "route": "FluxBeam",
+    "ms": 69,
+    "at": "2026-12-12T11:29:26.671Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "335897",
+    "impact": 8.27556179574161,
+    "route": "FluxBeam",
+    "ms": 72,
+    "at": "2026-12-12T11:29:26.743Z"
+   },
+   "back": 0.34,
+   "restricted": null,
+   "ret": 0.03
+  },
+  {
+   "company": "Adobe",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "12Rh6JhfW4X5fKP16bbUdb4pcVCKDHFB48x8GG33ondo",
+   "size": 100,
+   "buy": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 237,
+    "at": "2026-12-12T11:29:28.388Z"
+   },
+   "rev": null,
+   "back": null,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 80,
+    "at": "2026-12-12T11:29:28.468Z"
+   },
+   "ret": null
+  },
+  {
+   "company": "Adobe",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "12Rh6JhfW4X5fKP16bbUdb4pcVCKDHFB48x8GG33ondo",
+   "size": 1000,
+   "buy": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 171,
+    "at": "2026-12-12T11:29:30.047Z"
+   },
+   "rev": null,
+   "back": null,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 37,
+    "at": "2026-12-12T11:29:30.084Z"
+   },
+   "ret": null
+  },
+  {
+   "company": "Airbnb",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "XscSc1zjbVizEnhCzzehJ9fzztm3WRKdn9pjmriKDuN",
+   "size": 100,
+   "buy": {
+    "ok": true,
+    "out": "6037",
+    "impact": -99.98853002553116,
+    "route": "Manifest",
+    "ms": 83,
+    "at": "2026-12-12T11:29:31.571Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "1",
+    "impact": -99.99128158477843,
+    "route": "Manifest",
+    "ms": 85,
+    "at": "2026-12-12T11:29:31.656Z"
+   },
+   "back": 0,
+   "restricted": null,
+   "ret": 0
+  },
+  {
+   "company": "Airbnb",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "XscSc1zjbVizEnhCzzehJ9fzztm3WRKdn9pjmriKDuN",
+   "size": 1000,
+   "buy": {
+    "ok": true,
+    "out": "60374",
+    "impact": -99.98852926555274,
+    "route": "Manifest",
+    "ms": 80,
+    "at": "2026-12-12T11:29:33.147Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "13",
+    "impact": -99.98866681112726,
+    "route": "Manifest",
+    "ms": 70,
+    "at": "2026-12-12T11:29:33.217Z"
+   },
+   "back": 0,
+   "restricted": null,
+   "ret": 0
+  },
+  {
+   "company": "Airbnb",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "128qNYovdGv2YqayErcJgU7gDwbNVX1VuoxbtWz8ondo",
+   "size": 100,
+   "buy": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 235,
+    "at": "2026-12-12T11:29:34.856Z"
+   },
+   "rev": null,
+   "back": null,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 69,
+    "at": "2026-12-12T11:29:34.925Z"
+   },
+   "ret": null
+  },
+  {
+   "company": "Airbnb",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "128qNYovdGv2YqayErcJgU7gDwbNVX1VuoxbtWz8ondo",
+   "size": 1000,
+   "buy": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 165,
+    "at": "2026-12-12T11:29:36.498Z"
+   },
+   "rev": null,
+   "back": null,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 32,
+    "at": "2026-12-12T11:29:36.530Z"
+   },
+   "ret": null
+  },
+  {
+   "company": "Albemarle",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "XsGea4488p7ydWQTQMYxtvCXDJiAJwgt4HsoKiKrGa3",
+   "size": 100,
+   "buy": {
+    "ok": false,
+    "status": 400,
+    "error": "Failed to get quotes",
+    "ms": 66,
+    "at": "2026-12-12T11:29:37.997Z"
+   },
+   "rev": null,
+   "back": null,
+   "restricted": null,
+   "ret": null
+  },
+  {
+   "company": "Albemarle",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "XsGea4488p7ydWQTQMYxtvCXDJiAJwgt4HsoKiKrGa3",
+   "size": 1000,
+   "buy": {
+    "ok": false,
+    "status": 400,
+    "error": "Failed to get quotes",
+    "ms": 96,
+    "at": "2026-12-12T11:29:39.499Z"
+   },
+   "rev": null,
+   "back": null,
+   "restricted": null,
+   "ret": null
+  },
+  {
+   "company": "Albemarle",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "B5KufqHkskgGYwMXtL8FSHgREAkMQvE3ykhH5Kmondo",
+   "size": 100,
+   "buy": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 171,
+    "at": "2026-12-12T11:29:41.081Z"
+   },
+   "rev": null,
+   "back": null,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 67,
+    "at": "2026-12-12T11:29:41.148Z"
+   },
+   "ret": null
+  },
+  {
+   "company": "Albemarle",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "B5KufqHkskgGYwMXtL8FSHgREAkMQvE3ykhH5Kmondo",
+   "size": 1000,
+   "buy": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 419,
+    "at": "2026-12-12T11:29:42.978Z"
+   },
+   "rev": null,
+   "back": null,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 37,
+    "at": "2026-12-12T11:29:43.015Z"
+   },
+   "ret": null
+  },
+  {
+   "company": "Amazon",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg",
+   "size": 100,
+   "buy": {
+    "ok": true,
+    "out": "39330868",
+    "impact": -0.4141908425332948,
+    "route": "JupiterZ",
+    "ms": 72,
+    "at": "2026-12-12T11:29:44.493Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "99713925",
+    "impact": 0.12864869364140258,
+    "route": "JupiterZ",
+    "ms": 120,
+    "at": "2026-12-12T11:29:44.613Z"
+   },
+   "back": 99.71,
+   "restricted": null,
+   "ret": 99.71
+  },
+  {
+   "company": "Amazon",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg",
+   "size": 1000,
+   "buy": {
+    "ok": true,
+    "out": "393353603",
+    "impact": -0.4028163330645925,
+    "route": "JupiterZ",
+    "ms": 110,
+    "at": "2026-12-12T11:29:46.131Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "997127998",
+    "impact": 0.1160837373185431,
+    "route": "JupiterZ",
+    "ms": 54,
+    "at": "2026-12-12T11:29:46.185Z"
+   },
+   "back": 997.13,
+   "restricted": null,
+   "ret": 99.71
+  },
+  {
+   "company": "Amazon",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "14Tqdo8V1FhzKsE3W2pFsZCzYPQxxupXRcqw9jv6ondo",
+   "size": 100,
+   "buy": {
+    "ok": true,
+    "out": "393240354",
+    "impact": -0.43149099465932944,
+    "route": "JupiterZ",
+    "ms": 73,
+    "at": "2026-12-12T11:29:47.659Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "99527713",
+    "impact": -0.040972799279825264,
+    "route": "JupiterZ",
+    "ms": 68,
+    "at": "2026-12-12T11:29:47.727Z"
+   },
+   "back": 99.53,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "No market maker quoted this Ondo swap",
+    "ms": 51,
+    "at": "2026-12-12T11:29:47.778Z"
+   },
+   "ret": 99.53
+  },
+  {
+   "company": "Amazon",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "14Tqdo8V1FhzKsE3W2pFsZCzYPQxxupXRcqw9jv6ondo",
+   "size": 1000,
+   "buy": {
+    "ok": true,
+    "out": "3932817500",
+    "impact": -0.42100952205140296,
+    "route": "JupiterZ",
+    "ms": 71,
+    "at": "2026-12-12T11:29:49.251Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "995486500",
+    "impact": -0.030468754305478164,
+    "route": "JupiterZ",
+    "ms": 63,
+    "at": "2026-12-12T11:29:49.314Z"
+   },
+   "back": 995.49,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "No market maker quoted this Ondo swap",
+    "ms": 45,
+    "at": "2026-12-12T11:29:49.359Z"
+   },
+   "ret": 99.55
+  },
+  {
+   "company": "AMD",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF",
+   "size": 100,
+   "buy": {
+    "ok": true,
+    "out": "23520189",
+    "impact": -0.8469961824434226,
+    "route": "Denali+Whirlpool",
+    "ms": 70,
+    "at": "2026-12-12T11:29:50.840Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "98898921",
+    "impact": -0.25625327299623657,
+    "route": "Whirlpool+Raydium CLMM+Denali+Meteora DL",
+    "ms": 62,
+    "at": "2026-12-12T11:29:50.902Z"
+   },
+   "back": 98.9,
+   "restricted": null,
+   "ret": 98.9
+  },
+  {
+   "company": "AMD",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF",
+   "size": 1000,
+   "buy": {
+    "ok": true,
+    "out": "234134868",
+    "impact": -1.2968158520022641,
+    "route": "Denali+Whirlpool+Raydium CLMM+Meteora DL",
+    "ms": 145,
+    "at": "2026-12-12T11:29:52.451Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "980848334",
+    "impact": -0.6264749747795074,
+    "route": "Whirlpool+Raydium CLMM+Archer+Raydium CL",
+    "ms": 63,
+    "at": "2026-12-12T11:29:52.514Z"
+   },
+   "back": 980.85,
+   "restricted": null,
+   "ret": 98.08
+  },
+  {
+   "company": "AMD",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "14diAn5z8kjrKwSC8WLqvBqqe5YmihJhjxRxd8Z6ondo",
+   "size": 100,
+   "buy": {
+    "ok": true,
+    "out": "236071418",
+    "impact": -0.4804331709664518,
+    "route": "JupiterZ",
+    "ms": 79,
+    "at": "2026-12-12T11:29:54.000Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "99527642",
+    "impact": 0.00811415405407039,
+    "route": "JupiterZ",
+    "ms": 70,
+    "at": "2026-12-12T11:29:54.070Z"
+   },
+   "back": 99.53,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "No market maker quoted this Ondo swap",
+    "ms": 29,
+    "at": "2026-12-12T11:29:54.099Z"
+   },
+   "ret": 99.53
+  },
+  {
+   "company": "AMD",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "14diAn5z8kjrKwSC8WLqvBqqe5YmihJhjxRxd8Z6ondo",
+   "size": 1000,
+   "buy": {
+    "ok": true,
+    "out": "2360963035",
+    "impact": -0.46994230256185837,
+    "route": "JupiterZ",
+    "ms": 85,
+    "at": "2026-12-12T11:29:55.595Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "995486309",
+    "impact": 0.018660898015668847,
+    "route": "JupiterZ",
+    "ms": 71,
+    "at": "2026-12-12T11:29:55.666Z"
+   },
+   "back": 995.49,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "No market maker quoted this Ondo swap",
+    "ms": 29,
+    "at": "2026-12-12T11:29:55.695Z"
+   },
+   "ret": 99.55
+  },
+  {
+   "company": "American Express",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "XstYR6KGqZFchAuhHoEe4mL8W2kL9aqGW1EDBKRrmGB",
+   "size": 100,
+   "buy": {
+    "ok": false,
+    "status": 400,
+    "error": "Failed to get quotes",
+    "ms": 431,
+    "at": "2026-12-12T11:29:57.530Z"
+   },
+   "rev": null,
+   "back": null,
+   "restricted": null,
+   "ret": null
+  },
+  {
+   "company": "American Express",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "XstYR6KGqZFchAuhHoEe4mL8W2kL9aqGW1EDBKRrmGB",
+   "size": 1000,
+   "buy": {
+    "ok": false,
+    "status": 400,
+    "error": "Failed to get quotes",
+    "ms": 151,
+    "at": "2026-12-12T11:29:59.087Z"
+   },
+   "rev": null,
+   "back": null,
+   "restricted": null,
+   "ret": null
+  },
+  {
+   "company": "American Express",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "1WxT6NdK7uqpfXuKpALxL2n3f7Rq61XXeHA8UM4ondo",
+   "size": 100,
+   "buy": {
+    "ok": true,
+    "out": "327274399",
+    "impact": -0.2929556628586744,
+    "route": "JupiterZ",
+    "ms": 436,
+    "at": "2026-12-12T11:30:00.924Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "99532635",
+    "impact": -0.174921780402595,
+    "route": "JupiterZ",
+    "ms": 315,
+    "at": "2026-12-12T11:30:01.240Z"
+   },
+   "back": 99.53,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 59,
+    "at": "2026-12-12T11:30:01.300Z"
+   },
+   "ret": 99.53
+  },
+  {
+   "company": "American Express",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "1WxT6NdK7uqpfXuKpALxL2n3f7Rq61XXeHA8UM4ondo",
+   "size": 1000,
+   "buy": {
+    "ok": true,
+    "out": "3272743990",
+    "impact": -0.29295566285867153,
+    "route": "JupiterZ",
+    "ms": 319,
+    "at": "2026-12-12T11:30:03.030Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "995326348",
+    "impact": -0.1749219809902221,
+    "route": "JupiterZ",
+    "ms": 162,
+    "at": "2026-12-12T11:30:03.192Z"
+   },
+   "back": 995.33,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 52,
+    "at": "2026-12-12T11:30:03.244Z"
+   },
+   "ret": 99.53
+  },
+  {
+   "company": "AMETEK",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "XsVNxwvuQghf6TYBmCck75ddYD3KiWozujR8C67bPXC",
+   "size": 100,
+   "buy": {
+    "ok": false,
+    "status": 400,
+    "error": "Failed to get quotes",
+    "ms": 113,
+    "at": "2026-12-12T11:30:04.767Z"
+   },
+   "rev": null,
+   "back": null,
+   "restricted": null,
+   "ret": null
+  },
+  {
+   "company": "AMETEK",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "XsVNxwvuQghf6TYBmCck75ddYD3KiWozujR8C67bPXC",
+   "size": 1000,
+   "buy": {
+    "ok": false,
+    "status": 400,
+    "error": "Failed to get quotes",
+    "ms": 82,
+    "at": "2026-12-12T11:30:06.250Z"
+   },
+   "rev": null,
+   "back": null,
+   "restricted": null,
+   "ret": null
+  },
+  {
+   "company": "AMETEK",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "ko48myqhBuXyL9WAp6pTzHWsdKsGKSditJVoGTSondo",
+   "size": 100,
+   "buy": {
+    "ok": true,
+    "out": "414627069",
+    "impact": -4.732124399439904,
+    "route": "JupiterZ",
+    "ms": 332,
+    "at": "2026-12-12T11:30:07.990Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "91392335",
+    "impact": -4.068045577933841,
+    "route": "JupiterZ",
+    "ms": 153,
+    "at": "2026-12-12T11:30:08.143Z"
+   },
+   "back": 91.39,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 48,
+    "at": "2026-12-12T11:30:08.192Z"
+   },
+   "ret": 91.39
+  },
+  {
+   "company": "AMETEK",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "ko48myqhBuXyL9WAp6pTzHWsdKsGKSditJVoGTSondo",
+   "size": 1000,
+   "buy": {
+    "ok": true,
+    "out": "4146270689",
+    "impact": -4.732124422416682,
+    "route": "JupiterZ",
+    "ms": 151,
+    "at": "2026-12-12T11:30:09.743Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "913923341",
+    "impact": -4.068046499501496,
+    "route": "JupiterZ",
+    "ms": 341,
+    "at": "2026-12-12T11:30:10.084Z"
+   },
+   "back": 913.92,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 33,
+    "at": "2026-12-12T11:30:10.117Z"
+   },
+   "ret": 91.39
+  },
+  {
+   "company": "Amgen",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "XsgKwBMbv8LDzEYRgbKtyqsub6QB56PQVzgTGbiGaNe",
+   "size": 100,
+   "buy": {
+    "ok": true,
+    "out": "371947",
+    "impact": -98.22198398730725,
+    "route": "Manifest",
+    "ms": 102,
+    "at": "2026-12-12T11:30:11.623Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "1757976",
+    "impact": -1.127099674563694,
+    "route": "Manifest",
+    "ms": 88,
+    "at": "2026-12-12T11:30:11.711Z"
+   },
+   "back": 1.76,
+   "restricted": null,
+   "ret": 1.76
+  },
+  {
+   "company": "Amgen",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "XsgKwBMbv8LDzEYRgbKtyqsub6QB56PQVzgTGbiGaNe",
+   "size": 1000,
+   "buy": {
+    "ok": true,
+    "out": "409859",
+    "impact": -99.80407534811512,
+    "route": "Manifest",
+    "ms": 77,
+    "at": "2026-12-12T11:30:13.198Z"
+   },
+   "rev": {
+    "ok": true,
+    "out": "1937163",
+    "impact": -1.1271434521538184,
+    "route": "Manifest",
+    "ms": 69,
+    "at": "2026-12-12T11:30:13.267Z"
+   },
+   "back": 1.94,
+   "restricted": null,
+   "ret": 0.19
+  },
+  {
+   "company": "Amgen",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "SS6AEWhzRrxhL2cXzKKjhFt3rCzmHHGKmFyugDTondo",
+   "size": 100,
+   "buy": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 183,
+    "at": "2026-12-12T11:30:14.858Z"
+   },
+   "rev": null,
+   "back": null,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 148,
+    "at": "2026-12-12T11:30:15.006Z"
+   },
+   "ret": null
+  },
+  {
+   "company": "Amgen",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "SS6AEWhzRrxhL2cXzKKjhFt3rCzmHHGKmFyugDTondo",
+   "size": 1000,
+   "buy": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 167,
+    "at": "2026-12-12T11:30:16.580Z"
+   },
+   "rev": null,
+   "back": null,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 54,
+    "at": "2026-12-12T11:30:16.634Z"
+   },
+   "ret": null
+  },
+  {
+   "company": "Amkor Technology",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "Xsqbg1tmAvNT5332hhX4hMSznqf2NJ1tz2cNWmAkRD3",
+   "size": 100,
+   "buy": {
+    "ok": false,
+    "status": 400,
+    "error": "Failed to get quotes",
+    "ms": 90,
+    "at": "2026-12-12T11:30:18.131Z"
+   },
+   "rev": null,
+   "back": null,
+   "restricted": null,
+   "ret": null
+  },
+  {
+   "company": "Amkor Technology",
+   "sym": null,
+   "issuer": "xstock",
+   "mint": "Xsqbg1tmAvNT5332hhX4hMSznqf2NJ1tz2cNWmAkRD3",
+   "size": 1000,
+   "buy": {
+    "ok": false,
+    "status": 400,
+    "error": "Failed to get quotes",
+    "ms": 70,
+    "at": "2026-12-12T11:30:19.609Z"
+   },
+   "rev": null,
+   "back": null,
+   "restricted": null,
+   "ret": null
+  },
+  {
+   "company": "Amkor Technology",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "nvvoP8gFyY2aZp6Cxu9Qq4MQqGrMebjtCxWrYfbondo",
+   "size": 100,
+   "buy": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 387,
+    "at": "2026-12-12T11:30:21.402Z"
+   },
+   "rev": null,
+   "back": null,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 84,
+    "at": "2026-12-12T11:30:21.486Z"
+   },
+   "ret": null
+  },
+  {
+   "company": "Amkor Technology",
+   "sym": null,
+   "issuer": "ondo",
+   "mint": "nvvoP8gFyY2aZp6Cxu9Qq4MQqGrMebjtCxWrYfbondo",
+   "size": 1000,
+   "buy": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 304,
+    "at": "2026-12-12T11:30:23.194Z"
+   },
+   "rev": null,
+   "back": null,
+   "restricted": {
+    "ok": false,
+    "status": 400,
+    "error": "Trading is not available outside of market hours",
+    "ms": 61,
+    "at": "2026-12-12T11:30:23.255Z"
+   },
+   "ret": null
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+# Access
+
+**What comes back?** A reproducible check of two-way quotes for tokenised stocks on Solana, by issuer and by routing source.
+
+Quotes only. Nothing is signed, executed or settled. A quoted amount is not proceeds.
+
+## The question
+
+If two issuers list the same company, can you buy at one and get your money back at the other — and does the answer change when you change the router?
+
+Example from the Saturday run (12 Dec 2026, 1,000 USDC in, quoted back):
+
+| Company | xStocks | Ondo |
+|---|---|---|
+| Amazon | 997.13 | 995.49 |
+| AMD | 980.85 | 995.49 |
+| Amgen | 1.94 | no quote |
+| Accenture | 7.5 | 955.8 |
+
+Same company, same venue, same size. One representation returns almost everything; another returns almost nothing.
+
+## How CoinGecko is used
+
+- **Identity and grouping** — the RWA id list and token mappings decide which mints represent which company, so the study compares like with like.
+- **Reference price** — `/simple/token_price/solana`, unit-matched to the token's decimals, used to compute the effective acquisition premium. The premium is suppressed rather than guessed when the mark is missing, stale or ambiguous.
+- **Pool observations** — pool count and deepest reserve per mint, used to explain an answer rather than to make the claim.
+- **Attribution** — "Data by CoinGecko API" appears wherever its data is shown.
+
+## How Solana is used
+
+Onchain reads only, no wallet and no signing:
+
+- `getTokenSupply` — decimals and supply; zero-supply mints are a separate state.
+- `getAccountInfo` — mint owner, so SPL Token and Token-2022 are distinguished.
+- Jupiter V2 `order` — the buy and the reverse quote, with no taker, exact raw output passed back as the reverse input.
+- Jupiter V1 `quote` — diagnostic only; a V1 failure is never evidence that a route is absent.
+
+## Method
+
+1. Universe: CoinGecko coin list, Solana mints, RWA families.
+2. Matched panel: companies with more than one representation, one mint per issuer.
+3. Buy at 100 and 1,000 USDC on V2, then feed the exact output into the reverse quote.
+4. Repeat the Ondo buy with `excludeRouters=jupiterz` and record what the endpoint says.
+5. Return = reverse USDC ÷ initial USDC. Missing reverse is unknown, never zero.
+6. Freeze roster, parameters, per-leg timestamps, denominators, exclusions and errors.
+
+## States
+
+`ROUTE_OK` · `ROUTE_COSTLY` · `ROUTE_ANOMALOUS` · `NO_ROUTE` (two explicit no-route responses) · `UNKNOWN` (rate limit, market hours, unsupported mint, non-computable premium) · `ZERO_SUPPLY`.
+
+Issuer access is a separate dimension: `dex`, `issuer-platform`, `both`, `unknown`.
+
+## Reproduce
+
+```bash
+cp .env.example .env          # add COINGECKO_API_KEY, optional SOLANA_RPC
+node pipeline/census.mjs      # evidence/census.jsonl
+node pipeline/classify.mjs    # data/assets.json + data/summary.json
+node pipeline/panel.mjs       # evidence/panel-saturday.json
+```
+
+The committed `evidence/panel-saturday.json` is the raw output of the Saturday run. CoinGecko bulk feeds are not redistributed here; every published number is computed by the scripts above.
+
+## Caveats
+
+- Saturday, outside US market hours: Ondo instruments run a 24/5 schedule, so weekday availability differs. Monday's re-run is the comparison.
+- Two sequential quotes cannot measure how a real first leg moves the market, network fees, or eligibility.
+- A quote is not an execution.
+- Distinct issuers may share a router, so "issuer" differences can be routing differences.
+
+## Licence and data
+
+Code is provided for the Long Tail submission. CoinGecko data is used under the hackathon key under its terms; raw feeds are not redistributed.

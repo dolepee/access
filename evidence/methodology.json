@@ -1,0 +1,29 @@
+{
+  "version": "0.1.0-sat",
+  "name": "Access — Solana tokenised asset acquisition census",
+  "run_label": "saturday-baseline",
+  "run_at": "2026-12-12",
+  "universe": "CoinGecko coin list, platforms.solana present, id matching /(ondo-tokenized|xstock|backed|dinari|tokenized-stock|securitize)/",
+  "ticket_sizes_usd": [100, 1000],
+  "routing": {
+    "primary": "Jupiter /swap/v2/order (Metis, JupiterZ RFQ, Dflow, OKX)",
+    "secondary": "Jupiter /swap/v1/quote (Metis only)",
+    "note": "v1-only failure is not evidence of no route; both must fail for NO_ROUTE"
+  },
+  "valuation": "CoinGecko /simple/token_price/solana reference price",
+  "premium_definition": "(quoted unit price / CoinGecko reference price - 1) * 100, quoted unit price = ticket / (outAmount / 10^decimals)",
+  "thresholds": {
+    "ROUTE_OK": "abs(premium) <= 5%",
+    "ROUTE_COSTLY": "5% < abs(premium) <= 20%",
+    "ROUTE_ANOMALOUS": "abs(premium) > 20%, or quoted output implying a mispriced pool",
+    "NO_ROUTE": "both v1 and v2 fail with route-level errors (400/404/422)",
+    "UNKNOWN": "provider error, rate limit, unparseable response, or premium not computable",
+    "ZERO_SUPPLY": "getTokenSupply returns 0"
+  },
+  "caveats": [
+    "Quotes are not executions: nothing was signed or settled.",
+    "Run performed on a Saturday; Ondo instruments operate a 24/5 schedule, so weekday availability may differ.",
+    "Issuer access is recorded as a separate dimension and is not inferred from a failed quote.",
+    "Token-2022 scaled UI amounts are flagged; premium for those mints should be read with care."
+  ]
+}
