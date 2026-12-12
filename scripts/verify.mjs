@@ -40,6 +40,32 @@ check(home.includes("chart"), "home renders the distribution chart");
 const evidencePage = read("web/evidence/index.html");
 check(evidencePage.includes("1,338"), "evidence page states 1,338 mints");
 
+// Census-derived numbers that appear in public copy
+const zero = census.filter((c) => c.supply === 0).length;
+check(zero === 46, `46 zero-supply mints (${zero})`);
+const board = JSON.parse(read("web/assets/board.json"));
+const byState = board.reduce((a, r) => { a[r.s2] = (a[r.s2] || 0) + 1; return a; }, {});
+check(byState.ZERO_SUPPLY === 46, `board shows 46 zero-supply rows (${byState.ZERO_SUPPLY})`);
+check(byState.TWO_WAY === 23, `board shows 23 two-way rows (${byState.TWO_WAY})`);
+check(board.length === 1338, `board covers 1,338 mints (${board.length})`);
+
+// Company page and identity page agree with the evidence
+const abbott = read("web/c/abbott/index.html");
+check(abbott.includes("982.69") && abbott.includes("12.54"), "Abbott page shows both exits");
+check(abbott.includes("97.02"), "Abbott page states the 97.02 pp gap");
+const identity = read("web/duplicates/index.html");
+check(/\b165 companies\b/.test(identity), "identity page counts 165 companies with multiple contracts");
+
+// Compare page must be honest while empty
+const compare = read("web/compare/index.html");
+check(!/TWO_WAY/.test(compare), "compare page carries no data before Monday");
+check(/14:45 UTC on Monday/.test(compare), "compare page states when it fills");
+
+// Method page states the things we do not do
+const method = read("web/method/index.html");
+check(/not an execution|Nothing is signed/i.test(method), "method page states nothing is executed");
+check(/withheld/i.test(method), "method page explains withheld premiums");
+
 // No secrets anywhere in the built site
 const { execSync } = await import("node:child_process");
 const hits = execSync("grep -rl 'CG-' web || true").toString().trim();

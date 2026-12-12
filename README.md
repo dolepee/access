@@ -53,15 +53,16 @@ Issuer access is a separate dimension: `dex`, `issuer-platform`, `both`, `unknow
 ## Reproduce
 
 ```bash
-cp .env.example .env          # add COINGECKO_API_KEY, optional SOLANA_RPC
-node pipeline/census.mjs      # evidence/census.jsonl
-node pipeline/classify.mjs    # data/assets.json + data/summary.json
-node pipeline/panel.mjs       # evidence/panel-saturday.json
-node scripts/build-pages.mjs  # regenerate the site
-node scripts/verify.mjs       # audit every published number against the evidence
+cp .env.example .env            # COINGECKO_API_KEY, optional SOLANA_RPC
+node pipeline/census.mjs        # evidence/census-<label>.json  (+ raw jsonl)
+node pipeline/panel.mjs         # evidence/panel-<label>.json
+node scripts/enrich.mjs         # evidence/mint-facts.json (RPC: supply, program, extensions)
+node scripts/build-pages.mjs    # web/ — every page
+node scripts/verify.mjs         # audits published numbers against the evidence
+node scripts/linkcheck.mjs      # internal link check
 ```
 
-The committed `evidence/panel-saturday.json` is the raw output of the Saturday run. CoinGecko bulk feeds are not redistributed here; every published number is computed by the scripts above.
+Defaults: census label `saturday`, panel 12 companies. Override with `RUN_LABEL`, `PANEL_LIST`, `PANEL_SIZE`, `LIMIT` (census smoke test).
 
 ## Caveats
 
