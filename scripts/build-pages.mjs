@@ -361,8 +361,14 @@ mkdirSync(join(OUT, "method"), { recursive: true });
 try { writeFileSync(join(OUT, "method/index.html"), readFileSync("docs/method.html", "utf8")); } catch {}
 
 // ---------- evidence ----------
-const states = {};
-for (const a of assets) states[a.at1000.state] = (states[a.at1000.state] || 0) + 1;
+const states = {}, states100 = {}, reasons = {};
+for (const a of assets) {
+  states[a.at1000.state] = (states[a.at1000.state] || 0) + 1;
+  states100[a.at100.state] = (states100[a.at100.state] || 0) + 1;
+}
+for (const r of panel.rows) {
+  if (r.state && r.state !== "TWO_WAY") reasons[r.state] = (reasons[r.state] || 0) + 1;
+}
 mkdirSync(join(OUT, "evidence"), { recursive: true });
 writeFileSync(join(OUT, "evidence/index.html"), `${head("Evidence", "../")}
 <main>
@@ -376,8 +382,18 @@ writeFileSync(join(OUT, "evidence/index.html"), `${head("Evidence", "../")}
     <div><dt>Companies</dt><dd>${byCompany.size.toLocaleString()}</dd></div>
     <div><dt>Panel</dt><dd>12 companies · 24 mints · 48 observations</dd></div>
   </dl>
-  <h2 class="sub-title">States at 1,000 USDC</h2>
-  <ul class="states">${Object.entries(states).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<li><span class="chip ${k === "TWO_WAY" ? "ok" : "unknown"}">${esc(stateText(k))}</span> ${v.toLocaleString()}</li>`).join("")}</ul>
+  <h2 class="sub-title">States at 100 and 1,000 USDC</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>State</th><th class="num">100 USDC</th><th class="num">1,000 USDC</th></tr></thead>
+      <tbody>${[...new Set([...Object.keys(states100), ...Object.keys(states)])].map((k) => `<tr>
+        <td><span class="chip ${k === "TWO_WAY" ? "ok" : "unknown"}">${esc(stateText(k))}</span></td>
+        <td class="num">${(states100[k] || 0).toLocaleString()}</td>
+        <td class="num">${(states[k] || 0).toLocaleString()}</td></tr>`).join("")}</tbody>
+    </table>
+  </div>
+  <h2 class="sub-title">Why a panel quote is missing</h2>
+  <ul class="states">${Object.entries(reasons).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<li>${esc(stateText(k))} — ${v}</li>`).join("") || "<li>None in this run.</li>"}</ul>
   <h2 class="sub-title">Files</h2>
   <ul class="files">
     <li><a href="https://github.com/dolepee/access/blob/main/evidence/panel-saturday.json">evidence/panel-saturday.json</a> — every panel row, both legs, timestamps, provider errors</li>
