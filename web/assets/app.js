@@ -3,8 +3,16 @@
 
 const input = document.getElementById("q");
 const box = document.getElementById("ac");
-const INDEX = window.__INDEX__ || [];
+let INDEX = window.__INDEX__ || [];
+let loading = null;
 let active = -1;
+
+async function ensureIndex() {
+  if (INDEX.length) return INDEX;
+  loading = loading || fetch("assets/search.json").then((r) => r.json()).then((d) => (INDEX = d));
+  await loading;
+  return INDEX;
+}
 
 function render(matches) {
   if (!matches.length) { box.hidden = true; box.innerHTML = ""; return; }
@@ -29,7 +37,8 @@ function search(q) {
 }
 
 if (input) {
-  input.addEventListener("input", () => { active = -1; render(search(input.value)); });
+  input.addEventListener("input", async () => { await ensureIndex(); active = -1; render(search(input.value)); });
+  input.addEventListener("focus", () => { ensureIndex(); });
   input.addEventListener("keydown", (e) => {
     const links = [...box.querySelectorAll("a")];
     if (e.key === "ArrowDown") { e.preventDefault(); active = Math.min(active + 1, links.length - 1); render(search(input.value)); }
@@ -65,8 +74,10 @@ document.addEventListener("click", async (e) => {
 
 // ---- first-screen headline: reader-selected size and threshold ----
 (() => {
-  const ROWS = window.__PANEL__ || [];
-  if (!ROWS.length) return;
+  let ROWS = window.__PANEL__ || [];
+  const ready = ROWS.length
+    ? Promise.resolve(ROWS)
+    : fetch("assets/panel.json").then((r) => r.json()).then((d) => (ROWS = d));
   const st = { size: 1000, th: 99 };
 
   const excluded = (r) => false; // above-supply rows are excluded in the data build
@@ -120,7 +131,13 @@ document.addEventListener("click", async (e) => {
   const p = new URLSearchParams(location.search);
   if (p.get("size")) st.size = Number(p.get("size"));
   if (p.get("th")) st.th = Number(p.get("th"));
-  document.querySelectorAll("[data-hl-size]").forEach((x) => x.classList.toggle("on", Number(x.dataset.hlSize) === st.size));
-  document.querySelectorAll("[data-hl-th]").forEach((x) => x.classList.toggle("on", Number(x.dataset.hlTh) === st.th));
-  draw();
+  document.querySelectorAll("[data-hl-size]").forEach((x) => {
+    const on = Number(x.dataset.hlSize) === st.size;
+    x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  document.querySelectorAll("[data-hl-th]").forEach((x) => {
+    const on = Number(x.dataset.hlTh) === st.th;
+    x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  ready.then(() => draw());
 })();

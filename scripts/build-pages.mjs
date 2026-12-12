@@ -340,7 +340,7 @@ writeFileSync(join(OUT, "index.html"), `${head("What comes back?")}
       A missing quote is unknown, never zero. An extreme return usually means a thin or mispriced pool.</p>
   </section>
 </main>
-<script>window.__INDEX__=${JSON.stringify(searchIndex)};window.__PANEL__=${JSON.stringify(firstScreen)};window.__OBS__="${esc(panel.quoted_at)}";</script>
+<script>window.__OBS__="${esc(panel.quoted_at)}";</script>
 <script src="assets/app.js"></script>
 ${foot()}`);
 
@@ -643,5 +643,7 @@ ${foot("")}`);
 
 // ---------- write payloads ----------
 writeFileSync(join(OUT, "assets", "board.json"), JSON.stringify(boardRows));
+writeFileSync(join(OUT, "assets", "search.json"), JSON.stringify(searchIndex));
+writeFileSync(join(OUT, "assets", "panel.json"), JSON.stringify(firstScreen));
 
 console.log(`pages: ${pageCount} (1 index + ${byCompany.size} companies + ${assets.length} mints + board/method/evidence)`);
