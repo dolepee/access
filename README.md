@@ -57,6 +57,8 @@ cp .env.example .env          # add COINGECKO_API_KEY, optional SOLANA_RPC
 node pipeline/census.mjs      # evidence/census.jsonl
 node pipeline/classify.mjs    # data/assets.json + data/summary.json
 node pipeline/panel.mjs       # evidence/panel-saturday.json
+node scripts/build-pages.mjs  # regenerate the site
+node scripts/verify.mjs       # audit every published number against the evidence
 ```
 
 The committed `evidence/panel-saturday.json` is the raw output of the Saturday run. CoinGecko bulk feeds are not redistributed here; every published number is computed by the scripts above.
