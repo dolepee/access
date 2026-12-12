@@ -1,0 +1,195 @@
+{
+ "at": "2026-12-12T14:42:15.705Z",
+ "sizes": [
+  30000,
+  100000
+ ],
+ "rows": [
+  {
+   "c": "AMD",
+   "i": "xstock",
+   "size": 30000,
+   "back": 110.05,
+   "pct": 0.37,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "AMD",
+   "i": "xstock",
+   "size": 100000,
+   "back": 110.11,
+   "pct": 0.11,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "AMD",
+   "i": "ondo",
+   "size": 30000,
+   "back": 29852.04,
+   "pct": 99.51,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "AMD",
+   "i": "ondo",
+   "size": 100000,
+   "back": 99481.77,
+   "pct": 99.48,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Intel",
+   "i": "xstock",
+   "size": 30000,
+   "back": 29916.18,
+   "pct": 99.72,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Intel",
+   "i": "xstock",
+   "size": 100000,
+   "back": 99738.49,
+   "pct": 99.74,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Intel",
+   "i": "ondo",
+   "size": 30000,
+   "back": 29860.87,
+   "pct": 99.54,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Intel",
+   "i": "ondo",
+   "size": 100000,
+   "back": 99510.81,
+   "pct": 99.51,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Oracle",
+   "i": "xstock",
+   "size": 30000,
+   "back": 1.67,
+   "pct": 0.01,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Oracle",
+   "i": "xstock",
+   "size": 100000,
+   "back": 596.67,
+   "pct": 0.6,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Oracle",
+   "i": "ondo",
+   "size": 30000,
+   "back": 29857.45,
+   "pct": 99.52,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Oracle",
+   "i": "ondo",
+   "size": 100000,
+   "back": 99497.25,
+   "pct": 99.5,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Abbott",
+   "i": "xstock",
+   "size": 30000,
+   "back": 8.63,
+   "pct": 0.03,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Abbott",
+   "i": "xstock",
+   "size": 100000,
+   "back": 8.63,
+   "pct": 0.01,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Abbott",
+   "i": "ondo",
+   "size": 30000,
+   "back": 29480.62,
+   "pct": 98.27,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Abbott",
+   "i": "ondo",
+   "size": 100000,
+   "back": 98268.74,
+   "pct": 98.27,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Accenture",
+   "i": "xstock",
+   "size": 30000,
+   "back": 77.79,
+   "pct": 0.26,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Accenture",
+   "i": "xstock",
+   "size": 100000,
+   "back": 80.54,
+   "pct": 0.08,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Accenture",
+   "i": "ondo",
+   "size": 30000,
+   "back": 28729.36,
+   "pct": 95.76,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Accenture",
+   "i": "ondo",
+   "size": 100000,
+   "back": 95764.54,
+   "pct": 95.76,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Netflix",
+   "i": "xstock",
+   "size": 30000,
+   "back": 0.01,
+   "pct": 0,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Netflix",
+   "i": "xstock",
+   "size": 100000,
+   "state": "NO_BUY_QUOTE"
+  },
+  {
+   "c": "Netflix",
+   "i": "ondo",
+   "size": 30000,
+   "state": "NO_BUY_QUOTE"
+  },
+  {
+   "c": "Netflix",
+   "i": "ondo",
+   "size": 100000,
+   "state": "NO_BUY_QUOTE"
+  }
+ ]
+}

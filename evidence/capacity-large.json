@@ -1,0 +1,201 @@
+{
+ "at": "2026-12-12T14:41:47.143Z",
+ "sizes": [
+  30000,
+  100000
+ ],
+ "rows": [
+  {
+   "c": "Tesla",
+   "i": "xstock",
+   "size": 30000,
+   "back": 29923.04,
+   "pct": 99.74,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Tesla",
+   "i": "xstock",
+   "size": 100000,
+   "back": 99742.35,
+   "pct": 99.74,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Tesla",
+   "i": "ondo",
+   "size": 30000,
+   "back": 29859.01,
+   "pct": 99.53,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Tesla",
+   "i": "ondo",
+   "size": 100000,
+   "back": 99483.72,
+   "pct": 99.48,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "NVIDIA",
+   "i": "xstock",
+   "size": 30000,
+   "back": 29867.57,
+   "pct": 99.56,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "NVIDIA",
+   "i": "xstock",
+   "size": 100000,
+   "back": 99149.14,
+   "pct": 99.15,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "NVIDIA",
+   "i": "ondo",
+   "size": 30000,
+   "back": 29853.79,
+   "pct": 99.51,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "NVIDIA",
+   "i": "ondo",
+   "size": 100000,
+   "back": 99502.03,
+   "pct": 99.5,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Apple",
+   "i": "xstock",
+   "size": 30000,
+   "back": 29922.62,
+   "pct": 99.74,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Apple",
+   "i": "xstock",
+   "size": 100000,
+   "back": 99742.06,
+   "pct": 99.74,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Apple",
+   "i": "ondo",
+   "size": 30000,
+   "back": 29856.35,
+   "pct": 99.52,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Apple",
+   "i": "ondo",
+   "size": 100000,
+   "back": 99483.66,
+   "pct": 99.48,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Amazon",
+   "i": "xstock",
+   "size": 30000,
+   "back": 29916.21,
+   "pct": 99.72,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Amazon",
+   "i": "xstock",
+   "size": 100000,
+   "back": 99720.67,
+   "pct": 99.72,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Amazon",
+   "i": "ondo",
+   "size": 30000,
+   "back": 29852.04,
+   "pct": 99.51,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Amazon",
+   "i": "ondo",
+   "size": 100000,
+   "back": 99482.19,
+   "pct": 99.48,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Microsoft",
+   "i": "xstock",
+   "size": 30000,
+   "back": 29922.14,
+   "pct": 99.74,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Microsoft",
+   "i": "xstock",
+   "size": 100000,
+   "back": 99740.43,
+   "pct": 99.74,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Microsoft",
+   "i": "ondo",
+   "size": 30000,
+   "back": 29856.03,
+   "pct": 99.52,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Microsoft",
+   "i": "ondo",
+   "size": 100000,
+   "back": 99471.92,
+   "pct": 99.47,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Coinbase",
+   "i": "xstock",
+   "size": 30000,
+   "back": 29913.48,
+   "pct": 99.71,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Coinbase",
+   "i": "xstock",
+   "size": 100000,
+   "back": 99711.61,
+   "pct": 99.71,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Coinbase",
+   "i": "ondo",
+   "size": 30000,
+   "back": 29876.53,
+   "pct": 99.59,
+   "state": "TWO_WAY"
+  },
+  {
+   "c": "Coinbase",
+   "i": "ondo",
+   "size": 100000,
+   "back": 99560.29,
+   "pct": 99.56,
+   "state": "TWO_WAY"
+  }
+ ]
+}

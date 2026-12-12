@@ -40,6 +40,19 @@ Same company, same chain, same minute. The majors return almost everything on bo
 
 Remove CoinGecko and the product cannot group mints by company, cannot value a quote against a reference, and cannot tell you which companies repeat across issuers. The comparison is the product.
 
+## What this adds to the Builder Kit recipe
+
+The official `rwa-analytics` recipe in the Long Tail Builder Kit browses issuers and venues and shows data about them. Access is not that with a new skin; the following did not exist in it:
+
+- **A round trip, not a quote.** Buy at issuer A, pass the exact output into an exit at issuer B, at a fixed size, with the router as the variable.
+- **Capacity.** The largest ticket at which the round trip still returns 95%, measured at 10, 100, 1,000, 10,000, 30,000 and 100,000 USDC.
+- **Routing as a controlled test.** The same Ondo request with JupiterZ excluded, then repeated with defaults, each attempt recorded with the provider's own error text.
+- **Stability.** A re-quote of every row hours later, published beside the original.
+- **Onchain exit controls.** Permanent delegate, transfer hook, pause state and scaled-UI multiplier read from each mint's Token-2022 extensions, and issuer identity confirmed by mint-authority cluster.
+- **An audit.** `scripts/audit.mjs` re-derives every published number from the committed evidence and fails on drift.
+
+CoinGecko supplies identity, grouping, pool depth and the reference price; Jupiter supplies the quotes; Solana RPC supplies the token facts.
+
 ## How Solana is used
 
 Onchain reads only; no wallet, no signing, no contracts:

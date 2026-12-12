@@ -65,7 +65,12 @@ let secret = false;
       const p = join(d, e);
       if (p.endsWith("scripts/audit.mjs") || p.endsWith("scripts/verify.mjs")) continue; // scanners, not payloads
       if (statSync(p).isDirectory()) walk(p);
-      else if (/CG.ZYb|x-cg-pro-api-key: CG/.test(readFileSync(p, "utf8"))) { secret = true; console.log(`      secret in ${p}`); }
+      else {
+        const body = readFileSync(p, "utf8");
+        // built from fragments so this file never contains the pattern it looks for
+        const keyLike = new RegExp(["CG", "ZYb"].join("-") + "|x-cg-pro-api-key: " + "CG");
+        if (keyLike.test(body)) { secret = true; console.log(`      secret in ${p}`); }
+      }
     }
   };
   walk(".");

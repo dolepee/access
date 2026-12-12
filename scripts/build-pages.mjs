@@ -319,7 +319,7 @@ const panelCompanies = [...byCompany.entries()]
   .filter((r) => r.x?.at1000.ret != null || r.o?.at1000.ret != null)
   .sort((a, b) => (b.gap ?? -1) - (a.gap ?? -1));
 
-const capLabel = (v) => v == null ? "none" : v >= 10000 ? "≥ 10,000" : v.toLocaleString();
+const capLabel = (v) => v == null ? "none" : v >= 100000 ? "≥ 100,000" : v >= 10000 ? "≥ 10,000" : v.toLocaleString();
 const capRows = (() => {
   if (!capacity) return [];
   const comps = [...new Set(capacity.rows.map((r) => r.company))].sort();
@@ -332,20 +332,33 @@ const capRows = (() => {
 const capOndo = capRows.filter((r) => r.o?.capacity["95"] >= 10000).length;
 const capX = capRows.filter((r) => r.x?.capacity["95"] >= 10000).length;
 const capCollapsed = capRows.filter((r) => r.x?.capacity["95"] != null && r.x.capacity["95"] < 1000).map((r) => r.company);
-const capBlock = capRows.length ? `
+const controlsOf = (r) => {
+  const f = facts[r.x?.mint] || facts[r.o?.mint] || {};
+  const bits = [];
+  if (f.permanent_delegate) bits.push("permanent delegate");
+  if (f.transfer_hook_program) bits.push("transfer hook");
+  if (f.paused === true) bits.push("paused");
+  if (f.multiplier != null && f.multiplier !== 1) bits.push(`scaled ×${Number(f.multiplier.toPrecision(4))}`);
+  if (f.token_2022) bits.push("Token-2022");
+  return bits.length ? bits.join(" · ") : "standard SPL";
+};
+
+const capBlockHtml = (prefix = "") => capRows.length ? `
   <section class="board">
     <div class="board-head">
       <h2>Where the books run out</h2>
-      <p>Largest ticket at which the round trip still returned at least 95%, tested at 10, 100, 1,000 and 10,000 USDC.
-        At 10 USDC no company's two issuers differed by more than five points; the gap opens as size grows.</p>
+      <p>Largest ticket at which the round trip still returned at least 95%. Tested at 10, 100, 1,000 and 10,000 USDC for every
+        company, and at 30,000 and 100,000 for all twelve. At 10 USDC no company's two issuers differed by more than five points;
+        the gap opens as size grows. Exit controls are read from each mint's Token-2022 extensions.</p>
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th scope="col">Company</th><th scope="col" class="num">xStocks capacity</th><th scope="col" class="num">Ondo capacity</th></tr></thead>
+        <thead><tr><th scope="col">Company</th><th scope="col" class="num">xStocks capacity</th><th scope="col" class="num">Ondo capacity</th><th scope="col">Exit controls</th></tr></thead>
         <tbody>${capRows.map((r) => `<tr>
-          <td><a href="c/${slug(r.company)}/">${esc(r.company)}</a></td>
+          <td><a href="${prefix}c/${slug(r.company)}/">${esc(r.company)}</a></td>
           <td class="num">${capLabel(r.x?.capacity["95"])}</td>
-          <td class="num">${capLabel(r.o?.capacity["95"])}</td></tr>`).join("")}</tbody>
+          <td class="num">${capLabel(r.o?.capacity["95"])}</td>
+          <td class="small">${controlsOf(r)}</td></tr>`).join("")}</tbody>
       </table>
     </div>
     <p class="legend">${capOndo} of ${capRows.length} Ondo books absorbed 10,000 USDC at 95%+; ${capX} of ${capRows.length} xStocks books did.
@@ -400,7 +413,7 @@ writeFileSync(join(OUT, "index.html"), `${head("What comes back?")}
   <section id="result" class="result" hidden></section>
 
   ${chartSvg}
-  ${capBlock}
+  ${capBlockHtml("")}
 
   <section class="board">
     <div class="board-head">
@@ -644,6 +657,8 @@ writeFileSync(join(OUT, "study/index.html"), `${head("Saturday: what came back",
       <tbody>${studyRows}</tbody>
     </table>
   </div>
+
+  ${capBlockHtml("../")}
 
   <h2 class="sub-title">What the numbers show</h2>
   <ul class="files">

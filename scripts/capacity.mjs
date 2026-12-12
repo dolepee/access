@@ -1,6 +1,16 @@
 // Capacity: the largest tested ticket at which the round trip still returns a threshold.
 import { readFileSync, writeFileSync } from "node:fs";
 const depth = JSON.parse(readFileSync("evidence/depth-depth.json", "utf8"));
+// merge the large-ticket runs, which tested selected companies at 30,000 and 100,000
+const large = ["evidence/capacity-large.json", "evidence/capacity-large-2.json"]
+  .filter((f) => { try { readFileSync(f); return true; } catch { return false; } })
+  .map((f) => JSON.parse(readFileSync(f, "utf8")));
+for (const l of large) {
+  for (const r of l.rows) {
+    if (!r.c) continue; // only well-formed rows
+    depth.rows.push({ company: r.c, symbol: "", issuer: r.i, mint: "", size_usdc: r.size, return_pct: r.pct ?? null, back_usdc: r.back ?? null });
+  }
+}
 const facts = JSON.parse(readFileSync("evidence/mint-facts.json", "utf8"));
 const THRESHOLDS = [99, 95, 90];
 const sizes = depth.sizes;

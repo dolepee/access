@@ -141,49 +141,62 @@
   <section class="board">
     <div class="board-head">
       <h2>Where the books run out</h2>
-      <p>Largest ticket at which the round trip still returned at least 95%, tested at 10, 100, 1,000 and 10,000 USDC.
-        At 10 USDC no company's two issuers differed by more than five points; the gap opens as size grows.</p>
+      <p>Largest ticket at which the round trip still returned at least 95%. Tested at 10, 100, 1,000 and 10,000 USDC for every
+        company, and at 30,000 and 100,000 for all twelve. At 10 USDC no company's two issuers differed by more than five points;
+        the gap opens as size grows. Exit controls are read from each mint's Token-2022 extensions.</p>
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th scope="col">Company</th><th scope="col" class="num">xStocks capacity</th><th scope="col" class="num">Ondo capacity</th></tr></thead>
+        <thead><tr><th scope="col">Company</th><th scope="col" class="num">xStocks capacity</th><th scope="col" class="num">Ondo capacity</th><th scope="col">Exit controls</th></tr></thead>
         <tbody><tr>
           <td><a href="c/amd/">AMD</a></td>
           <td class="num">1,000</td>
-          <td class="num">≥ 10,000</td></tr><tr>
+          <td class="num">≥ 100,000</td>
+          <td class="small">permanent delegate · Token-2022</td></tr><tr>
           <td><a href="c/abbott/">Abbott</a></td>
           <td class="num">10</td>
-          <td class="num">≥ 10,000</td></tr><tr>
+          <td class="num">≥ 100,000</td>
+          <td class="small">permanent delegate · scaled ×1.017 · Token-2022</td></tr><tr>
           <td><a href="c/accenture/">Accenture</a></td>
           <td class="num">none</td>
-          <td class="num">≥ 10,000</td></tr><tr>
+          <td class="num">≥ 100,000</td>
+          <td class="small">permanent delegate · scaled ×1.028 · Token-2022</td></tr><tr>
           <td><a href="c/amazon/">Amazon</a></td>
-          <td class="num">≥ 10,000</td>
-          <td class="num">≥ 10,000</td></tr><tr>
+          <td class="num">≥ 100,000</td>
+          <td class="num">≥ 100,000</td>
+          <td class="small">permanent delegate · Token-2022</td></tr><tr>
           <td><a href="c/apple/">Apple</a></td>
-          <td class="num">≥ 10,000</td>
-          <td class="num">≥ 10,000</td></tr><tr>
+          <td class="num">≥ 100,000</td>
+          <td class="num">≥ 100,000</td>
+          <td class="small">permanent delegate · scaled ×1.003 · Token-2022</td></tr><tr>
           <td><a href="c/coinbase/">Coinbase</a></td>
-          <td class="num">≥ 10,000</td>
-          <td class="num">≥ 10,000</td></tr><tr>
+          <td class="num">≥ 100,000</td>
+          <td class="num">≥ 100,000</td>
+          <td class="small">permanent delegate · Token-2022</td></tr><tr>
           <td><a href="c/intel/">Intel</a></td>
-          <td class="num">≥ 10,000</td>
-          <td class="num">≥ 10,000</td></tr><tr>
+          <td class="num">≥ 100,000</td>
+          <td class="num">≥ 100,000</td>
+          <td class="small">permanent delegate · Token-2022</td></tr><tr>
           <td><a href="c/microsoft/">Microsoft</a></td>
-          <td class="num">≥ 10,000</td>
-          <td class="num">≥ 10,000</td></tr><tr>
+          <td class="num">≥ 100,000</td>
+          <td class="num">≥ 100,000</td>
+          <td class="small">permanent delegate · scaled ×1.006 · Token-2022</td></tr><tr>
           <td><a href="c/nvidia/">NVIDIA</a></td>
-          <td class="num">≥ 10,000</td>
-          <td class="num">≥ 10,000</td></tr><tr>
+          <td class="num">≥ 100,000</td>
+          <td class="num">≥ 100,000</td>
+          <td class="small">permanent delegate · scaled ×1.002 · Token-2022</td></tr><tr>
           <td><a href="c/netflix/">Netflix</a></td>
           <td class="num">100</td>
-          <td class="num">none</td></tr><tr>
+          <td class="num">none</td>
+          <td class="small">permanent delegate · Token-2022</td></tr><tr>
           <td><a href="c/oracle/">Oracle</a></td>
           <td class="num">100</td>
-          <td class="num">≥ 10,000</td></tr><tr>
+          <td class="num">≥ 100,000</td>
+          <td class="small">permanent delegate · scaled ×1.009 · Token-2022</td></tr><tr>
           <td><a href="c/tesla/">Tesla</a></td>
-          <td class="num">≥ 10,000</td>
-          <td class="num">≥ 10,000</td></tr></tbody>
+          <td class="num">≥ 100,000</td>
+          <td class="num">≥ 100,000</td>
+          <td class="small">permanent delegate · Token-2022</td></tr></tbody>
       </table>
     </div>
     <p class="legend">11 of 12 Ondo books absorbed 10,000 USDC at 95%+; 7 of 12 xStocks books did.
