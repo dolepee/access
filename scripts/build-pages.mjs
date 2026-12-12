@@ -133,6 +133,8 @@ const poolsLabel = (mint) => {
   return String(f.pools_exact);
 };
 
+const embed = (v) => JSON.stringify(v).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 const usd = (n) => n == null ? "—" : n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const pct = (n) => n == null ? "—" : `${n.toFixed(2)}%`;
@@ -354,7 +356,7 @@ writeFileSync(join(OUT, "index.html"), `${head("What comes back?")}
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Company</th><th>xStocks</th><th>Ondo</th><th class="num">Gap</th></tr></thead>
+        <thead><tr><th scope="col">Company</th><th scope="col">xStocks</th><th scope="col">Ondo</th><th scope="col" class="num">Gap</th></tr></thead>
         <tbody>${boardHtml}</tbody>
       </table>
     </div>
@@ -393,7 +395,7 @@ for (const [k, v] of byCompany) {
   <p class="legend">Quotes only. Nothing executed. Each card links to the evidence for that mint.</p>
 </main>
 <script>
-  const cards = ${JSON.stringify(items.map((a) => ({ a, c100: card(a, 100), c1000: card(a, 1000) })))};
+  const cards = ${embed(items.map((a) => ({ a, c100: card(a, 100), c1000: card(a, 1000) })))};
   const box = document.getElementById("company-cards");
   const setSize = (size, push) => {
     document.querySelectorAll("[data-company] button").forEach((x) => {
@@ -454,7 +456,7 @@ for (const a of assets) {
 
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Size</th><th>Buy output (units)</th><th>Back (USDC)</th><th>Return</th><th>State</th><th>Buy route</th><th>Exit route</th><th>Premium vs reference</th><th>Quoted at</th></tr></thead>
+      <thead><tr><th scope="col">Size</th><th scope="col">Buy output (units)</th><th scope="col">Back (USDC)</th><th scope="col">Return</th><th scope="col">State</th><th scope="col">Buy route</th><th scope="col">Exit route</th><th scope="col">Premium vs reference</th><th scope="col">Quoted at</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>
   </div>
@@ -490,7 +492,7 @@ writeFileSync(join(OUT, "board/index.html"), `${head("Full board", "../")}
   </div>
   <div class="table-wrap">
     <table id="census">
-      <thead><tr><th>Company</th><th>Ticker</th><th>Issuer</th><th class="num">Pools</th><th>100</th><th>1,000</th></tr></thead>
+      <thead><tr><th scope="col">Company</th><th scope="col">Ticker</th><th scope="col">Issuer</th><th scope="col" class="num">Pools</th><th scope="col">100</th><th scope="col">1,000</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
@@ -528,7 +530,7 @@ writeFileSync(join(OUT, "evidence/index.html"), `${head("Evidence", "../")}
   <h2 class="sub-title">States at 100 and 1,000 USDC</h2>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>State</th><th class="num">100 USDC</th><th class="num">1,000 USDC</th></tr></thead>
+      <thead><tr><th scope="col">State</th><th scope="col" class="num">100 USDC</th><th scope="col" class="num">1,000 USDC</th></tr></thead>
       <tbody>${[...new Set([...Object.keys(states100), ...Object.keys(states)])].map((k) => `<tr>
         <td><span class="chip ${k === "TWO_WAY" ? "ok" : "unknown"}">${esc(stateText(k))}</span></td>
         <td class="num">${(states100[k] || 0).toLocaleString()}</td>
@@ -575,7 +577,7 @@ writeFileSync(join(OUT, "study/index.html"), `${head("Saturday: what came back",
 
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Company</th><th>xStocks — USDC back</th><th>Ondo — USDC back</th></tr></thead>
+      <thead><tr><th scope="col">Company</th><th scope="col">xStocks — USDC back</th><th scope="col">Ondo — USDC back</th></tr></thead>
       <tbody>${studyRows}</tbody>
     </table>
   </div>
@@ -608,7 +610,7 @@ const comparison = (() => {
 mkdirSync(join(OUT, "compare"), { recursive: true });
 const cmpBody = comparison
   ? `<div class="table-wrap"><table>
-      <thead><tr><th>Company</th><th>Ticker</th><th>Size</th><th class="num">${esc(comparison.from.label)}</th><th class="num">${esc(comparison.to.label)}</th><th>Status</th></tr></thead>
+      <thead><tr><th scope="col">Company</th><th scope="col">Ticker</th><th scope="col">Size</th><th scope="col" class="num">${esc(comparison.from.label)}</th><th scope="col" class="num">${esc(comparison.to.label)}</th><th scope="col">Status</th></tr></thead>
       <tbody>${comparison.rows.map((r) => `<tr>
         <td>${esc(r.company)}</td><td>${esc(r.symbol)}</td><td>${r.size_usdc.toLocaleString()}</td>
         <td class="num">${r.before == null ? "—" : r.before.toFixed(2) + "%"}</td>
@@ -628,7 +630,7 @@ writeFileSync(join(OUT, "compare/index.html"), `${head("Saturday vs Monday", "..
   <h1 class="page-title">${comparison ? "What changed when the market opened" : "Same panel, market open"}</h1>
   <p class="standfirst">${comparison
     ? "Every leg quoted again at 14:45 UTC. A change is only claimed where both runs returned a number; anything else is listed as unresolved with its reason."
-    : "On Saturday, several Ondo instruments returned nothing because they trade 24/5. Monday re-runs the identical panel during US hours and this page shows what moved, what did not, and what stayed unknown."}</p>
+    : "On Saturday, one Ondo representation returned nothing at either size because these instruments trade 24/5. Monday re-runs the identical panel during US hours and this page shows what moved, what did not, and what stayed unknown."}</p>
   ${cmpBody}
 </main>
 ${foot("../")}`);
@@ -643,7 +645,7 @@ writeFileSync(join(OUT, "duplicates/index.html"), `${head("One company, several 
     and the exit certainly does. ${multi.length} companies fall into this group.</p>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Company</th><th>Issuer</th><th>Ticker</th><th>Mint</th><th>Type</th></tr></thead>
+      <thead><tr><th scope="col">Company</th><th scope="col">Issuer</th><th scope="col">Ticker</th><th scope="col">Mint</th><th scope="col">Type</th></tr></thead>
       <tbody>${multi.slice(0, 120).map((v) => v.items.map((a) => `<tr>
         <td><a href="../c/${slug(v.name)}/">${esc(v.name)}</a></td>
         <td>${esc(ISSUER_LABEL[a.issuer] || a.issuer)}</td>
