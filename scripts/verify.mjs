@@ -88,6 +88,17 @@ check(docs.includes(`${stats.companies.toLocaleString()} companies`), `docs stat
   check(`${within} of ${two.length}` === "22 of 23", `re-quote arithmetic (${within} of ${two.length})`);
 }
 
+// Marketability counts must match the census
+{
+  const c = JSON.parse(read("evidence/census-saturday.json"));
+  const pooled = c.filter((r) => (r.pools || 0) > 0).length;
+  const deep = c.filter((r) => (r.reserve_usd || 0) >= 5000).length;
+  check(c.length === 1338, "census holds 1,338 mints");
+  check(pooled === 385, `pooled mints match (${pooled})`);
+  check(deep === 51, `deep-book mints match (${deep})`);
+  check(read("web/study/index.html").includes(`${pooled} have any pool`), "study states the pooled count");
+}
+
 // Holder concentration claim must match the file
 {
   const h = JSON.parse(read("evidence/holders.json"));
