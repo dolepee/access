@@ -3,91 +3,79 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Access — method and limits</title>
+<title>Method and limits · Access</title>
 <link rel="stylesheet" href="../assets/style.css" />
-<style>
-  .prose { max-width: 720px; padding: 56px 0 20px; }
-  .prose h1 { font-size: clamp(32px, 5vw, 52px); margin-bottom: 10px; }
-  .prose h2 { font-family: ui-serif, Charter, Georgia, serif; font-weight: 500; font-size: 22px; margin: 38px 0 8px; }
-  .prose p, .prose li { color: #33302b; }
-  .prose ul { padding-left: 20px; }
-  .prose code { background: #f1ece2; padding: 1px 5px; border-radius: 3px; font-size: 13px; }
-</style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href="../">Access</a>
-  <nav><a href="../board/">Board</a><a href="../evidence/">Evidence</a></nav>
+  <nav><a href="../study/">Study</a><a href="../compare/">Compare</a><a href="../board/">Board</a><a href="../evidence/">Evidence</a></nav>
 </header>
-<main>
-  <article class="prose">
-    <p class="kicker">Method 0.2.0 · observation 12 December 2026</p>
-    <h1>Method and limits</h1>
-    <p class="standfirst">What we measured, how, and the places where the measurement stops being trustworthy.</p>
+<main id="main">
+  <p class="kicker">Method 0.2.0 · observation 12 December 2026, 11:40 UTC</p>
+  <h1 class="page-title">Method and limits</h1>
+  <p class="standfirst">What we measured, how we measured it, and the places where the measurement stops being trustworthy.</p>
 
-    <h2>The question</h2>
-    <p>
-      If two issuers list the same company on Solana, can you buy at one and get your money back at the other?
-      We quote a buy at a chosen size, pass the exact raw output into the reverse quote, and report what comes back.
-    </p>
+  <h2 class="sub-title">The question</h2>
+  <p>If two issuers list the same company on Solana, can you buy at one and get your money back at the other?
+     We quote a buy at a chosen size, pass the exact raw output into the exit quote, and report what comes back.</p>
 
-    <h2>What we do</h2>
-    <ul>
-      <li>Group mints by underlying company using CoinGecko's RWA identity data, so a comparison is like for like.</li>
-      <li>Quote a buy on Jupiter V2 <code>order</code> with no taker, at 100 and 1,000 USDC.</li>
-      <li>Feed the exact <code>outAmount</code> from that quote into a reverse quote back to USDC.</li>
-      <li>Repeat the Ondo buy with <code>excludeRouters=jupiterz</code>, then repeat the default request so the reader sees the quote return.</li>
-      <li>Read supply, decimals and the mint owner over Solana RPC; zero-supply mints are a separate state.</li>
-    </ul>
+  <h2 class="sub-title">What we do</h2>
+  <ul class="files">
+    <li>Group mints by underlying company using CoinGecko's RWA identity data, so a comparison is like with like.</li>
+    <li>Quote a buy on Jupiter V2 <code>order</code> with no taker, at 100 and 1,000 USDC.</li>
+    <li>Feed the exact <code>outAmount</code> from that quote into a reverse quote back to USDC.</li>
+    <li>Repeat every Ondo buy with <code>excludeRouters=jupiterz</code>, then repeat the default request, so the reader sees the quote stop and return.</li>
+    <li>Read supply, decimals, token program and scaled-amount configuration over Solana RPC.</li>
+    <li>Flag a quoted buy whose output exceeds observed supply, and exclude it from the headline count.</li>
+  </ul>
 
-    <h2>States</h2>
-    <p>
-      <strong>Quoted</strong> both legs returned a quote. <strong>Unknown</strong> the provider gave no usable quote —
-      market hours, no market maker, no quote returned, rate limited. <strong>No route</strong> only when both V1 and V2
-      return an explicit no-route response at the same size. <strong>Zero supply</strong> the mint exists but no tokens exist.
-    </p>
-    <p>A missing quote is unknown, never zero proceeds.</p>
+  <h2 class="sub-title">What we record but do not use</h2>
+  <ul class="files">
+    <li><strong>Scaled-amount multipliers.</strong> 20 of the 24 panel mints are Token-2022 with a scaled UI amount configured. We display the configuration per mint but apply no multiplier to any published figure. All arithmetic uses raw base units on both legs, so the USDC return is unaffected — but a reader comparing displayed token quantities should know the multiplier exists.</li>
+    <li><strong>Mint authority and pause state.</strong> Read where available, shown on asset pages, not used in any classification.</li>
+    <li><strong>Issuer eligibility rules.</strong> Not verified against issuer catalogues for this run. We therefore say "issuer-only representation" at most, never "requires KYC", unless the issuer's own catalogue was checked.</li>
+  </ul>
 
-    <h2>What this is not</h2>
-    <ul>
-      <li>Not an execution. Nothing is signed or settled, and no wallet is connected.</li>
-      <li>Not a simulation of proceeds. Two sequential quotes cannot measure how a real first leg would move the market, network fees, or eligibility rules.</li>
-      <li>Not a verdict on a security. The return measures quoted friction on Solana, not the value of the underlying share.</li>
-      <li>Not a market-wide estimate. The matched panel is a fixed list chosen for comparability; the wider census is separate and reported separately.</li>
-    </ul>
+  <h2 class="sub-title">States</h2>
+  <p><strong>Quoted</strong> both legs returned a quote. <strong>Unknown</strong> the provider gave no usable quote — market hours, no market
+     maker, no quote returned, rate limited. <strong>No route</strong> only when both Jupiter V1 and V2 return an explicit no-route response
+     at the same size. <strong>Zero supply</strong> the mint exists but no tokens exist. <strong>Not measured</strong> the mint is in the
+     census but outside the matched panel, so no exit leg was quoted.</p>
+  <p>A missing quote is unknown, never zero proceeds.</p>
 
-    <h2>The Saturday caveat</h2>
-    <p>
-      This run happened on a Saturday. Ondo instruments operate a 24/5 schedule, so some absences are market hours rather than
-      permanent. The same panel is re-run during US market hours on Monday and published alongside this one; the comparison is
-      the finding, not either snapshot alone.
-    </p>
+  <h2 class="sub-title">What this is not</h2>
+  <ul class="files">
+    <li>Not an execution. Nothing is signed or settled and no wallet is connected anywhere on this site.</li>
+    <li>Not a simulation of proceeds. Two sequential quotes cannot measure how a real first leg would move the market, nor network fees, nor eligibility.</li>
+    <li>Not a verdict on a security. The return measures quoted friction on Solana, not the value of the underlying share.</li>
+    <li>Not a market-wide estimate. The matched panel is twelve companies chosen for comparability; the census is a separate, larger list and is labelled as such wherever it appears.</li>
+  </ul>
 
-    <h2>Extreme returns</h2>
-    <p>
-      A return of a few percent, or zero, usually means a thin or mispriced pool rather than a market refusing to buy back.
-      We show the route and the pool count next to the number so the reader can see which it is. We do not describe these as losses
-      you would incur, because we did not execute anything.
-    </p>
+  <h2 class="sub-title">The Saturday caveat</h2>
+  <p>This run happened on a Saturday. Ondo instruments operate a 24/5 schedule, so some absences are market hours rather than
+     permanent. The identical panel re-runs during US market hours on Monday and is published beside this one. The comparison is the
+     finding; neither snapshot is.</p>
 
-    <h2>Reproduce</h2>
-    <p>
-      The pipeline is in the repository: <code>pipeline/panel.mjs</code> produces the matched panel,
-      <code>pipeline/census.mjs</code> the wider census, and <code>pipeline/classify.mjs</code> the classification and
-      reference premium. CoinGecko bulk feeds are not redistributed; every number on this site is produced by those scripts.
-      The committed evidence file records each leg's timestamp and the provider's own error text.
-    </p>
+  <h2 class="sub-title">Extreme returns</h2>
+  <p>A return of a few percent usually means a thin or mispriced pool rather than a market refusing to buy back. Route and pool depth
+     appear on every row so the reader can judge. We do not describe these as losses, because nothing was executed.</p>
 
-    <h2>Data and attribution</h2>
-    <p>
-      Identity, grouping, pool observations and reference prices from <a href="https://www.coingecko.com" rel="noopener">CoinGecko</a>.
-      Routes and quotes from Jupiter. Supply and mint ownership from Solana RPC.
-      Data by CoinGecko API.
-    </p>
-  </article>
+  <h2 class="sub-title">Reproduce</h2>
+  <pre class="code">git clone https://github.com/dolepee/access
+cd access
+node pipeline/panel.mjs        # quotes the panel, writes evidence/panel-*.json
+node scripts/build-pages.mjs   # regenerates every page
+node scripts/verify.mjs        # audits published numbers against the evidence</pre>
+
+  <h2 class="sub-title">Data and attribution</h2>
+  <p>Identity, grouping, pool observations and reference prices from <a href="https://www.coingecko.com" rel="noopener">CoinGecko</a>.
+     Routes and quotes from Jupiter. Supply, decimals and token program from Solana RPC. Data by CoinGecko API.</p>
 </main>
 <footer>
   <p>Quotes only. Nothing executed.</p>
+  <p class="small">Data by CoinGecko API · method 0.2.0</p>
 </footer>
 </body>
 </html>
