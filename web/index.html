@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Access — what comes back?</title>
+<meta name="description" content="Two-way quotes for tokenised stocks on Solana, by issuer and routing source. Quotes only, nothing executed." />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<header class="masthead">
+  <a class="wordmark" href="./">Access</a>
+  <nav>
+    <a href="#board">Board</a>
+    <a href="method.html">Method</a>
+    <a href="https://github.com/dolepee/access" rel="noopener">Evidence</a>
+  </nav>
+</header>
+
+<main>
+  <section class="lede">
+    <p class="kicker">Solana · tokenised stocks · <span id="run-date">12 Dec 2026</span></p>
+    <h1>What comes back?</h1>
+    <p class="standfirst">
+      Two issuers can list the same company on the same chain and behave nothing alike.
+      We buy at one price and quote the exit at the other, at the size you choose, and show
+      what the quote returns.
+    </p>
+    <p class="disclaimer" id="disclaimer"></p>
+  </section>
+
+  <section class="controls" aria-label="Study controls">
+    <div class="search">
+      <label for="q" class="visually-hidden">Company or ticker</label>
+      <input id="q" type="search" placeholder="Search a company or ticker — Tesla, Amazon, AMD" autocomplete="off" />
+    </div>
+    <div class="segmented" role="group" aria-label="Ticket size">
+      <button type="button" data-size="100">100 USDC</button>
+      <button type="button" data-size="1000" class="on">1,000 USDC</button>
+    </div>
+    <div class="segmented" role="group" aria-label="Return threshold">
+      <button type="button" data-th="95">95%</button>
+      <button type="button" data-th="98">98%</button>
+      <button type="button" data-th="99" class="on">99%</button>
+      <button type="button" data-th="99.5">99.5%</button>
+    </div>
+  </section>
+
+  <section id="result" class="result" hidden></section>
+
+  <section id="board" class="board">
+    <div class="board-head">
+      <h2>Where the issuers disagree</h2>
+      <p>Companies quoted on more than one representation, ranked by the gap between them. Only rows where both returned a quote are ranked.</p>
+    </div>
+    <div class="table-wrap">
+      <table id="board-table">
+        <thead>
+          <tr>
+            <th scope="col">Company</th>
+            <th scope="col">xStocks</th>
+            <th scope="col">Ondo</th>
+            <th scope="col" class="num">Gap</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="legend">
+      <span class="chip ok">quoted</span>
+      <span class="chip unknown">unknown</span>
+      A missing quote is unknown, never zero. An extreme return usually means a thin or
+      mispriced pool, not a market refusing to trade.
+    </p>
+  </section>
+
+  <section class="coverage">
+    <h2>Coverage</h2>
+    <p id="coverage-line"></p>
+    <p class="small">
+      Larger census kept behind the scenes: every Solana mint in the CoinGecko RWA families,
+      both ticket sizes, Jupiter V1 and V2 compared. The board shows the matched panel only,
+      because that is where a comparison is possible.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <p>Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko.
+     Onchain reads over Solana RPC. Nothing signed, nothing executed.</p>
+  <p class="small">Data by CoinGecko API · method 0.2.0 · <a href="method.html">method and limits</a></p>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -71,3 +71,15 @@ The committed `evidence/panel-saturday.json` is the raw output of the Saturday r
 ## Licence and data
 
 Code is provided for the Long Tail submission. CoinGecko data is used under the hackathon key under its terms; raw feeds are not redistributed.
+
+## Site
+
+`web/` is a static site — no build step, no framework, no keys in the client.
+
+- `index.html` — lookup and board, reading `app-data.json` (regenerate with `node scripts/build-data.mjs`).
+- `method.html` — rules, limits, caveats.
+- `functions/api/asset.js` — Cloudflare Pages Function, `GET /api/asset?mint=…&size=100|1000`. Holds `COINGECKO_API_KEY` as a Pages secret, caches five minutes, returns provider reasons rather than guessing.
+
+Deploy: Pages → build output directory `web`, functions from `functions/`, environment secret `COINGECKO_API_KEY`. No other configuration. On Vercel the same route ports to an API route unchanged.
+
+Readers can bookmark `?q=tesla&size=1000&th=99` to restore a study.

@@ -26,11 +26,12 @@ for (const c of list) {
   groups.get(key)[issuer] ??= { mint: c.platforms.solana, symbol: c.symbol, name: c.name };
 }
 
-const matched = [...groups.entries()]
-  .filter(([, g]) => g.xstock && g.ondo)
-  .sort((a, b) => a[0].localeCompare(b[0]))
-  .slice(0, Number(process.env.PANEL_SIZE || 12))
-  .map(([, g]) => ({ company: norm(g.xstock.name), xstock: g.xstock, ondo: g.ondo }));
+const all = [...groups.entries()].filter(([, g]) => g.xstock && g.ondo);
+const wanted = (process.env.PANEL_LIST || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+const chosen = wanted.length
+  ? wanted.map((w) => all.find(([k]) => k === w || k.startsWith(w))).filter(Boolean)
+  : all.sort((a, b) => a[0].localeCompare(b[0])).slice(0, Number(process.env.PANEL_SIZE || 12));
+const matched = chosen.map(([, g]) => ({ company: norm(g.xstock.name), xstock: g.xstock, ondo: g.ondo }));
 
 console.log("matched companies:", matched.length);
 
