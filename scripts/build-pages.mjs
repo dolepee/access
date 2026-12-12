@@ -437,7 +437,7 @@ writeFileSync(join(OUT, "study/index.html"), `${head("Saturday: what came back",
   <ul class="files">
     <li>Seven companies quote back between 99.5% and 99.9% on both issuers. For the majors, the issuer barely matters.</li>
     <li>Abbott quotes back <strong>12.54 USDC</strong> on xStocks and 982.69 on Ondo. Accenture: <strong>74.97</strong> against 957.64. Same company, same chain, same minute.</li>
-    <li>Oracle loses 108 USDC on one leg (891.82) while its Ondo twin returns 995.49.</li>
+    <li>Oracle's xStocks exit quotes 891.82 against 995.49 on Ondo — a 108 USDC gap on the same entry.</li>
     <li>Every Ondo buy was also requested with <code>excludeRouters=jupiterz</code>: the quote disappeared — market hours or no market maker — and returned when the default was restored. Both attempts are in the evidence file.</li>
   </ul>
 
