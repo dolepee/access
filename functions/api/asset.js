@@ -59,28 +59,28 @@ export async function onRequestGet({ request, env }) {
   if (!mint || !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(mint)) return json({ error: "invalid mint" }, 400);
   if (![100, 1000].includes(size)) return json({ error: "size must be 100 or 1000" }, 400);
 
-  // cache per mint+size for five minutes
-  const cache = caches.default;
+  // cache per mint+size for five minutes (Cache API is absent outside Cloudflare)
+  const cache = typeof caches !== "undefined" ? caches.default : null;
   const key = new Request(`https://access.cache/${mint}-${size}`, { method: "GET" });
-  const hit = await cache.match(key);
+  const hit = cache ? await cache.match(key) : null;
   if (hit) return hit;
 
   const q = await supply(mint);
   if (q === 0) {
     const body = json({ mint, size, state: "ZERO_SUPPLY", quote: null });
-    await cache.put(key, body.clone()); return body;
+    if (cache) await cache.put(key, body.clone()); return body;
   }
 
   const buy = await jup({ inputMint: USDC, outputMint: mint, amount: String(size * 1e6) });
   if (!buy.ok) {
     const body = json({ mint, size, state: reason(buy), provider: buy.body || null, quote: null });
-    await cache.put(key, body.clone()); return body;
+    if (cache) await cache.put(key, body.clone()); return body;
   }
 
   const reverse = await jup({ inputMint: mint, outputMint: USDC, amount: buy.outAmount });
   if (!reverse.ok) {
     const body = json({ mint, size, state: reason(reverse), provider: reverse.body || null, buy });
-    await cache.put(key, body.clone()); return body;
+    if (cache) await cache.put(key, body.clone()); return body;
   }
 
   const back = +(Number(reverse.outAmount) / 1e6).toFixed(2);
@@ -92,7 +92,7 @@ export async function onRequestGet({ request, env }) {
     return_pct: +((100 * back) / size).toFixed(3),
     note: "Quotes only. Nothing executed.",
   }, 200);
-  await cache.put(key, body.clone());
+  if (cache) await cache.put(key, body.clone());
   return body;
 }
 
