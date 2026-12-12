@@ -161,6 +161,20 @@ const firstScreen = panel.rows.map((r) => {
   return { n: r.company, i: r.issuer, s: r.size_usdc, st: r.state, r: r.return_pct, ex: Boolean(above) };
 });
 
+const hlDefault = (() => {
+  const rows = firstScreen.filter((r) => r.s === 1000 && !r.ex);
+  const by = new Map();
+  for (const r of rows) {
+    if (!by.has(r.n)) by.set(r.n, { quoted: false, met: 0, unknown: 0 });
+    const c = by.get(r.n);
+    if (r.st === "TWO_WAY" && r.r != null) { c.quoted = true; if (r.r >= 99) c.met++; }
+    else c.unknown++;
+  }
+  let met = 0, both = 0, unknownQuotes = 0;
+  for (const [, c] of by) { if (c.met >= 1) met++; if (c.met >= 2) both++; unknownQuotes += c.unknown; }
+  return { total: by.size, met, both, unknownQuotes };
+})();
+
 const searchIndex = [...byCompany.entries()].map(([k, v]) => ({
   n: v.name, u: `c/${slug(v.name)}/`,
   i: [...new Set(v.items.map((x) => x.symbol))].slice(0, 6),
@@ -273,9 +287,9 @@ writeFileSync(join(OUT, "index.html"), `${head("What comes back?")}
   </section>
 
   <section class="headline" id="headline">
-    <p class="hl-figure"><span id="hl-count">—</span> <span class="hl-of">of 12 companies</span></p>
+    <p class="hl-figure"><span id="hl-count">${hlDefault.met}</span> <span class="hl-of">of ${hlDefault.total} companies</span></p>
     <p class="hl-say" id="hl-say">returned at least 99% of a 1,000 USDC round trip</p>
-    <p class="hl-meta" id="hl-meta">sample 12 companies · 24 mints · observed 12 Dec 2026, 11:40 UTC</p>
+    <p class="hl-meta" id="hl-meta">${hlDefault.both} did so on both issuers · ${hlDefault.unknownQuotes} quotes unknown · sample ${hlDefault.total} companies, ${hlDefault.total * 2} mints · observed 12 Dec 2026, 11:40 UTC</p>
     <div class="hl-controls">
       <div class="segmented" role="group" aria-label="Ticket size">
         <button type="button" data-hl-size="100" aria-pressed="false">100 USDC</button>
