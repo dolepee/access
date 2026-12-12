@@ -353,14 +353,14 @@ const capOndo = capRows.filter((r) => r.o?.capacity["95"] >= 10000).length;
 const capX = capRows.filter((r) => r.x?.capacity["95"] >= 10000).length;
 const capCollapsed = capRows.filter((r) => r.x?.capacity["95"] != null && r.x.capacity["95"] < 1000).map((r) => r.company);
 const controlsOf = (r) => {
-  const f = facts[r.x?.mint] || facts[r.o?.mint] || {};
-  const bits = [];
-  if (f.permanent_delegate) bits.push("permanent delegate");
-  if (f.transfer_hook_program) bits.push("transfer hook");
-  if (f.paused === true) bits.push("paused");
-  if (f.multiplier != null && f.multiplier !== 1) bits.push(`scaled ×${Number(f.multiplier.toPrecision(4))}`);
-  if (f.token_2022) bits.push("Token-2022");
-  return bits.length ? bits.join(" · ") : "standard SPL";
+  const one = (mint, tag) => {
+    const b = controlsFor(mint);
+    return `${tag} ${b.length ? b.join(" · ") : "none"}`;
+  };
+  const parts = [];
+  if (r.x?.mint) parts.push(one(r.x.mint, "x"));
+  if (r.o?.mint) parts.push(one(r.o.mint, "o"));
+  return parts.join(" / ");
 };
 
 const capBlockHtml = (prefix = "") => capRows.length ? `

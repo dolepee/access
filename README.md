@@ -49,7 +49,7 @@ The official `rwa-analytics` recipe in the Long Tail Builder Kit browses issuers
 - **Routing as a controlled test.** The same Ondo request with JupiterZ excluded, then repeated with defaults, each attempt recorded with the provider's own error text.
 - **Stability.** A re-quote of every row hours later, published beside the original.
 - **Onchain exit controls.** Permanent delegate, transfer hook, pause state and scaled-UI multiplier read from each mint's Token-2022 extensions, and issuer identity confirmed by mint-authority cluster.
-- **An audit.** `scripts/audit.mjs` re-derives every published number from the committed evidence and fails on drift.
+- **An audit.** `scripts/audit.mjs` fails the build when a headline number drifts from the committed evidence, when structure or links break, or when a secret appears in the tree.
 
 CoinGecko supplies identity, grouping, pool depth and the reference price; Jupiter supplies the quotes; Solana RPC supplies the token facts.
 
@@ -114,7 +114,7 @@ node pipeline/census.mjs        # evidence/census-<label>.json (+ raw jsonl)
 node pipeline/panel.mjs         # evidence/panel-<label>.json
 node scripts/enrich.mjs         # evidence/mint-facts.json — RPC facts, pools, prices
 node scripts/build-pages.mjs    # web/ — one page per company and per mint
-node scripts/verify.mjs         # audits every published number against the evidence
+node scripts/verify.mjs         # fails if a headline number drifts from the evidence
 node scripts/linkcheck.mjs      # internal links
 node scripts/htmlcheck.mjs      # one h1, lang, title, description, unique ids
 ```
