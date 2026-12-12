@@ -16,7 +16,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href="../.././">Access</a>
-  <nav><a href="../../study/">Study</a><a href="../../runs/">Runs</a><a href="../../size/">Size</a><a href="../../board/">Board</a><a href="../../duplicates/">Duplicates</a><a href="../../method/">Method</a><a href="../../evidence/">Evidence</a></nav>
+  <nav><a href="../.././">Explore</a><a href="../../study/">Market study</a><a href="../../size/">Size</a><a href="../../board/">Asset directory</a><a href="../../runs/">Runs</a><a href="../../duplicates/">Duplicates</a><a href="../../method/">Methodology</a><a href="../../evidence/">Evidence</a></nav>
 </header>
 <main id="main">
   <p class="kicker"><a href="../../board/">Board</a> · company</p>
@@ -31,16 +31,18 @@
     <p class="issuer">Ondo</p>
     <h2>tsmon</h2>
     <p class="big">Unknown</p>
+    <div class="lane"><div class="track"><div class="fill ondo " style="width:0%"></div></div></div>
     <p class="meta">buy quoted, exit not measured</p>
     <p class="meta"><span class="chip ">not measured</span> · buy JupiterZ · 1 pool</p>
     
     <p class="meta"><code class="mint">keybg184…ondo</code></p>
   </article>
   </div>
+  
   <p class="legend">Quotes only. Nothing executed. Each card links to the evidence for that mint.</p>
 </main>
 <script>
-  const cards = [{"a":{"mint":"keybg184d4vyXeQdFqs4o99YsMg7xBthxTJ6Ky3ondo","symbol":"tsmon","name":"Taiwan Semiconductor Manufacturing (Ondo Tokenized Stock)","company":"Taiwan Semiconductor Manufacturing","issuer":"ondo","type":"stock","pools":1,"reserve":0,"supply":409.349638174,"at100":{"state":"BUY_ONLY","back":null,"ret":null,"route":"JupiterZ","routing":null,"at":"2026-12-12T11:09:14.897Z","warning":"buy quoted; no exit leg measured outside the panel"},"at1000":{"state":"BUY_ONLY","back":null,"ret":null,"route":"JupiterZ","routing":null,"at":"2026-12-12T11:09:14.897Z","warning":"buy quoted; no exit leg measured outside the panel"}},"c100":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">Ondo\u003c/p>\n    \u003ch2>tsmon\u003c/h2>\n    \u003cp class=\"big\">Unknown\u003c/p>\n    \u003cp class=\"meta\">buy quoted, exit not measured\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip \">not measured\u003c/span> · buy JupiterZ · 1 pool\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ccode class=\"mint\">keybg184…ondo\u003c/code>\u003c/p>\n  \u003c/article>","c1000":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">Ondo\u003c/p>\n    \u003ch2>tsmon\u003c/h2>\n    \u003cp class=\"big\">Unknown\u003c/p>\n    \u003cp class=\"meta\">buy quoted, exit not measured\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip \">not measured\u003c/span> · buy JupiterZ · 1 pool\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ccode class=\"mint\">keybg184…ondo\u003c/code>\u003c/p>\n  \u003c/article>"}];
+  const cards = [{"a":{"mint":"keybg184d4vyXeQdFqs4o99YsMg7xBthxTJ6Ky3ondo","symbol":"tsmon","name":"Taiwan Semiconductor Manufacturing (Ondo Tokenized Stock)","company":"Taiwan Semiconductor Manufacturing","issuer":"ondo","type":"stock","pools":1,"reserve":0,"supply":409.349638174,"at100":{"state":"BUY_ONLY","back":null,"ret":null,"route":"JupiterZ","routing":null,"at":"2026-12-12T11:09:14.897Z","warning":"buy quoted; no exit leg measured outside the panel"},"at1000":{"state":"BUY_ONLY","back":null,"ret":null,"route":"JupiterZ","routing":null,"at":"2026-12-12T11:09:14.897Z","warning":"buy quoted; no exit leg measured outside the panel"}},"c100":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">Ondo\u003c/p>\n    \u003ch2>tsmon\u003c/h2>\n    \u003cp class=\"big\">Unknown\u003c/p>\n    \u003cdiv class=\"lane\">\u003cdiv class=\"track\">\u003cdiv class=\"fill ondo \" style=\"width:0%\">\u003c/div>\u003c/div>\u003c/div>\n    \u003cp class=\"meta\">buy quoted, exit not measured\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip \">not measured\u003c/span> · buy JupiterZ · 1 pool\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ccode class=\"mint\">keybg184…ondo\u003c/code>\u003c/p>\n  \u003c/article>","c1000":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">Ondo\u003c/p>\n    \u003ch2>tsmon\u003c/h2>\n    \u003cp class=\"big\">Unknown\u003c/p>\n    \u003cdiv class=\"lane\">\u003cdiv class=\"track\">\u003cdiv class=\"fill ondo \" style=\"width:0%\">\u003c/div>\u003c/div>\u003c/div>\n    \u003cp class=\"meta\">buy quoted, exit not measured\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip \">not measured\u003c/span> · buy JupiterZ · 1 pool\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ccode class=\"mint\">keybg184…ondo\u003c/code>\u003c/p>\n  \u003c/article>"}];
   const box = document.getElementById("company-cards");
   const setSize = (size, push) => {
     document.querySelectorAll("[data-company] button").forEach((x) => {

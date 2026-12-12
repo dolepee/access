@@ -36,6 +36,8 @@ function cell(r) {
 }
 
 function apply() {
+  const qp = new URLSearchParams(location.search);
+  if (qp.get("q") && $("#f") && !$("#f").value) $("#f").value = qp.get("q");
   const q = ($("#f")?.value || "").trim().toLowerCase();
   const iss = $("#issuer")?.value || "";
   const st = $("#statef")?.value || "";

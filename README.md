@@ -92,7 +92,7 @@ Issuer access (dex versus issuer platform) is **not** classified in this release
 
 ## Screenshots
 
-`docs/img/01-home.png`, `02-study.png`, `03-company.png`, `04-board.png` — home with the capacity table, the study with the re-quote column, a company page for Abbott at 1,000 USDC, and the board.
+`docs/img/01-home.png`, `02-study.png`, `03-company.png`, `04-board.png`, `05-evidence.png`, `06-size.png`, `07-method.png` — home, the study with the re-quote column, Abbott at 1,000 USDC, the asset directory, provenance, the position sizer, and the method.
 
 ## Check one number yourself
 

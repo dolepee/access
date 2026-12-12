@@ -196,7 +196,7 @@ const head = (title, rel = "") => `<!doctype html>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href="${rel}./">Access</a>
-  <nav><a href="${rel}study/">Study</a><a href="${rel}runs/">Runs</a>${comparison ? `<a href="${rel}compare/">Compare</a>` : ""}<a href="${rel}size/">Size</a><a href="${rel}board/">Board</a><a href="${rel}duplicates/">Duplicates</a><a href="${rel}method/">Method</a><a href="${rel}evidence/">Evidence</a></nav>
+  <nav><a href="${rel}./">Explore</a><a href="${rel}study/">Market study</a><a href="${rel}size/">Size</a><a href="${rel}board/">Asset directory</a><a href="${rel}runs/">Runs</a><a href="${rel}duplicates/">Duplicates</a>${comparison ? `<a href="${rel}compare/">Compare</a>` : ""}<a href="${rel}method/">Methodology</a><a href="${rel}evidence/">Evidence</a></nav>
 </header>`;
 
 const foot = (rel = "") => `<footer>
@@ -258,6 +258,7 @@ function card(a, size, level = "h3") {
     <p class="issuer">${esc(ISSUER_LABEL[a.issuer] || a.issuer)}</p>
     <${level}>${panelMints.has(a.mint) ? `<a href="../../a/${a.mint}/">${esc(a.symbol)}</a>` : esc(a.symbol)}</${level}>
     <p class="big">${quoted ? usd(v.back) : "Unknown"}${quoted ? `<small> USDC back on ${size.toLocaleString()}</small>` : ""}</p>
+    <div class="lane"><div class="track"><div class="fill ${a.issuer === "ondo" ? "ondo" : ""} ${quoted && v.ret < 80 ? "low" : ""}" style="width:${quoted ? Math.max(0, Math.min(100, v.ret)) : 0}%"></div></div></div>
     <p class="meta">${quoted ? `${pct(v.ret)} of the starting amount` : esc(stateText(v.state))}</p>
     <p class="meta"><span class="chip ${quoted ? "ok" : (v.state === "NOT_IN_PANEL" || v.state === "BUY_ONLY") ? "" : "unknown"}">${quoted ? "quoted" : (v.state === "NOT_IN_PANEL" || v.state === "BUY_ONLY") ? "not measured" : "unknown"}</span>${v.route ? ` · buy ${esc(v.route)}` : ""}${v.reverseRoute ? ` · exit ${esc(v.reverseRoute)}` : ""}${pools}</p>
     ${routing}
@@ -302,16 +303,23 @@ const rows = dist.map((r, i) => {
   </g>`;
 }).join("");
 
-const chartSvg = `<figure class="chart">
-  <figcaption>
-    <span class="chart-title">What 1,000 USDC comes back as</span>
-    <span class="chart-legend"><span class="key circle"></span>xStocks <span class="key square"></span>Ondo</span>
-  </figcaption>
-  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Return of a 1,000 USDC round trip by company and issuer">
-    ${band(95, 100)}${ticks}${rows}
-  </svg>
-  <p class="chart-note">Each marker is a quoted round trip — buy, then quote the exit — not an execution. Values cluster at 95–100%; Abbott and Accenture sit far outside.</p>
-</figure>`;
+const chartSvg = `<section class="paper">
+  <div class="charthead">
+    <h2>What 1,000 USDC comes back as</h2>
+    <div class="legend"><span>xStocks</span><span>Ondo</span></div>
+  </div>
+  <div class="lanes">
+    ${dist.map((r) => `<div class="lrow">
+      <a class="lname" href="c/${slug(r.name)}/">${esc(r.name)}</a>
+      <div class="lbars">
+        <div class="track" title="xStocks ${r.x == null ? "no quote" : r.x.toFixed(2) + "%"}"><div class="fill ${r.x != null && r.x < 80 ? "low" : ""}" style="width:${r.x == null ? 0 : Math.max(0, Math.min(100, r.x))}%"></div></div>
+        <div class="track" title="Ondo ${r.o == null ? "no quote" : r.o.toFixed(2) + "%"}"><div class="fill ondo ${r.o != null && r.o < 80 ? "low" : ""}" style="width:${r.o == null ? 0 : Math.max(0, Math.min(100, r.o))}%"></div></div>
+      </div>
+      <div class="lval"><b>${r.x == null ? "—" : r.x.toFixed(2) + "%"}</b><span>${r.o == null ? "unknown" : r.o.toFixed(2) + "%"}</span></div>
+    </div>`).join("")}
+  </div>
+  <p class="chart-note">Each bar is a quoted round trip — buy, then quote the exit — not an execution. A missing quote is shown as an empty track, never as zero.</p>
+</section>`;
 
 // ---------- index ----------
 rmSync(OUT, { recursive: true, force: true });
@@ -404,12 +412,17 @@ writeFileSync(join(OUT, "index.html"), `${head("What comes back?")}
 <main id="main">
   <section class="lede">
     <p class="kicker">Solana · tokenised stocks · 12 Dec 2026</p>
-    <h1>The issuer decides the exit.</h1>
+    <h1>Same company.<br><em>Different access.</em></h1>
     <p class="standfirst">Two issuers list the same company on Solana, and the one you pick decides the size you can exit. At 10 USDC they
       look identical; at 1,000 they diverge; at 10,000 one book is gone. We quote the round trip at four sizes on both, publish
       what comes back, and show where each book dies — with the route, the pool depth and the provider's own words attached.</p>
-    <p class="lede-stats"><a href="/duplicates/"><strong>${[...byCompany.values()].filter((v) => new Set(v.items.map((i) => i.mint)).size > 1).length}</strong> companies trade as more than one contract</a>
-      · <strong>${assets.length.toLocaleString()}</strong> mints checked · <strong>${new Set(panel.rows.map((r) => r.company)).size}</strong> companies quoted at four sizes on both issuers</p>
+    <p class="lede-stats"><span><strong>${[...byCompany.values()].filter((v) => new Set(v.items.map((i) => i.mint)).size > 1).length}</strong> <a href="/duplicates/">companies trade as more than one contract</a></span><span><strong>${assets.length.toLocaleString()}</strong> mints checked</span><span><strong>${new Set(panel.rows.map((r) => r.company)).size}</strong> companies quoted at four sizes on both issuers</span></p>
+    <form class="searchbar" id="search" role="search" action="../../board/" method="get">
+      <input id="q" name="q" type="search" aria-label="Search a company, ticker or token" placeholder="Search a company, ticker or token" list="companies" autocomplete="off"/><div id="ac" class="autocomplete" hidden></div>
+      <button type="submit">Explore asset →</button>
+    </form>
+    <datalist id="companies">${[...byCompany.values()].slice(0, 400).map((v) => `<option value="${esc(v.name)}"></option>`).join("")}</datalist>
+    <div class="examples">Try <a href="/c/abbott/">Abbott</a><a href="/c/tesla/">Tesla</a><a href="/c/nvidia/">NVIDIA</a><a href="/c/oracle/">Oracle</a></div>
     <p class="disclaimer">For the treasury or portfolio manager holding tokenised small and mid caps, where the same company at the same minute can return 12.54 USDC on one issuer's mint and 982.69 on the other. Use it before you size a position and at month end when you mark it. <a href="/size/">Size a position →</a></p>
   </section>
 
@@ -431,15 +444,7 @@ writeFileSync(join(OUT, "index.html"), `${head("What comes back?")}
     </div>
   </section>
 
-  <section class="controls">
-    <div class="search">
-      <label for="q" class="visually-hidden">Company or ticker</label>
-      <input id="q" type="search" placeholder="Search ${searchIndex.length.toLocaleString()} companies — Tesla, Abbott, Oracle" autocomplete="off" />
-      <div id="ac" class="autocomplete" hidden></div>
-    </div>
-    <a class="button" href="board/">Open the full board →</a>
-  </section>
-
+  <p class="legend"><a class="link" href="board/">Open the full asset directory →</a></p>
   <section id="result" class="result" hidden></section>
 
   ${chartSvg}
@@ -489,6 +494,7 @@ for (const [k, v] of byCompany) {
   <div class="cards" id="company-cards">
     ${items.map((a) => card(a, 1000, "h2")).join("")}
   </div>
+  ${gapRow ? `<div class="callout"><div><div class="tiny">Difference between the two quoted exits</div><strong>${gapRow} pp</strong></div><p class="tiny">Same company, same minute, same ticket. This is quoted friction, not a realised return, and nothing was executed.</p></div>` : ""}
   <p class="legend">Quotes only. Nothing executed. Each card links to the evidence for that mint.</p>
 </main>
 <script>
@@ -592,7 +598,7 @@ writeFileSync(join(OUT, "board/index.html"), `${head("Full board", "../")}
   </div>
   <div class="table-wrap">
     <table id="census">
-      <thead><tr><th scope="col">Company</th><th scope="col">Ticker</th><th scope="col">Issuer</th><th scope="col" class="num">Pools</th><th scope="col">100</th><th scope="col">1,000</th></tr></thead>
+      <thead><tr><th scope="col">Company</th><th scope="col">Ticker</th><th scope="col">Issuer</th><th scope="col">Controls</th><th scope="col" class="num">Pools</th><th scope="col">100</th><th scope="col">1,000</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>

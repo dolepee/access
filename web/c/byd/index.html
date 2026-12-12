@@ -16,7 +16,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href="../.././">Access</a>
-  <nav><a href="../../study/">Study</a><a href="../../runs/">Runs</a><a href="../../size/">Size</a><a href="../../board/">Board</a><a href="../../duplicates/">Duplicates</a><a href="../../method/">Method</a><a href="../../evidence/">Evidence</a></nav>
+  <nav><a href="../.././">Explore</a><a href="../../study/">Market study</a><a href="../../size/">Size</a><a href="../../board/">Asset directory</a><a href="../../runs/">Runs</a><a href="../../duplicates/">Duplicates</a><a href="../../method/">Methodology</a><a href="../../evidence/">Evidence</a></nav>
 </header>
 <main id="main">
   <p class="kicker"><a href="../../board/">Board</a> · company</p>
@@ -31,16 +31,18 @@
     <p class="issuer">xStocks</p>
     <h2>bydcox</h2>
     <p class="big">Unknown</p>
+    <div class="lane"><div class="track"><div class="fill  " style="width:0%"></div></div></div>
     <p class="meta">no buy quote</p>
     <p class="meta"><span class="chip unknown">unknown</span> · 0 pools</p>
     
     <p class="meta"><code class="mint">Xsbcv5nS…K5MZ</code></p>
   </article>
   </div>
+  
   <p class="legend">Quotes only. Nothing executed. Each card links to the evidence for that mint.</p>
 </main>
 <script>
-  const cards = [{"a":{"mint":"Xsbcv5nSVTc5A7jRZNe2Sg6VtgCyyb32SC2nnaPK5MZ","symbol":"bydcox","name":"BYD xStock","company":"BYD","issuer":"xstock","type":"stock","pools":0,"reserve":0,"supply":1338980.86987106,"at100":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T10:51:13.372Z"},"at1000":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T10:51:13.372Z"}},"c100":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">xStocks\u003c/p>\n    \u003ch2>bydcox\u003c/h2>\n    \u003cp class=\"big\">Unknown\u003c/p>\n    \u003cp class=\"meta\">no buy quote\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip unknown\">unknown\u003c/span> · 0 pools\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ccode class=\"mint\">Xsbcv5nS…K5MZ\u003c/code>\u003c/p>\n  \u003c/article>","c1000":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">xStocks\u003c/p>\n    \u003ch2>bydcox\u003c/h2>\n    \u003cp class=\"big\">Unknown\u003c/p>\n    \u003cp class=\"meta\">no buy quote\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip unknown\">unknown\u003c/span> · 0 pools\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ccode class=\"mint\">Xsbcv5nS…K5MZ\u003c/code>\u003c/p>\n  \u003c/article>"}];
+  const cards = [{"a":{"mint":"Xsbcv5nSVTc5A7jRZNe2Sg6VtgCyyb32SC2nnaPK5MZ","symbol":"bydcox","name":"BYD xStock","company":"BYD","issuer":"xstock","type":"stock","pools":0,"reserve":0,"supply":1338980.86987106,"at100":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T10:51:13.372Z"},"at1000":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T10:51:13.372Z"}},"c100":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">xStocks\u003c/p>\n    \u003ch2>bydcox\u003c/h2>\n    \u003cp class=\"big\">Unknown\u003c/p>\n    \u003cdiv class=\"lane\">\u003cdiv class=\"track\">\u003cdiv class=\"fill  \" style=\"width:0%\">\u003c/div>\u003c/div>\u003c/div>\n    \u003cp class=\"meta\">no buy quote\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip unknown\">unknown\u003c/span> · 0 pools\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ccode class=\"mint\">Xsbcv5nS…K5MZ\u003c/code>\u003c/p>\n  \u003c/article>","c1000":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">xStocks\u003c/p>\n    \u003ch2>bydcox\u003c/h2>\n    \u003cp class=\"big\">Unknown\u003c/p>\n    \u003cdiv class=\"lane\">\u003cdiv class=\"track\">\u003cdiv class=\"fill  \" style=\"width:0%\">\u003c/div>\u003c/div>\u003c/div>\n    \u003cp class=\"meta\">no buy quote\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip unknown\">unknown\u003c/span> · 0 pools\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ccode class=\"mint\">Xsbcv5nS…K5MZ\u003c/code>\u003c/p>\n  \u003c/article>"}];
   const box = document.getElementById("company-cards");
   const setSize = (size, push) => {
     document.querySelectorAll("[data-company] button").forEach((x) => {
