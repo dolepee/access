@@ -7,7 +7,13 @@
   "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
   "paused": true,
   "scaled_multiplier": "{\"authority\":\"S7vYFFWH6BjJyEsdrPQpqpYTqLTrPRK6KW3VwsJuRaS\",\"multiplier\":\"1\",\"newMultiplier\":\"1\",\"newMultiplierEffectiveT",
-  "checked_at": "2026-12-12T12:48:57.581Z"
+  "checked_at": "2026-12-12T12:48:57.581Z",
+  "pools_exact": 200,
+  "deepest_reserve_usd": 1911720,
+  "pools_pages": 11,
+  "reference_price_usd": 351.9,
+  "priced_at": "2026-12-12T13:10:13.531Z",
+  "pools_complete": true
  },
  "KeGv7bsfR4MheC1CkmnAVceoApjrkvBhHYjWb67ondo": {
   "decimals": 9,
@@ -17,7 +23,13 @@
   "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
   "paused": true,
   "scaled_multiplier": "{\"authority\":\"9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD\",\"multiplier\":\"1\",\"newMultiplier\":\"1\",\"newMultiplierEffective",
-  "checked_at": "2026-12-12T12:48:57.732Z"
+  "checked_at": "2026-12-12T12:48:57.732Z",
+  "pools_exact": 4,
+  "deepest_reserve_usd": 2152,
+  "pools_pages": 1,
+  "reference_price_usd": 351.69,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  },
  "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh": {
   "decimals": 8,
@@ -27,7 +39,13 @@
   "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
   "paused": true,
   "scaled_multiplier": "{\"authority\":\"S7vYFFWH6BjJyEsdrPQpqpYTqLTrPRK6KW3VwsJuRaS\",\"multiplier\":\"1.001701196801074\",\"newMultiplier\":\"1.002820094",
-  "checked_at": "2026-12-12T12:48:57.897Z"
+  "checked_at": "2026-12-12T12:48:57.897Z",
+  "pools_exact": 200,
+  "deepest_reserve_usd": 2363012,
+  "pools_pages": 11,
+  "reference_price_usd": 127.84,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  },
  "gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo": {
   "decimals": 9,
@@ -37,7 +55,13 @@
   "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
   "paused": true,
   "scaled_multiplier": "{\"authority\":\"9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD\",\"multiplier\":\"1.0028331738274692\",\"newMultiplier\":\"1.0028331",
-  "checked_at": "2026-12-12T12:48:58.067Z"
+  "checked_at": "2026-12-12T12:48:58.067Z",
+  "pools_exact": 5,
+  "deepest_reserve_usd": 6923,
+  "pools_pages": 1,
+  "reference_price_usd": 128,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  },
  "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp": {
   "decimals": 8,
@@ -47,7 +71,13 @@
   "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
   "paused": true,
   "scaled_multiplier": "{\"authority\":\"S7vYFFWH6BjJyEsdrPQpqpYTqLTrPRK6KW3VwsJuRaS\",\"multiplier\":\"1.0032690125398187\",\"newMultiplier\":\"1.00380230",
-  "checked_at": "2026-12-12T12:48:58.246Z"
+  "checked_at": "2026-12-12T12:48:58.246Z",
+  "pools_exact": 200,
+  "deepest_reserve_usd": 284465,
+  "pools_pages": 11,
+  "reference_price_usd": 340.98,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  },
  "123mYEnRLM2LLYsJW3K6oyYh8uP1fngj732iG638ondo": {
   "decimals": 9,
@@ -57,7 +87,13 @@
   "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
   "paused": true,
   "scaled_multiplier": "{\"authority\":\"9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD\",\"multiplier\":\"1.0039083015136119\",\"newMultiplier\":\"1.0039083",
-  "checked_at": "2026-12-12T12:48:58.411Z"
+  "checked_at": "2026-12-12T12:48:58.411Z",
+  "pools_exact": 5,
+  "deepest_reserve_usd": 1614,
+  "pools_pages": 1,
+  "reference_price_usd": 340.5,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  },
  "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX": {
   "decimals": 8,
@@ -67,7 +103,13 @@
   "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
   "paused": true,
   "scaled_multiplier": "{\"authority\":\"S7vYFFWH6BjJyEsdrPQpqpYTqLTrPRK6KW3VwsJuRaS\",\"multiplier\":\"1.0059033904787456\",\"newMultiplier\":\"1.00726098",
-  "checked_at": "2026-12-12T12:48:58.579Z"
+  "checked_at": "2026-12-12T12:48:58.579Z",
+  "pools_exact": 200,
+  "deepest_reserve_usd": 328272,
+  "pools_pages": 11,
+  "reference_price_usd": 442.48,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  },
  "FRmH6iRkMr33DLG6zVLR7EM4LojBFAuq6NtFzG6ondo": {
   "decimals": 9,
@@ -77,7 +119,13 @@
   "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
   "paused": true,
   "scaled_multiplier": "{\"authority\":\"9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD\",\"multiplier\":\"1.007075889996227\",\"newMultiplier\":\"1.00707588",
-  "checked_at": "2026-12-12T12:48:58.783Z"
+  "checked_at": "2026-12-12T12:48:58.783Z",
+  "pools_exact": 3,
+  "deepest_reserve_usd": 5,
+  "pools_pages": 1,
+  "reference_price_usd": 442.63,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  },
  "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg": {
   "decimals": 8,
@@ -87,7 +135,13 @@
   "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
   "paused": true,
   "scaled_multiplier": "{\"authority\":\"S7vYFFWH6BjJyEsdrPQpqpYTqLTrPRK6KW3VwsJuRaS\",\"multiplier\":\"1\",\"newMultiplier\":\"1\",\"newMultiplierEffectiveT",
-  "checked_at": "2026-12-12T12:48:59.007Z"
+  "checked_at": "2026-12-12T12:48:59.007Z",
+  "pools_exact": 200,
+  "deepest_reserve_usd": 417116,
+  "pools_pages": 11,
+  "reference_price_usd": 253.62,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  },
  "14Tqdo8V1FhzKsE3W2pFsZCzYPQxxupXRcqw9jv6ondo": {
   "decimals": 9,
@@ -97,7 +151,13 @@
   "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
   "paused": true,
   "scaled_multiplier": "{\"authority\":\"9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD\",\"multiplier\":\"1\",\"newMultiplier\":\"1\",\"newMultiplierEffective",
-  "checked_at": "2026-12-12T12:48:59.188Z"
+  "checked_at": "2026-12-12T12:48:59.188Z",
+  "pools_exact": 1,
+  "deepest_reserve_usd": 0,
+  "pools_pages": 1,
+  "reference_price_usd": 253.46,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  },
  "XsEH7wWfJJu2ZT3UCFeVfALnVA6CP5ur7Ee11KmzVpL": {
   "decimals": 8,
@@ -107,7 +167,13 @@
   "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
   "paused": true,
   "scaled_multiplier": "{\"authority\":\"S7vYFFWH6BjJyEsdrPQpqpYTqLTrPRK6KW3VwsJuRaS\",\"multiplier\":\"1\",\"newMultiplier\":\"10\",\"newMultiplierEffective",
-  "checked_at": "2026-12-12T12:48:59.364Z"
+  "checked_at": "2026-12-12T12:48:59.364Z",
+  "pools_exact": 24,
+  "deepest_reserve_usd": 11996,
+  "pools_pages": 2,
+  "reference_price_usd": 62.13,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  },
  "g4KnPrxPLeeKkwvDmZFMtYQPM64eHeShbD55vK6ondo": {
   "decimals": 9,
@@ -117,7 +183,13 @@
   "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
   "paused": true,
   "scaled_multiplier": "{\"authority\":\"9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD\",\"multiplier\":\"10\",\"newMultiplier\":\"10\",\"newMultiplierEffecti",
-  "checked_at": "2026-12-12T12:48:59.533Z"
+  "checked_at": "2026-12-12T12:48:59.533Z",
+  "pools_exact": 1,
+  "deepest_reserve_usd": 0,
+  "pools_pages": 1,
+  "reference_price_usd": 623.2,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  },
  "XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF": {
   "decimals": 8,
@@ -127,7 +199,13 @@
   "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
   "paused": true,
   "scaled_multiplier": "{\"authority\":\"S7vYFFWH6BjJyEsdrPQpqpYTqLTrPRK6KW3VwsJuRaS\",\"multiplier\":\"1\",\"newMultiplier\":\"1\",\"newMultiplierEffectiveT",
-  "checked_at": "2026-12-12T12:48:59.702Z"
+  "checked_at": "2026-12-12T12:48:59.702Z",
+  "pools_exact": 27,
+  "deepest_reserve_usd": 11426,
+  "pools_pages": 2,
+  "reference_price_usd": 422.13,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  },
  "14diAn5z8kjrKwSC8WLqvBqqe5YmihJhjxRxd8Z6ondo": {
   "decimals": 9,
@@ -137,7 +215,13 @@
   "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
   "paused": true,
   "scaled_multiplier": "{\"authority\":\"9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD\",\"multiplier\":\"1\",\"newMultiplier\":\"1\",\"newMultiplierEffective",
-  "checked_at": "2026-12-12T12:48:59.876Z"
+  "checked_at": "2026-12-12T12:48:59.876Z",
+  "pools_exact": 3,
+  "deepest_reserve_usd": 1232,
+  "pools_pages": 1,
+  "reference_price_usd": 422.13,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  },
  "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu": {
   "decimals": 8,
@@ -147,7 +231,13 @@
   "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
   "paused": true,
   "scaled_multiplier": "{\"authority\":\"S7vYFFWH6BjJyEsdrPQpqpYTqLTrPRK6KW3VwsJuRaS\",\"multiplier\":\"1\",\"newMultiplier\":\"1\",\"newMultiplierEffectiveT",
-  "checked_at": "2026-12-12T12:49:00.044Z"
+  "checked_at": "2026-12-12T12:49:00.044Z",
+  "pools_exact": 200,
+  "deepest_reserve_usd": 813075,
+  "pools_pages": 11,
+  "reference_price_usd": 99.63,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  },
  "5u6KDiNJXxX4rGMfYT4BApZQC5CuDNrG6MHkwp1ondo": {
   "decimals": 9,
@@ -157,7 +247,13 @@
   "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
   "paused": true,
   "scaled_multiplier": "{\"authority\":\"9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD\",\"multiplier\":\"1\",\"newMultiplier\":\"1\",\"newMultiplierEffective",
-  "checked_at": "2026-12-12T12:49:00.208Z"
+  "checked_at": "2026-12-12T12:49:00.208Z",
+  "pools_exact": 2,
+  "deepest_reserve_usd": 0,
+  "pools_pages": 1,
+  "reference_price_usd": 99.76,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  },
  "XshPgPdXFRWB8tP1j82rebb2Q9rPgGX37RuqzohmArM": {
   "decimals": 8,
@@ -167,7 +263,13 @@
   "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
   "paused": true,
   "scaled_multiplier": "{\"authority\":\"S7vYFFWH6BjJyEsdrPQpqpYTqLTrPRK6KW3VwsJuRaS\",\"multiplier\":\"1\",\"newMultiplier\":\"1\",\"newMultiplierEffectiveT",
-  "checked_at": "2026-12-12T12:49:00.373Z"
+  "checked_at": "2026-12-12T12:49:00.373Z",
+  "pools_exact": 200,
+  "deepest_reserve_usd": 101426,
+  "pools_pages": 11,
+  "reference_price_usd": 54.78,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  },
  "cJpUMp5R7rZ6fGeLHbHhrRuJzK9mkyKDjZqNpT3ondo": {
   "decimals": 9,
@@ -177,7 +279,13 @@
   "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
   "paused": true,
   "scaled_multiplier": "{\"authority\":\"9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD\",\"multiplier\":\"1\",\"newMultiplier\":\"1\",\"newMultiplierEffective",
-  "checked_at": "2026-12-12T12:49:00.621Z"
+  "checked_at": "2026-12-12T12:49:00.621Z",
+  "pools_exact": 2,
+  "deepest_reserve_usd": 177,
+  "pools_pages": 1,
+  "reference_price_usd": 54.85,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  },
  "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL": {
   "decimals": 8,
@@ -187,7 +295,13 @@
   "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
   "paused": true,
   "scaled_multiplier": "{\"authority\":\"S7vYFFWH6BjJyEsdrPQpqpYTqLTrPRK6KW3VwsJuRaS\",\"multiplier\":\"1.009318667481834\",\"newMultiplier\":\"1.011922113",
-  "checked_at": "2026-12-12T12:49:00.795Z"
+  "checked_at": "2026-12-12T12:49:00.795Z",
+  "pools_exact": 12,
+  "deepest_reserve_usd": 10366,
+  "pools_pages": 1,
+  "reference_price_usd": 99.99,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  },
  "GmDADFpfwjfzZq9MfCafMDTS69MgVjtzD7Fd9a4ondo": {
   "decimals": 9,
@@ -197,7 +311,13 @@
   "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
   "paused": true,
   "scaled_multiplier": "{\"authority\":\"9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD\",\"multiplier\":\"1.0105254076566088\",\"newMultiplier\":\"1.0105254",
-  "checked_at": "2026-12-12T12:49:00.970Z"
+  "checked_at": "2026-12-12T12:49:00.970Z",
+  "pools_exact": 1,
+  "deepest_reserve_usd": 0,
+  "pools_pages": 1,
+  "reference_price_usd": 99.67,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  },
  "XsHtf5RpxsQ7jeJ9ivNewouZKJHbPxhPoEy6yYvULr7": {
   "decimals": null,
@@ -207,7 +327,13 @@
   "mint_authority": null,
   "paused": false,
   "scaled_multiplier": null,
-  "checked_at": "2026-12-12T12:49:01.190Z"
+  "checked_at": "2026-12-12T12:49:01.190Z",
+  "pools_exact": 6,
+  "deepest_reserve_usd": 1822,
+  "pools_pages": 1,
+  "reference_price_usd": 105.56,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  },
  "129gRoHKhVg7CvPMrqVsEB4uYZo6zV4yDZX6NBg9ondo": {
   "decimals": null,
@@ -217,7 +343,13 @@
   "mint_authority": null,
   "paused": false,
   "scaled_multiplier": null,
-  "checked_at": "2026-12-12T12:49:01.434Z"
+  "checked_at": "2026-12-12T12:49:01.434Z",
+  "pools_exact": 0,
+  "deepest_reserve_usd": 0,
+  "pools_pages": 1,
+  "reference_price_usd": 104.64,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  },
  "Xs5UJzmCRQ8DWZjskExdSQDnbE6iLkRu2jjrRAB1JSU": {
   "decimals": null,
@@ -227,7 +359,13 @@
   "mint_authority": null,
   "paused": false,
   "scaled_multiplier": null,
-  "checked_at": "2026-12-12T12:49:01.694Z"
+  "checked_at": "2026-12-12T12:49:01.694Z",
+  "pools_exact": 4,
+  "deepest_reserve_usd": 342,
+  "pools_pages": 1,
+  "reference_price_usd": 237.94,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  },
  "12LxMMJYVSf4LoeqjFE47BQQNRciaH9E3nbDfjH4ondo": {
   "decimals": null,
@@ -237,6 +375,12 @@
   "mint_authority": null,
   "paused": false,
   "scaled_multiplier": null,
-  "checked_at": "2026-12-12T12:49:01.950Z"
+  "checked_at": "2026-12-12T12:49:01.950Z",
+  "pools_exact": 0,
+  "deepest_reserve_usd": 0,
+  "pools_pages": 1,
+  "reference_price_usd": 247.47,
+  "priced_at": "2026-12-12T13:10:13.532Z",
+  "pools_complete": true
  }
 }

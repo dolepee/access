@@ -104,6 +104,13 @@ const multi = [...byCompany.entries()]
   .filter((v) => new Set(v.items.map((i) => i.mint)).size > 1)
   .sort((a, b) => b.items.length - a.items.length);
 
+const poolsLabel = (mint) => {
+  const f = facts[mint] || {};
+  if (f.pools_exact == null) return "not checked";
+  if (f.pools_exact >= 200) return "200+ (pagination capped)";
+  return String(f.pools_exact);
+};
+
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 const usd = (n) => n == null ? "—" : n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const pct = (n) => n == null ? "—" : `${n.toFixed(2)}%`;
@@ -366,10 +373,20 @@ for (const [k, v] of byCompany) {
 <script>
   const cards = ${JSON.stringify(items.map((a) => ({ a, c100: card(a, 100), c1000: card(a, 1000) })))};
   const box = document.getElementById("company-cards");
-  document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll("[data-company] button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    box.innerHTML = cards.map((x) => Number(b.dataset.size) === 100 ? x.c100 : x.c1000).join("");
-  }));
+  const setSize = (size, push) => {
+    document.querySelectorAll("[data-company] button").forEach((x) => {
+      const on = Number(x.dataset.size) === size;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    box.innerHTML = cards.map((x) => size === 100 ? x.c100 : x.c1000).join("");
+    const p = new URLSearchParams(location.search);
+    p.set("size", String(size));
+    if (push) history.replaceState(null, "", "?" + p.toString());
+  };
+  document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => setSize(Number(b.dataset.size), true)));
+  const q = new URLSearchParams(location.search);
+  if (q.get("size")) setSize(Number(q.get("size")), false);
 </script>
 ${foot("../../")}`);
   pageCount++;
@@ -379,10 +396,19 @@ ${foot("../../")}`);
 for (const a of assets) {
   const dir = join(OUT, "a", a.mint);
   mkdirSync(dir, { recursive: true });
+  const f = facts[a.mint] || {};
+  const premium = (size, v) => {
+    if (f.scaled_multiplier) return "not computed (scaled UI amount)";
+    if (!v.buyUnits || !f.reference_price_usd) return "—";
+    const effective = size / v.buyUnits;
+    return `${(((effective / f.reference_price_usd) - 1) * 100).toFixed(2)}%`;
+  };
   const rows = [100, 1000].map((size) => {
     const v = size === 100 ? a.at100 : a.at1000;
-    return `<tr><td>${size.toLocaleString()} USDC</td><td>${usd(v.back)}</td><td>${pct(v.ret)}</td>
-      <td>${esc(stateText(v.state))}</td><td>${esc(v.route || "—")}</td><td class="small">${esc((v.at || "").slice(0, 19).replace("T", " "))}</td></tr>`;
+    const units = v.buyUnits != null ? v.buyUnits.toLocaleString(undefined, { maximumFractionDigits: 6 }) : "—";
+    return `<tr><td>${size.toLocaleString()} USDC</td><td>${units}</td><td>${usd(v.back)}</td><td>${pct(v.ret)}</td>
+      <td>${esc(stateText(v.state))}</td><td>${esc(v.route || "—")}</td><td>${esc(v.reverseRoute || "—")}</td>
+      <td>${esc(premium(size, v))}</td><td class="small">${esc((v.at || "").slice(0, 19).replace("T", " "))}</td></tr>`;
   }).join("");
 
   writeFileSync(join(dir, "index.html"), `${head(a.symbol, "../../")}
@@ -393,16 +419,18 @@ for (const a of assets) {
 
   <dl class="facts">
     <div><dt>Mint</dt><dd><code>${esc(a.mint)}</code></dd></div>
-    <div><dt>Pools</dt><dd>${a.pools ?? "—"}${a.reserve ? ` · deepest $${a.reserve.toLocaleString()}` : ""}</dd></div>
+    <div><dt>Pools</dt><dd>${poolsLabel(a.mint)}${f.deepest_reserve_usd ? ` · deepest $${f.deepest_reserve_usd.toLocaleString()}` : ""}</dd></div>
     <div><dt>Supply</dt><dd>${(facts[a.mint]?.supply_ui ?? a.supply) == null ? "—" : Number(facts[a.mint]?.supply_ui ?? a.supply).toLocaleString()}</dd></div>
     <div><dt>Token program</dt><dd>${facts[a.mint] ? (facts[a.mint].token_2022 ? "Token-2022" : "SPL Token") : "not checked"}</dd></div>
     <div><dt>Decimals</dt><dd>${facts[a.mint]?.decimals ?? "—"}</dd></div>
     <div><dt>Scaled UI amount</dt><dd>${facts[a.mint] ? (facts[a.mint].scaled_multiplier ? "configured — display multiplier applies" : "none") : "not checked"}</dd></div>
+    <div><dt>Pausable extension</dt><dd>${facts[a.mint] ? (facts[a.mint].paused ? "present (not necessarily paused)" : "not present") : "not checked"}</dd></div>
+    <div><dt>Reference price</dt><dd>${f.reference_price_usd ? `$${f.reference_price_usd.toLocaleString(undefined, { maximumFractionDigits: 6 })}` : "—"}</dd></div>
   </dl>
 
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Size</th><th>Back (USDC)</th><th>Return</th><th>State</th><th>Buy route</th><th>Quoted at</th></tr></thead>
+      <thead><tr><th>Size</th><th>Buy output (units)</th><th>Back (USDC)</th><th>Return</th><th>State</th><th>Buy route</th><th>Exit route</th><th>Premium vs reference</th><th>Quoted at</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>
   </div>

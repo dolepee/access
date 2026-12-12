@@ -45,10 +45,20 @@
 <script>
   const cards = [{"a":{"mint":"fDxs5y12E7x7jBwCKBXGqt71uJmCWsAQ3Srkte6ondo","symbol":"metaon","name":"Meta Platforms (Ondo Tokenized Stock)","company":"Meta Platforms","issuer":"ondo","type":"stock","pools":4,"reserve":4783,"supply":824.289853814,"at100":{"state":"BUY_ONLY","back":null,"ret":null,"route":"JupiterZ","routing":null,"at":"2026-12-12T11:02:56.036Z","warning":"buy quoted; no exit leg measured outside the panel"},"at1000":{"state":"BUY_ONLY","back":null,"ret":null,"route":"JupiterZ","routing":null,"at":"2026-12-12T11:02:56.036Z","warning":"buy quoted; no exit leg measured outside the panel"}},"c100":"<article class=\"card unknown\">\n    <p class=\"issuer\">Ondo</p>\n    <h3><a href=\"../../a/fDxs5y12E7x7jBwCKBXGqt71uJmCWsAQ3Srkte6ondo/\">metaon</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">buy quoted, exit not measured</p>\n    <p class=\"meta\"><span class=\"chip \">not measured</span> · JupiterZ · 4 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/fDxs5y12E7x7jBwCKBXGqt71uJmCWsAQ3Srkte6ondo/\">evidence for metaon</a></p>\n  </article>","c1000":"<article class=\"card unknown\">\n    <p class=\"issuer\">Ondo</p>\n    <h3><a href=\"../../a/fDxs5y12E7x7jBwCKBXGqt71uJmCWsAQ3Srkte6ondo/\">metaon</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">buy quoted, exit not measured</p>\n    <p class=\"meta\"><span class=\"chip \">not measured</span> · JupiterZ · 4 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/fDxs5y12E7x7jBwCKBXGqt71uJmCWsAQ3Srkte6ondo/\">evidence for metaon</a></p>\n  </article>"},{"a":{"mint":"3jVWyof7Ks14Kpd4GmKk6c8ktErxPMEwD9XR2VfJKeu1","symbol":"meta","name":"Meta Platforms (Securitize Tokenized Stock)","company":"Meta Platforms","issuer":"securitize","type":"stock","pools":0,"reserve":0,"supply":70,"at100":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T11:02:56.412Z"},"at1000":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T11:02:56.412Z"}},"c100":"<article class=\"card unknown\">\n    <p class=\"issuer\">Securitize</p>\n    <h3><a href=\"../../a/3jVWyof7Ks14Kpd4GmKk6c8ktErxPMEwD9XR2VfJKeu1/\">meta</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">no buy quote</p>\n    <p class=\"meta\"><span class=\"chip unknown\">unknown</span> · 0 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/3jVWyof7Ks14Kpd4GmKk6c8ktErxPMEwD9XR2VfJKeu1/\">evidence for meta</a></p>\n  </article>","c1000":"<article class=\"card unknown\">\n    <p class=\"issuer\">Securitize</p>\n    <h3><a href=\"../../a/3jVWyof7Ks14Kpd4GmKk6c8ktErxPMEwD9XR2VfJKeu1/\">meta</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">no buy quote</p>\n    <p class=\"meta\"><span class=\"chip unknown\">unknown</span> · 0 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/3jVWyof7Ks14Kpd4GmKk6c8ktErxPMEwD9XR2VfJKeu1/\">evidence for meta</a></p>\n  </article>"}];
   const box = document.getElementById("company-cards");
-  document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll("[data-company] button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    box.innerHTML = cards.map((x) => Number(b.dataset.size) === 100 ? x.c100 : x.c1000).join("");
-  }));
+  const setSize = (size, push) => {
+    document.querySelectorAll("[data-company] button").forEach((x) => {
+      const on = Number(x.dataset.size) === size;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    box.innerHTML = cards.map((x) => size === 100 ? x.c100 : x.c1000).join("");
+    const p = new URLSearchParams(location.search);
+    p.set("size", String(size));
+    if (push) history.replaceState(null, "", "?" + p.toString());
+  };
+  document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => setSize(Number(b.dataset.size), true)));
+  const q = new URLSearchParams(location.search);
+  if (q.get("size")) setSize(Number(q.get("size")), false);
 </script>
 <footer>
   <p>Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko. Onchain reads over Solana RPC.

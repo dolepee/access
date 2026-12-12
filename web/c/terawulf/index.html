@@ -45,10 +45,20 @@
 <script>
   const cards = [{"a":{"mint":"exYfSJt6Fgfhfnp3bAD4roYy97hLF9npjYaLyEXondo","symbol":"wulfon","name":"Terawulf (Ondo Tokenized)","company":"Terawulf","issuer":"ondo","type":"stock","pools":0,"reserve":0,"supply":1355.148525946,"at100":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T11:09:37.322Z"},"at1000":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T11:09:37.322Z"}},"c100":"<article class=\"card unknown\">\n    <p class=\"issuer\">Ondo</p>\n    <h3><a href=\"../../a/exYfSJt6Fgfhfnp3bAD4roYy97hLF9npjYaLyEXondo/\">wulfon</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">no buy quote</p>\n    <p class=\"meta\"><span class=\"chip unknown\">unknown</span> · 0 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/exYfSJt6Fgfhfnp3bAD4roYy97hLF9npjYaLyEXondo/\">evidence for wulfon</a></p>\n  </article>","c1000":"<article class=\"card unknown\">\n    <p class=\"issuer\">Ondo</p>\n    <h3><a href=\"../../a/exYfSJt6Fgfhfnp3bAD4roYy97hLF9npjYaLyEXondo/\">wulfon</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">no buy quote</p>\n    <p class=\"meta\"><span class=\"chip unknown\">unknown</span> · 0 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/exYfSJt6Fgfhfnp3bAD4roYy97hLF9npjYaLyEXondo/\">evidence for wulfon</a></p>\n  </article>"},{"a":{"mint":"XsuwUbQSzCJN2wZabD1Gxf1MER2Ypa7hMzVMYB2WawJ","symbol":"wulfx","name":"TeraWulf xStock","company":"TeraWulf","issuer":"xstock","type":"stock","pools":3,"reserve":1,"supply":1019822.77121368,"at100":{"state":"BUY_ONLY","back":null,"ret":null,"route":"FluxBeam","routing":null,"at":"2026-12-12T11:09:37.736Z","warning":"buy quoted; no exit leg measured outside the panel"},"at1000":{"state":"BUY_ONLY","back":null,"ret":null,"route":"FluxBeam","routing":null,"at":"2026-12-12T11:09:37.736Z","warning":"buy quoted; no exit leg measured outside the panel"}},"c100":"<article class=\"card unknown\">\n    <p class=\"issuer\">xStocks</p>\n    <h3><a href=\"../../a/XsuwUbQSzCJN2wZabD1Gxf1MER2Ypa7hMzVMYB2WawJ/\">wulfx</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">buy quoted, exit not measured</p>\n    <p class=\"meta\"><span class=\"chip \">not measured</span> · FluxBeam · 3 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/XsuwUbQSzCJN2wZabD1Gxf1MER2Ypa7hMzVMYB2WawJ/\">evidence for wulfx</a></p>\n  </article>","c1000":"<article class=\"card unknown\">\n    <p class=\"issuer\">xStocks</p>\n    <h3><a href=\"../../a/XsuwUbQSzCJN2wZabD1Gxf1MER2Ypa7hMzVMYB2WawJ/\">wulfx</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">buy quoted, exit not measured</p>\n    <p class=\"meta\"><span class=\"chip \">not measured</span> · FluxBeam · 3 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/XsuwUbQSzCJN2wZabD1Gxf1MER2Ypa7hMzVMYB2WawJ/\">evidence for wulfx</a></p>\n  </article>"}];
   const box = document.getElementById("company-cards");
-  document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll("[data-company] button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    box.innerHTML = cards.map((x) => Number(b.dataset.size) === 100 ? x.c100 : x.c1000).join("");
-  }));
+  const setSize = (size, push) => {
+    document.querySelectorAll("[data-company] button").forEach((x) => {
+      const on = Number(x.dataset.size) === size;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    box.innerHTML = cards.map((x) => size === 100 ? x.c100 : x.c1000).join("");
+    const p = new URLSearchParams(location.search);
+    p.set("size", String(size));
+    if (push) history.replaceState(null, "", "?" + p.toString());
+  };
+  document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => setSize(Number(b.dataset.size), true)));
+  const q = new URLSearchParams(location.search);
+  if (q.get("size")) setSize(Number(q.get("size")), false);
 </script>
 <footer>
   <p>Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko. Onchain reads over Solana RPC.

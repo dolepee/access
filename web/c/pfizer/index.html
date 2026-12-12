@@ -45,10 +45,20 @@
 <script>
   const cards = [{"a":{"mint":"Gwh9fPsX1qWATXy63vNaJnAFfwebWQtZaVmPko6ondo","symbol":"pfeon","name":"Pfizer (Ondo Tokenized Stock)","company":"Pfizer","issuer":"ondo","type":"stock","pools":1,"reserve":0,"supply":156.029353641,"at100":{"state":"BUY_ONLY","back":null,"ret":null,"route":"JupiterZ","routing":null,"at":"2026-12-12T11:05:31.065Z","warning":"buy quoted; no exit leg measured outside the panel"},"at1000":{"state":"BUY_ONLY","back":null,"ret":null,"route":"JupiterZ","routing":null,"at":"2026-12-12T11:05:31.065Z","warning":"buy quoted; no exit leg measured outside the panel"}},"c100":"<article class=\"card unknown\">\n    <p class=\"issuer\">Ondo</p>\n    <h3><a href=\"../../a/Gwh9fPsX1qWATXy63vNaJnAFfwebWQtZaVmPko6ondo/\">pfeon</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">buy quoted, exit not measured</p>\n    <p class=\"meta\"><span class=\"chip \">not measured</span> · JupiterZ · 1 pool</p>\n    \n    <p class=\"meta\"><a href=\"../../a/Gwh9fPsX1qWATXy63vNaJnAFfwebWQtZaVmPko6ondo/\">evidence for pfeon</a></p>\n  </article>","c1000":"<article class=\"card unknown\">\n    <p class=\"issuer\">Ondo</p>\n    <h3><a href=\"../../a/Gwh9fPsX1qWATXy63vNaJnAFfwebWQtZaVmPko6ondo/\">pfeon</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">buy quoted, exit not measured</p>\n    <p class=\"meta\"><span class=\"chip \">not measured</span> · JupiterZ · 1 pool</p>\n    \n    <p class=\"meta\"><a href=\"../../a/Gwh9fPsX1qWATXy63vNaJnAFfwebWQtZaVmPko6ondo/\">evidence for pfeon</a></p>\n  </article>"},{"a":{"mint":"XsAtbqkAP1HJxy7hFDeq7ok6yM43DQ9mQ1Rh861X8rw","symbol":"pfex","name":"Pfizer xStock","company":"Pfizer","issuer":"xstock","type":"stock","pools":4,"reserve":2053,"supply":648923.42832451,"at100":{"state":"BUY_ONLY","back":null,"ret":null,"route":"Whirlpool","routing":null,"at":"2026-12-12T11:05:31.452Z","warning":"buy quoted; no exit leg measured outside the panel"},"at1000":{"state":"BUY_ONLY","back":null,"ret":null,"route":"Whirlpool","routing":null,"at":"2026-12-12T11:05:31.452Z","warning":"buy quoted; no exit leg measured outside the panel"}},"c100":"<article class=\"card unknown\">\n    <p class=\"issuer\">xStocks</p>\n    <h3><a href=\"../../a/XsAtbqkAP1HJxy7hFDeq7ok6yM43DQ9mQ1Rh861X8rw/\">pfex</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">buy quoted, exit not measured</p>\n    <p class=\"meta\"><span class=\"chip \">not measured</span> · Whirlpool · 4 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/XsAtbqkAP1HJxy7hFDeq7ok6yM43DQ9mQ1Rh861X8rw/\">evidence for pfex</a></p>\n  </article>","c1000":"<article class=\"card unknown\">\n    <p class=\"issuer\">xStocks</p>\n    <h3><a href=\"../../a/XsAtbqkAP1HJxy7hFDeq7ok6yM43DQ9mQ1Rh861X8rw/\">pfex</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">buy quoted, exit not measured</p>\n    <p class=\"meta\"><span class=\"chip \">not measured</span> · Whirlpool · 4 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/XsAtbqkAP1HJxy7hFDeq7ok6yM43DQ9mQ1Rh861X8rw/\">evidence for pfex</a></p>\n  </article>"}];
   const box = document.getElementById("company-cards");
-  document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll("[data-company] button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    box.innerHTML = cards.map((x) => Number(b.dataset.size) === 100 ? x.c100 : x.c1000).join("");
-  }));
+  const setSize = (size, push) => {
+    document.querySelectorAll("[data-company] button").forEach((x) => {
+      const on = Number(x.dataset.size) === size;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    box.innerHTML = cards.map((x) => size === 100 ? x.c100 : x.c1000).join("");
+    const p = new URLSearchParams(location.search);
+    p.set("size", String(size));
+    if (push) history.replaceState(null, "", "?" + p.toString());
+  };
+  document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => setSize(Number(b.dataset.size), true)));
+  const q = new URLSearchParams(location.search);
+  if (q.get("size")) setSize(Number(q.get("size")), false);
 </script>
 <footer>
   <p>Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko. Onchain reads over Solana RPC.

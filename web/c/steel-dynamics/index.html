@@ -45,10 +45,20 @@
 <script>
   const cards = [{"a":{"mint":"n7DwzSkv1SBkcA9qj8LU9sZ9sRn72Z6spU2w2b9ondo","symbol":"stldon","name":"Steel Dynamics (Ondo Tokenized)","company":"Steel Dynamics","issuer":"ondo","type":"stock","pools":0,"reserve":0,"supply":0.000880146,"at100":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T11:08:49.524Z"},"at1000":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T11:08:49.524Z"}},"c100":"<article class=\"card unknown\">\n    <p class=\"issuer\">Ondo</p>\n    <h3><a href=\"../../a/n7DwzSkv1SBkcA9qj8LU9sZ9sRn72Z6spU2w2b9ondo/\">stldon</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">no buy quote</p>\n    <p class=\"meta\"><span class=\"chip unknown\">unknown</span> · 0 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/n7DwzSkv1SBkcA9qj8LU9sZ9sRn72Z6spU2w2b9ondo/\">evidence for stldon</a></p>\n  </article>","c1000":"<article class=\"card unknown\">\n    <p class=\"issuer\">Ondo</p>\n    <h3><a href=\"../../a/n7DwzSkv1SBkcA9qj8LU9sZ9sRn72Z6spU2w2b9ondo/\">stldon</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">no buy quote</p>\n    <p class=\"meta\"><span class=\"chip unknown\">unknown</span> · 0 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/n7DwzSkv1SBkcA9qj8LU9sZ9sRn72Z6spU2w2b9ondo/\">evidence for stldon</a></p>\n  </article>"},{"a":{"mint":"Xsw7mKDicsyZ7dgSMfFxhX5nbgat3uG9V1nCxDy6Gvp","symbol":"stldx","name":"Steel Dynamics xStock","company":"Steel Dynamics","issuer":"xstock","type":"stock","pools":0,"reserve":0,"supply":58120.79659751,"at100":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T11:08:49.890Z"},"at1000":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T11:08:49.890Z"}},"c100":"<article class=\"card unknown\">\n    <p class=\"issuer\">xStocks</p>\n    <h3><a href=\"../../a/Xsw7mKDicsyZ7dgSMfFxhX5nbgat3uG9V1nCxDy6Gvp/\">stldx</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">no buy quote</p>\n    <p class=\"meta\"><span class=\"chip unknown\">unknown</span> · 0 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/Xsw7mKDicsyZ7dgSMfFxhX5nbgat3uG9V1nCxDy6Gvp/\">evidence for stldx</a></p>\n  </article>","c1000":"<article class=\"card unknown\">\n    <p class=\"issuer\">xStocks</p>\n    <h3><a href=\"../../a/Xsw7mKDicsyZ7dgSMfFxhX5nbgat3uG9V1nCxDy6Gvp/\">stldx</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">no buy quote</p>\n    <p class=\"meta\"><span class=\"chip unknown\">unknown</span> · 0 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/Xsw7mKDicsyZ7dgSMfFxhX5nbgat3uG9V1nCxDy6Gvp/\">evidence for stldx</a></p>\n  </article>"}];
   const box = document.getElementById("company-cards");
-  document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll("[data-company] button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    box.innerHTML = cards.map((x) => Number(b.dataset.size) === 100 ? x.c100 : x.c1000).join("");
-  }));
+  const setSize = (size, push) => {
+    document.querySelectorAll("[data-company] button").forEach((x) => {
+      const on = Number(x.dataset.size) === size;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    box.innerHTML = cards.map((x) => size === 100 ? x.c100 : x.c1000).join("");
+    const p = new URLSearchParams(location.search);
+    p.set("size", String(size));
+    if (push) history.replaceState(null, "", "?" + p.toString());
+  };
+  document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => setSize(Number(b.dataset.size), true)));
+  const q = new URLSearchParams(location.search);
+  if (q.get("size")) setSize(Number(q.get("size")), false);
 </script>
 <footer>
   <p>Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko. Onchain reads over Solana RPC.

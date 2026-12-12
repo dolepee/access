@@ -37,10 +37,20 @@
 <script>
   const cards = [{"a":{"mint":"Xsspestq9YiZofYG2pvuHgYM1aKdRNocveBodzrGjbg","symbol":"dxcmx","name":"DexCom xStock","company":"DexCom","issuer":"xstock","type":"stock","pools":0,"reserve":0,"supply":110000.9748991,"at100":{"state":"BUY_ONLY","back":null,"ret":null,"route":"Manifest","routing":null,"at":"2026-12-12T10:54:02.256Z","warning":"buy quoted; no exit leg measured outside the panel"},"at1000":{"state":"BUY_ONLY","back":null,"ret":null,"route":"Manifest","routing":null,"at":"2026-12-12T10:54:02.256Z","warning":"buy quoted; no exit leg measured outside the panel"}},"c100":"<article class=\"card unknown\">\n    <p class=\"issuer\">xStocks</p>\n    <h3><a href=\"../../a/Xsspestq9YiZofYG2pvuHgYM1aKdRNocveBodzrGjbg/\">dxcmx</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">buy quoted, exit not measured</p>\n    <p class=\"meta\"><span class=\"chip \">not measured</span> · Manifest · 0 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/Xsspestq9YiZofYG2pvuHgYM1aKdRNocveBodzrGjbg/\">evidence for dxcmx</a></p>\n  </article>","c1000":"<article class=\"card unknown\">\n    <p class=\"issuer\">xStocks</p>\n    <h3><a href=\"../../a/Xsspestq9YiZofYG2pvuHgYM1aKdRNocveBodzrGjbg/\">dxcmx</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">buy quoted, exit not measured</p>\n    <p class=\"meta\"><span class=\"chip \">not measured</span> · Manifest · 0 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/Xsspestq9YiZofYG2pvuHgYM1aKdRNocveBodzrGjbg/\">evidence for dxcmx</a></p>\n  </article>"}];
   const box = document.getElementById("company-cards");
-  document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll("[data-company] button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    box.innerHTML = cards.map((x) => Number(b.dataset.size) === 100 ? x.c100 : x.c1000).join("");
-  }));
+  const setSize = (size, push) => {
+    document.querySelectorAll("[data-company] button").forEach((x) => {
+      const on = Number(x.dataset.size) === size;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    box.innerHTML = cards.map((x) => size === 100 ? x.c100 : x.c1000).join("");
+    const p = new URLSearchParams(location.search);
+    p.set("size", String(size));
+    if (push) history.replaceState(null, "", "?" + p.toString());
+  };
+  document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => setSize(Number(b.dataset.size), true)));
+  const q = new URLSearchParams(location.search);
+  if (q.get("size")) setSize(Number(q.get("size")), false);
 </script>
 <footer>
   <p>Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko. Onchain reads over Solana RPC.

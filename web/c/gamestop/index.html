@@ -45,10 +45,20 @@
 <script>
   const cards = [{"a":{"mint":"aznKt8v32CwYMEcTcB4bGTv8DXWStCpHrcCtyy7ondo","symbol":"gmeon","name":"GameStop (Ondo Tokenized Stock)","company":"GameStop","issuer":"ondo","type":"stock","pools":1,"reserve":0,"supply":53.697874443,"at100":{"state":"BUY_ONLY","back":null,"ret":null,"route":"JupiterZ","routing":null,"at":"2026-12-12T10:56:44.870Z","warning":"buy quoted; no exit leg measured outside the panel"},"at1000":{"state":"BUY_ONLY","back":null,"ret":null,"route":"JupiterZ","routing":null,"at":"2026-12-12T10:56:44.870Z","warning":"buy quoted; no exit leg measured outside the panel"}},"c100":"<article class=\"card unknown\">\n    <p class=\"issuer\">Ondo</p>\n    <h3><a href=\"../../a/aznKt8v32CwYMEcTcB4bGTv8DXWStCpHrcCtyy7ondo/\">gmeon</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">buy quoted, exit not measured</p>\n    <p class=\"meta\"><span class=\"chip \">not measured</span> · JupiterZ · 1 pool</p>\n    \n    <p class=\"meta\"><a href=\"../../a/aznKt8v32CwYMEcTcB4bGTv8DXWStCpHrcCtyy7ondo/\">evidence for gmeon</a></p>\n  </article>","c1000":"<article class=\"card unknown\">\n    <p class=\"issuer\">Ondo</p>\n    <h3><a href=\"../../a/aznKt8v32CwYMEcTcB4bGTv8DXWStCpHrcCtyy7ondo/\">gmeon</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">buy quoted, exit not measured</p>\n    <p class=\"meta\"><span class=\"chip \">not measured</span> · JupiterZ · 1 pool</p>\n    \n    <p class=\"meta\"><a href=\"../../a/aznKt8v32CwYMEcTcB4bGTv8DXWStCpHrcCtyy7ondo/\">evidence for gmeon</a></p>\n  </article>"},{"a":{"mint":"Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc","symbol":"gmex","name":"Gamestop xStock","company":"Gamestop","issuer":"xstock","type":"stock","pools":20,"reserve":224533,"supply":723660.27073811,"at100":{"state":"BUY_ONLY","back":null,"ret":null,"route":"Whirlpool+Raydium CLMM","routing":null,"at":"2026-12-12T10:56:45.230Z","warning":"buy quoted; no exit leg measured outside the panel"},"at1000":{"state":"BUY_ONLY","back":null,"ret":null,"route":"BisonFi+Raydium CLMM+Whirlpool+Whirlpool","routing":null,"at":"2026-12-12T10:56:45.230Z","warning":"buy quoted; no exit leg measured outside the panel"}},"c100":"<article class=\"card unknown\">\n    <p class=\"issuer\">xStocks</p>\n    <h3><a href=\"../../a/Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc/\">gmex</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">buy quoted, exit not measured</p>\n    <p class=\"meta\"><span class=\"chip \">not measured</span> · Whirlpool+Raydium CLMM · 20 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc/\">evidence for gmex</a></p>\n  </article>","c1000":"<article class=\"card unknown\">\n    <p class=\"issuer\">xStocks</p>\n    <h3><a href=\"../../a/Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc/\">gmex</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">buy quoted, exit not measured</p>\n    <p class=\"meta\"><span class=\"chip \">not measured</span> · BisonFi+Raydium CLMM+Whirlpool+Whirlpool · 20 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc/\">evidence for gmex</a></p>\n  </article>"}];
   const box = document.getElementById("company-cards");
-  document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll("[data-company] button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    box.innerHTML = cards.map((x) => Number(b.dataset.size) === 100 ? x.c100 : x.c1000).join("");
-  }));
+  const setSize = (size, push) => {
+    document.querySelectorAll("[data-company] button").forEach((x) => {
+      const on = Number(x.dataset.size) === size;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    box.innerHTML = cards.map((x) => size === 100 ? x.c100 : x.c1000).join("");
+    const p = new URLSearchParams(location.search);
+    p.set("size", String(size));
+    if (push) history.replaceState(null, "", "?" + p.toString());
+  };
+  document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => setSize(Number(b.dataset.size), true)));
+  const q = new URLSearchParams(location.search);
+  if (q.get("size")) setSize(Number(q.get("size")), false);
 </script>
 <footer>
   <p>Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko. Onchain reads over Solana RPC.
