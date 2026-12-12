@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Size a position · Access</title>
+<meta property="og:title" content="Size a position · Access"/>
+<meta property="og:description" content="Two-way quotes for tokenised stocks on Solana, by issuer and routing source. Quotes only, nothing executed."/>
+<meta property="og:type" content="article"/>
+<meta property="og:image" content="https://access.dolepee.com/assets/og.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://access.dolepee.com/assets/og.png"/>
+<meta name="theme-color" content="#fbf9f5"/>
+<meta name="description" content="Two-way quotes for tokenised stocks on Solana, by issuer and routing source. Quotes only, nothing executed."/>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="../assets/style.css"/>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href=".././">Access</a>
+  <nav><a href="../study/">Study</a><a href="../runs/">Runs</a><a href="../size/">Size</a><a href="../board/">Board</a><a href="../duplicates/">Duplicates</a><a href="../method/">Method</a><a href="../evidence/">Evidence</a></nav>
+</header>
+<main id="main">
+  <p class="kicker">Before you sign · month-end mark</p>
+  <h1 class="page-title">What is this position worth if you exit?</h1>
+  <p class="standfirst">Pick a company and a size. Every representation we quoted is shown with what comes back on that same ticket,
+    from the recorded runs of 12 December 2026. The mark is the exit value, not the last trade price.</p>
+  <form class="size-form" id="size-form">
+    <label>Company
+      <select id="sz-co"><option>AMD</option><option>Abbott</option><option>Accenture</option><option>Amazon</option><option>Apple</option><option>Coinbase</option><option>Intel</option><option>Microsoft</option><option>NVIDIA</option><option>Netflix</option><option>Oracle</option><option>Tesla</option></select>
+    </label>
+    <label>Ticket
+      <select id="sz-size"><option>100</option><option selected>1000</option><option>10000</option><option>30000</option><option>100000</option></select>
+    </label>
+  </form>
+  <div class="table-wrap"><table id="sz-out"><thead><tr><th scope="col">Representation</th><th scope="col" class="num">Comes back</th><th scope="col" class="num">% of ticket</th><th scope="col">State</th></tr></thead><tbody></tbody></table></div>
+  <p class="legend" id="sz-verdict"></p>
+  <p class="note">Recorded quotes, not live prices and not fills. Sizes are the rungs we tested; if a rung is missing for a
+    representation, it says so rather than guessing. To check any company at any size right now:
+    <code>node pipeline/check.mjs &lt;company&gt; &lt;size&gt;</code>.</p>
+  <p class="note">Issuer catalogue rules were not consulted, so this is exit capacity, not eligibility. Nothing on this page is
+    financial advice and nothing is executed.</p>
+</main>
+<script>const SZ = {"Tesla":{"company":"Tesla","issuers":{"xstock":{"10":{"back":9.99,"pct":99.9,"state":"TWO_WAY"},"100":{"back":99.86,"pct":99.86,"state":"TWO_WAY"},"1000":{"back":998.55,"pct":99.855,"state":"TWO_WAY"},"10000":{"back":9982.02,"pct":99.82,"state":"TWO_WAY"},"30000":{"back":29923.04,"pct":99.74,"state":"TWO_WAY"},"100000":{"back":99742.35,"pct":99.74,"state":"TWO_WAY"}},"ondo":{"10":{"back":9.95,"pct":99.5,"state":"TWO_WAY"},"100":{"back":99.56,"pct":99.56,"state":"TWO_WAY"},"1000":{"back":995.74,"pct":99.574,"state":"TWO_WAY"},"10000":{"back":9957.07,"pct":99.571,"state":"TWO_WAY"},"30000":{"back":29859.01,"pct":99.53,"state":"TWO_WAY"},"100000":{"back":99483.72,"pct":99.48,"state":"TWO_WAY"}}}},"NVIDIA":{"company":"NVIDIA","issuers":{"xstock":{"10":{"back":9.98,"pct":99.8,"state":"TWO_WAY"},"100":{"back":99.78,"pct":99.78,"state":"TWO_WAY"},"1000":{"back":997.58,"pct":99.758,"state":"TWO_WAY"},"10000":{"back":9963.46,"pct":99.635,"state":"TWO_WAY"},"30000":{"back":29867.57,"pct":99.56,"state":"TWO_WAY"},"100000":{"back":99149.14,"pct":99.15,"state":"TWO_WAY"}},"ondo":{"10":{"back":9.95,"pct":99.5,"state":"TWO_WAY"},"100":{"back":99.66,"pct":99.66,"state":"TWO_WAY"},"1000":{"back":996.37,"pct":99.637,"state":"TWO_WAY"},"10000":{"back":9954.6,"pct":99.546,"state":"TWO_WAY"},"30000":{"back":29853.79,"pct":99.51,"state":"TWO_WAY"},"100000":{"back":99502.03,"pct":99.5,"state":"TWO_WAY"}}}},"Apple":{"company":"Apple","issuers":{"xstock":{"10":{"back":9.98,"pct":99.8,"state":"TWO_WAY"},"100":{"back":99.76,"pct":99.76,"state":"TWO_WAY"},"1000":{"back":997.44,"pct":99.744,"state":"TWO_WAY"},"10000":{"back":9974.42,"pct":99.744,"state":"TWO_WAY"},"30000":{"back":29922.62,"pct":99.74,"state":"TWO_WAY"},"100000":{"back":99742.06,"pct":99.74,"state":"TWO_WAY"}},"ondo":{"10":{"back":9.95,"pct":99.5,"state":"TWO_WAY"},"100":{"back":99.52,"pct":99.52,"state":"TWO_WAY"},"1000":{"back":995.49,"pct":99.549,"state":"TWO_WAY"},"10000":{"back":9954.32,"pct":99.543,"state":"TWO_WAY"},"30000":{"back":29856.35,"pct":99.52,"state":"TWO_WAY"},"100000":{"back":99483.66,"pct":99.48,"state":"TWO_WAY"}}}},"Microsoft":{"company":"Microsoft","issuers":{"xstock":{"10":{"back":9.98,"pct":99.8,"state":"TWO_WAY"},"100":{"back":99.76,"pct":99.76,"state":"TWO_WAY"},"1000":{"back":997.41,"pct":99.741,"state":"TWO_WAY"},"10000":{"back":9974.12,"pct":99.741,"state":"TWO_WAY"},"30000":{"back":29922.14,"pct":99.74,"state":"TWO_WAY"},"100000":{"back":99740.43,"pct":99.74,"state":"TWO_WAY"}},"ondo":{"10":{"back":9.95,"pct":99.5,"state":"TWO_WAY"},"100":{"back":99.52,"pct":99.52,"state":"TWO_WAY"},"1000":{"back":995.49,"pct":99.549,"state":"TWO_WAY"},"10000":{"back":9953.99,"pct":99.54,"state":"TWO_WAY"},"30000":{"back":29856.03,"pct":99.52,"state":"TWO_WAY"},"100000":{"back":99471.92,"pct":99.47,"state":"TWO_WAY"}}}},"Amazon":{"company":"Amazon","issuers":{"xstock":{"10":{"back":9.97,"pct":99.7,"state":"TWO_WAY"},"100":{"back":99.71,"pct":99.71,"state":"TWO_WAY"},"1000":{"back":997.04,"pct":99.704,"state":"TWO_WAY"},"10000":{"back":9970.36,"pct":99.704,"state":"TWO_WAY"},"30000":{"back":29916.21,"pct":99.72,"state":"TWO_WAY"},"100000":{"back":99720.67,"pct":99.72,"state":"TWO_WAY"}},"ondo":{"10":{"back":9.95,"pct":99.5,"state":"TWO_WAY"},"100":{"back":99.52,"pct":99.52,"state":"TWO_WAY"},"1000":{"back":995.48,"pct":99.548,"state":"TWO_WAY"},"10000":{"back":9953.99,"pct":99.54,"state":"TWO_WAY"},"30000":{"back":29852.04,"pct":99.51,"state":"TWO_WAY"},"100000":{"back":99482.19,"pct":99.48,"state":"TWO_WAY"}}}},"Netflix":{"company":"Netflix","issuers":{"xstock":{"10":{"back":9.78,"pct":97.8,"state":"TWO_WAY"},"100":{"back":97.4,"pct":97.4,"state":"TWO_WAY"},"1000":{"back":939.39,"pct":93.939,"state":"TWO_WAY"},"10000":{"back":null,"pct":null,"state":"NO_EXIT_QUOTE"},"30000":{"back":0.01,"pct":0,"state":"TWO_WAY"},"100000":{"state":"NO_BUY_QUOTE"}},"ondo":{"10":{"back":null,"pct":null,"state":"NO_BUY_QUOTE"},"100":{"back":null,"pct":null,"state":"NO_BUY_QUOTE"},"1000":{"back":null,"pct":null,"state":"NO_BUY_QUOTE"},"10000":{"back":null,"pct":null,"state":"NO_BUY_QUOTE"},"30000":{"state":"NO_BUY_QUOTE"},"100000":{"state":"NO_BUY_QUOTE"}}}},"AMD":{"company":"AMD","issuers":{"xstock":{"10":{"back":9.9,"pct":99,"state":"TWO_WAY"},"100":{"back":98.94,"pct":98.94,"state":"TWO_WAY"},"1000":{"back":980.53,"pct":98.053,"state":"TWO_WAY"},"10000":{"back":1174.95,"pct":11.749,"state":"TWO_WAY"},"30000":{"back":110.05,"pct":0.37,"state":"TWO_WAY"},"100000":{"back":110.11,"pct":0.11,"state":"TWO_WAY"}},"ondo":{"10":{"back":9.95,"pct":99.5,"state":"TWO_WAY"},"100":{"back":99.52,"pct":99.52,"state":"TWO_WAY"},"1000":{"back":995.48,"pct":99.548,"state":"TWO_WAY"},"10000":{"back":9953.99,"pct":99.54,"state":"TWO_WAY"},"30000":{"back":29852.04,"pct":99.51,"state":"TWO_WAY"},"100000":{"back":99481.77,"pct":99.48,"state":"TWO_WAY"}}}},"Coinbase":{"company":"Coinbase","issuers":{"xstock":{"10":{"back":9.98,"pct":99.8,"state":"TWO_WAY"},"100":{"back":99.79,"pct":99.79,"state":"TWO_WAY"},"1000":{"back":997.72,"pct":99.772,"state":"TWO_WAY"},"10000":{"back":9969.59,"pct":99.696,"state":"TWO_WAY"},"30000":{"back":29913.48,"pct":99.71,"state":"TWO_WAY"},"100000":{"back":99711.61,"pct":99.71,"state":"TWO_WAY"}},"ondo":{"10":{"back":9.95,"pct":99.5,"state":"TWO_WAY"},"100":{"back":99.52,"pct":99.52,"state":"TWO_WAY"},"1000":{"back":995.48,"pct":99.548,"state":"TWO_WAY"},"10000":{"back":9953.99,"pct":99.54,"state":"TWO_WAY"},"30000":{"back":29876.53,"pct":99.59,"state":"TWO_WAY"},"100000":{"back":99560.29,"pct":99.56,"state":"TWO_WAY"}}}},"Intel":{"company":"Intel","issuers":{"xstock":{"10":{"back":9.97,"pct":99.7,"state":"TWO_WAY"},"100":{"back":99.77,"pct":99.77,"state":"TWO_WAY"},"1000":{"back":997.4,"pct":99.74,"state":"TWO_WAY"},"10000":{"back":9969.82,"pct":99.698,"state":"TWO_WAY"},"30000":{"back":29916.18,"pct":99.72,"state":"TWO_WAY"},"100000":{"back":99738.49,"pct":99.74,"state":"TWO_WAY"}},"ondo":{"10":{"back":9.95,"pct":99.5,"state":"TWO_WAY"},"100":{"back":99.53,"pct":99.53,"state":"TWO_WAY"},"1000":{"back":995.55,"pct":99.555,"state":"TWO_WAY"},"10000":{"back":9955.33,"pct":99.553,"state":"TWO_WAY"},"30000":{"back":29860.87,"pct":99.54,"state":"TWO_WAY"},"100000":{"back":99510.81,"pct":99.51,"state":"TWO_WAY"}}}},"Oracle":{"company":"Oracle","issuers":{"xstock":{"10":{"back":9.74,"pct":97.4,"state":"TWO_WAY"},"100":{"back":99.35,"pct":99.35,"state":"TWO_WAY"},"1000":{"back":1.68,"pct":0.168,"state":"TWO_WAY"},"10000":{"back":1.69,"pct":0.017,"state":"TWO_WAY"},"30000":{"back":1.67,"pct":0.01,"state":"TWO_WAY"},"100000":{"back":596.67,"pct":0.6,"state":"TWO_WAY"}},"ondo":{"10":{"back":9.95,"pct":99.5,"state":"TWO_WAY"},"100":{"back":99.52,"pct":99.52,"state":"TWO_WAY"},"1000":{"back":995.45,"pct":99.545,"state":"TWO_WAY"},"10000":{"back":9954.08,"pct":99.541,"state":"TWO_WAY"},"30000":{"back":29857.45,"pct":99.52,"state":"TWO_WAY"},"100000":{"back":99497.25,"pct":99.5,"state":"TWO_WAY"}}}},"Abbott":{"company":"Abbott","issuers":{"xstock":{"10":{"back":9.75,"pct":97.5,"state":"TWO_WAY"},"100":{"back":94.68,"pct":94.68,"state":"TWO_WAY"},"1000":{"back":12.54,"pct":1.254,"state":"TWO_WAY"},"10000":{"back":12.55,"pct":0.126,"state":"TWO_WAY"},"30000":{"back":8.63,"pct":0.03,"state":"TWO_WAY"},"100000":{"back":8.63,"pct":0.01,"state":"TWO_WAY"}},"ondo":{"10":{"back":null,"pct":null,"state":"NO_BUY_QUOTE"},"100":{"back":98.27,"pct":98.27,"state":"TWO_WAY"},"1000":{"back":982.69,"pct":98.269,"state":"TWO_WAY"},"10000":{"back":9826.87,"pct":98.269,"state":"TWO_WAY"},"30000":{"back":29480.62,"pct":98.27,"state":"TWO_WAY"},"100000":{"back":98268.74,"pct":98.27,"state":"TWO_WAY"}}}},"Accenture":{"company":"Accenture","issuers":{"xstock":{"10":{"back":9.29,"pct":92.9,"state":"TWO_WAY"},"100":{"back":65.01,"pct":65.01,"state":"TWO_WAY"},"1000":{"back":74.97,"pct":7.497,"state":"TWO_WAY"},"10000":{"back":75.86,"pct":0.759,"state":"TWO_WAY"},"30000":{"back":77.79,"pct":0.26,"state":"TWO_WAY"},"100000":{"back":80.54,"pct":0.08,"state":"TWO_WAY"}},"ondo":{"10":{"back":null,"pct":null,"state":"NO_BUY_QUOTE"},"100":{"back":95.76,"pct":95.76,"state":"TWO_WAY"},"1000":{"back":957.64,"pct":95.764,"state":"TWO_WAY"},"10000":{"back":9576.44,"pct":95.764,"state":"TWO_WAY"},"30000":{"back":28729.36,"pct":95.76,"state":"TWO_WAY"},"100000":{"back":95764.54,"pct":95.76,"state":"TWO_WAY"}}}}};(() => {
+  const co = document.getElementById("sz-co");
+  const size = document.getElementById("sz-size");
+  const body = document.querySelector("#sz-out tbody");
+  const verdict = document.getElementById("sz-verdict");
+  const label = { xstock: "xStocks", ondo: "Ondo", securitize: "Securitize", dinari: "Dinari", backed: "Backed", other: "Other" };
+  const render = () => {
+    const c = SZ[co.value];
+    const s = size.value;
+    body.innerHTML = "";
+    let best = null, worst = null;
+    for (const [issuer, sizes] of Object.entries(c.issuers)) {
+      const row = sizes[s];
+      const tr = document.createElement("tr");
+      const pct = row && row.pct != null ? row.pct : null;
+      const back = row && row.back != null ? row.back : null;
+      if (pct != null && (best == null || pct > best.pct)) best = { issuer, pct, back };
+      if (pct != null && (worst == null || pct < worst.pct)) worst = { issuer, pct, back };
+      tr.innerHTML = `<td>${label[issuer] || issuer}</td>
+        <td class="num">${back != null ? back.toFixed(2) + " USDC" : "—"}</td>
+        <td class="num">${pct != null ? pct.toFixed(2) + "%" : "—"}</td>
+        <td>${row ? (row.state === "TWO_WAY" ? "quoted" : String(row.state || "unknown").toLowerCase().replace(/_/g, " ")) : "not tested at this size"}</td>`;
+      body.appendChild(tr);
+    }
+    if (best && worst && best.issuer !== worst.issuer) {
+      const gap = (best.back - worst.back).toFixed(2);
+      verdict.textContent = `${co.value} at ${Number(s).toLocaleString()} USDC comes back best on ${label[best.issuer] || best.issuer} (${best.pct.toFixed(2)}%), ${gap} USDC more than ${label[worst.issuer] || worst.issuer}. If you hold the weaker mint, that gap is what your mark is missing.`;
+    } else if (best) {
+      verdict.textContent = `${co.value} at ${Number(s).toLocaleString()} USDC quotes within a fraction of a point on both issuers; at this size the issuer choice does not change the mark.`;
+    } else {
+      verdict.textContent = `No usable quote for ${co.value} at ${Number(s).toLocaleString()} USDC. Unknown, not zero.`;
+    }
+  };
+  co.addEventListener("change", render);
+  size.addEventListener("change", render);
+  render();
+})();
+</script>
+<footer>
+  <p>Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko. Onchain reads over Solana RPC.
+     Nothing signed, nothing executed.</p>
+  <p class="small">Data by CoinGecko API · method 0.2.0 · observation 2026-12-12 11:40 UTC ·
+     <a href="../method/">method and limits</a></p>
+</footer></body></html>

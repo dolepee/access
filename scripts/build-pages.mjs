@@ -196,7 +196,7 @@ const head = (title, rel = "") => `<!doctype html>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href="${rel}./">Access</a>
-  <nav><a href="${rel}study/">Study</a><a href="${rel}runs/">Runs</a>${comparison ? `<a href="${rel}compare/">Compare</a>` : ""}<a href="${rel}board/">Board</a><a href="${rel}duplicates/">Duplicates</a><a href="${rel}method/">Method</a><a href="${rel}evidence/">Evidence</a></nav>
+  <nav><a href="${rel}study/">Study</a><a href="${rel}runs/">Runs</a>${comparison ? `<a href="${rel}compare/">Compare</a>` : ""}<a href="${rel}size/">Size</a><a href="${rel}board/">Board</a><a href="${rel}duplicates/">Duplicates</a><a href="${rel}method/">Method</a><a href="${rel}evidence/">Evidence</a></nav>
 </header>`;
 
 const foot = (rel = "") => `<footer>
@@ -410,7 +410,7 @@ writeFileSync(join(OUT, "index.html"), `${head("What comes back?")}
       what comes back, and show where each book dies — with the route, the pool depth and the provider's own words attached.</p>
     <p class="lede-stats"><a href="/duplicates/"><strong>${[...byCompany.values()].filter((v) => new Set(v.items.map((i) => i.mint)).size > 1).length}</strong> companies trade as more than one contract</a>
       · <strong>${assets.length.toLocaleString()}</strong> mints checked · <strong>${new Set(panel.rows.map((r) => r.company)).size}</strong> companies quoted at four sizes on both issuers</p>
-    <p class="disclaimer">Built for a Solana RWA desk or a treasury sizing a tokenised equity position: how much can you get out, on which issuer, at which size, and what can stop you. Quotes only. Nothing executed.</p>
+    <p class="disclaimer">For the treasury or portfolio manager holding tokenised small and mid caps, where the same company at the same minute can return 12.54 USDC on one issuer's mint and 982.69 on the other. Use it before you size a position and at month end when you mark it. <a href="/size/">Size a position →</a></p>
   </section>
 
   <section class="headline" id="headline">
@@ -719,6 +719,8 @@ writeFileSync(join(OUT, "study/index.html"), `${head("Saturday: what came back",
     <li><strong>Eleven of twelve Ondo books absorbed 10,000 USDC and still returned 95%; seven xStocks books did.</strong> Abbott, Accenture and Oracle collapsed above 100 USDC on xStocks while their Ondo twins still took 10,000.</li>
     <li>At 1,000 the raw figures: Abbott <strong>12.54</strong> against 982.69; Accenture <strong>74.97</strong> against 957.64; Oracle 891.82 against 995.49.</li>
     <li><strong>Thin books do not just cost more, they stop quoting.</strong> Re-quoting the panel three hours later returned 22 of 23 rows within one point; Oracle xStocks had gone from 89.18% to 0.17% and Abbott's book has swung by an order of magnitude across checks.</li>
+    <li>Beyond the megacaps the issuer decides the mark: Apple to NVIDIA return within 0.2 points of each other at 1,000 USDC on both issuers, while Abbott, Accenture and Oracle diverge by tens or hundreds of USDC. If you hold tokenised equities past the top names, your mark depends on which issuer's mint you bought.</li>
+    <li>A third issuer exists but cannot be priced: eleven Securitize tokenised stocks cover Alphabet, Amazon, Apple, Circle, Meta, Microsoft, NVIDIA, Netflix, Palantir, SpaceX and Tesla. None has an indexed pool, and a live re-check of Alphabet returned no Jupiter route at 100 USDC on either V1 or V2.</li>
     <li>Most of the tail cannot be traded at all: of ${assets.length.toLocaleString()} mints, ${assets.filter((a) => (a.pools || 0) > 0).length} have any pool and ${assets.filter((a) => (a.reserve || 0) >= 5000).length} hold $5,000 or more in reserves. That is why the panel is small and why "listed" is not the same as "buyable".</li>
     <li>Supply is concentrated: across the 24 panel mints the median top-10 holder share is <strong>95.3%</strong>. These are custodied instruments, not distributed floats — the capacity measured here is the issuer's book, which is why it can vanish between quotes.</li>
     <li>Every Ondo buy was also requested with <code>excludeRouters=jupiterz</code>. All 24 returned no quote: 18 said "No market maker quoted this Ondo swap", 6 said trading is not available outside market hours. Restoring defaults brought the quote back. The provider's exact words are on the <a href="../evidence/">evidence page</a>.</li>
@@ -799,6 +801,47 @@ writeFileSync(join(OUT, "duplicates/index.html"), `${head("One company, several 
   <p class="legend">Matching tickers are not evidence of matching instruments. Two contracts can carry the same exposure with different
     eligibility, redemption routes and exit liquidity — which is the whole point of the study.</p>
 </main>
+${foot("../")}`);
+
+
+// ---------- size a position ----------
+const sizeMap = {};
+const addRow = (company, issuer, size, back, pct, state) => {
+  const k = company;
+  sizeMap[k] ||= { company, issuers: {} };
+  sizeMap[k].issuers[issuer] ||= {};
+  sizeMap[k].issuers[issuer][String(size)] = { back, pct, state };
+};
+for (const r of (JSON.parse(readFileSync("evidence/depth-depth.json", "utf8")).rows || [])) {
+  addRow(r.company, r.issuer, r.size_usdc, r.back_usdc, r.return_pct, r.state);
+}
+for (const f of ["evidence/capacity-large.json", "evidence/capacity-large-2.json"]) {
+  for (const r of (JSON.parse(readFileSync(f, "utf8")).rows || [])) addRow(r.c, r.i, r.size, r.back, r.pct, r.state);
+}
+mkdirSync(join(OUT, "size"), { recursive: true });
+writeFileSync(join(OUT, "size/index.html"), `${head("Size a position", "../")}
+<main id="main">
+  <p class="kicker">Before you sign · month-end mark</p>
+  <h1 class="page-title">What is this position worth if you exit?</h1>
+  <p class="standfirst">Pick a company and a size. Every representation we quoted is shown with what comes back on that same ticket,
+    from the recorded runs of 12 December 2026. The mark is the exit value, not the last trade price.</p>
+  <form class="size-form" id="size-form">
+    <label>Company
+      <select id="sz-co">${Object.keys(sizeMap).sort().map((c) => `<option>${esc(c)}</option>`).join("")}</select>
+    </label>
+    <label>Ticket
+      <select id="sz-size"><option>100</option><option selected>1000</option><option>10000</option><option>30000</option><option>100000</option></select>
+    </label>
+  </form>
+  <div class="table-wrap"><table id="sz-out"><thead><tr><th scope="col">Representation</th><th scope="col" class="num">Comes back</th><th scope="col" class="num">% of ticket</th><th scope="col">State</th></tr></thead><tbody></tbody></table></div>
+  <p class="legend" id="sz-verdict"></p>
+  <p class="note">Recorded quotes, not live prices and not fills. Sizes are the rungs we tested; if a rung is missing for a
+    representation, it says so rather than guessing. To check any company at any size right now:
+    <code>node pipeline/check.mjs &lt;company&gt; &lt;size&gt;</code>.</p>
+  <p class="note">Issuer catalogue rules were not consulted, so this is exit capacity, not eligibility. Nothing on this page is
+    financial advice and nothing is executed.</p>
+</main>
+<script>const SZ = ${JSON.stringify(sizeMap)};${readFileSync("web-src/assets/size.js", "utf8")}</script>
 ${foot("../")}`);
 
 // ---------- runs ----------

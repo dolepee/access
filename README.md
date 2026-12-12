@@ -102,6 +102,10 @@ node pipeline/check.mjs abbott 1000
 
 Prints the buy quote, the exit quote, both routes, and the recorded value it is being compared against. Abbott at 1,000 USDC returns 12.54 USDC on xStocks and 982.69 on Ondo; the command re-runs it live and says so if it has moved.
 
+## The tool, not just the study
+
+`/size/` takes a company and a ticket and returns every representation's exit, the best mint to hold, and the gap between them. It reads the same committed evidence; nothing is interpolated, and a size we did not test says so.
+
 ## Eligibility
 
 Every commit in this repository is dated 12 December 2026 or later, and nothing here reuses pre-1 December code: the pipeline, the panel design, the capacity method and the site were all built after the hackathon opened. The official Builder Kit recipe is named in the README only to state what this adds to it, not as a base.
