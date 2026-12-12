@@ -36,7 +36,7 @@ Checklist derived from `Access-v3.md` (the revised plan), the measurement contra
 | Issuer records verified by address | done | mint authority read onchain: 24 panel mints fall into two clusters of twelve, one per issuer |
 | Onchain owner, supply, decimals | done | `evidence/mint-facts.json`, shown per mint |
 | Pause state | done | live `paused` flag read per mint; none paused on 12 Dec |
-| Token-2022 multiplier | done | read per mint; premium computed where multiplier is 1, withheld where it is not |
+| Token-2022 multiplier | done | read per mint (13 of 24 differ from 1), applied to unit prices; premium computed with it |
 | Separate ETFs, commodities, verified contracts | done | types on board filter and identity page |
 | Duplicate addresses / identical tickers | done | `/duplicates/` — 165 companies with more than one contract |
 | No taker in quotes | done | `pipeline/lib.mjs` |

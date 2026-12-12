@@ -55,7 +55,10 @@ const slot = (c, size) => {
   const p = panelOf.get(`${c.mint}:${size}`);
   if (p) {
     const f = facts[c.mint] || {};
-    const buyUnits = p.buy?.out_raw && f.decimals != null ? Number(p.buy.out_raw) / 10 ** f.decimals : null;
+    const mult = f.multiplier ?? (f.multiplier === null ? 1 : null);
+    const buyUnits = p.buy?.out_raw && f.decimals != null
+      ? (Number(p.buy.out_raw) / 10 ** f.decimals) * (mult ?? 1)
+      : null;
     const aboveSupply = buyUnits != null && f.supply_ui != null && buyUnits > f.supply_ui;
     return {
       state: p.state, back: p.back_usdc, ret: p.return_pct,
@@ -417,7 +420,6 @@ for (const a of assets) {
   mkdirSync(dir, { recursive: true });
   const f = facts[a.mint] || {};
   const premium = (size, v) => {
-    if (f.scaled_effective) return `not computed (multiplier ${f.multiplier})`;
     if (!v.buyUnits || !f.reference_price_usd) return "—";
     const effective = size / v.buyUnits;
     return `${(((effective / f.reference_price_usd) - 1) * 100).toFixed(2)}%`;
@@ -442,10 +444,10 @@ for (const a of assets) {
     <div><dt>Pools</dt><dd>${poolsLabel(a.mint)}${f.deepest_reserve_usd ? ` · deepest $${f.deepest_reserve_usd.toLocaleString()}` : ""}</dd></div>
     <div><dt>Supply</dt><dd>${(facts[a.mint]?.supply_ui ?? a.supply) == null ? "—" : Number(facts[a.mint]?.supply_ui ?? a.supply).toLocaleString()}</dd></div>
     <div><dt>Token program</dt><dd>${facts[a.mint] ? (facts[a.mint].token_2022 ? "Token-2022" : "SPL Token") : "not checked"}</dd></div>
-    <div><dt>Decimals</dt><dd>${facts[a.mint]?.decimals ?? "—"}</dd></div>
-    <div><dt>Scaled UI amount</dt><dd>${facts[a.mint]?.multiplier == null ? "none" : facts[a.mint].multiplier === 1 ? "configured, multiplier 1 (no effect)" : `configured, multiplier ${facts[a.mint].multiplier}`}</dd></div>
+    <div><dt>Decimals</dt><dd>${facts[a.mint]?.decimals ?? "onchain read failed"}</dd></div>
+    <div><dt>Scaled UI amount</dt><dd>${facts[a.mint]?.multiplier == null ? "none" : facts[a.mint].multiplier === 1 ? "configured, multiplier 1 (no effect)" : `configured, multiplier ${Number(facts[a.mint].multiplier.toPrecision(6))}`}</dd></div>
     <div><dt>Paused</dt><dd>${facts[a.mint]?.paused == null ? "not checked" : facts[a.mint].paused ? "yes" : "no"}</dd></div>
-    <div><dt>Scale multiplier</dt><dd>${facts[a.mint]?.multiplier == null ? "none" : facts[a.mint].multiplier}</dd></div>
+    <div><dt>Scale multiplier</dt><dd>${facts[a.mint]?.multiplier == null ? "none" : Number(facts[a.mint].multiplier.toPrecision(6))}</dd></div>
     <div><dt>Mint authority</dt><dd><code class="mint">${facts[a.mint]?.mint_authority ? facts[a.mint].mint_authority.slice(0, 6) + "…" + facts[a.mint].mint_authority.slice(-4) : "—"}</code></dd></div>
     <div><dt>Reference price</dt><dd>${f.reference_price_usd ? `$${f.reference_price_usd.toLocaleString(undefined, { maximumFractionDigits: 6 })}` : "—"}</dd></div>
   </dl>
