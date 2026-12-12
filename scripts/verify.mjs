@@ -108,6 +108,16 @@ check(docs.includes(`${stats.companies.toLocaleString()} companies`), `docs stat
   check(m.states.includes("TWO_WAY") && m.states.includes("ZERO_SUPPLY"), "methodology lists the states the site uses");
 }
 
+// Every study row must match the evidence at 1,000 USDC
+{
+  const studyHtml = read("web/study/index.html");
+  let missing = 0;
+  for (const r of panel.rows.filter((x) => x.size_usdc === 1000 && x.return_pct != null)) {
+    if (!studyHtml.includes(r.back_usdc.toFixed(2))) { missing++; console.log(`      study missing ${r.company} ${r.issuer} ${r.back_usdc}`); }
+  }
+  check(missing === 0, `study rows match evidence (${missing} missing)`);
+}
+
 // No secrets anywhere in the built site
 const { execSync } = await import("node:child_process");
 const hits = execSync("grep -rl 'CG-' web || true").toString().trim();

@@ -475,7 +475,8 @@ for (const a of assets) {
   </div>
 
   <div class="actions">
-    <button class="refresh" type="button" data-mint="${a.mint}" data-size="1000">Refresh live quote</button>
+    <button class="refresh" type="button" data-mint="${a.mint}" data-size="100">Refresh 100 USDC</button>
+    <button class="refresh" type="button" data-mint="${a.mint}" data-size="1000">Refresh 1,000 USDC</button>
     <span class="refresh-note" aria-live="polite"></span>
   </div>
 
