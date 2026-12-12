@@ -62,11 +62,11 @@ document.addEventListener("click", async (e) => {
     const j = await res.json();
     if (note) {
       note.textContent = j.state === "TWO_WAY"
-        ? `live: ${j.back_usdc.toFixed(2)} USDC back (${j.return_pct.toFixed(2)}%) at ${new Date().toLocaleTimeString()}`
+        ? `live: ${j.back_usdc.toFixed(2)} USDC back (${j.return_pct.toFixed(2)}%) at ${new Date(j.quoted_at).toLocaleTimeString()}`
         : `live: ${j.state.toLowerCase().replace(/_/g, " ")}`;
     }
   } catch {
-    if (note) note.textContent = "live quotes need the deployed endpoint";
+    if (note) note.textContent = "Live quote unavailable. Try again shortly.";
   } finally {
     btn.disabled = false;
   }
@@ -74,6 +74,7 @@ document.addEventListener("click", async (e) => {
 
 // ---- first-screen headline: reader-selected size and threshold ----
 (() => {
+  if (!document.getElementById("hl-count")) return;
   let ROWS = window.__PANEL__ || [];
   const ready = ROWS.length
     ? Promise.resolve(ROWS)
@@ -129,8 +130,8 @@ document.addEventListener("click", async (e) => {
   }));
 
   const p = new URLSearchParams(location.search);
-  if (p.get("size")) st.size = Number(p.get("size"));
-  if (p.get("th")) st.th = Number(p.get("th"));
+  if (["100","1000"].includes(p.get("size"))) st.size = Number(p.get("size"));
+  if (["95","98","99","99.5"].includes(p.get("th"))) st.th = Number(p.get("th"));
   document.querySelectorAll("[data-hl-size]").forEach((x) => {
     const on = Number(x.dataset.hlSize) === st.size;
     x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false");

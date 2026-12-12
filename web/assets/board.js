@@ -23,10 +23,10 @@ const label = (s) => ({
 
 function cell(r) {
   const one = r.r1 != null ? `${usd(r.r1)} <span class="small">(${r.r1.toFixed(2)}%)</span>` : `<span class="small">${label(r.s1)}</span>`;
-  const detail = r.r2 != null ? `${usd(r.r2)} <span class="small">(${r.r2.toFixed(2)}%)</span>` : `<span class="small">${label(r.s2)}</span>`;
+  const detail = r.r2 != null ? `${usd(r.r2 * 10)} <span class="small">(${r.r2.toFixed(2)}%)</span>` : `<span class="small">${label(r.s2)}</span>`;
   return `<tr>
     <td><a href="../c/${r.c.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}/">${r.c}</a></td>
-    <td><a href="../a/${r.m}/">${r.s}</a></td>
+    <td>${r.r1 != null || r.r2 != null || r.s1.startsWith("UNKNOWN_") || r.s2.startsWith("UNKNOWN_") ? `<a href="../a/${r.m}/">${r.s}</a>` : `<a href="https://explorer.solana.com/address/${r.m}" aria-label="${r.s} on Solana Explorer">${r.s} ↗</a>`}</td>
     <td>${({xstock:"xStocks",ondo:"Ondo",securitize:"Securitize",dinari:"Dinari",backed:"Backed",other:"Other"}[r.i] || r.i)}</td>
     <td class="small">${String(r.k || "none").replace(/,/g, " · ")}</td>
     <td class="num">${r.p ?? "—"}</td>
@@ -37,7 +37,7 @@ function cell(r) {
 
 function apply() {
   const qp = new URLSearchParams(location.search);
-  if (qp.get("q") && $("#f") && !$("#f").value) $("#f").value = qp.get("q");
+  
   const q = ($("#f")?.value || "").trim().toLowerCase();
   const iss = $("#issuer")?.value || "";
   const st = $("#statef")?.value || "";
@@ -64,8 +64,8 @@ function draw() {
   const start = page * PAGE;
   const slice = view.slice(start, start + PAGE);
   $("#census tbody").innerHTML = slice.map(cell).join("") ||
-    `<tr><td colspan="6">Nothing matches that filter.</td></tr>`;
-  $("#count").textContent = `${start + 1}–${Math.min(start + PAGE, view.length)} of ${view.length.toLocaleString()}`;
+    `<tr><td colspan="7">Nothing matches that filter.</td></tr>`;
+  $("#count").textContent = view.length === 0 ? "0 results" : `${start + 1}–${Math.min(start + PAGE, view.length)} of ${view.length.toLocaleString()}`;
   $("#prev").disabled = page === 0;
   $("#next").disabled = start + PAGE >= view.length;
 }
@@ -78,5 +78,6 @@ $("#ctl")?.addEventListener("change", apply);
 $("#prev")?.addEventListener("click", () => { page = Math.max(0, page - 1); draw(); });
 $("#next")?.addEventListener("click", () => { page++; draw(); });
 
+if ($("#f")) $("#f").value = new URLSearchParams(location.search).get("q") || "";
 fetch("../assets/board.json").then((r) => r.json()).then((rows) => { ROWS = rows; apply(); })
-  .catch(() => { document.querySelector("#census tbody").innerHTML = '<tr><td colspan="6">Board data failed to load.</td></tr>'; });
+  .catch(() => { document.querySelector("#census tbody").innerHTML = '<tr><td colspan="7">Board data failed to load.</td></tr>'; });

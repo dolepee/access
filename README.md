@@ -148,9 +148,9 @@ Generated, not hand-written. `node scripts/build-pages.mjs` emits the whole thin
 - `/evidence/` state counts, reasons for missing quotes, issuer clusters, file list, rebuild commands
 - `/duplicates/` 193 companies that trade as more than one contract
 
-Assets live in `web-src/assets/`. `functions/api/asset.js` is the only server-side code: a Cloudflare Pages Function for `GET /api/asset?mint=…&size=100|1000`, holding `COINGECKO_API_KEY` as a Pages secret, cached five minutes, returning provider reasons rather than guessing.
+Assets live in `web-src/assets/`. `functions/api/asset.js` is the only server-side code: a Cloudflare Pages Function for `GET /api/asset?mint=…&size=100|1000`, using Jupiter and public Solana RPC, cached five minutes, returning provider reasons rather than guessing.
 
-Deploy: output directory `web`, functions from `functions/`, environment secret `COINGECKO_API_KEY`. Nothing else.
+Deploy: output directory `web`, functions from `functions/`, no runtime secret required. Keep the CoinGecko API key in the offline data pipeline only.
 
 ## Licence and data
 

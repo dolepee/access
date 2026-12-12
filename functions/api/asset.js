@@ -1,5 +1,5 @@
 // Cloudflare Pages Function: GET /api/asset?mint=<mint>&size=100|1000
-// Server-side only. The CoinGecko key is read from the environment as a Pages secret.
+// Read-only Jupiter previews and public Solana supply. No client credentials.
 // Returns quotes and states; never a claim of execution.
 
 const USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
@@ -12,12 +12,16 @@ const json = (body, status = 200, cache = "public, max-age=300, stale-while-reva
 async function jup(params) {
   const qs = new URLSearchParams({ swapMode: "ExactIn", ...params });
   for (let i = 0; i < 3; i++) {
-    const res = await fetch(`https://lite-api.jup.ag/swap/v2/order?${qs}`);
+    const res = await fetch(`https://lite-api.jup.ag/swap/v2/order?${qs}`, { signal: AbortSignal.timeout(8000) });
     const text = await res.text();
     if (res.status === 429) { await new Promise((r) => setTimeout(r, 2500)); continue; }
     if (!res.ok) return { ok: false, status: res.status, body: text.slice(0, 160) };
     try {
       const j = JSON.parse(text);
+      if (j.inputMint !== params.inputMint || j.outputMint !== params.outputMint ||
+          j.inAmount !== params.amount || j.swapMode !== "ExactIn" || !j.routePlan?.length ||
+          !/^[1-9][0-9]*$/.test(j.outAmount) || j.transaction || j.errorCode)
+        return { ok: false, status: 200, body: "Invalid preview" };
       if (j.error) return { ok: false, status: 200, body: String(j.error).slice(0, 160) };
       return {
         ok: true,
@@ -37,7 +41,7 @@ function reason(res) {
   if (res?.status === 429 || t.includes("rate")) return "UNKNOWN_RATE_LIMIT";
   if (t.includes("market hours")) return "UNKNOWN_MARKET_HOURS";
   if (t.includes("no market maker")) return "UNKNOWN_NO_MAKER";
-  if (t.includes("no route") || t.includes("could not find any route")) return "NO_ROUTE";
+  if (t.includes("no route") || t.includes("could not find any route")) return "UNKNOWN_NO_QUOTE_RETURNED";
   if (t.includes("failed to get quotes")) return "UNKNOWN_NO_QUOTE_RETURNED";
   if (t.includes("unparseable")) return "UNKNOWN_OTHER";
   return "UNKNOWN_OTHER";
@@ -45,14 +49,19 @@ function reason(res) {
 
 async function supply(mint) {
   const res = await fetch(RPC, {
-    method: "POST", headers: CJ,
+    method: "POST", headers: CJ, signal: AbortSignal.timeout(8000),
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getTokenSupply", params: [mint] }),
   });
   const j = await res.json().catch(() => null);
   return j?.result?.value?.uiAmount ?? null;
 }
 
-export async function onRequestGet({ request, env }) {
+export async function onRequestGet({ request }) {
+  try { return await lookup(request); }
+  catch { return json({ state: "UNKNOWN_OTHER", quote: null }, 200, "no-store"); }
+}
+
+async function lookup(request) {
   const url = new URL(request.url);
   const mint = url.searchParams.get("mint");
   const size = Number(url.searchParams.get("size") || 1000);
@@ -61,11 +70,11 @@ export async function onRequestGet({ request, env }) {
 
   // cache per mint+size for five minutes (Cache API is absent outside Cloudflare)
   const cache = typeof caches !== "undefined" ? caches.default : null;
-  const key = new Request(`https://access.cache/${mint}-${size}`, { method: "GET" });
+  const key = new Request(`${url.origin}/__quote/${mint}-${size}`, { method: "GET" });
   const hit = cache ? await cache.match(key) : null;
   if (hit) return hit;
 
-  const q = await supply(mint);
+  const q = await supply(mint).catch(() => null);
   if (q === 0) {
     const body = json({ mint, size, state: "ZERO_SUPPLY", quote: null });
     if (cache) await cache.put(key, body.clone()); return body;
@@ -85,11 +94,11 @@ export async function onRequestGet({ request, env }) {
 
   const back = +(Number(reverse.outAmount) / 1e6).toFixed(2);
   const body = json({
-    mint, size, state: "TWO_WAY",
+    mint, size, state: "TWO_WAY", quoted_at: new Date().toISOString(), supply_checked: q != null,
     buy: { route: buy.route, impact_pp: buy.impact },
     reverse: { route: reverse.route },
     back_usdc: back,
-    return_pct: +((100 * back) / size).toFixed(3),
+    return_pct: +(Number(reverse.outAmount) / (size * 10000)).toFixed(3),
     note: "Quotes only. Nothing executed.",
   }, 200);
   if (cache) await cache.put(key, body.clone());
