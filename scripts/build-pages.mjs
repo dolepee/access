@@ -226,7 +226,7 @@ const searchIndex = [...byCompany.entries()].map(([k, v]) => ({
 }));
 
 // ---------- render helpers ----------
-function card(a, size) {
+function card(a, size, level = "h3") {
   const v = size === 1000 ? a.at1000 : a.at100;
   const quoted = v.state === "TWO_WAY" && v.ret != null;
   const routing = v.routing
@@ -237,7 +237,7 @@ function card(a, size) {
     : a.pools == null ? "" : ` · ${a.pools} pool${a.pools === 1 ? "" : "s"}`;
   return `<article class="card ${quoted ? "" : "unknown"}">
     <p class="issuer">${esc(ISSUER_LABEL[a.issuer] || a.issuer)}</p>
-    <h3><a href="${"../../a/" + a.mint + "/"}">${esc(a.symbol)}</a></h3>
+    <${level}><a href="${"../../a/" + a.mint + "/"}">${esc(a.symbol)}</a></${level}>
     <p class="big">${quoted ? usd(v.back) : "Unknown"}${quoted ? `<small> USDC back on ${size.toLocaleString()}</small>` : ""}</p>
     <p class="meta">${quoted ? `${pct(v.ret)} of the starting amount` : esc(stateText(v.state))}</p>
     <p class="meta"><span class="chip ${quoted ? "ok" : (v.state === "NOT_IN_PANEL" || v.state === "BUY_ONLY") ? "" : "unknown"}">${quoted ? "quoted" : (v.state === "NOT_IN_PANEL" || v.state === "BUY_ONLY") ? "not measured" : "unknown"}</span>${v.route ? ` · buy ${esc(v.route)}` : ""}${v.reverseRoute ? ` · exit ${esc(v.reverseRoute)}` : ""}${pools}</p>
@@ -403,12 +403,12 @@ for (const [k, v] of byCompany) {
     <button type="button" data-size="1000" class="on" aria-pressed="true">1,000 USDC</button>
   </div>
   <div class="cards" id="company-cards">
-    ${items.map((a) => card(a, 1000)).join("")}
+    ${items.map((a) => card(a, 1000, "h2")).join("")}
   </div>
   <p class="legend">Quotes only. Nothing executed. Each card links to the evidence for that mint.</p>
 </main>
 <script>
-  const cards = ${embed(items.map((a) => ({ a, c100: card(a, 100), c1000: card(a, 1000) })))};
+  const cards = ${embed(items.map((a) => ({ a, c100: card(a, 100, "h2"), c1000: card(a, 1000, "h2") })))};
   const box = document.getElementById("company-cards");
   const setSize = (size, push) => {
     document.querySelectorAll("[data-company] button").forEach((x) => {

@@ -72,6 +72,18 @@ const docs = ["README.md", "docs/AUDIT.md", "docs/SUBMISSION.md"].map((f) => rea
 check(docs.includes(`${stats.multiCompanies} companies`), `docs state ${stats.multiCompanies} multi-contract companies`);
 check(docs.includes(`${stats.companies.toLocaleString()} companies`), `docs state ${stats.companies.toLocaleString()} companies`);
 
+// "Seven companies ... on both issuers" must be true of the evidence
+{
+  const at = panel.rows.filter((r) => r.size_usdc === 1000 && r.return_pct != null);
+  const byComp = new Map();
+  for (const r of at) {
+    if (!byComp.has(r.company)) byComp.set(r.company, {});
+    byComp.get(r.company)[r.issuer] = r.return_pct;
+  }
+  const seven = [...byComp.values()].filter((v) => v.xstock != null && v.ondo != null && v.xstock >= 99.5 && v.xstock <= 99.9 && v.ondo >= 99.5 && v.ondo <= 99.9).length;
+  check(seven === 7 && /Seven companies/.test(study), `study's "seven companies" matches evidence (${seven})`);
+}
+
 // No secrets anywhere in the built site
 const { execSync } = await import("node:child_process");
 const hits = execSync("grep -rl 'CG-' web || true").toString().trim();
