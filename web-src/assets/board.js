@@ -22,11 +22,11 @@ const label = (s) => ({
 }[s] || "unknown");
 
 function cell(r) {
-  const one = r.r1 != null ? `${usd(r.r1)} <span class="small">(${r.r1.toFixed(2)}%)</span>` : `<span class="small">${label(r.s1)}</span>`;
-  const detail = r.r2 != null ? `${usd(r.r2 * 10)} <span class="small">(${r.r2.toFixed(2)}%)</span>` : `<span class="small">${label(r.s2)}</span>`;
+  const one = r.b1 != null ? `${usd(r.b1)} <span class="small">(${r.r1.toFixed(2)}%)</span>` : `<span class="small">${label(r.s1)}</span>`;
+  const detail = r.b2 != null ? `${usd(r.b2)} <span class="small">(${r.r2.toFixed(2)}%)</span>` : `<span class="small">${label(r.s2)}</span>`;
   return `<tr>
     <td><a href="../c/${r.c.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}/">${r.c}</a></td>
-    <td>${r.r1 != null || r.r2 != null || r.s1.startsWith("UNKNOWN_") || r.s2.startsWith("UNKNOWN_") ? `<a href="../a/${r.m}/">${r.s}</a>` : `<a href="https://explorer.solana.com/address/${r.m}" aria-label="${r.s} on Solana Explorer">${r.s} ↗</a>`}</td>
+    <td>${r.pg ? `<a href="../a/${r.m}/">${r.s}</a>` : `<a href="https://explorer.solana.com/address/${r.m}" aria-label="${r.s} on Solana Explorer">${r.s} ↗</a>`}</td>
     <td>${({xstock:"xStocks",ondo:"Ondo",securitize:"Securitize",dinari:"Dinari",backed:"Backed",other:"Other"}[r.i] || r.i)}</td>
     <td class="small">${String(r.k || "none").replace(/,/g, " · ")}</td>
     <td class="num">${r.p ?? "—"}</td>

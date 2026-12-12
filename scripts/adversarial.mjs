@@ -1,5 +1,5 @@
 // Adversarial checks: the ways this dataset could be wrong and quietly look right.
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 
 const panel = JSON.parse(readFileSync("evidence/panel-saturday.json", "utf8"));
 const census = JSON.parse(readFileSync("evidence/census-saturday.json", "utf8"));
@@ -51,6 +51,17 @@ const scaled = [...bound.keys()].filter((m) => facts[m]?.multiplier != null && f
 check(scaled.length > 0, "scaled mints are recorded in mint facts", String(scaled.length));
 const hasControls = [...bound.keys()].every((m) => facts[m] != null);
 check(hasControls, "every panel mint has token facts");
+
+// 5b. Client-rendered links must resolve: a board row may only link to a page that exists.
+{
+  const board = JSON.parse(readFileSync("web/assets/board.json", "utf8"));
+  const pages = new Set(readdirSync("web/a"));
+  const claimed = board.filter((r) => r.pg);
+  check(claimed.length === pages.size, "board flags exactly the mints that have pages", `${claimed.length} vs ${pages.size}`);
+  check(claimed.every((r) => pages.has(r.m)), "every flagged mint has a page");
+  const phantom = board.filter((r) => !r.pg && r.b1 != null);
+  check(phantom.length === 0, "rows without a page carry no internal link data", String(phantom.length));
+}
 
 // 6. Eligibility must never be asserted from a catalogue we did not consult.
 for (const file of ["web/index.html", "web/method/index.html", "web/study/index.html"]) {

@@ -230,6 +230,8 @@ const boardRows = assets
     p: a.pools, r: a.reserve,
     s1: a.at100.state, s2: a.at1000.state,
     r1: a.at100.ret, r2: a.at1000.ret,
+    b1: a.at100.back ?? null, b2: a.at1000.back ?? null,
+    pg: panelMints.has(a.mint),
     t: a.type, ex: Boolean(a.at1000.aboveSupply), k: controlsFor(a.mint).join(",") || "none",
   }));
 
