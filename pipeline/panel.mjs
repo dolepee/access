@@ -1,46 +1,134 @@
-import {readFileSync, writeFileSync, appendFileSync, existsSync} from "node:fs";
-const USDC="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
-const by=JSON.parse(readFileSync("rwa.json","utf8"));
-const norm=n=>n.replace(/\s*\(Ondo Tokenized[^)]*\)|\s*\(Ondo Tokenized\)|\s*xStock$/i,"").trim().toLowerCase();
-const map=new Map();
-for(const fam of ["xstock","ondo"]) for(const c of by[fam]||[]){
-  const k=norm(c.name); if(!map.has(k)) map.set(k,{}); map.get(k)[fam]=c;
-}
-const matched=[...map.entries()].filter(([,v])=>v.xstock&&v.ondo).sort((a,b)=>a[0].localeCompare(b[0]));
-console.log("matched companies:",matched.length);
-const panel=matched.slice(0,12).map(([k,v])=>({company:v.xstock.name.replace(/\s*xStock$/i,""),xstock:v.xstock,ondo:v.ondo}));
-writeFileSync("panel.json",JSON.stringify(panel,null,1));
+// Matched-panel two-way quotes. Quotes only; nothing is executed.
+// Usage: node pipeline/panel.mjs   (writes evidence/panel-<label>.json)
 
-const q=async(params)=>{
-  const u="https://lite-api.jup.ag/swap/v2/order?"+new URLSearchParams({swapMode:"ExactIn",...params}).toString();
-  let r,txt,ms;
-  for(let attempt=0;attempt<7;attempt++){
-    const t0=Date.now(); r=await fetch(u); txt=await r.text(); ms=Date.now()-t0;
-    if(r.status!==429) break;
-    await new Promise(s=>setTimeout(s,2500+attempt*1500));
-  }
-  try{const j=JSON.parse(txt);
-    if(!r.ok||j.error) return {ok:false,status:r.status,error:j.error||txt.slice(0,80),ms,at:new Date().toISOString()};
-    return {ok:true,out:j.outAmount,impact:j.priceImpact,route:(j.routePlan||[]).map(x=>x.swapInfo?.label).join("+").slice(0,40),ms,at:new Date().toISOString()};
-  }catch(e){return {ok:false,status:r.status,error:txt.slice(0,80),ms,at:new Date().toISOString()};}
-};
-const out=[];
-for(const p of panel){
-  for(const [fam,c] of [["xstock",p.xstock],["ondo",p.ondo]]){
-    for(const size of [100,1000]){
-      const amt=size*1e6;
-      const buy=await q({inputMint:USDC,outputMint:c.mint,amount:amt});
-      let rev=null, revMs=null;
-      if(buy.ok){const t0=Date.now();
-        rev=await q({inputMint:c.mint,outputMint:USDC,amount:buy.out}); revMs=Date.now()-t0;}
-      let restricted=null;
-      if(fam==="ondo") restricted=await q({inputMint:USDC,outputMint:c.mint,amount:amt,excludeRouters:"jupiterz"});
-      const back = rev?.ok ? +( (+rev.out)/1e6 ).toFixed(2) : null;
-      out.push({company:p.company,sym:c.symbol,issuer:fam,mint:c.mint,size,buy,rev,back,restricted,
-        ret: back!=null? +(100*back/size).toFixed(2):null});
-      console.log(`${p.company.slice(0,18).padEnd(18)} ${fam.padEnd(6)} $${size} buy ${buy.ok?buy.out:"FAIL"} back ${back??"-"} (${rev?.ok?100*back/size+"%":rev?.error||"n/a"})${restricted?` z-excl ${restricted.ok?"quoted":"err:"+restricted.error}`:""}`);
-      await new Promise(s=>setTimeout(s,1400));
+import { readFileSync, writeFileSync } from "node:fs";
+import { jupOrder, cg, USDC } from "./lib.mjs";
+
+const LABEL = process.env.RUN_LABEL || "saturday";
+const OUT = `evidence/panel-${LABEL}.json`;
+
+// --- universe: CoinGecko RWA families on Solana, grouped by underlying company ---
+const list = await cg("/coins/list?include_platform=true");
+if (!Array.isArray(list)) throw new Error("coin list unavailable");
+
+const FAMILIES = /(ondo-tokenized|xstock|backed|dinari|tokenized-stock|securitize)/;
+const norm = (n) => n
+  .replace(/\s*\(Ondo Tokenized[^)]*\)|\s*\(Ondo Tokenized\)/i, "")
+  .replace(/\s*xStock$/i, "")
+  .trim();
+
+const groups = new Map();
+for (const c of list) {
+  if (!FAMILIES.test(c.id) || !c.platforms?.solana) continue;
+  const issuer = c.id.includes("ondo") ? "ondo" : c.id.includes("xstock") ? "xstock" : "other";
+  const key = norm(c.name).toLowerCase();
+  if (!groups.has(key)) groups.set(key, {});
+  groups.get(key)[issuer] ??= { mint: c.platforms.solana, symbol: c.symbol, name: c.name };
+}
+
+const matched = [...groups.entries()]
+  .filter(([, g]) => g.xstock && g.ondo)
+  .sort((a, b) => a[0].localeCompare(b[0]))
+  .slice(0, Number(process.env.PANEL_SIZE || 12))
+  .map(([, g]) => ({ company: norm(g.xstock.name), xstock: g.xstock, ondo: g.ondo }));
+
+console.log("matched companies:", matched.length);
+
+// --- classification of a provider response ---
+function stateOf(res) {
+  if (res.ok) return "QUOTED";
+  const e = String(res.body || res.error || "").toLowerCase();
+  if (e.includes("rate") || res.status === 429) return "UNKNOWN_RATE_LIMIT";
+  if (e.includes("market hours")) return "UNKNOWN_MARKET_HOURS";
+  if (e.includes("failed to get quotes")) return "UNKNOWN_NO_QUOTE_RETURNED";
+  if (e.includes("no market maker")) return "UNKNOWN_NO_MAKER";
+  if (e.includes("no route") || e.includes("could not find any route")) return "NO_ROUTE";
+  return "UNKNOWN_OTHER";
+}
+
+const rows = [];
+for (const p of matched) {
+  for (const issuer of ["xstock", "ondo"]) {
+    const c = p[issuer];
+    for (const size of [100, 1000]) {
+      const buy = await jupOrder(c.mint, size);
+      let reverse = null, backUsdc = null, returnPct = null;
+
+      // reverse uses the exact raw buy output as input
+      if (buy.ok) {
+        const url = `https://lite-api.jup.ag/swap/v2/order?swapMode=ExactIn&inputMint=${c.mint}&outputMint=${USDC}&amount=${buy.outAmount}`;
+        const res = await fetch(url);
+        const text = await res.text();
+        try {
+          const j = JSON.parse(text);
+          reverse = res.ok && !j.error
+            ? { ok: true, outAmount: j.outAmount, route: (j.routePlan || []).map((r) => r.swapInfo?.label).join("+") }
+            : { ok: false, status: res.status, body: String(j.error || text).slice(0, 120) };
+        } catch {
+          reverse = { ok: false, status: res.status, body: "unparseable" };
+        }
+        if (reverse.ok) {
+          backUsdc = +(+reverse.outAmount / 1e6).toFixed(2);
+          returnPct = +((100 * backUsdc) / size).toFixed(3);
+        }
+      }
+
+      // routing test: Ondo buys with JupiterZ excluded, then default repeated
+      let restricted = null, defaultRetry = null;
+      if (issuer === "ondo") {
+        restricted = await jupOrder(c.mint, size, 3, { excludeRouters: "jupiterz" });
+        defaultRetry = await jupOrder(c.mint, size);
+      }
+
+      const buyState = stateOf(buy);
+      const revState = reverse ? (reverse.ok ? "QUOTED" : stateOf(reverse)) : null;
+      let state;
+      if (buyState !== "QUOTED") state = buyState;
+      else if (revState !== "QUOTED") state = revState || "UNKNOWN_OTHER";
+      else state = "TWO_WAY";
+
+      rows.push({
+        company: p.company,
+        symbol: c.symbol,
+        issuer,
+        mint: c.mint,
+        size_usdc: size,
+        buy: buy.ok ? { out_raw: buy.outAmount, route: buy.route, impact_pp: buy.impact }
+                    : { state: buyState, status: buy.status, body: buy.body },
+        reverse: reverse
+          ? (reverse.ok ? { out_raw: reverse.outAmount, route: reverse.route } : { state: revState, status: reverse.status, body: reverse.body })
+          : null,
+        back_usdc: backUsdc,
+        return_pct: returnPct,
+        state,
+        routing_test: issuer === "ondo"
+          ? {
+              restricted: restricted.ok ? { quoted: true } : { state: stateOf(restricted), body: restricted.body },
+              default_retry: defaultRetry.ok ? { quoted: true } : { state: stateOf(defaultRetry), body: defaultRetry.body },
+            }
+          : null,
+        quoted_at: new Date().toISOString(),
+      });
+
+      const fmt = (v) => (v == null ? "-" : v.toFixed(2));
+      console.log(
+        `${p.company.slice(0, 16).padEnd(16)} ${issuer.padEnd(6)} ${String(size).padStart(4)} ` +
+        `state ${state.padEnd(24)} back ${fmt(backUsdc).padStart(8)} USDC  ${returnPct == null ? "" : returnPct.toFixed(2) + "%"}` +
+        (issuer === "ondo" ? `  z-excl ${restricted.ok ? "quoted" : stateOf(restricted)}` : "")
+      );
+      await new Promise((r) => setTimeout(r, 1200));
     }
   }
 }
-writeFileSync("panel_sat.json",JSON.stringify(out,null,1));
+
+writeFileSync(OUT, JSON.stringify({
+  run: LABEL,
+  methodology: "0.2.0",
+  quoted_at: new Date().toISOString(),
+  ticket_sizes_usd: [100, 1000],
+  note: "Jupiter V2 order, no taker. The exact raw buy output is passed to the reverse quote. Quotes only; nothing executed.",
+  rows,
+}, null, 1));
+
+const counts = rows.reduce((a, r) => { a[r.state] = (a[r.state] || 0) + 1; return a; }, {});
+console.log("states", counts);

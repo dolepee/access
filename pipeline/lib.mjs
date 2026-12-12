@@ -26,8 +26,9 @@ export async function cg(path, tries = 3) {
 }
 
 // Jupiter V2 order. priceImpact is percentage points; priceImpactPct is a ratio.
-export async function jupOrder(mint, usd, tries = 3) {
-  const url = `${JUP_V2}?inputMint=${USDC}&outputMint=${mint}&amount=${usd * 1e6}&swapMode=ExactIn`;
+export async function jupOrder(mint, usd, tries = 3, opts = {}) {
+  const qs = new URLSearchParams({ inputMint: USDC, outputMint: mint, amount: String(usd * 1e6), swapMode: "ExactIn", ...opts });
+  const url = `${JUP_V2}?${qs}`;
   for (let i = 0; i < tries; i++) {
     const res = await fetch(url);
     const text = await res.text();
