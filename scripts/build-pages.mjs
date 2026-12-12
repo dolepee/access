@@ -225,7 +225,7 @@ function card(a, size) {
     <h3><a href="${"../../a/" + a.mint + "/"}">${esc(a.symbol)}</a></h3>
     <p class="big">${quoted ? usd(v.back) : "Unknown"}${quoted ? `<small> USDC back on ${size.toLocaleString()}</small>` : ""}</p>
     <p class="meta">${quoted ? `${pct(v.ret)} of the starting amount` : esc(stateText(v.state))}</p>
-    <p class="meta"><span class="chip ${quoted ? "ok" : (v.state === "NOT_IN_PANEL" || v.state === "BUY_ONLY") ? "" : "unknown"}">${quoted ? "quoted" : (v.state === "NOT_IN_PANEL" || v.state === "BUY_ONLY") ? "not measured" : "unknown"}</span>${v.route ? ` · ${esc(v.route)}` : ""}${pools}</p>
+    <p class="meta"><span class="chip ${quoted ? "ok" : (v.state === "NOT_IN_PANEL" || v.state === "BUY_ONLY") ? "" : "unknown"}">${quoted ? "quoted" : (v.state === "NOT_IN_PANEL" || v.state === "BUY_ONLY") ? "not measured" : "unknown"}</span>${v.route ? ` · buy ${esc(v.route)}` : ""}${v.reverseRoute ? ` · exit ${esc(v.reverseRoute)}` : ""}${pools}</p>
     ${routing}
     <p class="meta"><a href="../../a/${a.mint}/">evidence for ${esc(a.symbol)}</a> · <code class="mint">${esc(a.mint.slice(0, 8))}…${esc(a.mint.slice(-4))}</code></p>
   </article>`;
