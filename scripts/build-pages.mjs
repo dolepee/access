@@ -93,6 +93,11 @@ for (const a of assets) {
   byCompany.get(k).items.push(a);
 }
 
+const multi = [...byCompany.entries()]
+  .map(([, v]) => v)
+  .filter((v) => new Set(v.items.map((i) => i.mint)).size > 1)
+  .sort((a, b) => b.items.length - a.items.length);
+
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 const usd = (n) => n == null ? "—" : n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const pct = (n) => n == null ? "—" : `${n.toFixed(2)}%`;
@@ -464,7 +469,7 @@ writeFileSync(join(OUT, "evidence/index.html"), `${head("Evidence", "../")}
     <li><a href="https://github.com/dolepee/access/blob/main/evidence/census-saturday.json">evidence/census-saturday.json</a> — per-mint buy quotes, pools, supply</li>
     <li><a href="https://github.com/dolepee/access/blob/main/evidence/methodology.json">evidence/methodology.json</a> — thresholds and rules</li>
     <li><a href="https://github.com/dolepee/access/blob/main/pipeline/panel.mjs">pipeline/panel.mjs</a> — regenerates the panel</li>
-    <li><a href="../duplicates/">Same ticker, different contracts</a> — ${duplicateTickers.length} tickers map to more than one mint</li>
+    <li><a href="../duplicates/">One company, several contracts</a> — ${multi.length} companies with more than one mint</li>
   </ul>
   <h2 class="sub-title">Rebuild</h2>
   <pre class="code">git clone https://github.com/dolepee/access
@@ -550,24 +555,28 @@ writeFileSync(join(OUT, "compare/index.html"), `${head("Saturday vs Monday", "..
 </main>
 ${foot("../")}`);
 
-// ---------- duplicates ----------
+// ---------- identity: one company, several contracts ----------
 mkdirSync(join(OUT, "duplicates"), { recursive: true });
-writeFileSync(join(OUT, "duplicates/index.html"), `${head("Same ticker, different contracts", "../")}
+writeFileSync(join(OUT, "duplicates/index.html"), `${head("One company, several contracts", "../")}
 <main id="main">
   <p class="kicker">Identity check</p>
-  <h1 class="page-title">Same ticker, different contracts</h1>
-  <p class="standfirst">Tickers repeat across issuers and chains. These are the cases in our census where one ticker maps to more than one
-    Solana mint, so a reader never assumes two identical symbols mean the same instrument.</p>
+  <h1 class="page-title">One company, several contracts</h1>
+  <p class="standfirst">The same underlying company trades as more than one Solana mint. The tickers differ, the rights may differ,
+    and the exit certainly does. ${multi.length} companies fall into this group.</p>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Ticker</th><th>Issuer</th><th>Name</th><th>Mint</th></tr></thead>
-      <tbody>${duplicateTickers.slice(0, 200).map(([sym, list]) => list.map((a) => `<tr>
-        <td>${esc(sym)}</td><td>${esc(ISSUER_LABEL[a.issuer] || a.issuer)}</td>
-        <td>${esc(a.name)}</td><td class="small"><a href="../a/${a.mint}/">${esc(a.mint.slice(0, 12))}…</a></td></tr>`).join("")).join("")}
+      <thead><tr><th>Company</th><th>Issuer</th><th>Ticker</th><th>Mint</th><th>Type</th></tr></thead>
+      <tbody>${multi.slice(0, 120).map((v) => v.items.map((a) => `<tr>
+        <td><a href="../c/${slug(v.name)}/">${esc(v.name)}</a></td>
+        <td>${esc(ISSUER_LABEL[a.issuer] || a.issuer)}</td>
+        <td>${esc(a.symbol)}</td>
+        <td class="small"><a href="../a/${a.mint}/">${esc(a.mint.slice(0, 12))}…</a></td>
+        <td class="small">${esc(a.type)}</td></tr>`).join("")).join("")}
       </tbody>
     </table>
   </div>
-  <p class="legend">${duplicateTickers.length} tickers map to more than one mint. Matching tickers are not evidence of matching instruments.</p>
+  <p class="legend">Matching tickers are not evidence of matching instruments. Two contracts can carry the same exposure with different
+    eligibility, redemption routes and exit liquidity — which is the whole point of the study.</p>
 </main>
 ${foot("../")}`);
 
