@@ -334,6 +334,7 @@ const chartSvg = `<section class="paper">
       <div class="lval"><b>${r.x == null ? "—" : r.x.toFixed(2) + "%"}</b><span>${r.o == null ? "unknown" : r.o.toFixed(2) + "%"}</span></div>
     </div>`).join("")}
   </div>
+  <div class="laxis"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
   <p class="chart-note">Each bar is a quoted round trip — buy, then quote the exit — not an execution. A missing quote is shown as an empty track, never as zero.</p>
 </section>`;
 
@@ -471,6 +472,12 @@ writeFileSync(join(OUT, "index.html"), `${head("Market intelligence")}
 
   ${featHtml}
 
+
+
+  <section id="result" class="result" hidden></section>
+
+  ${chartSvg}
+
   <section class="headline" id="headline">
     <p class="hl-figure"><span id="hl-count">${hlDefault.met}</span> <span class="hl-of">of ${hlDefault.total} companies</span></p>
     <p class="hl-say" id="hl-say">returned at least 99% of a 1,000 USDC round trip</p>
@@ -488,11 +495,6 @@ writeFileSync(join(OUT, "index.html"), `${head("Market intelligence")}
       </div>
     </div>
   </section>
-
-  <p class="legend"><a class="link" href="board/">Open the full asset directory →</a></p>
-  <section id="result" class="result" hidden></section>
-
-  ${chartSvg}
   ${capBlockHtml("")}
 
   <section class="board">

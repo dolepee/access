@@ -50,25 +50,8 @@
   </div>
 </section>
 
-  <section class="headline" id="headline">
-    <p class="hl-figure"><span id="hl-count">9</span> <span class="hl-of">of 12 companies</span></p>
-    <p class="hl-say" id="hl-say">returned at least 99% of a 1,000 USDC round trip</p>
-    <p class="hl-meta" id="hl-meta">7 did so on both issuers · 1 quotes unknown · sample 12 companies, 24 mints · observed 12 Dec 2026, 11:40 UTC</p>
-    <div class="hl-controls">
-      <div class="segmented" role="group" aria-label="Ticket size">
-        <button type="button" data-hl-size="100" aria-pressed="false">100 USDC</button>
-        <button type="button" data-hl-size="1000" class="on" aria-pressed="true">1,000 USDC</button>
-      </div>
-      <div class="segmented" role="group" aria-label="Return threshold">
-        <button type="button" data-hl-th="95" aria-pressed="false">95%</button>
-        <button type="button" data-hl-th="98" aria-pressed="false">98%</button>
-        <button type="button" data-hl-th="99" class="on" aria-pressed="true">99%</button>
-        <button type="button" data-hl-th="99.5" aria-pressed="false">99.5%</button>
-      </div>
-    </div>
-  </section>
 
-  <p class="legend"><a class="link" href="board/">Open the full asset directory →</a></p>
+
   <section id="result" class="result" hidden></section>
 
   <section class="paper">
@@ -163,8 +146,27 @@
       <div class="lval"><b>99.75%</b><span>99.65%</span></div>
     </div>
   </div>
+  <div class="laxis"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
   <p class="chart-note">Each bar is a quoted round trip — buy, then quote the exit — not an execution. A missing quote is shown as an empty track, never as zero.</p>
 </section>
+
+  <section class="headline" id="headline">
+    <p class="hl-figure"><span id="hl-count">9</span> <span class="hl-of">of 12 companies</span></p>
+    <p class="hl-say" id="hl-say">returned at least 99% of a 1,000 USDC round trip</p>
+    <p class="hl-meta" id="hl-meta">7 did so on both issuers · 1 quotes unknown · sample 12 companies, 24 mints · observed 12 Dec 2026, 11:40 UTC</p>
+    <div class="hl-controls">
+      <div class="segmented" role="group" aria-label="Ticket size">
+        <button type="button" data-hl-size="100" aria-pressed="false">100 USDC</button>
+        <button type="button" data-hl-size="1000" class="on" aria-pressed="true">1,000 USDC</button>
+      </div>
+      <div class="segmented" role="group" aria-label="Return threshold">
+        <button type="button" data-hl-th="95" aria-pressed="false">95%</button>
+        <button type="button" data-hl-th="98" aria-pressed="false">98%</button>
+        <button type="button" data-hl-th="99" class="on" aria-pressed="true">99%</button>
+        <button type="button" data-hl-th="99.5" aria-pressed="false">99.5%</button>
+      </div>
+    </div>
+  </section>
   
   <section class="board">
     <div class="board-head">
