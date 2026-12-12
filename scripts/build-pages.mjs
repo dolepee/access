@@ -196,7 +196,7 @@ const head = (title, rel = "") => `<!doctype html>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href="${rel}./">Access</a>
-  <nav><a href="${rel}study/">Study</a><a href="${rel}runs/">Runs</a>${comparison ? `<a href="${rel}compare/">Compare</a>` : ""}<a href="${rel}board/">Board</a><a href="${rel}method/">Method</a><a href="${rel}evidence/">Evidence</a></nav>
+  <nav><a href="${rel}study/">Study</a><a href="${rel}runs/">Runs</a>${comparison ? `<a href="${rel}compare/">Compare</a>` : ""}<a href="${rel}board/">Board</a><a href="${rel}duplicates/">Duplicates</a><a href="${rel}method/">Method</a><a href="${rel}evidence/">Evidence</a></nav>
 </header>`;
 
 const foot = (rel = "") => `<footer>
@@ -404,10 +404,12 @@ writeFileSync(join(OUT, "index.html"), `${head("What comes back?")}
 <main id="main">
   <section class="lede">
     <p class="kicker">Solana · tokenised stocks · 12 Dec 2026</p>
-    <h1>What comes back?</h1>
-    <p class="standfirst">Two issuers list the same company on the same chain. At small size both are fine; at real size the books run out at
-      different points. We quote the round trip at four sizes, publish what comes back, and show where each book dies —
-      with the route, the pool depth and the provider's own words attached.</p>
+    <h1>The issuer decides the exit.</h1>
+    <p class="standfirst">Two issuers list the same company on Solana, and the one you pick decides the size you can exit. At 10 USDC they
+      look identical; at 1,000 they diverge; at 10,000 one book is gone. We quote the round trip at four sizes on both, publish
+      what comes back, and show where each book dies — with the route, the pool depth and the provider's own words attached.</p>
+    <p class="lede-stats"><a href="/duplicates/"><strong>${[...byCompany.values()].filter((v) => new Set(v.items.map((i) => i.mint)).size > 1).length}</strong> companies trade as more than one contract</a>
+      · <strong>${assets.length.toLocaleString()}</strong> mints checked · <strong>${new Set(panel.rows.map((r) => r.company)).size}</strong> companies quoted at four sizes on both issuers</p>
     <p class="disclaimer">Built for a Solana RWA desk or a treasury sizing a tokenised equity position: how much can you get out, on which issuer, at which size, and what can stop you. Quotes only. Nothing executed.</p>
   </section>
 

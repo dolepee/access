@@ -243,3 +243,7 @@ main a.refresh, main a.button { border-bottom: 0; }
 .card img { display: block; width: 100%; height: auto; }
 .card span { display: block; padding: 10px 12px; font-size: 13px; letter-spacing: .02em; }
 .card:hover { border-color: currentColor; }
+
+.lede-stats { margin: 18px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted, #5d5a50); }
+.lede-stats a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.lede-stats strong { color: var(--ink, #17160f); font-variant-numeric: tabular-nums; }
