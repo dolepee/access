@@ -1,38 +1,102 @@
-// Onchain facts for every panel mint: decimals, supply, token program, scaled-amount config.
-// Read-only RPC. Writes evidence/mint-facts.json.
+// Onchain and market facts for every panel mint.
+// Usage: COINGECKO_API_KEY=... node scripts/enrich.mjs
+// Writes evidence/mint-facts.json.
+
 import { readFileSync, writeFileSync } from "node:fs";
+
+const KEY = process.env.COINGECKO_API_KEY;
+if (!KEY) throw new Error("COINGECKO_API_KEY is not set");
+const H = { "x-cg-pro-api-key": KEY };
+const CG = "https://pro-api.coingecko.com/api/v3";
+const RPC = process.env.SOLANA_RPC || "https://api.mainnet-beta.solana.com";
 
 const panel = JSON.parse(readFileSync("evidence/panel-saturday.json", "utf8"));
 const mints = [...new Set(panel.rows.map((r) => r.mint))];
-const RPC = process.env.SOLANA_RPC || "https://api.mainnet-beta.solana.com";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const call = async (method, params) => {
-  const res = await fetch(RPC, {
-    method: "POST", headers: { "content-type": "application/json" },
-    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
-  });
-  const j = await res.json().catch(() => null);
-  return j?.result ?? null;
-};
+async function rpc(method, params, tries = 5) {
+  for (let i = 0; i < tries; i++) {
+    const res = await fetch(RPC, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+    });
+    const j = await res.json().catch(() => ({}));
+    if (j?.result) return j.result;
+    await sleep(1200 * (i + 1));
+  }
+  return null;
+}
+
+async function cg(path, tries = 4) {
+  for (let i = 0; i < tries; i++) {
+    const res = await fetch(CG + path, { headers: H });
+    if (res.ok) return res.json();
+    if (res.status === 429) { await sleep(2500); continue; }
+    return null;
+  }
+  return null;
+}
 
 const facts = {};
 for (const mint of mints) {
-  const sup = await call("getTokenSupply", [mint]);
-  const acct = await call("getAccountInfo", [mint, { encoding: "jsonParsed" }]);
+  const acct = await rpc("getAccountInfo", [mint, { encoding: "jsonParsed" }]);
+  const sup = await rpc("getTokenSupply", [mint]);
   const info = acct?.value?.data?.parsed?.info ?? {};
-  const extensions = info.extensions ?? [];
-  const scaled = extensions.find((e) => String(e.extension).toLowerCase().includes("scaled"));
+  const ext = info.extensions ?? [];
+  const find = (n) => ext.find((e) => String(e.extension ?? "").toLowerCase().includes(n))?.state ?? null;
+  const scale = find("scaleduiamount");
+  const pause = find("pausable");
+  const hook = find("transferhook");
+  const delegated = find("permanentdelegate");
+  const mult = scale?.multiplier != null ? Number(scale.multiplier) : null;
+
+  // exact pool count, capped at ten pages and labelled when capped
+  let page = 1, pools = 0, deepest = 0, capped = false;
+  while (page <= 10) {
+    const j = await cg(`/onchain/networks/solana/tokens/${mint}/pools?page=${page}`);
+    const rows = j?.data ?? [];
+    pools += rows.length;
+    for (const p of rows) deepest = Math.max(deepest, +(p.attributes?.reserve_in_usd ?? 0));
+    if (rows.length < 20) break;
+    page++;
+    if (page > 10) capped = true;
+    await sleep(650);
+  }
+
   facts[mint] = {
     decimals: sup?.value?.decimals ?? info.decimals ?? null,
     supply_ui: sup?.value?.uiAmount ?? null,
     program: acct?.value?.owner ?? null,
     token_2022: acct?.value?.owner === "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
     mint_authority: info.mintAuthority ?? null,
-    paused: Boolean(info.extensions?.some?.((e) => String(e.extension).toLowerCase().includes("pausable"))),
-    scaled_multiplier: scaled ? JSON.stringify(scaled.state ?? scaled).slice(0, 120) : null,
+    freeze_authority: info.freezeAuthority ?? null,
+    permanent_delegate: delegated?.delegate ?? null,
+    transfer_hook_program: hook?.programId ?? null,
+    multiplier: mult,
+    new_multiplier: scale?.newMultiplier != null ? Number(scale.newMultiplier) : null,
+    scaled_effective: mult != null && mult !== 1,
+    paused: pause ? Boolean(pause.paused) : null,
+    extensions: ext.map((e) => e.extension),
+    pools_exact: pools,
+    pools_capped: capped,
+    deepest_reserve_usd: Math.round(deepest),
+    reference_price_usd: null,
     checked_at: new Date().toISOString(),
   };
-  await new Promise((r) => setTimeout(r, 120));
+  await sleep(700);
 }
+
+const prices = await cg(`/simple/token_price/solana?contract_addresses=${mints.join(",")}&vs_currencies=usd`);
+for (const mint of mints) {
+  facts[mint].reference_price_usd = prices?.[mint]?.usd ?? null;
+  facts[mint].priced_at = new Date().toISOString();
+}
+
 writeFileSync("evidence/mint-facts.json", JSON.stringify(facts, null, 1));
-console.log(`facts for ${Object.keys(facts).length} mints; token-2022: ${Object.values(facts).filter((f) => f.token_2022).length}; scaled: ${Object.values(facts).filter((f) => f.scaled_multiplier).length}`);
+const vals = Object.values(facts);
+console.log(
+  `mints ${vals.length} · decimals missing ${vals.filter((f) => f.decimals == null).length} · ` +
+  `multiplier≠1 ${vals.filter((f) => f.scaled_effective).length} · paused ${vals.filter((f) => f.paused).length} · ` +
+  `priced ${vals.filter((f) => f.reference_price_usd != null).length}`
+);
