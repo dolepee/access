@@ -130,6 +130,54 @@ function card(a, size) {
   </article>`;
 }
 
+
+// ---------- return distribution ----------
+const dist = [...byCompany.entries()]
+  .map(([, v]) => {
+    const x = v.items.find((i) => i.issuer === "xstock")?.at1000.ret ?? null;
+    const o = v.items.find((i) => i.issuer === "ondo")?.at1000.ret ?? null;
+    return { name: v.name, x, o };
+  })
+  .filter((r) => r.x != null || r.o != null)
+  .sort((a, b) => Math.min(a.x ?? 101, a.o ?? 101) - Math.min(b.x ?? 101, b.o ?? 101));
+
+const W = 940, LEFT = 190, ROW = 30, PAD = 8, H = dist.length * ROW + 34;
+const X = (pctVal) => LEFT + (Math.max(0, Math.min(100, pctVal)) / 100) * (W - LEFT - PAD);
+const band = (from, to) => `<rect x="${X(from)}" y="0" width="${Math.max(1, X(to) - X(from))}" height="${H - 30}" fill="#f2ede3"/>`;
+const ticks = [0, 25, 50, 75, 100].map((t) => `
+  <line x1="${X(t)}" y1="0" x2="${X(t)}" y2="${H - 30}" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="${X(t)}" y="${H - 12}" text-anchor="middle" class="axis">${t}%</text>`).join("");
+
+const rows = dist.map((r, i) => {
+  const y = i * ROW + 20;
+  const dot = (val, shape, color, label) => {
+    if (val == null) return `<text x="${LEFT + 4}" y="${y + 4}" class="axis">${label}: no quote</text>`;
+    const cx = X(val);
+    const mark = shape === "circle"
+      ? `<circle cx="${cx}" cy="${y}" r="5" fill="${color}"/>`
+      : `<rect x="${cx - 4.5}" y="${y - 4.5}" width="9" height="9" fill="${color}"/>`;
+    const tag = val < 95 ? `<text x="${cx + 10}" y="${y + 4}" class="axis value">${val.toFixed(2)}%</text>` : "";
+    return `<g><title>${esc(r.name)} — ${label}: ${val.toFixed(2)}% back</title>${mark}${tag}</g>`;
+  };
+  return `<g>
+    <text x="0" y="${y + 4}" class="axis company">${esc(r.name)}</text>
+    <line x1="${X(0)}" y1="${y}" x2="${X(100)}" y2="${y}" stroke="#ebe5d9" stroke-width="1"/>
+    ${dot(r.o, "square", "#8a3a12", "Ondo")}
+    ${dot(r.x, "circle", "#1f4d3a", "xStocks")}
+  </g>`;
+}).join("");
+
+const chartSvg = `<figure class="chart">
+  <figcaption>
+    <span class="chart-title">What 1,000 USDC comes back as</span>
+    <span class="chart-legend"><span class="key circle"></span>xStocks <span class="key square"></span>Ondo</span>
+  </figcaption>
+  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Return of a 1,000 USDC round trip by company and issuer">
+    ${band(95, 100)}${ticks}${rows}
+  </svg>
+  <p class="chart-note">Each marker is a quoted round trip — buy, then quote the exit — not an execution. Values cluster at 95–100%; Abbott and Accenture sit far outside.</p>
+</figure>`;
+
 // ---------- index ----------
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, "assets"), { recursive: true });
@@ -176,6 +224,8 @@ writeFileSync(join(OUT, "index.html"), `${head("What comes back?")}
   </section>
 
   <section id="result" class="result" hidden></section>
+
+  ${chartSvg}
 
   <section class="board">
     <div class="board-head">

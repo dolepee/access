@@ -193,3 +193,17 @@ main a { color: var(--ink); text-decoration: none; border-bottom: 1px solid #cfc
 main a:hover { border-bottom-color: var(--ink); }
 main a.refresh, main a.button { border-bottom: 0; }
 .facts a, .files a { border-bottom: 1px solid #cfc8ba; }
+
+/* --- distribution chart --- */
+.chart { margin: 44px 0 10px; }
+.chart figcaption { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.chart-title { font-family: ui-serif, Charter, Georgia, serif; font-size: 22px; }
+.chart-legend { font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.key { display: inline-block; width: 9px; height: 9px; margin-left: 10px; }
+.key.circle { border-radius: 50%; background: #1f4d3a; }
+.key.square { background: #8a3a12; }
+.chart svg { width: 100%; height: auto; overflow: visible; }
+.chart .axis { font-size: 11px; fill: #6b655c; font-family: ui-sans-serif, system-ui, sans-serif; }
+.chart .axis.company { fill: #1a1917; font-size: 12px; }
+.chart-note { font-size: 13px; color: var(--muted); margin: 6px 0 0; max-width: 720px; }
+.chart .axis.value { fill: #8a3a12; font-size: 11px; }
