@@ -64,7 +64,7 @@ check(/14:45 UTC on Monday/.test(compare), "compare page states when it fills");
 // Method page states the things we do not do
 const method = read("web/method/index.html");
 check(/not an execution|Nothing is signed/i.test(method), "method page states nothing is executed");
-check(/withheld/i.test(method), "method page explains withheld premiums");
+check(/multiplier/i.test(method), "method page explains how the scaled multiplier is handled");
 
 // No secrets anywhere in the built site
 const { execSync } = await import("node:child_process");
