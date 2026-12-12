@@ -137,6 +137,7 @@ footer a { color: var(--muted); }
 
 /* --- generated pages --- */
 .page-title {
+  text-wrap: balance;
   font-family: ui-serif, Charter, Georgia, serif; font-weight: 500;
   font-size: clamp(34px, 5vw, 56px); line-height: 1.05; letter-spacing: -.02em;
   margin: 10px 0 12px;

@@ -78,12 +78,15 @@ const head = (title, rel = "") => `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>${esc(title)} · Access</title>
+<meta property="og:title" content="${esc(title)} · Access"/>
+<meta property="og:description" content="Two-way quotes for tokenised stocks on Solana, by issuer and routing source. Quotes only, nothing executed."/>
+<meta property="og:type" content="article"/>
 <meta name="description" content="Two-way quotes for tokenised stocks on Solana, by issuer and routing source. Quotes only, nothing executed."/>
 <link rel="stylesheet" href="${rel}assets/style.css"/>
 </head><body>
 <header class="masthead">
   <a class="wordmark" href="${rel}./">Access</a>
-  <nav><a href="${rel}board/">Board</a><a href="${rel}method/">Method</a><a href="${rel}evidence/">Evidence</a></nav>
+  <nav><a href="${rel}study/">Study</a><a href="${rel}board/">Board</a><a href="${rel}method/">Method</a><a href="${rel}evidence/">Evidence</a></nav>
 </header>`;
 
 const foot = (rel = "") => `<footer>
@@ -387,6 +390,49 @@ writeFileSync(join(OUT, "evidence/index.html"), `${head("Evidence", "../")}
 cd access
 node pipeline/panel.mjs
 node scripts/build-pages.mjs</pre>
+</main>
+${foot("../")}`);
+
+
+// ---------- study ----------
+mkdirSync(join(OUT, "study"), { recursive: true });
+const studyRows = dist.map((r) => `<tr>
+  <td><a href="../c/${slug(r.name)}/">${esc(r.name)}</a></td>
+  <td>${r.x == null ? '<span class="small">no quote</span>' : `${usd(r.x ? (1000 * r.x / 100) : null)} <span class="small">(${pct(r.x)})</span>`}</td>
+  <td>${r.o == null ? '<span class="small">no quote</span>' : `${usd(r.o ? (1000 * r.o / 100) : null)} <span class="small">(${pct(r.o)})</span>`}</td>
+</tr>`).join("");
+
+writeFileSync(join(OUT, "study/index.html"), `${head("Saturday: what came back", "../")}
+<main>
+  <p class="kicker">Study · observation 12 December 2026, 11:40 UTC</p>
+  <h1 class="page-title">Twelve companies. Forty-eight quotes.</h1>
+  <p class="standfirst">A fixed panel of companies listed by both xStocks and Ondo on Solana. We quoted a 1,000 USDC buy at
+    each representation, passed the exact output into the exit quote, and recorded what came back. Nothing executed.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Company</th><th>xStocks — USDC back</th><th>Ondo — USDC back</th></tr></thead>
+      <tbody>${studyRows}</tbody>
+    </table>
+  </div>
+
+  <h2 class="sub-title">What the numbers show</h2>
+  <ul class="files">
+    <li>Seven companies quote back between 99.5% and 99.9% on both issuers. For the majors, the issuer barely matters.</li>
+    <li>Abbott quotes back <strong>12.54 USDC</strong> on xStocks and 982.69 on Ondo. Accenture: <strong>74.97</strong> against 957.64. Same company, same chain, same minute.</li>
+    <li>Oracle loses 108 USDC on one leg (891.82) while its Ondo twin returns 995.49.</li>
+    <li>Every Ondo buy was also requested with <code>excludeRouters=jupiterz</code>: the quote disappeared — market hours or no market maker — and returned when the default was restored. Both attempts are in the evidence file.</li>
+  </ul>
+
+  <h2 class="sub-title">What it does not show</h2>
+  <ul class="files">
+    <li>It is a Saturday. Ondo instruments run a 24/5 schedule, so some absences are market hours. The panel re-runs Monday at 14:45 UTC and is published beside this one.</li>
+    <li>Two sequential quotes cannot measure how a real first leg would move the market, nor network fees or eligibility.</li>
+    <li>Extreme returns usually indicate a thin or mispriced pool. Route and pool depth are on every row so the reader can judge.</li>
+  </ul>
+
+  <p class="legend">Permalink: <code>/study/</code> · evidence: <a href="../evidence/">provenance</a> ·
+    rebuild: <code>node pipeline/panel.mjs</code></p>
 </main>
 ${foot("../")}`);
 
