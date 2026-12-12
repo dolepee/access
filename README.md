@@ -94,6 +94,18 @@ Issuer access (dex versus issuer platform) is **not** classified in this release
 
 `docs/img/01-home.png`, `02-study.png`, `03-company.png`, `04-board.png` — home with the capacity table, the study with the re-quote column, a company page for Abbott at 1,000 USDC, and the board.
 
+## Check one number yourself
+
+```bash
+node pipeline/check.mjs abbott 1000
+```
+
+Prints the buy quote, the exit quote, both routes, and the recorded value it is being compared against. Abbott at 1,000 USDC returns 12.54 USDC on xStocks and 982.69 on Ondo; the command re-runs it live and says so if it has moved.
+
+## Eligibility
+
+Every commit in this repository is dated 12 December 2026 or later, and nothing here reuses pre-1 December code: the pipeline, the panel design, the capacity method and the site were all built after the hackathon opened. The official Builder Kit recipe is named in the README only to state what this adds to it, not as a base.
+
 ## Reproduce
 
 ```bash

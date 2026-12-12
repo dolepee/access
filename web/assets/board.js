@@ -28,6 +28,7 @@ function cell(r) {
     <td><a href="../c/${r.c.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}/">${r.c}</a></td>
     <td><a href="../a/${r.m}/">${r.s}</a></td>
     <td>${({xstock:"xStocks",ondo:"Ondo",securitize:"Securitize",dinari:"Dinari",backed:"Backed",other:"Other"}[r.i] || r.i)}</td>
+    <td class="small">${String(r.k || "none").replace(/,/g, " · ")}</td>
     <td class="num">${r.p ?? "—"}</td>
     <td>${one}</td>
     <td>${detail}</td>
@@ -39,9 +40,14 @@ function apply() {
   const iss = $("#issuer")?.value || "";
   const st = $("#statef")?.value || "";
   const ty = $("#typef")?.value || "";
+  const ct = $("#ctl")?.value || "";
   view = ROWS.filter((r) => {
     if (iss && r.i !== iss) return false;
     if (ty && r.t !== ty) return false;
+    if (ct) {
+      const controls = String(r.k || "none").split(",");
+      if (ct === "none" ? controls[0] !== "none" : !controls.includes(ct)) return false;
+    }
     if (st === "UNKNOWN" && !String(r.s2).startsWith("UNKNOWN")) return false;
     if (st && st !== "UNKNOWN" && r.s2 !== st) return false;
     if (!q) return true;
@@ -66,6 +72,7 @@ $("#f")?.addEventListener("input", apply);
 $("#issuer")?.addEventListener("change", apply);
 $("#statef")?.addEventListener("change", apply);
 $("#typef")?.addEventListener("change", apply);
+$("#ctl")?.addEventListener("change", apply);
 $("#prev")?.addEventListener("click", () => { page = Math.max(0, page - 1); draw(); });
 $("#next")?.addEventListener("click", () => { page++; draw(); });
 

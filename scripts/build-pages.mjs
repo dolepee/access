@@ -138,6 +138,17 @@ const clusterOf = (mint) => {
   return { authority: a, size: group.length, issuers: [...issuers] };
 };
 
+const controlsFor = (mint) => {
+  const f = facts[mint] || {};
+  const bits = [];
+  if (f.freeze_authority) bits.push("freeze");
+  if (f.permanent_delegate) bits.push("delegate");
+  if (f.transfer_hook_program) bits.push("hook");
+  if (f.paused === true) bits.push("paused");
+  if (f.multiplier != null && f.multiplier !== 1) bits.push("scaled");
+  return bits;
+};
+
 const poolsLabel = (mint) => {
   const f = facts[mint] || {};
   if (f.pools_exact == null) return "not checked";
@@ -184,7 +195,7 @@ const head = (title, rel = "") => `<!doctype html>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href="${rel}./">Access</a>
-  <nav><a href="${rel}study/">Study</a>${comparison ? `<a href="${rel}compare/">Compare</a>` : ""}<a href="${rel}board/">Board</a><a href="${rel}method/">Method</a><a href="${rel}evidence/">Evidence</a></nav>
+  <nav><a href="${rel}study/">Study</a><a href="${rel}runs/">Runs</a>${comparison ? `<a href="${rel}compare/">Compare</a>` : ""}<a href="${rel}board/">Board</a><a href="${rel}method/">Method</a><a href="${rel}evidence/">Evidence</a></nav>
 </header>`;
 
 const foot = (rel = "") => `<footer>
@@ -202,7 +213,7 @@ const boardRows = assets
     p: a.pools, r: a.reserve,
     s1: a.at100.state, s2: a.at1000.state,
     r1: a.at100.ret, r2: a.at1000.ret,
-    t: a.type, ex: Boolean(a.at1000.aboveSupply),
+    t: a.type, ex: Boolean(a.at1000.aboveSupply), k: controlsFor(a.mint).join(",") || "none",
   }));
 
 const firstScreen = panel.rows.map((r) => {
@@ -389,7 +400,7 @@ writeFileSync(join(OUT, "index.html"), `${head("What comes back?")}
     <p class="standfirst">Two issuers list the same company on the same chain. At small size both are fine; at real size the books run out at
       different points. We quote the round trip at four sizes, publish what comes back, and show where each book dies —
       with the route, the pool depth and the provider's own words attached.</p>
-    <p class="disclaimer">Quotes only. Nothing executed. Two sequential quotes cannot measure how a real first leg would move the market.</p>
+    <p class="disclaimer">Built for a Solana RWA desk or a treasury sizing a tokenised equity position: how much can you get out, on which issuer, at which size, and what can stop you. Quotes only. Nothing executed.</p>
   </section>
 
   <section class="headline" id="headline">
@@ -565,6 +576,7 @@ writeFileSync(join(OUT, "board/index.html"), `${head("Full board", "../")}
     <input id="f" type="search" aria-label="Filter by company, ticker or mint" placeholder="Filter by company, ticker or mint" />
     <select id="issuer" aria-label="Filter by issuer"><option value="">All issuers</option><option value="xstock">xStocks</option><option value="ondo">Ondo</option><option value="securitize">Securitize</option></select>
     <select id="typef" aria-label="Filter by asset type"><option value="">All types</option><option value="stock">Stocks</option><option value="etf">ETFs</option><option value="commodity">Commodities</option><option value="other">Other</option></select>
+    <select id="ctl" aria-label="Filter by transfer controls"><option value="">Any controls</option><option value="freeze">Freeze authority</option><option value="delegate">Permanent delegate</option><option value="scaled">Scaled multiplier</option><option value="none">No controls</option></select>
     <select id="statef" aria-label="Filter by state"><option value="">All states</option><option value="TWO_WAY">Quoted both ways</option><option value="BUY_ONLY">Buy quoted, no exit</option><option value="NO_BUY_QUOTE">No buy quote</option><option value="ZERO_SUPPLY">Zero supply</option><option value="UNKNOWN">Unknown</option></select>
   </div>
   <div class="table-wrap">
@@ -757,6 +769,31 @@ writeFileSync(join(OUT, "duplicates/index.html"), `${head("One company, several 
   </div>
   <p class="legend">Matching tickers are not evidence of matching instruments. Two contracts can carry the same exposure with different
     eligibility, redemption routes and exit liquidity — which is the whole point of the study.</p>
+</main>
+${foot("../")}`);
+
+// ---------- runs ----------
+mkdirSync(join(OUT, "runs"), { recursive: true });
+const runs = [
+  { file: "evidence/panel-saturday.json", label: "Panel — Saturday", at: panel.quoted_at, note: "12 companies, 24 mints, 48 observations" },
+  { file: "evidence/depth-depth.json", label: "Depth — 10 to 10,000 USDC", at: depth?.quoted_at, note: "96 round trips" },
+  { file: "evidence/capacity-large.json", label: "Large tickets — 30,000 and 100,000 USDC", at: null, note: "six majors" },
+  { file: "evidence/capacity-large-2.json", label: "Large tickets — second six", at: null, note: "including the collapsing books" },
+  { file: "evidence/requote.json", label: "Re-quote — stability", at: requote?.at, note: "same rows, hours later" },
+].filter((r) => r.at || r.note);
+writeFileSync(join(OUT, "runs/index.html"), `${head("Runs", "../")}
+<main id="main">
+  <p class="kicker">Series · starts 12 December 2026</p>
+  <h1 class="page-title">Every run we kept</h1>
+  <p class="standfirst">This is the first day of a series, not a one-off study. Each run is committed as evidence and every published
+    figure comes from one of them. Monday's market-hours census is the next entry.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Run</th><th scope="col">When</th><th scope="col">What</th><th scope="col">File</th></tr></thead>
+      <tbody>${runs.map((r) => `<tr><td>${esc(r.label)}</td><td class="small">${esc((r.at || "").slice(0, 16).replace("T", " ")) || "—"}</td>
+        <td class="small">${esc(r.note)}</td><td class="small"><a href="https://github.com/dolepee/access/blob/main/${esc(r.file)}">${esc(r.file.split("/")[1])}</a></td></tr>`).join("")}</tbody>
+    </table>
+  </div>
 </main>
 ${foot("../")}`);
 
