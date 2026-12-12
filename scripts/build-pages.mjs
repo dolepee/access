@@ -337,6 +337,33 @@ const chartSvg = `<section class="paper">
   <p class="chart-note">Each bar is a quoted round trip — buy, then quote the exit — not an execution. A missing quote is shown as an empty track, never as zero.</p>
 </section>`;
 
+
+// ---------- featured comparison ----------
+const feat = (() => {
+  const names = ["Abbott", "Accenture", "Oracle"];
+  for (const n of names) {
+    const rows = panel.rows.filter((r) => r.company === n && r.size_usdc === 1000);
+    const x = rows.find((r) => r.issuer === "xstock");
+    const o = rows.find((r) => r.issuer === "ondo");
+    if (x?.return_pct != null && o?.return_pct != null) return { n, x, o };
+  }
+  return null;
+})();
+const featHtml = feat ? `<section class="feature">
+  <div class="feature-copy">
+    <p class="eyebrow">Featured observation</p>
+    <h2>One company.<br>Two very different exits.</h2>
+    <p class="sub">The same 1,000 USDC ticket, the same minute. ${esc(feat.n)} comes back at ${feat.o.return_pct.toFixed(2)}% on Ondo and ${feat.x.return_pct.toFixed(2)}% on xStocks. This is quoted friction, not a trade.</p>
+    <a class="link" href="c/${slug(feat.n)}/">See the ${esc(feat.n)} comparison →</a>
+  </div>
+  <div class="feature-visual">
+    <div class="fv-head"><div class="coicon">${esc(feat.x.symbol.slice(0, 3).toUpperCase())}</div><div><b>${esc(feat.n)}</b><div class="tiny">Two representations · Solana</div></div><span class="tiny">1,000 USDC</span></div>
+    <div class="lane"><div class="lanehead"><b>Ondo</b><strong>${feat.o.back_usdc.toFixed(2)} <span class="tiny">USDC</span></strong></div><div class="track"><div class="fill ondo" style="width:${Math.min(100, feat.o.return_pct)}%"></div></div></div>
+    <div class="lane"><div class="lanehead"><b>xStocks</b><strong>${feat.x.back_usdc.toFixed(2)} <span class="tiny">USDC</span></strong></div><div class="track"><div class="fill low" style="width:${Math.min(100, feat.x.return_pct)}%"></div></div></div>
+    <p class="tiny">Quoted round trip at 1,000 USDC · 12 Dec 2026 · nothing executed</p>
+  </div>
+</section>` : "";
+
 // ---------- index ----------
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, "assets"), { recursive: true });
@@ -441,6 +468,8 @@ writeFileSync(join(OUT, "index.html"), `${head("Market intelligence")}
     <div class="examples">Try <a href="/c/abbott/">Abbott</a><a href="/c/tesla/">Tesla</a><a href="/c/nvidia/">NVIDIA</a><a href="/c/oracle/">Oracle</a></div>
     <p class="disclaimer">For the treasury or portfolio manager holding tokenised small and mid caps, where the same company at the same minute can return 12.54 USDC on one issuer's mint and 982.69 on the other. Use it before you size a position and at month end when you mark it. <a href="/size/">Size a position →</a></p>
   </section>
+
+  ${featHtml}
 
   <section class="headline" id="headline">
     <p class="hl-figure"><span id="hl-count">${hlDefault.met}</span> <span class="hl-of">of ${hlDefault.total} companies</span></p>
