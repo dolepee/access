@@ -84,6 +84,7 @@ const head = (title, rel = "") => `<!doctype html>
 <meta name="description" content="Two-way quotes for tokenised stocks on Solana, by issuer and routing source. Quotes only, nothing executed."/>
 <link rel="stylesheet" href="${rel}assets/style.css"/>
 </head><body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href="${rel}./">Access</a>
   <nav><a href="${rel}study/">Study</a><a href="${rel}board/">Board</a><a href="${rel}method/">Method</a><a href="${rel}evidence/">Evidence</a></nav>
@@ -207,7 +208,7 @@ const boardHtml = panelCompanies.map((r) => `<tr>
 </tr>`).join("");
 
 writeFileSync(join(OUT, "index.html"), `${head("What comes back?")}
-<main>
+<main id="main">
   <section class="lede">
     <p class="kicker">Solana · tokenised stocks · 12 Dec 2026</p>
     <h1>What comes back?</h1>
@@ -263,13 +264,13 @@ for (const [k, v] of byCompany) {
   })();
 
   writeFileSync(join(dir, "index.html"), `${head(v.name, "../../")}
-<main>
+<main id="main">
   <p class="kicker"><a href="../../board/">Board</a> · company</p>
   <h1 class="page-title">${esc(v.name)}</h1>
   <p class="standfirst">${items.length} representation${items.length === 1 ? "" : "s"} on Solana${gapRow ? ` · ${gapRow} percentage points between the best and worst quoted exit at 1,000 USDC` : ""}.</p>
   <div class="segmented" role="group" aria-label="Ticket size" data-company>
-    <button type="button" data-size="100">100 USDC</button>
-    <button type="button" data-size="1000" class="on">1,000 USDC</button>
+    <button type="button" data-size="100" aria-pressed="false">100 USDC</button>
+    <button type="button" data-size="1000" class="on" aria-pressed="true">1,000 USDC</button>
   </div>
   <div class="cards" id="company-cards">
     ${items.map((a) => card(a, 1000)).join("")}
@@ -280,7 +281,7 @@ for (const [k, v] of byCompany) {
   const cards = ${JSON.stringify(items.map((a) => ({ a, c100: card(a, 100), c1000: card(a, 1000) })))};
   const box = document.getElementById("company-cards");
   document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll("[data-company] button").forEach((x) => x.classList.toggle("on", x === b));
+    document.querySelectorAll("[data-company] button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
     box.innerHTML = cards.map((x) => Number(b.dataset.size) === 100 ? x.c100 : x.c1000).join("");
   }));
 </script>
@@ -299,7 +300,7 @@ for (const a of assets) {
   }).join("");
 
   writeFileSync(join(dir, "index.html"), `${head(a.symbol, "../../")}
-<main>
+<main id="main">
   <p class="kicker"><a href="../../board/">Board</a> · <a href="../../c/${slug(a.company)}/">${esc(a.company)}</a> · mint</p>
   <h1 class="page-title">${esc(a.symbol)}</h1>
   <p class="standfirst">${esc(a.name)} · ${esc(ISSUER_LABEL[a.issuer] || a.issuer)}</p>
@@ -335,7 +336,7 @@ ${foot("../../")}`);
 // ---------- board ----------
 mkdirSync(join(OUT, "board"), { recursive: true });
 writeFileSync(join(OUT, "board/index.html"), `${head("Full board", "../")}
-<main>
+<main id="main">
   <p class="kicker">Full census · ${assets.length.toLocaleString()} mints</p>
   <h1 class="page-title">Every mint we checked</h1>
   <p class="standfirst">Buy-side quotes at both sizes. Only the matched panel has a reverse leg, so only those rows carry a
@@ -371,7 +372,7 @@ for (const r of panel.rows) {
 }
 mkdirSync(join(OUT, "evidence"), { recursive: true });
 writeFileSync(join(OUT, "evidence/index.html"), `${head("Evidence", "../")}
-<main>
+<main id="main">
   <p class="kicker">Provenance</p>
   <h1 class="page-title">Evidence</h1>
   <p class="standfirst">Every number on this site comes from files in the repository. This page lists what exists, what it contains and how to rebuild it.</p>
@@ -419,7 +420,7 @@ const studyRows = dist.map((r) => `<tr>
 </tr>`).join("");
 
 writeFileSync(join(OUT, "study/index.html"), `${head("Saturday: what came back", "../")}
-<main>
+<main id="main">
   <p class="kicker">Study · observation 12 December 2026, 11:40 UTC</p>
   <h1 class="page-title">Twelve companies. Forty-eight quotes.</h1>
   <p class="standfirst">A fixed panel of companies listed by both xStocks and Ondo on Solana. We quoted a 1,000 USDC buy at

@@ -208,3 +208,17 @@ main a.refresh, main a.button { border-bottom: 0; }
 .chart .axis.company { fill: #1a1917; font-size: 12px; }
 .chart-note { font-size: 13px; color: var(--muted); margin: 6px 0 0; max-width: 720px; }
 .chart .axis.value { fill: #8a3a12; font-size: 11px; }
+
+/* accessibility */
+.skip {
+  position: absolute; left: -9999px; top: 0; background: var(--ink); color: var(--paper);
+  padding: 10px 14px; z-index: 50; border-radius: 0 0 4px 0;
+}
+.skip:focus { left: 0; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.segmented button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+@media (max-width: 640px) {
+  .facts { grid-template-columns: 1fr 1fr; }
+  h1 { font-size: clamp(32px, 9vw, 48px); }
+  .chart .axis.company { font-size: 11px; }
+}

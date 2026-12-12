@@ -8,17 +8,18 @@
 <meta name="description" content="Two-way quotes for tokenised stocks on Solana, by issuer and routing source. Quotes only, nothing executed."/>
 <link rel="stylesheet" href="../../assets/style.css"/>
 </head><body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href="../.././">Access</a>
   <nav><a href="../../study/">Study</a><a href="../../board/">Board</a><a href="../../method/">Method</a><a href="../../evidence/">Evidence</a></nav>
 </header>
-<main>
+<main id="main">
   <p class="kicker"><a href="../../board/">Board</a> · company</p>
   <h1 class="page-title">Franklin US Large Cap Multifactor Index ETF</h1>
   <p class="standfirst">1 representation on Solana.</p>
   <div class="segmented" role="group" aria-label="Ticket size" data-company>
-    <button type="button" data-size="100">100 USDC</button>
-    <button type="button" data-size="1000" class="on">1,000 USDC</button>
+    <button type="button" data-size="100" aria-pressed="false">100 USDC</button>
+    <button type="button" data-size="1000" class="on" aria-pressed="true">1,000 USDC</button>
   </div>
   <div class="cards" id="company-cards">
     <article class="card unknown">
@@ -37,7 +38,7 @@
   const cards = [{"a":{"mint":"CZ9GBn1okotqKNUUqoxk4PF2JVi59bw5GWvVo6Dondo","symbol":"flqlon","name":"Franklin US Large Cap Multifactor Index ETF (Ondo Tokenized)","company":"Franklin US Large Cap Multifactor Index ETF","issuer":"ondo","pools":0,"reserve":0,"supply":0.05794449,"at100":{"state":"NOT_IN_PANEL","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T10:56:27.593Z"},"at1000":{"state":"NOT_IN_PANEL","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T10:56:27.593Z"}},"c100":"<article class=\"card unknown\">\n    <p class=\"issuer\">Ondo</p>\n    <h3><a href=\"../../a/CZ9GBn1okotqKNUUqoxk4PF2JVi59bw5GWvVo6Dondo/\">flqlon</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">not measured</p>\n    <p class=\"meta\"><span class=\"chip \">not measured</span> · 0 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/CZ9GBn1okotqKNUUqoxk4PF2JVi59bw5GWvVo6Dondo/\">evidence for flqlon</a></p>\n  </article>","c1000":"<article class=\"card unknown\">\n    <p class=\"issuer\">Ondo</p>\n    <h3><a href=\"../../a/CZ9GBn1okotqKNUUqoxk4PF2JVi59bw5GWvVo6Dondo/\">flqlon</a></h3>\n    <p class=\"big\">Unknown</p>\n    <p class=\"meta\">not measured</p>\n    <p class=\"meta\"><span class=\"chip \">not measured</span> · 0 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/CZ9GBn1okotqKNUUqoxk4PF2JVi59bw5GWvVo6Dondo/\">evidence for flqlon</a></p>\n  </article>"}];
   const box = document.getElementById("company-cards");
   document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll("[data-company] button").forEach((x) => x.classList.toggle("on", x === b));
+    document.querySelectorAll("[data-company] button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
     box.innerHTML = cards.map((x) => Number(b.dataset.size) === 100 ? x.c100 : x.c1000).join("");
   }));
 </script>

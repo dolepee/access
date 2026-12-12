@@ -8,17 +8,18 @@
 <meta name="description" content="Two-way quotes for tokenised stocks on Solana, by issuer and routing source. Quotes only, nothing executed."/>
 <link rel="stylesheet" href="../../assets/style.css"/>
 </head><body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href="../.././">Access</a>
   <nav><a href="../../study/">Study</a><a href="../../board/">Board</a><a href="../../method/">Method</a><a href="../../evidence/">Evidence</a></nav>
 </header>
-<main>
+<main id="main">
   <p class="kicker"><a href="../../board/">Board</a> · company</p>
   <h1 class="page-title">Abbott</h1>
   <p class="standfirst">2 representations on Solana · 97.02 percentage points between the best and worst quoted exit at 1,000 USDC.</p>
   <div class="segmented" role="group" aria-label="Ticket size" data-company>
-    <button type="button" data-size="100">100 USDC</button>
-    <button type="button" data-size="1000" class="on">1,000 USDC</button>
+    <button type="button" data-size="100" aria-pressed="false">100 USDC</button>
+    <button type="button" data-size="1000" class="on" aria-pressed="true">1,000 USDC</button>
   </div>
   <div class="cards" id="company-cards">
     <article class="card ">
@@ -46,7 +47,7 @@
   const cards = [{"a":{"mint":"129gRoHKhVg7CvPMrqVsEB4uYZo6zV4yDZX6NBg9ondo","symbol":"abton","name":"Abbott (Ondo Tokenized Stock)","company":"Abbott","issuer":"ondo","pools":0,"reserve":0,"supply":2.239637203,"at100":{"state":"TWO_WAY","back":98.27,"ret":98.27,"route":"JupiterZ","routing":{"restricted":{"state":"UNKNOWN_MARKET_HOURS","body":"{\"requestId\":\"01a26a0d-9c90-756a-8367-d24809b53a40\",\"error\":\"Trading is not available outside of market hours\"}"},"default_retry":{"state":"UNKNOWN_MARKET_HOURS","body":"{\"requestId\":\"01a26a0d-9cdc-7524-8787-bd6537d04ca3\",\"error\":\"Trading is not available outside of market hours\"}"}},"at":"2026-12-12T11:40:07.272Z"},"at1000":{"state":"TWO_WAY","back":982.69,"ret":98.269,"route":"JupiterZ","routing":{"restricted":{"state":"UNKNOWN_MARKET_HOURS","body":"{\"requestId\":\"01a26a0d-a4e9-748e-b2cd-ca061d4053b5\",\"error\":\"Trading is not available outside of market hours\"}"},"default_retry":{"quoted":true}},"at":"2026-12-12T11:40:09.129Z"}},"c100":"<article class=\"card \">\n    <p class=\"issuer\">Ondo</p>\n    <h3><a href=\"../../a/129gRoHKhVg7CvPMrqVsEB4uYZo6zV4yDZX6NBg9ondo/\">abton</a></h3>\n    <p class=\"big\">98.27<small> USDC back on 100</small></p>\n    <p class=\"meta\">98.27% of the starting amount</p>\n    <p class=\"meta\"><span class=\"chip ok\">quoted</span> · JupiterZ · RFQ route, no pool</p>\n    <p class=\"meta routing\">Router test · JupiterZ excluded: <strong>unknown — market hours</strong>\n       · default retry: <strong>unknown — market hours</strong></p>\n    <p class=\"meta\"><a href=\"../../a/129gRoHKhVg7CvPMrqVsEB4uYZo6zV4yDZX6NBg9ondo/\">evidence for abton</a></p>\n  </article>","c1000":"<article class=\"card \">\n    <p class=\"issuer\">Ondo</p>\n    <h3><a href=\"../../a/129gRoHKhVg7CvPMrqVsEB4uYZo6zV4yDZX6NBg9ondo/\">abton</a></h3>\n    <p class=\"big\">982.69<small> USDC back on 1,000</small></p>\n    <p class=\"meta\">98.27% of the starting amount</p>\n    <p class=\"meta\"><span class=\"chip ok\">quoted</span> · JupiterZ · RFQ route, no pool</p>\n    <p class=\"meta routing\">Router test · JupiterZ excluded: <strong>unknown — market hours</strong>\n       · default retry: <strong>quoted</strong></p>\n    <p class=\"meta\"><a href=\"../../a/129gRoHKhVg7CvPMrqVsEB4uYZo6zV4yDZX6NBg9ondo/\">evidence for abton</a></p>\n  </article>"},{"a":{"mint":"XsHtf5RpxsQ7jeJ9ivNewouZKJHbPxhPoEy6yYvULr7","symbol":"abtx","name":"Abbott xStock","company":"Abbott","issuer":"xstock","pools":6,"reserve":1820,"supply":142493.18564899,"at100":{"state":"TWO_WAY","back":94.68,"ret":94.68,"route":"Raydium CLMM","routing":null,"at":"2026-12-12T11:40:03.810Z"},"at1000":{"state":"TWO_WAY","back":12.54,"ret":1.254,"route":"Raydium CLMM","routing":null,"at":"2026-12-12T11:40:05.133Z"}},"c100":"<article class=\"card \">\n    <p class=\"issuer\">xStocks</p>\n    <h3><a href=\"../../a/XsHtf5RpxsQ7jeJ9ivNewouZKJHbPxhPoEy6yYvULr7/\">abtx</a></h3>\n    <p class=\"big\">94.68<small> USDC back on 100</small></p>\n    <p class=\"meta\">94.68% of the starting amount</p>\n    <p class=\"meta\"><span class=\"chip ok\">quoted</span> · Raydium CLMM · 6 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/XsHtf5RpxsQ7jeJ9ivNewouZKJHbPxhPoEy6yYvULr7/\">evidence for abtx</a></p>\n  </article>","c1000":"<article class=\"card \">\n    <p class=\"issuer\">xStocks</p>\n    <h3><a href=\"../../a/XsHtf5RpxsQ7jeJ9ivNewouZKJHbPxhPoEy6yYvULr7/\">abtx</a></h3>\n    <p class=\"big\">12.54<small> USDC back on 1,000</small></p>\n    <p class=\"meta\">1.25% of the starting amount</p>\n    <p class=\"meta\"><span class=\"chip ok\">quoted</span> · Raydium CLMM · 6 pools</p>\n    \n    <p class=\"meta\"><a href=\"../../a/XsHtf5RpxsQ7jeJ9ivNewouZKJHbPxhPoEy6yYvULr7/\">evidence for abtx</a></p>\n  </article>"}];
   const box = document.getElementById("company-cards");
   document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll("[data-company] button").forEach((x) => x.classList.toggle("on", x === b));
+    document.querySelectorAll("[data-company] button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
     box.innerHTML = cards.map((x) => Number(b.dataset.size) === 100 ? x.c100 : x.c1000).join("");
   }));
 </script>
