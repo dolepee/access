@@ -196,14 +196,30 @@ const head = (title, rel = "") => `<!doctype html>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href="${rel}./">Access</a>
-  <nav><a href="${rel}./">Explore</a><a href="${rel}study/">Market study</a><a href="${rel}size/">Size</a><a href="${rel}board/">Asset directory</a><a href="${rel}runs/">Runs</a><a href="${rel}duplicates/">Duplicates</a>${comparison ? `<a href="${rel}compare/">Compare</a>` : ""}<a href="${rel}method/">Methodology</a><a href="${rel}evidence/">Evidence</a></nav>
+  <nav><a href="${rel}./">Explore</a><a href="${rel}study/">Market study</a><a href="${rel}board/">Asset directory</a><a href="${rel}size/">Size a position</a><a href="${rel}method/">Methodology</a></nav>
 </header>`;
 
 const foot = (rel = "") => `<footer>
-  <p>Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko. Onchain reads over Solana RPC.
-     Nothing signed, nothing executed.</p>
-  <p class="small">Data by CoinGecko API · method ${esc(panel.methodology)} · observation ${esc(panel.quoted_at.slice(0, 16).replace("T", " "))} UTC ·
-     <a href="${rel}method/">method and limits</a></p>
+  <div class="foot-cols">
+    <div>
+      <p class="foot-brand">access.</p>
+      <p class="small">Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko. Onchain reads over Solana RPC. Nothing signed, nothing executed.</p>
+    </div>
+    <div>
+      <p class="foot-head">Research</p>
+      <a href="${rel}study/">Market study</a>
+      <a href="${rel}runs/">Runs</a>
+      <a href="${rel}duplicates/">Duplicates</a>${comparison ? `
+      <a href="${rel}compare/">Saturday vs Monday</a>` : ""}
+    </div>
+    <div>
+      <p class="foot-head">Evidence</p>
+      <a href="${rel}evidence/">Provenance</a>
+      <a href="${rel}method/">Method and limits</a>
+      <a href="https://github.com/dolepee/access">Repository</a>
+    </div>
+  </div>
+  <p class="small foot-fine">Data by CoinGecko API · method ${esc(panel.methodology)} · observation ${esc(panel.quoted_at.slice(0, 16).replace("T", " "))} UTC</p>
 </footer></body></html>`;
 
 // ---------- data payloads ----------
@@ -706,7 +722,7 @@ const studyRows = dist.map((r) => `<tr>
 writeFileSync(join(OUT, "study/index.html"), `${head("Saturday: what came back", "../")}
 <main id="main">
   <p class="kicker">Study · Saturday 12 December 2026, 11:40 UTC · quotes only</p>
-  <h1 class="page-title">Twelve companies. Forty-eight quotes.</h1>
+  <h1 class="page-title">Where the two issuers part company.</h1>
   <p class="standfirst">A fixed panel of companies listed by both xStocks and Ondo on Solana. We quoted a 1,000 USDC buy at
     each representation, passed the exact output into the exit quote, and recorded what came back. Nothing executed.</p>
 

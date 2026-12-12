@@ -16,7 +16,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href="../.././">Access</a>
-  <nav><a href="../.././">Explore</a><a href="../../study/">Market study</a><a href="../../size/">Size</a><a href="../../board/">Asset directory</a><a href="../../runs/">Runs</a><a href="../../duplicates/">Duplicates</a><a href="../../method/">Methodology</a><a href="../../evidence/">Evidence</a></nav>
+  <nav><a href="../.././">Explore</a><a href="../../study/">Market study</a><a href="../../board/">Asset directory</a><a href="../../size/">Size a position</a><a href="../../method/">Methodology</a></nav>
 </header>
 <main id="main">
   <p class="kicker"><a href="../../board/">Board</a> · company</p>
@@ -60,8 +60,23 @@
   if (q.get("size")) setSize(Number(q.get("size")), false);
 </script>
 <footer>
-  <p>Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko. Onchain reads over Solana RPC.
-     Nothing signed, nothing executed.</p>
-  <p class="small">Data by CoinGecko API · method 0.2.0 · observation 2026-12-12 11:40 UTC ·
-     <a href="../../method/">method and limits</a></p>
+  <div class="foot-cols">
+    <div>
+      <p class="foot-brand">access.</p>
+      <p class="small">Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko. Onchain reads over Solana RPC. Nothing signed, nothing executed.</p>
+    </div>
+    <div>
+      <p class="foot-head">Research</p>
+      <a href="../../study/">Market study</a>
+      <a href="../../runs/">Runs</a>
+      <a href="../../duplicates/">Duplicates</a>
+    </div>
+    <div>
+      <p class="foot-head">Evidence</p>
+      <a href="../../evidence/">Provenance</a>
+      <a href="../../method/">Method and limits</a>
+      <a href="https://github.com/dolepee/access">Repository</a>
+    </div>
+  </div>
+  <p class="small foot-fine">Data by CoinGecko API · method 0.2.0 · observation 2026-12-12 11:40 UTC</p>
 </footer></body></html>
