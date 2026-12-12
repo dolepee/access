@@ -84,6 +84,30 @@ check(docs.includes(`${stats.companies.toLocaleString()} companies`), `docs stat
   check(seven === 7 && /Seven companies/.test(study), `study's "seven companies" matches evidence (${seven})`);
 }
 
+// Method-page counts must match the onchain facts
+{
+  const facts = JSON.parse(read("evidence/mint-facts.json"));
+  const vals = Object.values(facts);
+  const t22 = vals.filter((f) => f.token_2022).length;
+  const scaled = vals.filter((f) => f.multiplier != null && f.multiplier !== 1).length;
+  const paused = vals.filter((f) => f.paused === true).length;
+  const method = read("web/method/index.html");
+  check(method.includes(`${t22} panel mints is Token-2022`) || t22 === vals.length, `method states ${t22} Token-2022 mints`);
+  check(new RegExp(`${scaled} have a multiplier other than 1`).test(method), `method states ${scaled} mints with a multiplier ≠ 1`);
+  check(paused === 0 && /None of the panel mints was paused/.test(method), "method matches the pause facts");
+  const sub = read("docs/SUBMISSION.md");
+  check(!/20 of 24/.test(sub), "submission does not repeat the old 20-of-24 count");
+  check(sub.includes(`${scaled} of the 24`), `submission states ${scaled} mints with a multiplier`);
+}
+
+// Methodology version must agree everywhere it is published
+{
+  const m = JSON.parse(read("evidence/methodology.json"));
+  check(m.version === panel.methodology, `methodology.json version matches the panel (${m.version})`);
+  check(read("web/index.html").includes(`method ${m.version}`), "site footer states the same method version");
+  check(m.states.includes("TWO_WAY") && m.states.includes("ZERO_SUPPLY"), "methodology lists the states the site uses");
+}
+
 // No secrets anywhere in the built site
 const { execSync } = await import("node:child_process");
 const hits = execSync("grep -rl 'CG-' web || true").toString().trim();

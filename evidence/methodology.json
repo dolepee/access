@@ -1,29 +1,45 @@
 {
-  "version": "0.1.0-sat",
-  "name": "Access — Solana tokenised asset acquisition census",
-  "run_label": "saturday-baseline",
-  "run_at": "2026-12-12",
-  "universe": "CoinGecko coin list, platforms.solana present, id matching /(ondo-tokenized|xstock|backed|dinari|tokenized-stock|securitize)/",
+  "version": "0.2.0",
+  "name": "Access — Solana tokenised asset acquisition study",
+  "run_label": "saturday",
+  "run_at": "2026-12-12T11:40:17Z",
+  "universe": "CoinGecko coin list, platforms.solana present, id matching /(ondo-tokenized|xstock|backed|dinari|tokenized-stock|securitize)/ — 1,338 mints",
+  "panel": {
+    "design": "companies with a representation from more than one issuer",
+    "companies": 12,
+    "mints": 24,
+    "observations": 48,
+    "selection": "fixed list of twelve recognisable companies, one mint per issuer, both ticket sizes"
+  },
   "ticket_sizes_usd": [100, 1000],
   "routing": {
     "primary": "Jupiter /swap/v2/order (Metis, JupiterZ RFQ, Dflow, OKX)",
-    "secondary": "Jupiter /swap/v1/quote (Metis only)",
-    "note": "v1-only failure is not evidence of no route; both must fail for NO_ROUTE"
+    "secondary": "Jupiter /swap/v1/quote (Metis only), diagnostic",
+    "rule": "NO_ROUTE requires an explicit no-route response from both endpoints at the same size"
   },
-  "valuation": "CoinGecko /simple/token_price/solana reference price",
-  "premium_definition": "(quoted unit price / CoinGecko reference price - 1) * 100, quoted unit price = ticket / (outAmount / 10^decimals)",
-  "thresholds": {
-    "ROUTE_OK": "abs(premium) <= 5%",
-    "ROUTE_COSTLY": "5% < abs(premium) <= 20%",
-    "ROUTE_ANOMALOUS": "abs(premium) > 20%, or quoted output implying a mispriced pool",
-    "NO_ROUTE": "both v1 and v2 fail with route-level errors (400/404/422)",
-    "UNKNOWN": "provider error, rate limit, unparseable response, or premium not computable",
-    "ZERO_SUPPLY": "getTokenSupply returns 0"
+  "two_way": {
+    "buy": "ExactIn, no taker, exact input",
+    "exit": "the exact raw outAmount of the buy is passed back as the exit input",
+    "return": "exit USDC / initial USDC",
+    "missing_exit": "unknown, never zero"
   },
+  "routing_test": "every Ondo buy repeated with excludeRouters=jupiterz, then the default repeated; both recorded with provider text and timestamps",
+  "identity": {
+    "mapping": "CoinGecko RWA ids and token mappings",
+    "onchain": "mint authority, decimals, supply, token program, freeze authority, permanent delegate, transfer hook, pausable extension, scaled-UI multiplier",
+    "issuer_check": "24 panel mints fall into two mint-authority clusters of twelve"
+  },
+  "valuation": "CoinGecko /simple/token_price/solana reference price, converted with decimals and the token's scaled-UI multiplier",
+  "exclusions": "a quoted buy whose output exceeds observed supply is flagged and excluded from headline counts",
+  "states": [
+    "TWO_WAY", "BUY_ONLY", "NO_BUY_QUOTE", "ZERO_SUPPLY", "NO_ROUTE",
+    "UNKNOWN_MARKET_HOURS", "UNKNOWN_NO_MAKER", "UNKNOWN_NO_QUOTE_RETURNED", "UNKNOWN_RATE_LIMIT"
+  ],
   "caveats": [
     "Quotes are not executions: nothing was signed or settled.",
     "Run performed on a Saturday; Ondo instruments operate a 24/5 schedule, so weekday availability may differ.",
-    "Issuer access is recorded as a separate dimension and is not inferred from a failed quote.",
-    "Token-2022 scaled UI amounts are flagged; premium for those mints should be read with care."
+    "Issuer eligibility catalogues were not consulted, so no asset is described as requiring KYC.",
+    "Two sequential quotes cannot measure market movement between legs, network fees or eligibility.",
+    "Pause state is a point-in-time read, not a subscription."
   ]
 }
