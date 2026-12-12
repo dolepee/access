@@ -74,5 +74,5 @@ Checklist derived from `Access-v3.md` (the revised plan), the measurement contra
 
 1. **Issuer eligibility catalogues were not consulted**, so the site never claims an asset requires KYC. It says "issuer-only representation" at most. Identity is verified onchain; eligibility is not verified at all.
 2. **Monday's comparison is empty** until 14:45 UTC on 14 December. `/compare/` says exactly that instead of showing a placeholder table.
-3. **The panel is twelve companies**, chosen for comparability, not a market-wide sample; the census is separate and labelled.
+3. **The panel is twelve companies**, a fixed frozen list rather than a market-wide sample; `pipeline/panel.mjs` defaults to the first twelve alphabetically and `PANEL_LIST` overrides it. The census is separate and labelled.
 4. **Pause is a point-in-time read**, not a subscription: a mint paused after 12 December would not show here until the panel is re-run.

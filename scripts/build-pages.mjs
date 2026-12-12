@@ -320,6 +320,14 @@ const panelCompanies = [...byCompany.entries()]
   .sort((a, b) => (b.gap ?? -1) - (a.gap ?? -1));
 
 const capLabel = (v) => v == null ? "none" : v >= 100000 ? "≥ 100,000" : v >= 10000 ? "≥ 10,000" : v.toLocaleString();
+const outcomeLabel = (o, th = 95) => {
+  if (!o) return "—";
+  if (o.kind === "capacity") return capLabel(o.at);
+  if (o.kind === "capacity_untested_above") return `${capLabel(o.at)} (nothing larger tested)`;
+  if (o.kind === "collapsed") return `${capLabel(o.at)} — fails at ${capLabel(o.fails_at)} (${o.returns_at_fail.toFixed(1)}%)`;
+  if (o.kind === "unknown") return `untested — ${String(o.reason).toLowerCase().replace(/_/g, " ")}`;
+  return "no size qualified";
+};
 const capRows = (() => {
   if (!capacity) return [];
   const comps = [...new Set(capacity.rows.map((r) => r.company))].sort();
@@ -356,12 +364,13 @@ const capBlockHtml = (prefix = "") => capRows.length ? `
         <thead><tr><th scope="col">Company</th><th scope="col" class="num">xStocks capacity</th><th scope="col" class="num">Ondo capacity</th><th scope="col">Exit controls</th></tr></thead>
         <tbody>${capRows.map((r) => `<tr>
           <td><a href="${prefix}c/${slug(r.company)}/">${esc(r.company)}</a></td>
-          <td class="num">${capLabel(r.x?.capacity["95"])}</td>
-          <td class="num">${capLabel(r.o?.capacity["95"])}</td>
+          <td class="num">${outcomeLabel(r.x?.outcome["95"])}</td>
+          <td class="num">${outcomeLabel(r.o?.outcome["95"])}</td>
           <td class="small">${controlsOf(r)}</td></tr>`).join("")}</tbody>
       </table>
     </div>
-    <p class="legend">${capOndo} of ${capRows.length} Ondo books absorbed 10,000 USDC at 95%+; ${capX} of ${capRows.length} xStocks books did.
+    <p class="legend">"Untested" means the provider gave no usable quote at that size — it is not a failure.
+      ${capOndo} of ${capRows.length} Ondo books absorbed 10,000 USDC at 95%+; ${capX} of ${capRows.length} xStocks books did.
       ${capCollapsed.length ? `${capCollapsed.join(", ")} collapsed above 100 USDC on xStocks while the Ondo twin still absorbed 10,000.` : ""}</p>
   </section>` : "";
 
@@ -609,6 +618,18 @@ writeFileSync(join(OUT, "evidence/index.html"), `${head("Evidence", "../")}
   <p>Mints were taken from CoinGecko's RWA mappings, then grouped onchain by mint authority. The panel's 24 mints fall into two clusters of twelve, matching the two issuers — evidence that the mapping and the chain agree. Pause status and scale multipliers were read from each mint's Token-2022 extensions at ${esc((Object.values(facts)[0]?.extensions_checked_at || "").slice(0, 16).replace("T", " "))} UTC.</p>
   <ul class="states">${Object.entries(authorityClusters).map(([auth, mints]) => `<li><code class="mint">${esc(auth.slice(0, 8))}…${esc(auth.slice(-4))}</code> — ${mints.length} mints</li>`).join("")}</ul>
 
+  <h2 class="sub-title">What the router exclusion actually said</h2>
+  <p>Every Ondo buy was repeated with <code>excludeRouters=jupiterz</code>. These are the provider's own words, verbatim, for all Ondo rows.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Company</th><th scope="col">Size</th><th scope="col">Restricted result</th><th scope="col">Default retry</th></tr></thead>
+      <tbody>${panel.rows.filter((r) => r.issuer === "ondo" && r.routing_test).map((r) => `<tr>
+        <td>${esc(r.company)}</td><td>${r.size_usdc.toLocaleString()}</td>
+        <td class="small">${esc(r.routing_test.restricted?.state || "quoted")}<br><code class="mint">${esc((r.routing_test.restricted?.body || "").slice(0, 90))}</code></td>
+        <td class="small">${r.routing_test.default_retry?.quoted ? "quoted" : esc(r.routing_test.default_retry?.state || "unknown")}</td></tr>`).join("")}</tbody>
+    </table>
+  </div>
+
   <h2 class="sub-title">Why a panel quote is missing</h2>
   <ul class="states">${Object.entries(reasons).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<li>${esc(stateText(k))} — ${v}</li>`).join("") || "<li>None in this run.</li>"}</ul>
   <h2 class="sub-title">Files</h2>
@@ -666,7 +687,7 @@ writeFileSync(join(OUT, "study/index.html"), `${head("Saturday: what came back",
     <li><strong>Eleven of twelve Ondo books absorbed 10,000 USDC and still returned 95%; seven xStocks books did.</strong> Abbott, Accenture and Oracle collapsed above 100 USDC on xStocks while their Ondo twins still took 10,000.</li>
     <li>At 1,000 the raw figures: Abbott <strong>12.54</strong> against 982.69; Accenture <strong>74.97</strong> against 957.64; Oracle 891.82 against 995.49.</li>
     <li><strong>Thin books do not just cost more, they stop quoting.</strong> Re-quoting the panel three hours later returned 22 of 23 rows within one point; Oracle xStocks had gone from 89.18% to 0.17% and Abbott's book has swung by an order of magnitude across checks.</li>
-    <li>Every Ondo buy was also requested with <code>excludeRouters=jupiterz</code>: the quote disappeared — market hours or no market maker — and returned when the default was restored. Both attempts are in the evidence file.</li>
+    <li>Every Ondo buy was also requested with <code>excludeRouters=jupiterz</code>. All 24 returned no quote: 18 said "No market maker quoted this Ondo swap", 6 said trading is not available outside market hours. Restoring defaults brought the quote back. The provider's exact words are on the <a href="../evidence/">evidence page</a>.</li>
   </ul>
 
   <h2 class="sub-title">What it does not show</h2>

@@ -29,6 +29,29 @@
     "90": 100000,
     "95": 100000,
     "99": null
+   },
+   "outcome": {
+    "90": {
+     "kind": "capacity_untested_above",
+     "at": 100000
+    },
+    "95": {
+     "kind": "capacity_untested_above",
+     "at": 100000
+    },
+    "99": {
+     "kind": "unknown",
+     "reason": "NO_BUY_QUOTE",
+     "at": 10
+    }
+   },
+   "states": {
+    "10": "NO_BUY_QUOTE",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "TWO_WAY",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -49,6 +72,31 @@
     "90": 100,
     "95": 10,
     "99": null
+   },
+   "outcome": {
+    "90": {
+     "kind": "collapsed",
+     "at": 100,
+     "fails_at": 1000,
+     "returns_at_fail": 1.254
+    },
+    "95": {
+     "kind": "collapsed",
+     "at": 10,
+     "fails_at": 100,
+     "returns_at_fail": 94.68
+    },
+    "99": {
+     "kind": "none"
+    }
+   },
+   "states": {
+    "10": "TWO_WAY",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "TWO_WAY",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -69,6 +117,29 @@
     "90": 100000,
     "95": 100000,
     "99": null
+   },
+   "outcome": {
+    "90": {
+     "kind": "capacity_untested_above",
+     "at": 100000
+    },
+    "95": {
+     "kind": "capacity_untested_above",
+     "at": 100000
+    },
+    "99": {
+     "kind": "unknown",
+     "reason": "NO_BUY_QUOTE",
+     "at": 10
+    }
+   },
+   "states": {
+    "10": "NO_BUY_QUOTE",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "TWO_WAY",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -89,6 +160,28 @@
     "90": 10,
     "95": null,
     "99": null
+   },
+   "outcome": {
+    "90": {
+     "kind": "collapsed",
+     "at": 10,
+     "fails_at": 100,
+     "returns_at_fail": 65.01
+    },
+    "95": {
+     "kind": "none"
+    },
+    "99": {
+     "kind": "none"
+    }
+   },
+   "states": {
+    "10": "TWO_WAY",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "TWO_WAY",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -109,6 +202,28 @@
     "90": 100000,
     "95": 100000,
     "99": 100000
+   },
+   "outcome": {
+    "90": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "95": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "99": {
+     "kind": "capacity",
+     "at": 100000
+    }
+   },
+   "states": {
+    "10": "TWO_WAY",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "TWO_WAY",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -129,6 +244,28 @@
     "90": 100000,
     "95": 100000,
     "99": 100000
+   },
+   "outcome": {
+    "90": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "95": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "99": {
+     "kind": "capacity",
+     "at": 100000
+    }
+   },
+   "states": {
+    "10": "TWO_WAY",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "TWO_WAY",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -149,6 +286,28 @@
     "90": 100000,
     "95": 100000,
     "99": 100000
+   },
+   "outcome": {
+    "90": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "95": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "99": {
+     "kind": "capacity",
+     "at": 100000
+    }
+   },
+   "states": {
+    "10": "TWO_WAY",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "TWO_WAY",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -169,6 +328,34 @@
     "90": 1000,
     "95": 1000,
     "99": 10
+   },
+   "outcome": {
+    "90": {
+     "kind": "collapsed",
+     "at": 1000,
+     "fails_at": 10000,
+     "returns_at_fail": 11.749
+    },
+    "95": {
+     "kind": "collapsed",
+     "at": 1000,
+     "fails_at": 10000,
+     "returns_at_fail": 11.749
+    },
+    "99": {
+     "kind": "collapsed",
+     "at": 10,
+     "fails_at": 100,
+     "returns_at_fail": 98.94
+    }
+   },
+   "states": {
+    "10": "TWO_WAY",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "TWO_WAY",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -189,6 +376,28 @@
     "90": 100000,
     "95": 100000,
     "99": 100000
+   },
+   "outcome": {
+    "90": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "95": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "99": {
+     "kind": "capacity",
+     "at": 100000
+    }
+   },
+   "states": {
+    "10": "TWO_WAY",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "TWO_WAY",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -209,6 +418,28 @@
     "90": 100000,
     "95": 100000,
     "99": 100000
+   },
+   "outcome": {
+    "90": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "95": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "99": {
+     "kind": "capacity",
+     "at": 100000
+    }
+   },
+   "states": {
+    "10": "TWO_WAY",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "TWO_WAY",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -229,6 +460,28 @@
     "90": 100000,
     "95": 100000,
     "99": 100000
+   },
+   "outcome": {
+    "90": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "95": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "99": {
+     "kind": "capacity",
+     "at": 100000
+    }
+   },
+   "states": {
+    "10": "TWO_WAY",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "TWO_WAY",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -249,6 +502,28 @@
     "90": 100000,
     "95": 100000,
     "99": 100000
+   },
+   "outcome": {
+    "90": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "95": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "99": {
+     "kind": "capacity",
+     "at": 100000
+    }
+   },
+   "states": {
+    "10": "TWO_WAY",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "TWO_WAY",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -269,6 +544,28 @@
     "90": 100000,
     "95": 100000,
     "99": 100000
+   },
+   "outcome": {
+    "90": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "95": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "99": {
+     "kind": "capacity",
+     "at": 100000
+    }
+   },
+   "states": {
+    "10": "TWO_WAY",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "TWO_WAY",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -289,6 +586,28 @@
     "90": 100000,
     "95": 100000,
     "99": 100000
+   },
+   "outcome": {
+    "90": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "95": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "99": {
+     "kind": "capacity",
+     "at": 100000
+    }
+   },
+   "states": {
+    "10": "TWO_WAY",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "TWO_WAY",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -309,6 +628,28 @@
     "90": 100000,
     "95": 100000,
     "99": 100000
+   },
+   "outcome": {
+    "90": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "95": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "99": {
+     "kind": "capacity",
+     "at": 100000
+    }
+   },
+   "states": {
+    "10": "TWO_WAY",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "TWO_WAY",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -329,6 +670,28 @@
     "90": 100000,
     "95": 100000,
     "99": 100000
+   },
+   "outcome": {
+    "90": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "95": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "99": {
+     "kind": "capacity",
+     "at": 100000
+    }
+   },
+   "states": {
+    "10": "TWO_WAY",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "TWO_WAY",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -349,6 +712,31 @@
     "90": null,
     "95": null,
     "99": null
+   },
+   "outcome": {
+    "90": {
+     "kind": "unknown",
+     "reason": "NO_BUY_QUOTE",
+     "at": 10
+    },
+    "95": {
+     "kind": "unknown",
+     "reason": "NO_BUY_QUOTE",
+     "at": 10
+    },
+    "99": {
+     "kind": "unknown",
+     "reason": "NO_BUY_QUOTE",
+     "at": 10
+    }
+   },
+   "states": {
+    "10": "NO_BUY_QUOTE",
+    "100": "NO_BUY_QUOTE",
+    "1000": "NO_BUY_QUOTE",
+    "10000": "NO_BUY_QUOTE",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -369,6 +757,33 @@
     "90": 1000,
     "95": 100,
     "99": null
+   },
+   "outcome": {
+    "90": {
+     "kind": "collapsed",
+     "at": 1000,
+     "fails_at": 30000,
+     "returns_at_fail": 0
+    },
+    "95": {
+     "kind": "collapsed",
+     "at": 100,
+     "fails_at": 1000,
+     "returns_at_fail": 93.939
+    },
+    "99": {
+     "kind": "unknown",
+     "reason": "NO_EXIT_QUOTE",
+     "at": 10000
+    }
+   },
+   "states": {
+    "10": "TWO_WAY",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "NO_EXIT_QUOTE",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -389,6 +804,28 @@
     "90": 100000,
     "95": 100000,
     "99": 100000
+   },
+   "outcome": {
+    "90": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "95": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "99": {
+     "kind": "capacity",
+     "at": 100000
+    }
+   },
+   "states": {
+    "10": "TWO_WAY",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "TWO_WAY",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -409,6 +846,28 @@
     "90": 100000,
     "95": 100000,
     "99": 100000
+   },
+   "outcome": {
+    "90": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "95": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "99": {
+     "kind": "capacity",
+     "at": 100000
+    }
+   },
+   "states": {
+    "10": "TWO_WAY",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "TWO_WAY",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -429,6 +888,28 @@
     "90": 100000,
     "95": 100000,
     "99": 100000
+   },
+   "outcome": {
+    "90": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "95": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "99": {
+     "kind": "capacity",
+     "at": 100000
+    }
+   },
+   "states": {
+    "10": "TWO_WAY",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "TWO_WAY",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -449,6 +930,34 @@
     "90": 100,
     "95": 100,
     "99": 100
+   },
+   "outcome": {
+    "90": {
+     "kind": "collapsed",
+     "at": 100,
+     "fails_at": 1000,
+     "returns_at_fail": 0.168
+    },
+    "95": {
+     "kind": "collapsed",
+     "at": 100,
+     "fails_at": 1000,
+     "returns_at_fail": 0.168
+    },
+    "99": {
+     "kind": "collapsed",
+     "at": 100,
+     "fails_at": 1000,
+     "returns_at_fail": 0.168
+    }
+   },
+   "states": {
+    "10": "TWO_WAY",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "TWO_WAY",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -469,6 +978,28 @@
     "90": 100000,
     "95": 100000,
     "99": 100000
+   },
+   "outcome": {
+    "90": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "95": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "99": {
+     "kind": "capacity",
+     "at": 100000
+    }
+   },
+   "states": {
+    "10": "TWO_WAY",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "TWO_WAY",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   },
   {
@@ -489,6 +1020,28 @@
     "90": 100000,
     "95": 100000,
     "99": 100000
+   },
+   "outcome": {
+    "90": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "95": {
+     "kind": "capacity",
+     "at": 100000
+    },
+    "99": {
+     "kind": "capacity",
+     "at": 100000
+    }
+   },
+   "states": {
+    "10": "TWO_WAY",
+    "100": "TWO_WAY",
+    "1000": "TWO_WAY",
+    "10000": "TWO_WAY",
+    "30000": "TWO_WAY",
+    "100000": "TWO_WAY"
    }
   }
  ]

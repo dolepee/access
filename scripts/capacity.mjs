@@ -31,12 +31,29 @@ for (const [k, list] of byKey) {
     for (const r of sorted) if (r.return_pct != null && r.return_pct >= th) best = r.size_usdc;
     return best;
   };
+  // Distinguish "never qualified", "qualified then collapsed" and "could not be tested".
+  const outcome = (th) => {
+    const states = sorted.map((r) => ({ size: r.size_usdc, pct: r.return_pct, state: r.state }));
+    const qualified = states.filter((s) => s.pct != null && s.pct >= th);
+    const unknown = states.filter((s) => s.pct == null);
+    if (!qualified.length) {
+      if (unknown.length) return { kind: "unknown", reason: unknown[0].state || "UNKNOWN", at: unknown[0].size };
+      return { kind: "none" };
+    }
+    const best = qualified[qualified.length - 1].size;
+    const failedAfter = states.filter((s) => s.size > best && s.pct != null && s.pct < th);
+    if (failedAfter.length) return { kind: "collapsed", at: best, fails_at: failedAfter[0].size, returns_at_fail: failedAfter[0].pct };
+    if (unknown.length) return { kind: "capacity_untested_above", at: best };
+    return { kind: "capacity", at: best };
+  };
   const mint = sorted[0].mint;
   rows.push({
     company, issuer, symbol: sorted[0].symbol, mint,
     reserve_usd: facts[mint]?.deepest_reserve_usd ?? null,
     returns: Object.fromEntries(sorted.map((r) => [r.size_usdc, r.return_pct])),
     capacity: Object.fromEntries(THRESHOLDS.map((t) => [t, capacity(t)])),
+    outcome: Object.fromEntries(THRESHOLDS.map((t) => [t, outcome(t)])),
+    states: Object.fromEntries(sorted.map((r) => [r.size_usdc, r.state || "TWO_WAY"])),
   });
 }
 

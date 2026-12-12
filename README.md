@@ -1,6 +1,6 @@
 # Access
 
-**What comes back?** A reproducible check of two-way quotes for tokenised stocks on Solana, by issuer and by routing source.
+**What comes back?** A reproducible check of round-trip quotes for tokenised stocks on Solana, per issuer and per routing source.
 
 Quotes only. Nothing is signed, executed or settled. A quoted amount is not proceeds.
 
@@ -16,7 +16,7 @@ So the difference between issuers is mostly **capacity**, not issuer quality —
 
 ## The question
 
-If two issuers list the same company, can you buy at one and get your money back at the other — and does the answer change when you change the router?
+If two issuers list the same company, how much can a holder of either representation still exit at — and does that change when you change the size or the router? Each row is a round trip inside one issuer's mint: buy it, pass the exact output into the exit quote, at the same size. The comparison is across issuers, not a swap between them.
 
 Saturday 12 December 2026, 1,000 USDC in, quoted back:
 
@@ -66,7 +66,7 @@ Onchain reads only; no wallet, no signing, no contracts:
 ## Method
 
 1. Universe: CoinGecko coin list, Solana mints, RWA families — 1,338 mints.
-2. Matched panel: companies with a representation from more than one issuer — 12 companies, 24 mints.
+2. Matched panel: companies with both an xStocks and an Ondo mint. The committed run uses a fixed list of twelve recognisable names, frozen before quoting; `pipeline/panel.mjs` defaults to the first twelve alphabetically, and `PANEL_LIST` overrides it. The roster and parameters are frozen in `evidence/panel-saturday.json`.
 3. Buy at 100 and 1,000 USDC on Jupiter V2, then feed the exact `outAmount` into the exit quote.
 4. Repeat every Ondo buy with `excludeRouters=jupiterz`, then repeat the default, and record what the endpoint said each time.
 5. Return = exit USDC ÷ initial USDC. Missing exit is unknown, never zero.
@@ -89,6 +89,10 @@ Onchain reads only; no wallet, no signing, no contracts:
 | `UNKNOWN_RATE_LIMIT` | provider rate limit |
 
 Issuer access (dex versus issuer platform) is **not** classified in this release: issuer catalogues were not consulted, so the site never claims an asset requires KYC.
+
+## Screenshots
+
+`docs/img/01-home.png`, `02-study.png`, `03-company.png`, `04-board.png` — home with the capacity table, the study with the re-quote column, a company page for Abbott at 1,000 USDC, and the board.
 
 ## Reproduce
 

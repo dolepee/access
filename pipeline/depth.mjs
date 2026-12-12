@@ -10,17 +10,22 @@ const companies = [...new Set(panel.rows.map((r) => r.company))];
 
 const reverse = async (mint, outAmount) => {
   const url = `https://lite-api.jup.ag/swap/v2/order?swapMode=ExactIn&inputMint=${mint}&outputMint=${USDC}&amount=${outAmount}`;
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 6; i++) {
     const res = await fetch(url);
     const txt = await res.text();
-    if (res.status === 429) { await new Promise((r) => setTimeout(r, 3000)); continue; }
+    if (res.status === 429) { await new Promise((r) => setTimeout(r, 2500 * (i + 1))); continue; }
     try {
       const j = JSON.parse(txt);
-      if (!res.ok || j.error) return { ok: false, body: String(j.error || txt).slice(0, 120) };
+      if (!res.ok || j.error) {
+        const body = String(j.error || txt).slice(0, 120);
+        const state = /market hours/i.test(body) ? "UNKNOWN_MARKET_HOURS"
+          : /no market maker/i.test(body) ? "UNKNOWN_NO_MAKER" : "NO_EXIT_QUOTE";
+        return { ok: false, state, body };
+      }
       return { ok: true, out: Number(j.outAmount), route: (j.routePlan || []).map((x) => x.swapInfo?.label).join("+") };
     } catch { return { ok: false, body: "unparseable" }; }
   }
-  return { ok: false, body: "rate limited" };
+  return { ok: false, state: "UNKNOWN_RATE_LIMIT", body: "rate limited" };
 };
 
 const rows = [];
@@ -34,7 +39,7 @@ for (const company of companies) {
       if (buy.ok) {
         const exit = await reverse(r.mint, buy.outAmount);
         if (exit.ok) { back = +(exit.out / 1e6).toFixed(2); state = "TWO_WAY"; }
-        else state = "NO_EXIT_QUOTE";
+        else state = exit.state || "NO_EXIT_QUOTE";
       }
       rows.push({ company, symbol: r.symbol, issuer, mint: r.mint, size_usdc: size, state,
         back_usdc: back, return_pct: back == null ? null : +((100 * back) / size).toFixed(3),
