@@ -115,6 +115,7 @@ node pipeline/panel.mjs         # evidence/panel-<label>.json
 node scripts/enrich.mjs         # evidence/mint-facts.json — RPC facts, pools, prices
 node scripts/build-pages.mjs    # web/ — one page per company and per mint
 node scripts/verify.mjs         # fails if a headline number drifts from the evidence
+node scripts/adversarial.mjs    # duplicate mints, zero supply, above-supply buys, KYC claims
 node scripts/linkcheck.mjs      # internal links
 node scripts/htmlcheck.mjs      # one h1, lang, title, description, unique ids
 ```

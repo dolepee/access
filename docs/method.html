@@ -43,8 +43,10 @@
   <h2 class="sub-title">States</h2>
   <p><strong>Quoted</strong> both legs returned a quote. <strong>Unknown</strong> the provider gave no usable quote — market hours, no market
      maker, no quote returned, rate limited. <strong>No route</strong> only when both Jupiter V1 and V2 return an explicit no-route response
-     at the same size. <strong>Zero supply</strong> the mint exists but no tokens exist. <strong>Not measured</strong> the mint is in the
-     census but outside the matched panel, so no exit leg was quoted.</p>
+     at the same size. <strong>Zero supply</strong> the mint exists but no tokens exist. <strong>Above supply</strong> the quoted buy exceeds
+     observed supply, so no return is reported. <strong>No exit quote</strong> the buy quoted but the reverse leg did not, which is
+     unknown and never a zero return. <strong>Not measured</strong> the mint is in the census but outside the matched panel, so no
+     exit leg was quoted.</p>
   <p>A missing quote is unknown, never zero proceeds.</p>
 
   <h2 class="sub-title">What this is not</h2>
@@ -52,7 +54,8 @@
     <li>Not an execution. Nothing is signed or settled and no wallet is connected anywhere on this site.</li>
     <li>Not a simulation of proceeds. Two sequential quotes cannot measure how a real first leg would move the market, nor network fees, nor eligibility.</li>
     <li>Not a verdict on a security. The return measures quoted friction on Solana, not the value of the underlying share.</li>
-    <li>Not a market-wide estimate. The matched panel is twelve companies chosen for comparability; the census is a separate, larger list and is labelled as such wherever it appears.</li>
+    <li>Not a market-wide estimate. The matched panel is a frozen list of twelve companies; <code>pipeline/panel.mjs</code> defaults to the first twelve alphabetically unless <code>PANEL_LIST</code> overrides it. The census is a separate, larger list and is labelled as such wherever it appears.</li>
+    <li>Not unexamined. An adversarial pass runs inside the audit — duplicate mints, zero-supply mints, above-supply buys, scale multipliers, books routable at 100 but not 1,000, and any KYC claim — and fails the build if one stops holding.</li>
   </ul>
 
   <h2 class="sub-title">The Saturday caveat</h2>

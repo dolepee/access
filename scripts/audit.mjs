@@ -53,6 +53,7 @@ const study = readFileSync("web/study/index.html", "utf8");
 
 // 6. structure, links, published-number audit
 run("scripts/verify.mjs") ? ok("verify.mjs") : bad("verify.mjs failed");
+run("scripts/adversarial.mjs") ? ok("adversarial.mjs") : bad("adversarial.mjs failed");
 run("scripts/htmlcheck.mjs") ? ok("htmlcheck.mjs") : bad("htmlcheck.mjs failed");
 run("scripts/linkcheck.mjs") ? ok("linkcheck.mjs") : bad("linkcheck.mjs failed");
 
