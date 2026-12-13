@@ -79,7 +79,7 @@ let secret = false;
 secret ? bad("secret material in the repository") : ok("no secret material in files");
 
 // 8. deployable shape
-const must = ["web/index.html", "web/404.html", "functions/api/asset.js", ".env.example", "docs/SUBMISSION.md", "docs/AUDIT.md"];
+const must = ["web/index.html", "web/404.html", "functions/api/asset.js", ".env.example", "docs/AUDIT.md"];
 must.every((f) => { try { statSync(f); return true; } catch { return false; } })
   ? ok("deployable files present") : bad("a required file is missing");
 

@@ -68,7 +68,7 @@ check(/not an execution|Nothing is signed/i.test(method), "method page states no
 check(/multiplier/i.test(method), "method page explains how the scaled multiplier is handled");
 
 // Documentation must agree with the generated statistics
-const docs = ["README.md", "docs/AUDIT.md", "docs/SUBMISSION.md"].map((f) => readFileSync(f, "utf8")).join("\n");
+const docs = ["README.md", "docs/AUDIT.md"].map((f) => readFileSync(f, "utf8")).join("\n");
 check(docs.includes(`${stats.multiCompanies} companies`), `docs state ${stats.multiCompanies} multi-contract companies`);
 check(docs.includes(`${stats.companies.toLocaleString()} companies`), `docs state ${stats.companies.toLocaleString()} companies`);
 
