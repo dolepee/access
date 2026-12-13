@@ -995,3 +995,12 @@ const embedded=JSON.stringify({rows,buys}).replaceAll('<',String.fromCharCode(92
 writeFileSync(join(flowDir,'index.html'),head('Follow the stock','../').replace('</head>','<link rel="stylesheet" href="../assets/flow.css"/></head>')+
  readFileSync('web-src/flow.html','utf8')+'<script type="application/json" id="flowdata">'+embedded+'</script><script src="../assets/flow.js?v='+BUILD+'"></script>'+foot('../'));
 }
+
+// The check page is part of the site, so building the site must produce it.
+// Running it from here removes the ordering trap that silently deletes /flow/check/.
+try {
+  const { execFileSync } = await import("node:child_process");
+  execFileSync(process.execPath, ["scripts/build-flow-check.mjs"], { stdio: "ignore" });
+} catch (e) {
+  console.error("warning: the pool checker page was not rebuilt", e.message);
+}
