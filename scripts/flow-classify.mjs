@@ -15,7 +15,7 @@ async function tx(sig) {
   for (let i = 0; i < 3; i++) {
     const res = await fetch(RPC, {
       method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ jsonrpc: "2.0", id: ++rpcId, method: "getTransaction", params: [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "finalized" }] }),
+      body: JSON.stringify({ jsonrpc: "2.0", id: ++rpcId, method: "getTransaction", params: [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 1, commitment: "finalized" }] }),
     });
     if (res.status === 429) { await new Promise((r) => setTimeout(r, 2000)); continue; }
     const j = await res.json();
@@ -34,7 +34,7 @@ function deltas(t) {
     const before = map.get(k)?.amount || 0;
     map.set(k, { mint: b.mint, owner: b.owner, amount: before, delta: Number(b.uiTokenAmount?.uiAmountString || 0) - before });
   }
-  return [...map.values()];
+  return [...map.values()].filter((x) => x.delta !== undefined && x.delta !== 0);
 }
 
 const out = [];
@@ -44,13 +44,31 @@ for (const r of rows) {
   const t = await tx(r.sig);
   if (!t) { out.push({ ...r, state: "UNRESOLVED_NO_TX" }); continue; }
   const d = deltas(t);
-  const stockD = d.filter((x) => x.mint === stock && x.delta);
-  const inflow = stockD.filter((x) => x.delta > 0);
-  const outflow = stockD.filter((x) => x.delta < 0);
+  // A pass-through needs a second swap in the same transaction: an owner that receives the
+  // stock and sends out a different mint (the stock is the input to that second swap).
+  const byOwner = new Map();
+  for (const x of d) {
+    const o = x.owner || "unknown";
+    const m = byOwner.get(o) || {};
+    m[x.mint] = (m[x.mint] || 0) + x.delta;
+    byOwner.set(o, m);
+  }
+  let traced = null;
+  for (const [owner, m] of byOwner) {
+    const stockIn = m[stock] || 0;
+    if (stockIn <= 0) continue;
+    for (const [mint, delta] of Object.entries(m)) {
+      if (mint === stock || mint === USDC) continue;
+      if (delta < 0) traced = { owner, received: +stockIn.toFixed(6), sentOther: +(-delta).toFixed(6), mint };
+    }
+  }
+  const inflow = d.filter((x) => x.mint === stock && x.delta > 0);
+  const stockNet = d.filter((x) => x.mint === stock).reduce((a, x) => a + x.delta, 0);
+  const state = traced ? "PASS_THROUGH"
+    : inflow.length && Math.abs(stockNet) < 1e-6 ? "DIRECT"
+    : "UNRESOLVED_MOVES";
   const otherIn = d.filter((x) => x.delta > 0 && x.mint !== stock && x.mint !== USDC);
-  const matched = inflow.some((i) => outflow.some((o) => Math.abs(o.delta + i.delta) < 1e-6));
-  const state = matched && otherIn.length ? "PASS_THROUGH" : inflow.length && !outflow.length ? "DIRECT" : matched ? "ROUNDTRIP" : "UNRESOLVED_MOVES";
-  out.push({ ...r, state, stock, otherMints: [...new Set(otherIn.map((x) => x.mint))].slice(0, 3) });
+  out.push({ ...r, state, traced, stock, otherMints: [...new Set(otherIn.map((x) => x.mint))].slice(0, 3) });
   await new Promise((r2) => setTimeout(r2, 250));
 }
 
