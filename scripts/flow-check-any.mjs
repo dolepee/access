@@ -7,7 +7,7 @@ if (!POOL || !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(POOL)) { console.error("usage
 const HOURS = Number(process.argv[3] || 8);
 const USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
 const GT = "https://api.geckoterminal.com/api/v2";
-const H = process.env.COINGECKO_API_KEY ? { "x-cg-pro-api-key": process.env.COINGECKO_API_KEY } : {};
+const H = {};
 const RPC = process.env.SOLANA_RPC || "https://api.mainnet-beta.solana.com";
 
 const res = await fetch(`${GT}/networks/solana/pools/${POOL}/trades?trade_volume_in_usd_greater_than=0`, { headers: H });
@@ -32,34 +32,14 @@ const tx = async (sig) => {
   }
   return null;
 };
-const byOwner = (t) => {
-  const pre = t.meta?.preTokenBalances || [], post = t.meta?.postTokenBalances || [];
-  const m = new Map();
-  for (const b of pre) m.set(`${b.accountIndex}:${b.mint}`, { mint: b.mint, owner: b.owner, amt: Number(b.uiTokenAmount?.uiAmountString || 0) });
-  for (const b of post) { const k = `${b.accountIndex}:${b.mint}`; const e = m.get(k) || { mint: b.mint, owner: b.owner, amt: 0 }; e.delta = Number(b.uiTokenAmount?.uiAmountString || 0) - e.amt; m.set(k, e); }
-  const owners = new Map();
-  for (const x of m.values()) { if (x.delta === undefined || !x.delta) continue; const o = x.owner || "?"; const d = owners.get(o) || {}; d[x.mint] = (d[x.mint] || 0) + x.delta; owners.set(o, d); }
-  return owners;
-};
-
-let buysUsdc = 0, passUsdc = 0, direct = 0, pass = 0, unresolved = 0;
-const rows = [];
-for (const b of buys) {
-  const usdc = Number(b.from_token_amount || 0);
-  const t = await tx(b.tx_hash);
-  if (!t) { unresolved++; rows.push({ sig: b.tx_hash, usdc, state: "UNRESOLVED" }); continue; }
-  const owners = byOwner(t);
-  let traced = null;
-  for (const [o, m] of owners) {
-    const inStock = m[stockMint] || 0;
-    if (inStock <= 0) continue;
-    for (const [mint, d] of Object.entries(m)) if (mint !== stockMint && mint !== USDC && d < 0) traced = { o, inStock, mint };
-  }
-  buysUsdc += usdc;
-  if (traced) { passUsdc += usdc; pass++; } else { direct++; }
-  rows.push({ sig: b.tx_hash, usdc, state: traced ? "PASS_THROUGH" : "DIRECT", mint: traced?.mint || null });
-  await new Promise((s) => setTimeout(s, 220));
+await import('../web-src/assets/trace.js');
+if(buys.some(b=>b.from_token_address!==USDC))throw Error('Choose a pool where buys spend USDC');
+const rows=[];
+for(const b of buys.slice(0,20)){
+ const r={pool:POOL,sig:b.tx_hash,slot:b.block_number,from:b.from_token_address,to:b.to_token_address,fromAmount:b.from_token_amount,toAmount:b.to_token_amount};
+ const t=buys.filter(x=>x.tx_hash===r.sig).length===1?await tx(r.sig):null;
+ rows.push({...r,...accessTrace.classify(r,accessTrace.project(t,r.sig))});
 }
-const out = { pool: POOL, hours: HOURS, stockMint, buys: buys.length, usdc: +buysUsdc.toFixed(2), passUsdc: +passUsdc.toFixed(2), share: buysUsdc ? +(100 * passUsdc / buysUsdc).toFixed(2) : null, pass, direct, unresolved, rows };
-writeFileSync(`evidence/flow/any-${POOL.slice(0, 8)}.json`, JSON.stringify(out, null, 1));
-console.log(JSON.stringify({ pool: POOL, buys: out.buys, usdc: out.usdc, share: out.share, pass, direct, unresolved }));
+const sum=arr=>arr.reduce((acc,r)=>acc+Math.round(+r.fromAmount*1e6),0)/1e6;
+const ok=rows.filter(r=>r.traced);
+console.log(JSON.stringify({pool:POOL,hours:HOURS,returned:buys.length,sampled:rows.length,usdc:sum(rows),passUsdc:sum(ok),unresolved:rows.length-ok.length,rows},null,2));

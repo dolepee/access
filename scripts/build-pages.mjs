@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
-const BUILD = Date.now();
+const BUILD = process.env.ACCESS_BUILD || Date.now();
 
 const census = JSON.parse(readFileSync("evidence/census-saturday.json", "utf8"));
 const panel = JSON.parse(readFileSync("evidence/panel-saturday.json", "utf8"));
@@ -461,9 +461,9 @@ writeFileSync(join(OUT, "index.html"), `${head("Market intelligence")}
 <main id="main">
   <section class="lede">
     <p class="kicker">Solana · TSLAx / USDC · 13 Dec 2026</p>
-    <h1>One hour says 99.95%.<br><em>Zoom out. It’s 18.41%.</em></h1>
-    <p class="standfirst">Nine TSLAx buys in one hour, eight of them leaving the pool in the same transaction. Across the captured span, 18.41% of buy volume went elsewhere — 5.43% of it into HP. What a pool’s volume is worth depends on when you start counting.</p>
-    <p class="lede-cta"><a class="pos-go" href="/flow/">Read the volume story →</a><a class="pos-alt" href="/flow/check/">Check a pool yourself</a></p>
+    <h1>One hour says 99.95%.<br><em>Zoom out. It’s 15.94%.</em></h1>
+    <p class="standfirst">Eight of nine TSLAx buys led to another swap. Across 125 buys, we could trace 15.94% of USDC volume to a second swap, including 5.39% linked to HP. The rest remains unresolved.</p>
+    <p class="lede-cta"><a class="pos-go" href="/flow/">Read the volume story →</a><a class="pos-alt" href="/flow/check/">Check a USDC pool</a></p>
     <p class="disclaimer">1 hour vs 8½ hours ending 11:30 UTC · CoinGecko GeckoTerminal and finalized Solana records.</p>
     <p class="lede-stats"><span><strong>${[...byCompany.values()].filter((v) => new Set(v.items.map((i) => i.mint)).size > 1).length}</strong> <a href="/duplicates/">companies trade as more than one contract</a></span><span><strong>${assets.length.toLocaleString()}</strong> mints checked</span><span><strong>${new Set(panel.rows.map((r) => r.company)).size}</strong> companies quoted at four sizes on both issuers</span></p>
     <form class="searchbar" id="search" role="search" action="../../board/" method="get">
@@ -932,15 +932,14 @@ writeFileSync(join(OUT, "runs/index.html"), `${head("Runs", "../")}
 ${foot("../")}`);
 
 // ---------- 404 ----------
-writeFileSync(join(OUT, "404.html"), `${head("Not found")}
+writeFileSync(join(OUT, "404.html"), `${head("Not found","/")}
 <main id="main">
   <p class="kicker">404</p>
   <h1 class="page-title">That page isn't here</h1>
-  <p class="standfirst">Try the board, or search a company from the home page. If a mint exists in the census, its page is under
-    <code>/a/&lt;mint&gt;</code>.</p>
+  <p class="standfirst">Try the board, or search a company from the home page. The directory links to available mint pages.</p>
   <p><a class="button" href="/">Back to Access</a></p>
 </main>
-${foot("")}`);
+${foot("/")}`);
 
 // ---------- deploy surface ----------
 writeFileSync(join(OUT, "assets/favicon.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
@@ -989,14 +988,14 @@ console.log(`pages: ${pageCount} (1 index + ${byCompany.size} companies + ${pane
 
 { const flowDir=join(OUT,'flow');
 mkdirSync(flowDir,{recursive:true});
-for(const f of ['results.json','sample.json','window.json','replay.py']){
+for(const f of ['routes.json','results.json','sample.json','window.json','replay.py']){
  writeFileSync(join(flowDir,f),readFileSync('evidence/flow/'+f));
 }
 const rows=JSON.parse(readFileSync('evidence/flow/results.json'));
 const {buys}=JSON.parse(readFileSync('evidence/flow/window.json'));
 const embedded=JSON.stringify({rows,buys}).replaceAll('<',String.fromCharCode(92)+'u003c');
 writeFileSync(join(flowDir,'index.html'),head('Follow the stock','../').replace('</head>','<link rel="stylesheet" href="../assets/flow.css"/></head>')+
- readFileSync('web-src/flow.html','utf8')+'<script type="application/json" id="flowdata">'+embedded+'</script><script src="../assets/flow.js?v='+BUILD+'"></script>'+foot('../'));
+ readFileSync('web-src/flow.html','utf8')+'<script type="application/json" id="flowdata">'+embedded+'</script><script src="../assets/flow.js?v=routes3-'+BUILD+'"></script>'+foot('../'));
 }
 
 // The check page is part of the site, so building the site must produce it.
@@ -1005,5 +1004,5 @@ try {
   const { execFileSync } = await import("node:child_process");
   execFileSync(process.execPath, ["scripts/build-flow-check.mjs"], { stdio: "ignore" });
 } catch (e) {
-  console.error("warning: the pool checker page was not rebuilt", e.message);
+  throw e;
 }

@@ -9,7 +9,7 @@ const H = KEY ? { "x-cg-pro-api-key": KEY } : {};
 const PACE = KEY ? 0 : 2200;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 if (!KEY) console.error("no key: using the public feed, paced at one request every 2.2s");
-const GT = "https://api.geckoterminal.com/api/v2";
+const GT = KEY ? "https://pro-api.coingecko.com/api/v3/onchain" : "https://api.geckoterminal.com/api/v2";
 const prereg = JSON.parse(readFileSync("evidence/flow/prereg-pools.json", "utf8"));
 const RAW = "evidence/flow/raw";
 mkdirSync(RAW, { recursive: true });
@@ -53,7 +53,7 @@ for (const [ticker, p] of Object.entries(prereg.pools)) {
       const ts = Date.parse(a.block_timestamp);
       if (ts < active.start || ts >= active.end) continue;
       appendFileSync(indexFile, JSON.stringify({
-        sig, pool, ticker, ts: new Date(ts).toISOString(), side: a.kind,
+        sig, pool, ticker, slot: a.block_number, ts: new Date(ts).toISOString(), side: a.kind,
         from: a.from_token_address, to: a.to_token_address,
         fromAmount: a.from_token_amount, toAmount: a.to_token_amount, volumeUsd: a.volume_in_usd,
         window: active.id, captured: new Date().toISOString(),

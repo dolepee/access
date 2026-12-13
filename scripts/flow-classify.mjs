@@ -31,54 +31,15 @@ async function tx(sig) {
   return null;
 }
 
-function deltas(t) {
-  const pre = t.meta?.preTokenBalances || [], post = t.meta?.postTokenBalances || [];
-  const map = new Map();
-  const key = (b) => `${b.accountIndex}:${b.mint}`;
-  for (const b of pre) map.set(key(b), { mint: b.mint, owner: b.owner, amount: Number(b.uiTokenAmount?.uiAmountString || 0) });
-  for (const b of post) {
-    const k = key(b);
-    const before = map.get(k)?.amount || 0;
-    map.set(k, { mint: b.mint, owner: b.owner, amount: before, delta: Number(b.uiTokenAmount?.uiAmountString || 0) - before });
-  }
-  return [...map.values()].filter((x) => x.delta !== undefined && x.delta !== 0);
-}
-
+await import('../web-src/assets/trace.js');
 const out = [];
-for (const r of rows) {
-  if (r.side !== "buy") continue;
-  const stock = stockOf[r.pool];
-  const t = await tx(r.sig);
-  if (!t) { out.push({ ...r, state: "UNRESOLVED_NO_TX" }); continue; }
-  const d = deltas(t);
-  // A pass-through needs a second swap in the same transaction: an owner that receives the
-  // stock and sends out a different mint (the stock is the input to that second swap).
-  const byOwner = new Map();
-  for (const x of d) {
-    const o = x.owner || "unknown";
-    const m = byOwner.get(o) || {};
-    m[x.mint] = (m[x.mint] || 0) + x.delta;
-    byOwner.set(o, m);
-  }
-  let traced = null;
-  for (const [owner, m] of byOwner) {
-    const stockIn = m[stock] || 0;
-    if (stockIn <= 0) continue;
-    for (const [mint, delta] of Object.entries(m)) {
-      if (mint === stock || mint === USDC) continue;
-      if (delta < 0) traced = { owner, received: +stockIn.toFixed(6), sentOther: +(-delta).toFixed(6), mint };
-    }
-  }
-  const inflow = d.filter((x) => x.mint === stock && x.delta > 0);
-  const stockNet = d.filter((x) => x.mint === stock).reduce((a, x) => a + x.delta, 0);
-  const state = traced ? "PASS_THROUGH"
-    : inflow.length && Math.abs(stockNet) < 1e-6 ? "DIRECT"
-    : "UNRESOLVED_MOVES";
-  const otherIn = d.filter((x) => x.delta > 0 && x.mint !== stock && x.mint !== USDC);
-  out.push({ ...r, state, traced, stock, otherMints: [...new Set(otherIn.map((x) => x.mint))].slice(0, 3) });
-  await new Promise((r2) => setTimeout(r2, 250));
+for(const r of rows){
+  if(r.side!=='buy'||r.from!==USDC||stockOf[r.pool]!==r.to)continue;
+  const t=await tx(r.sig);
+  const projection=accessTrace.project(t,r.sig);
+  out.push({...r,...accessTrace.classify(r,projection)});
+  await sleep(250);
 }
-
 const summary = {};
 for (const row of out) {
   const k = `${row.ticker}|${row.window}`;
@@ -86,12 +47,12 @@ for (const row of out) {
   const usdc = Number(row.fromAmount || row.volumeUsd || 0);
   s.buys++;
   s.counts[row.state] = (s.counts[row.state] || 0) + 1;
-  if (row.state.startsWith("UNRESOLVED")) { s.unresolved++; continue; }
   s.usdc += usdc;
+  if (row.state.startsWith("UNRESOLVED")) { s.unresolved++; continue; }
   if (row.state === "PASS_THROUGH") s.passUsdc += usdc;
 }
 for (const s of Object.values(summary)) s.passShare = s.usdc ? +(100 * s.passUsdc / s.usdc).toFixed(2) : null;
 
 mkdirSync("evidence/flow", { recursive: true });
-writeFileSync("evidence/flow/classification.json", JSON.stringify({ generated_at: new Date().toISOString(), rows: out, summary }, null, 1));
+writeFileSync("evidence/flow/classification.json", JSON.stringify({ generated_at: new Date().toISOString(), rows: [...JSON.parse(readFileSync("evidence/flow/classification.json","utf8")).rows.filter(r=>r.window==="FULL"), ...out], summary }, null, 1));
 console.log(JSON.stringify(Object.values(summary), null, 1));

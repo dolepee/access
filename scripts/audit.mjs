@@ -86,7 +86,7 @@ must.every((f) => { try { statSync(f); return true; } catch { return false; } })
 // 9. the check page survives a rebuild of the rest of the site
 try {
   const check = readFileSync("web/flow/check/index.html", "utf8");
-  check.includes("Check any pool yourself") ? ok("pool checker is present in the build") : bad("pool checker page is missing its content");
+  check.includes("Check a USDC pool") ? ok("pool checker is present in the build") : bad("pool checker page is missing its content");
 } catch { bad("pool checker page is missing — build-flow-check must run after build-pages"); }
 
 console.log(fail.length ? `\n${fail.length} failures` : "\nall clear");

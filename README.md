@@ -1,14 +1,17 @@
 # Access
 
-**What comes back?** A reproducible check of round-trip quotes for tokenised stocks on Solana, per issuer and per routing source.
+**Where did the buys go?** Access follows Solana token transfers after a USDC pool buy. The recorded TSLAx example links 8 of 9 buys to a second swap over an hour and 27 of 125 over 8½ hours. Those buys account for 99.95% and 15.94% of sampled USDC input. The HP subset alone represents 5.39% across the wider window. Unresolved trades stay in the denominator.
 
-Quotes only. Nothing is signed, executed or settled. A quoted amount is not proceeds.
+[Check a pool](https://access.dolepee.com/flow/check/) · [Inspect the eight HP matches](https://access.dolepee.com/flow/) · [Method](FLOW.md)
+
+Access also compares round-trip quotes by issuer. We observe public transactions and request quotes. Access signs and executes nothing.
 
 ## Run it without a key
 
 ```bash
-git clone https://github.com/dolepee/access && cd access
+git clone -b release/route-evidence https://github.com/dolepee/access && cd access
 node scripts/build-pages.mjs   # writes the static site to web/
+node scripts/verify-routes.mjs  # replay 125 buys and reject mismatched evidence
 node scripts/audit.mjs         # checks the published numbers against the evidence
 ```
 
@@ -114,7 +117,7 @@ Prints the buy quote, the exit quote, both routes, and the recorded value it is 
 
 ## The tool, not just the study
 
-`/flow/check/` takes any Solana pool address and a window, reads the buys from GeckoTerminal, verifies each one against finalized Solana transactions in the browser, and reports the share that left the pool in the same transaction to buy something else. It states how many buys it read, how many the feed offered and the exact span covered, and it reports an unreadable transaction rather than counting it as zero.
+The pool checker samples up to 20 recent USDC buys and traces the transfers in finalized transactions. Missing or mixed paths remain unresolved.
 
 `/size/` takes a company and a ticket and returns every representation's exit, the best mint to hold, and the gap between them. It reads the same committed evidence; nothing is interpolated, and a size we did not test says so.
 

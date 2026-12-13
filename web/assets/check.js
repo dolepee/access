@@ -1,112 +1,64 @@
-// Client-side pool check: trades from GeckoTerminal, verification from a public Solana RPC.
-// No key, no server. Everything shown is derived in the browser and can be re-run.
-(() => {
-  const USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
-  const GT = "https://api.geckoterminal.com/api/v2";
-  const RPC = "https://solana-rpc.publicnode.com";
-  const form = document.getElementById("any");
-  if (!form) return;
-  const input = document.getElementById("pooladdr");
-  const out = document.getElementById("live");
-  const status = document.getElementById("livestatus");
-  const MAX_TX = 40;
-
-  const fmt = (n) => Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 });
-  let rpcId = 0;
-  let lastError = "";
-
-  async function tx(sig) {
-    const r = await fetch(RPC, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        jsonrpc: "2.0", id: ++rpcId, method: "getTransaction",
-        params: [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 1, commitment: "finalized" }],
-      }),
-    });
-    const j = await r.json().catch(() => ({}));
-    if (j.error) lastError = j.error.message || String(j.error.code);
-    return j.result || null;
-  }
-
-  function owners(t) {
-    const pre = t.meta?.preTokenBalances || [], post = t.meta?.postTokenBalances || [];
-    const m = new Map();
-    for (const b of pre) m.set(`${b.accountIndex}:${b.mint}`, { mint: b.mint, owner: b.owner, amt: Number(b.uiTokenAmount?.uiAmountString || 0) });
-    for (const b of post) {
-      const k = `${b.accountIndex}:${b.mint}`;
-      const e = m.get(k) || { mint: b.mint, owner: b.owner, amt: 0 };
-      e.delta = Number(b.uiTokenAmount?.uiAmountString || 0) - e.amt;
-      m.set(k, e);
+(()=>{
+ const {USDC,project,classify}=globalThis.accessTrace;
+ const $=id=>document.getElementById(id);
+ const form=$('any'),status=$('livestatus'),out=$('live'),button=form.querySelector('button');
+ const fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ button.disabled=false;button.textContent='Check this pool';
+ status.setAttribute('role','status');
+ const rpc=['https://solana-rpc.publicnode.com','https://api.mainnet-beta.solana.com'];
+ let endpoint=0;
+ async function read(row){
+  for(let i=0;i<rpc.length;i++){
+   try{
+    const res=await fetch(rpc[endpoint],{method:'POST',headers:{'content-type':'application/json'},signal:AbortSignal.timeout(6500),body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getTransaction',params:[row.sig,{encoding:'jsonParsed',maxSupportedTransactionVersion:1,commitment:'finalized'}]})});
+    if(res.ok){
+     const t=(await res.json()).result;
+     if(t)return project(t,row.sig);
     }
-    const o = new Map();
-    for (const x of m.values()) {
-      if (!x.delta) continue;
-      const owner = x.owner || "?";
-      const d = o.get(owner) || {};
-      d[x.mint] = (d[x.mint] || 0) + x.delta;
-      o.set(owner, d);
-    }
-    return o;
+   }catch{}
+   endpoint=(endpoint+1)%rpc.length;
   }
-
-  async function run(pool, hours) {
-    out.innerHTML = "";
-    status.textContent = "Fetching trades…";
-    const res = await fetch(`${GT}/networks/solana/pools/${pool}/trades?trade_volume_in_usd_greater_than=0`);
-    if (!res.ok) { status.textContent = `The feed returned ${res.status}. Try again, or use the recorded example below.`; return; }
-    const j = await res.json();
-    const trades = (j?.data || []).map((t) => t.attributes || {});
-    if (!trades.length) { status.textContent = "No trades returned for that pool."; return; }
-    const cutoff = Date.now() - hours * 3600_000;
-    const allBuys = trades.filter((t) => t.kind === "buy" && Date.parse(t.block_timestamp) >= cutoff);
-    const buys = allBuys.slice(0, MAX_TX);
-    const capped = allBuys.length > buys.length;
-    if (!buys.length) { status.textContent = "No buys in that window. Try a longer window."; return; }
-    const times = allBuys.map((t) => Date.parse(t.block_timestamp)).filter(Boolean).sort((a, b) => a - b);
-    const span = times.length ? `${new Date(times[0]).toISOString().slice(11, 16)}–${new Date(times[times.length - 1]).toISOString().slice(11, 16)} UTC` : "unknown";
-    const stock = buys.map((b) => (b.to_token_address === USDC ? b.from_token_address : b.to_token_address)).find(Boolean);
-    if (!stock) { status.textContent = "Could not identify the stock side of this pool."; return; }
-
-    let usdc = 0, pass = 0, direct = 0, unresolved = 0, passUsdc = 0;
-    const rows = [];
-    for (let i = 0; i < buys.length; i++) {
-      const b = buys[i];
-      status.textContent = `Reading transaction ${i + 1} of ${buys.length}…`;
-      const amount = Number(b.from_token_amount || 0);
-      const t = await tx(b.tx_hash);
-      if (!t) { unresolved++; rows.push({ sig: b.tx_hash, amount, state: "UNREADABLE", why: lastError }); continue; }
-      let traced = null;
-      for (const [, m] of owners(t)) {
-        const inStock = m[stock] || 0;
-        if (inStock <= 0) continue;
-        for (const [mint, d] of Object.entries(m)) if (mint !== stock && mint !== USDC && d < 0) traced = mint;
-      }
-      usdc += amount;
-      if (traced) { pass++; passUsdc += amount; rows.push({ sig: b.tx_hash, amount, state: "PASS_THROUGH", mint: traced }); }
-      else { direct++; rows.push({ sig: b.tx_hash, amount, state: "DIRECT" }); }
-      await new Promise((r) => setTimeout(r, 120));
-    }
-    const share = usdc ? (100 * passUsdc / usdc).toFixed(2) : null;
-    status.textContent = capped
-      ? `Sampled the most recent ${buys.length} of ${allBuys.length} buys · ${unresolved} unreadable · feed covers ${span}`
-      : `${buys.length} buys read · ${unresolved} unreadable · feed covers ${span}`;
-    out.innerHTML = `
-      <div class="verdict">
-        <p class="big">${share == null ? "—" : share + "%"}</p>
-        <p class="note">of ${fmt(usdc)} USDC of buying left this pool in the same transaction to buy something else.</p>
-        <p class="note">${buys.length < 10 ? `${buys.length} buys — treat this as a signal, not a rate. ` : ""}${capped ? "Sampled share — the feed returns a limited number of recent trades, so this is not the full window. " : ""}${pass} routed · ${direct} direct · ${unresolved} unreadable${unresolved && rows.find((r) => r.why) ? ` (reason: ${rows.find((r) => r.why).why})` : ""}. Routing is not intent; an unreadable transaction is not zero.</p>
-      </div>
-      <div class="table-wrap"><table><thead><tr><th>USDC</th><th>Class</th><th>Signature</th></tr></thead><tbody>
-      ${rows.map((r) => `<tr><td class="num">${fmt(r.amount)}</td><td><span class="chip ${r.state === "PASS_THROUGH" ? "warn" : r.state === "DIRECT" ? "ok" : "unknown"}">${r.state.toLowerCase().replace(/_/g, " ")}</span></td><td><a href="https://explorer.solana.com/tx/${r.sig}" target="_blank" rel="noopener">${r.sig.slice(0, 10)}…</a></td></tr>`).join("")}
-      </tbody></table></div>`;
+  return null;
+ }
+ async function run(pool,hours){
+  out.replaceChildren();
+  if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(pool)){status.textContent='Enter a Solana pool address.';return}
+  status.textContent='Fetching trades…';
+  const res=await fetch('https://api.geckoterminal.com/api/v2/networks/solana/pools/'+pool+'/trades?trade_volume_in_usd_greater_than=0',{signal:AbortSignal.timeout(12000)});
+  if(!res.ok)throw Error();
+  const feed=(await res.json()).data.map(t=>t.attributes);
+  const cutoff=Date.now()-hours*3600000;
+  const trades=feed.filter(t=>t.kind==='buy'&&Date.parse(t.block_timestamp)>=cutoff);
+  if(!trades.length){status.textContent='No buys returned in this window. Try a longer window.';return}
+  if(trades.some(t=>t.from_token_address!==USDC||t.to_token_address===USDC)){status.textContent='Unsupported pair. Choose a pool where buys spend Solana USDC.';return}
+  const sample=trades.slice(0,20),rows=[];
+  const counts=new Map();
+  for(const t of trades)counts.set(t.tx_hash,(counts.get(t.tx_hash)||0)+1);
+  let failures=0;
+  for(const t of sample){
+   if(!/^[1-9A-HJ-NP-Za-km-z]{64,90}$/.test(t.tx_hash)||!/^\d+(\.\d{1,6})?$/.test(t.from_token_amount))throw Error();
+   const r={pool,sig:t.tx_hash,slot:t.block_number,from:t.from_token_address,to:t.to_token_address,fromAmount:t.from_token_amount,toAmount:t.to_token_amount};
+   status.textContent='Reading transaction '+(rows.length+1)+' of '+sample.length+'…';
+   const p=counts.get(r.sig)===1&&failures<2?await read(r):null;
+   if(!p&&counts.get(r.sig)===1)failures++;
+   rows.push({...classify(r,p),sig:r.sig,amount:Math.round(+r.fromAmount*1e6),read:!!p});
+   if(p)await new Promise(resolve=>setTimeout(resolve,180));
   }
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const pool = input.value.trim();
-    const hours = Number(document.getElementById("hours").value || 2);
-    if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(pool)) { status.textContent = "That does not look like a Solana pool address."; return; }
-    run(pool, hours).catch((err) => { status.textContent = "The check stopped: " + String(err.message || err).slice(0, 120) + ". Nothing was written."; });
-  });
+  const sum=list=>list.reduce((a,r)=>a+r.amount,0);
+  const total=sum(rows),routed=rows.filter(r=>r.traced),value=sum(routed);
+  const missing=rows.filter(r=>!r.read).length;
+  status.textContent='Sample of '+rows.length+' out of '+trades.length+' returned buys · '+missing+' unread or ambiguous · feed coverage may be partial.';
+  out.innerHTML='<div class="verdict"><p class="big">'+(value&&total?fmt(100*value/total)+'%':'No route confirmed')+'</p>'+
+   '<p>'+fmt(value/1e6)+' of '+fmt(total/1e6)+' USDC in sampled buys linked to a second swap. '+fmt((total-value)/1e6)+' USDC unresolved.</p>'+
+   '<p class="note">Only matched transfers count. Unresolved buys stay in the total and may include other routes. See the method below.</p></div>'+
+   '<div class="table-wrap"><table><thead><tr><th>USDC</th><th>Result</th><th>Transaction</th></tr></thead><tbody>'+
+   rows.map(r=>'<tr><td>'+fmt(r.amount/1e6)+'</td><td>'+(r.traced?'Routed':r.read?'Unresolved':'Unread / ambiguous')+'</td><td><a target="_blank" rel="noopener" href="https://explorer.solana.com/tx/'+r.sig+'">'+r.sig.slice(0,10)+'…</a></td></tr>').join('')+'</tbody></table></div>';
+ }
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();if(button.disabled)return;
+  const controls=[...form.elements];controls.forEach(c=>c.disabled=true);
+  try{await run($('pooladdr').value.trim(),Number($('hours').value))}
+  catch{status.textContent='Trade data unavailable. Retry or use the recorded example below.'}
+  finally{controls.forEach(c=>c.disabled=false)}
+ });
 })();

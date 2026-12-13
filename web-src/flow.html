@@ -2,11 +2,11 @@
 <section class="intro">
 <p class="eyebrow">Access research　/　Solana　/　13 Dec 2026</p>
 <h1>Where did the <em>TSLAx go?</em></h1>
-<p class="flow-check-link"><a href="check/">Check any pool and window →</a></p>
-<p>In one hour, eight transactions bought TSLAx with USDC and used it, in the same transaction, to buy another token called HP. Widen the window and other destinations appear. Change the window to see how much of this pool’s buy volume left without the stock.</p>
+<p class="flow-check-link"><a href="check/">Check a USDC pool →</a></p>
+<p>In one hour, eight transactions bought TSLAx with USDC and used it, in the same transaction, to buy another token called HP. Change the window to see HP’s share of buy volume. The pool checker also looks for other destinations.</p>
 </section>
 <section class="window" aria-label="Window comparison">
-<div class="toggle"><button aria-pressed="true" id="hour">One hour</button><button aria-pressed="false" id="wide">8½ hours</button></div>
+<div class="toggle"><button disabled aria-pressed="true" id="hour">One hour</button><button disabled aria-pressed="false" id="wide">8½ hours</button></div>
 <div id="numbers" aria-live="polite"></div>
 <div id="plot" aria-hidden="true"></div>
 <div class="legend"><span>HP match</span><span>Other buys</span><small>Each bar is one buy, ordered by time. Height uses a log scale.</small></div>
@@ -21,7 +21,7 @@
 <div class="actions"><button id="share">Copy finding & link</button><button id="image">Save chart ↓</button><span role="status" id="status"></span></div>
 </section>
 <details id="method"><summary>How we checked the trades</summary>
-<p>Access · Flow v1 · Sunday, 13 December 2026. We took the first pool returned for each of four xStock mints by CoinGecko’s GeckoTerminal Solana pools endpoint and used each pool’s latest trades feed. Four feeds covered the hour. An Abbott request was rate limited. These are selected snapshots, with no guarantee of complete coverage.</p>
+<p>Access · HP study v1 · Sunday, 13 December 2026. We took the first pool returned for each of four xStock mints by CoinGecko’s GeckoTerminal Solana pools endpoint and used each pool’s latest trades feed. Four feeds covered the hour. An Abbott request was rate limited. These are selected snapshots, with no guarantee of complete coverage.</p>
 <p>For TSLAx, we compared buys in <a href="https://www.geckoterminal.com/solana/pools/8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF">TSLAx / USDC</a> against 300 signatures from <a href="https://www.geckoterminal.com/solana/pools/DgwetEa55SfzBBeLHEgZ6ZyQf8srshFL7GF7jbBuJAzA">HP / TSLAx</a>. HP is the second pool’s token label. We chose this pair after seeing a match. Both windows end at 11:30 UTC, exclusive. Share divides matched USDC input by all observed buy input using unrounded amounts. Only the eight matches contribute to the numerator. Missing matches can reflect feed coverage.</p>
 <p>We checked each match with finalized Solana getTransaction, comparing signatures, slots, stock transfers, pool vault changes and HP output. We use raw token amounts scaled by mint decimals. The transfer into the HP vault can differ from the feed’s swap input. We show the vault change and leave any extra transfer unattributed. These are parts of transactions. They establish neither trading intent nor beneficial ownership. Access executed nothing.</p>
 <p><a download href="sample.json">Transaction extracts</a> · <a download href="window.json">Window inputs</a> · <a download href="replay.py">Replay in Python</a> · <a download href="results.json">Results</a></p>
