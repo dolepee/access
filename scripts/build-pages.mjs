@@ -278,8 +278,8 @@ function card(a, size, level = "h3") {
   return `<article class="card ${quoted ? "" : "unknown"}">
     <p class="issuer">${esc(ISSUER_LABEL[a.issuer] || a.issuer)}</p>
     <${level}>${panelMints.has(a.mint) ? `<a href="../../a/${a.mint}/">${esc(a.symbol)}</a>` : esc(a.symbol)}</${level}>
-    <p class="big">${quoted ? usd(v.back) : "Unknown"}${quoted ? `<small> USDC back on ${size.toLocaleString()}</small>` : ""}</p>
-    <div class="lane"><div class="track"><div class="fill ${a.issuer === "ondo" ? "ondo" : ""} ${quoted && v.ret < 80 ? "low" : ""}" style="width:${quoted ? Math.max(0, Math.min(100, v.ret)) : 0}%"></div></div></div>
+    <p class="big${quoted ? "" : " word"}">${quoted ? usd(v.back) : "Exit not measured"}${quoted ? `<small> USDC back on ${size.toLocaleString()}</small>` : ""}</p>
+    ${quoted ? `<div class="lane"><div class="track"><div class="fill ${a.issuer === "ondo" ? "ondo" : ""} ${v.ret < 80 ? "low" : ""}" style="width:${Math.max(0, Math.min(100, v.ret))}%"></div></div></div>` : ""}
     <p class="meta">${quoted ? `${pct(v.ret)} of the starting amount` : esc(stateText(v.state))}</p>
     <p class="meta"><span class="chip ${quoted ? "ok" : (v.state === "NOT_IN_PANEL" || v.state === "BUY_ONLY") ? "" : "unknown"}">${quoted ? "quoted" : (v.state === "NOT_IN_PANEL" || v.state === "BUY_ONLY") ? "not measured" : "unknown"}</span>${v.route ? ` · buy ${esc(v.route)}` : ""}${v.reverseRoute ? ` · exit ${esc(v.reverseRoute)}` : ""}${pools}</p>
     ${routing}

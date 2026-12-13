@@ -12,7 +12,7 @@
 <meta name="description" content="Follow tokenised stocks across Solana pools. Explore observed trades and compare issuer quotes. Access executes nothing."/>
 
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"/>
-<link rel="stylesheet" href="../../assets/style.css?v=1797174420985"/>
+<link rel="stylesheet" href="../../assets/style.css?v=1797174468042"/>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
@@ -31,8 +31,8 @@
     <article class="card unknown">
     <p class="issuer">xStocks</p>
     <h2>anetx</h2>
-    <p class="big">Unknown</p>
-    <div class="lane"><div class="track"><div class="fill  " style="width:0%"></div></div></div>
+    <p class="big word">Exit not measured</p>
+    
     <p class="meta">no buy quote</p>
     <p class="meta"><span class="chip unknown">unknown</span> · 2 pools</p>
     
@@ -40,8 +40,8 @@
   </article><article class="card unknown">
     <p class="issuer">Ondo</p>
     <h2>aneton</h2>
-    <p class="big">Unknown</p>
-    <div class="lane"><div class="track"><div class="fill ondo " style="width:0%"></div></div></div>
+    <p class="big word">Exit not measured</p>
+    
     <p class="meta">no buy quote</p>
     <p class="meta"><span class="chip unknown">unknown</span> · 1 pool</p>
     
@@ -52,7 +52,7 @@
   <p class="legend">Quotes only. Nothing executed. Each card links to the evidence for that mint.</p>
 </main>
 <script>
-  const cards = [{"a":{"mint":"XsrsM2RgtYxXqxmy4iWgxQJUkkHG1U5wzi74sVNUW8m","symbol":"anetx","name":"Arista Networks, Inc. xStock","company":"Arista Networks","issuer":"xstock","type":"stock","pools":2,"reserve":0,"supply":51942.41548565,"at100":{"state":"BUY_ONLY","back":null,"ret":null,"route":"FluxBeam","routing":null,"at":"2026-12-12T10:49:31.002Z","warning":"buy quoted; no exit leg measured outside the panel"},"at1000":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T10:49:31.002Z"}},"c100":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">xStocks\u003c/p>\n    \u003ch2>anetx\u003c/h2>\n    \u003cp class=\"big\">Unknown\u003c/p>\n    \u003cdiv class=\"lane\">\u003cdiv class=\"track\">\u003cdiv class=\"fill  \" style=\"width:0%\">\u003c/div>\u003c/div>\u003c/div>\n    \u003cp class=\"meta\">buy quoted, exit not measured\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip \">not measured\u003c/span> · buy FluxBeam · 2 pools\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ccode class=\"mint\">XsrsM2Rg…UW8m\u003c/code>\u003c/p>\n  \u003c/article>","c1000":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">xStocks\u003c/p>\n    \u003ch2>anetx\u003c/h2>\n    \u003cp class=\"big\">Unknown\u003c/p>\n    \u003cdiv class=\"lane\">\u003cdiv class=\"track\">\u003cdiv class=\"fill  \" style=\"width:0%\">\u003c/div>\u003c/div>\u003c/div>\n    \u003cp class=\"meta\">no buy quote\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip unknown\">unknown\u003c/span> · 2 pools\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ccode class=\"mint\">XsrsM2Rg…UW8m\u003c/code>\u003c/p>\n  \u003c/article>"},{"a":{"mint":"Cq6QtvHpXbJWtFaiMhUDtHy8YVZ95gcD1oZ1cohondo","symbol":"aneton","name":"Arista Networks (Ondo Tokenized Stock)","company":"Arista Networks","issuer":"ondo","type":"stock","pools":1,"reserve":0,"supply":98.00268711,"at100":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T10:49:31.882Z"},"at1000":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T10:49:31.882Z"}},"c100":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">Ondo\u003c/p>\n    \u003ch2>aneton\u003c/h2>\n    \u003cp class=\"big\">Unknown\u003c/p>\n    \u003cdiv class=\"lane\">\u003cdiv class=\"track\">\u003cdiv class=\"fill ondo \" style=\"width:0%\">\u003c/div>\u003c/div>\u003c/div>\n    \u003cp class=\"meta\">no buy quote\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip unknown\">unknown\u003c/span> · 1 pool\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ccode class=\"mint\">Cq6QtvHp…ondo\u003c/code>\u003c/p>\n  \u003c/article>","c1000":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">Ondo\u003c/p>\n    \u003ch2>aneton\u003c/h2>\n    \u003cp class=\"big\">Unknown\u003c/p>\n    \u003cdiv class=\"lane\">\u003cdiv class=\"track\">\u003cdiv class=\"fill ondo \" style=\"width:0%\">\u003c/div>\u003c/div>\u003c/div>\n    \u003cp class=\"meta\">no buy quote\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip unknown\">unknown\u003c/span> · 1 pool\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ccode class=\"mint\">Cq6QtvHp…ondo\u003c/code>\u003c/p>\n  \u003c/article>"}];
+  const cards = [{"a":{"mint":"XsrsM2RgtYxXqxmy4iWgxQJUkkHG1U5wzi74sVNUW8m","symbol":"anetx","name":"Arista Networks, Inc. xStock","company":"Arista Networks","issuer":"xstock","type":"stock","pools":2,"reserve":0,"supply":51942.41548565,"at100":{"state":"BUY_ONLY","back":null,"ret":null,"route":"FluxBeam","routing":null,"at":"2026-12-12T10:49:31.002Z","warning":"buy quoted; no exit leg measured outside the panel"},"at1000":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T10:49:31.002Z"}},"c100":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">xStocks\u003c/p>\n    \u003ch2>anetx\u003c/h2>\n    \u003cp class=\"big word\">Exit not measured\u003c/p>\n    \n    \u003cp class=\"meta\">buy quoted, exit not measured\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip \">not measured\u003c/span> · buy FluxBeam · 2 pools\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ccode class=\"mint\">XsrsM2Rg…UW8m\u003c/code>\u003c/p>\n  \u003c/article>","c1000":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">xStocks\u003c/p>\n    \u003ch2>anetx\u003c/h2>\n    \u003cp class=\"big word\">Exit not measured\u003c/p>\n    \n    \u003cp class=\"meta\">no buy quote\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip unknown\">unknown\u003c/span> · 2 pools\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ccode class=\"mint\">XsrsM2Rg…UW8m\u003c/code>\u003c/p>\n  \u003c/article>"},{"a":{"mint":"Cq6QtvHpXbJWtFaiMhUDtHy8YVZ95gcD1oZ1cohondo","symbol":"aneton","name":"Arista Networks (Ondo Tokenized Stock)","company":"Arista Networks","issuer":"ondo","type":"stock","pools":1,"reserve":0,"supply":98.00268711,"at100":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T10:49:31.882Z"},"at1000":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T10:49:31.882Z"}},"c100":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">Ondo\u003c/p>\n    \u003ch2>aneton\u003c/h2>\n    \u003cp class=\"big word\">Exit not measured\u003c/p>\n    \n    \u003cp class=\"meta\">no buy quote\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip unknown\">unknown\u003c/span> · 1 pool\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ccode class=\"mint\">Cq6QtvHp…ondo\u003c/code>\u003c/p>\n  \u003c/article>","c1000":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">Ondo\u003c/p>\n    \u003ch2>aneton\u003c/h2>\n    \u003cp class=\"big word\">Exit not measured\u003c/p>\n    \n    \u003cp class=\"meta\">no buy quote\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip unknown\">unknown\u003c/span> · 1 pool\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ccode class=\"mint\">Cq6QtvHp…ondo\u003c/code>\u003c/p>\n  \u003c/article>"}];
   const box = document.getElementById("company-cards");
   const setSize = (size, push) => {
     document.querySelectorAll("[data-company] button").forEach((x) => {
