@@ -951,21 +951,24 @@ writeFileSync(join(OUT, "assets/favicon.svg"), `<svg xmlns="http://www.w3.org/20
 
 writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: https://access.dolepee.com/sitemap.xml\n`);
 
-const urls = ["/", "/flow/", "/size/", "/study/", "/compare/", "/board/", "/method/", "/evidence/", "/duplicates/",
+const urls = ["/", "/flow/", "/flow/check/", "/size/", "/study/", "/compare/", "/board/", "/method/", "/evidence/", "/duplicates/",
   ...[...byCompany.values()].map((v) => `/c/${slug(v.name)}/`),
   ...assets.filter((a) => panelMints.has(a.mint)).map((a) => `/a/${a.mint}/`)];
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>https://access.dolepee.com${u}</loc><lastmod>2026-12-12</lastmod></url>`).join("\n")}
+${urls.map((u) => `  <url><loc>https://access.dolepee.com${u}</loc><lastmod>2026-12-13</lastmod></url>`).join("\n")}
 </urlset>`);
 
 writeFileSync(join(OUT, "_headers"), `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.geckoterminal.com https://solana-rpc.publicnode.com https://api.mainnet-beta.solana.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+# HTML must never be served stale; the checker and the story change between captures.
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
 /assets/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=31536000, immutable
 /a/*
   Cache-Control: public, max-age=600
 `);
