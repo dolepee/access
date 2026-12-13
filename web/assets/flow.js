@@ -26,7 +26,7 @@ function chart(){
  $('numbers').innerHTML='<small>'+(wide?'03:00':'10:30')+'–11:30 UTC · '+matched.length+' of '+f.length+' buys</small><strong>'+fmt(100*m/total)+'%</strong>'+fmt(m/1e6)+' of '+fmt(total/1e6)+' USDC in buys shared a transaction with an HP purchase.'
  const scale=Math.max(...f.map(v=>Math.log1p(+v.amount)))
  $('plot').innerHTML=f.map(v=>'<i class="'+(hits.has(v.sig)?'hit':'')+'" style="height:'+Math.max(4,100*Math.log1p(+v.amount)/scale)+'%"></i>').join('')
- $('context').textContent=wide?'The earlier 116 buys added 21,600.54 USDC. None matched the captured HP feed. Narrow the window and the same eight trades account for 99.95%.':'Those eight trades clustered within eight minutes. Widen the window and their share falls to 5.39%. A pool’s buy volume alone tells us little about who kept the stock token.'
+ $('context').textContent=wide?'The earlier 116 buys added 21,600.54 USDC. Across the span, 18.41% of buy volume left the pool in the same transaction — 5.43% of it into HP. Narrow the window and the same eight trades account for 99.95%.':'Those eight trades clustered within eight minutes. Widen the window and the same activity reads as 18.41% routed onward, 5.43% of it into HP. A pool’s buy volume alone tells us little about who kept the stock token.'
 }
 function receipt(){
  const r=selected
@@ -47,7 +47,7 @@ tickets.forEach(r=>{
 $('wide').onclick=()=>{wide=true;chart();sync()}
 $('hour').onclick=()=>{wide=false;chart();sync()}
 $('share').onclick=async()=>{
- const line=(location.hostname==='127.0.0.1'?'Local preview · ':'')+'One TSLAx / USDC pool on Solana, 13 Dec 2026. Eight buys also bought HP. Their share of observed buy volume was 99.95% over one hour and 5.39% over 8½ hours ending 11:30 UTC. Source: Access, GeckoTerminal + finalized Solana records. '+url.href.split('#')[0]+'#trace'
+ const line=(location.hostname==='127.0.0.1'?'Local preview · ':'')+'One TSLAx / USDC pool on Solana, 13 Dec 2026. Eight buys left the pool to buy something else in the same transaction. Over one hour that was 99.95% of buy volume; over the 8½ hours ending 11:30 UTC, 18.41% went elsewhere, 5.43% of it into HP. Source: Access, GeckoTerminal + finalized Solana records. '+url.href.split('#')[0]+'#trace'
  try{await navigator.clipboard.writeText(line);$('status').textContent='Copied'}catch{$('status').textContent=line}
 }
 $('image').onclick=()=>{
@@ -58,7 +58,7 @@ $('image').onclick=()=>{
  line('Access    /    Solana    /    13 December 2026',92,34,'#76e6d4')
  line('Same eight buys. Two very different headlines.',200,64)
  line('Share of TSLAx / USDC buy volume linked to HP purchases in the same transaction',270,34)
- ;[['10:30–11:30 UTC     8 of 9 buys     99.95%',.9995],['03:00–11:30 UTC     8 of 125 buys     5.39%',.0539]].forEach(([s,n],i)=>{
+ ;[['10:30–11:30 UTC · 9 buys · 99.95% of USDC',.9995],['03:00–11:30 UTC · 125 buys · 18.41% of USDC',.1841]].forEach(([s,n],i)=>{
  line(s,395+i*175,42);g.fillStyle='#747d9e';g.fillRect(80,425+i*175,1440,52);g.fillStyle='#76e6d4';g.fillRect(80,425+i*175,1440*n,52)})
  line('1,229.49 USDC in matched buys. One sampled pool. Ownership and intent unknown.',770,32)
  line('Access · Flow v1    /    CoinGecko GeckoTerminal trades + finalized Solana transactions',832,30,'#c3c6dc')

@@ -34,7 +34,7 @@ check(study.includes("982.69"), "study shows Abbott Ondo 982.69");
 check(!/loses 108/.test(study), "study does not claim a realised loss for Oracle");
 
 const home = read("web/index.html");
-check(home.includes("99.95%") && home.includes("5.39%") && home.includes("href=\"/flow/\""), "home links to both time windows");
+check(home.includes("99.95%") && home.includes("18.41%") && home.includes("5.43%") && home.includes("href=\"/flow/\""), "home states both windows and the HP-only share, and links to the story");
 check(home.includes("chart"), "home renders the distribution chart");
 
 const evidencePage = read("web/evidence/index.html");

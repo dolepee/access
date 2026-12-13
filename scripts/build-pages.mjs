@@ -9,6 +9,8 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
+const BUILD = Date.now();
+
 const census = JSON.parse(readFileSync("evidence/census-saturday.json", "utf8"));
 const panel = JSON.parse(readFileSync("evidence/panel-saturday.json", "utf8"));
 let depth = null, capacity = null, requote = null, holders = {};
@@ -192,12 +194,12 @@ const head = (title, rel = "") => `<!doctype html>
 <meta name="description" content="Follow tokenised stocks across Solana pools. Explore observed trades and compare issuer quotes. Access executes nothing."/>
 ${title==='Size a position'?'<link rel="stylesheet" href="../assets/position.css"/>':''}
 <link rel="icon" href="${rel}assets/favicon.svg" type="image/svg+xml"/>
-<link rel="stylesheet" href="${rel}assets/style.css"/>
+<link rel="stylesheet" href="${rel}assets/style.css?v=${BUILD}"/>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href="${rel}./">Access</a>
-  <nav><a href="${rel}./">Explore</a><a href="${rel}flow/">Follow the stock</a><a href="${rel}study/">Market study</a><a href="${rel}board/">Asset directory</a><a href="${rel}size/">Check a balance</a><a href="${rel}method/">Methodology</a></nav>
+  <nav><a href="${rel}./">Explore</a><a href="${rel}flow/">Volume story</a><a href="${rel}study/">Market study</a><a href="${rel}board/">Asset directory</a><a href="${rel}flow/check/">Check a pool</a><a href="${rel}method/">Methodology</a></nav>
 </header>`;
 
 const foot = (rel = "") => `<footer>
@@ -459,9 +461,9 @@ writeFileSync(join(OUT, "index.html"), `${head("Market intelligence")}
 <main id="main">
   <section class="lede">
     <p class="kicker">Solana · TSLAx / USDC · 13 Dec 2026</p>
-    <h1>One hour says 99.95%.<br><em>Zoom out. It’s 5.39%.</em></h1>
-    <p class="standfirst">Eight TSLAx buys also bought HP in the same transaction. How much of one pool’s buy volume did they account for? It depends on when you start counting.</p>
-    <a class="pos-go" href="/flow/">Follow the stock →</a>
+    <h1>One hour says 99.95%.<br><em>Zoom out. It’s 18.41%.</em></h1>
+    <p class="standfirst">Nine TSLAx buys in one hour, eight of them leaving the pool in the same transaction. Across the captured span, 18.41% of buy volume went elsewhere — 5.43% of it into HP. What a pool’s volume is worth depends on when you start counting.</p>
+    <p class="lede-cta"><a class="pos-go" href="/flow/">Read the volume story →</a><a class="pos-alt" href="/flow/check/">Check a pool yourself</a></p>
     <p class="disclaimer">1 hour vs 8½ hours ending 11:30 UTC · CoinGecko GeckoTerminal and finalized Solana records.</p>
     <p class="lede-stats"><span><strong>${[...byCompany.values()].filter((v) => new Set(v.items.map((i) => i.mint)).size > 1).length}</strong> <a href="/duplicates/">companies trade as more than one contract</a></span><span><strong>${assets.length.toLocaleString()}</strong> mints checked</span><span><strong>${new Set(panel.rows.map((r) => r.company)).size}</strong> companies quoted at four sizes on both issuers</span></p>
     <form class="searchbar" id="search" role="search" action="../../board/" method="get">
@@ -517,7 +519,7 @@ writeFileSync(join(OUT, "index.html"), `${head("Market intelligence")}
   </section>
 </main>
 <script>window.__OBS__="${esc(panel.quoted_at)}";</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=${BUILD}"></script>
 ${foot()}`);
 
 // ---------- company pages ----------
@@ -626,7 +628,7 @@ for (const a of assets.filter((x) => panelMints.has(x.mint))) {
      <a href="https://jup.ag/swap/USDC-${a.mint}" rel="noopener">Quote on Jupiter</a> ·
      <a href="https://github.com/dolepee/access/blob/main/evidence/panel-saturday.json" rel="noopener">Evidence file</a></p>
 </main>
-<script src="../../assets/app.js"></script>
+<script src="../../assets/app.js?v=${BUILD}"></script>
 ${foot("../../")}`);
   pageCount++;
 }
@@ -654,7 +656,7 @@ writeFileSync(join(OUT, "board/index.html"), `${head("Full board", "../")}
   </div>
   <div class="pager"><button id="prev">← Previous</button><span id="count"></span><button id="next">Next →</button></div>
 </main>
-<script src="../assets/board.js"></script>
+<script src="../assets/board.js?v=${BUILD}"></script>
 ${foot("../")}`);
 
 // ---------- method ----------
@@ -880,7 +882,7 @@ writeFileSync(join(OUT, "size/index.html"), `${head("Size a position", "../")}
 
   ${readFileSync("web-src/position.html","utf8")}
   <script type="application/json" id="pos-data">${JSON.stringify({tokens:JSON.parse(readFileSync("functions/lib/position-tokens.json")),records:JSON.parse(readFileSync("evidence/positions-20261213.json"))}).replaceAll("<","&lt;")}</script>
-  <script src="../assets/position.js" defer></script>
+  <script src="../assets/position.js?v=${BUILD}" defer></script>
   <hr/>
   <p class="kicker">Saturday study · 12 Dec 2026</p>
   <h2 class="sub-title">What if you started with USDC?</h2>
@@ -991,5 +993,5 @@ const rows=JSON.parse(readFileSync('evidence/flow/results.json'));
 const {buys}=JSON.parse(readFileSync('evidence/flow/window.json'));
 const embedded=JSON.stringify({rows,buys}).replaceAll('<',String.fromCharCode(92)+'u003c');
 writeFileSync(join(flowDir,'index.html'),head('Follow the stock','../').replace('</head>','<link rel="stylesheet" href="../assets/flow.css"/></head>')+
- readFileSync('web-src/flow.html','utf8')+'<script type="application/json" id="flowdata">'+embedded+'</script><script src="../assets/flow.js"></script>'+foot('../'));
+ readFileSync('web-src/flow.html','utf8')+'<script type="application/json" id="flowdata">'+embedded+'</script><script src="../assets/flow.js?v='+BUILD+'"></script>'+foot('../'));
 }

@@ -198,7 +198,7 @@ footer{margin-top:auto}
 @media(max-width:560px){
   main{padding:0 18px 56px}
   .masthead{padding:10px 18px;gap:8px}
-  .masthead nav{gap:18px;width:100%;overflow-x:auto;scrollbar-width:none}
+  .masthead nav{gap:12px 18px;width:100%;flex-wrap:wrap;overflow:visible}
   .masthead nav::-webkit-scrollbar{display:none}
   .masthead nav a{font-size:13px;padding:7px 0}
   .wordmark{font-size:23px}
@@ -269,5 +269,8 @@ main code, main .legend, main a {overflow-wrap:anywhere}
 @media(max-width:900px),(pointer:coarse){.examples a,.lname,.legend a,.standfirst a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}}
 .lede .pos-go{display:inline-flex;align-items:center;min-height:48px;background:white;color:#2432b5;padding:10px 20px;border-radius:10px;font-weight:650}
 .lede .pos-go:hover{background:#eef0ff}
+.lede-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 0}
+.lede .pos-alt{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border-radius:10px;border:1px solid rgba(255,255,255,.38);color:#fff;font-weight:600}
+.lede .pos-alt:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 .lede .lede-stats{margin-bottom:14px}
 .masthead nav a{flex:none;min-height:44px}

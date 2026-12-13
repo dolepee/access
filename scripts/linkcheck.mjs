@@ -16,7 +16,7 @@ let broken = 0, checked = 0;
 for (const file of files) {
   const html = readFileSync(file, "utf8");
   for (const m of html.matchAll(/href="([^"#][^"]*)"/g)) {
-    const href = m[1];
+    const href = m[1].split("?")[0].split("#")[0];
     if (/^(https?:|mailto:|data:)/.test(href)) continue;
     const target = href.startsWith("/") ? join(root, href) : resolve(dirname(file), href);
     checked++;

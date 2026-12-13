@@ -83,5 +83,11 @@ const must = ["web/index.html", "web/404.html", "functions/api/asset.js", ".env.
 must.every((f) => { try { statSync(f); return true; } catch { return false; } })
   ? ok("deployable files present") : bad("a required file is missing");
 
+// 9. the check page survives a rebuild of the rest of the site
+try {
+  const check = readFileSync("web/flow/check/index.html", "utf8");
+  check.includes("Check any pool yourself") ? ok("pool checker is present in the build") : bad("pool checker page is missing its content");
+} catch { bad("pool checker page is missing — build-flow-check must run after build-pages"); }
+
 console.log(fail.length ? `\n${fail.length} failures` : "\nall clear");
 process.exit(fail.length ? 1 : 0);

@@ -1,6 +1,8 @@
 // Builds /flow/check/ from the classified feed. Run after build-pages (which wipes web/).
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
+const BUILD = Date.now();
+
 const c = JSON.parse(readFileSync("evidence/flow/classification.json", "utf8"));
 const rows = c.rows.filter((r) => r.side === "buy");
 const HOUR_START = Date.parse("2026-12-13T10:30:00Z");
@@ -62,9 +64,9 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="description" content="Decompose a tokenised-equity pool's buy volume into direct purchases and pass-through routing, by window, with the transactions behind it."/>
 <title>Volume check · Access</title>
-<link rel="stylesheet" href="../../assets/style.css"/></head><body>
+<link rel="stylesheet" href="../../assets/style.css?v=${BUILD}"/></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="masthead"><a class="wordmark" href="/">Access</a><nav><a href="../../">Explore</a><a href="../">Follow the stock</a><a href="../../study/">Market study</a><a href="../../board/">Asset directory</a><a href="../../method/">Methodology</a></nav></header>
+<header class="masthead"><a class="wordmark" href="/">Access</a><nav><a href="../../">Explore</a><a href="../">Volume story</a><a href="../../study/">Market study</a><a href="../../board/">Asset directory</a><a href="./" aria-current="page">Check a pool</a><a href="../../method/">Methodology</a></nav></header>
 <main id="main">
   <p class="kicker" id="kicker">Volume integrity</p>
   <h1 class="page-title">Is the volume real?</h1>
