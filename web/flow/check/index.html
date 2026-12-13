@@ -2,13 +2,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="description" content="Decompose a tokenised-equity pool's buy volume into direct purchases and pass-through routing, by window, with the transactions behind it."/>
 <title>Volume check · Access</title>
-<link rel="stylesheet" href="/assets/style.css"/></head><body>
+<link rel="stylesheet" href="../../assets/style.css"/></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="masthead"><a class="wordmark" href="/">Access</a><nav><a href="/">Explore</a><a href="/flow/">Follow the stock</a><a href="/study/">Market study</a><a href="/board/">Asset directory</a><a href="/method/">Methodology</a></nav></header>
+<header class="masthead"><a class="wordmark" href="/">Access</a><nav><a href="../../">Explore</a><a href="../">Follow the stock</a><a href="../../study/">Market study</a><a href="../../board/">Asset directory</a><a href="../../method/">Methodology</a></nav></header>
 <main id="main">
   <p class="kicker" id="kicker">Volume integrity</p>
   <h1 class="page-title">Is the volume real?</h1>
   <p class="standfirst" id="lead"></p>
+  <h2 class="sub-title">Check any pool yourself</h2>
+  <form id="any" class="filters">
+    <label>Pool address <input id="pooladdr" value="8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF" spellcheck="false" autocomplete="off"/></label>
+    <label>Window <select id="hours"><option value="2">2 hours</option><option value="8">8 hours</option></select></label>
+    <button class="ghost" type="submit">Check this pool</button>
+  </form>
+  <p class="note" id="livestatus">Runs in this browser against public endpoints. No key, no server, nothing stored. An unreadable transaction is reported, never counted as zero.</p>
+  <div id="live"></div>
+  <h2 class="sub-title">Recorded example · TSLAx, 13 Dec</h2>
   <div class="filters" id="ctl">
     <label>Pool <select id="pool"></select></label>
     <label>Window <select id="win"></select></label>
@@ -19,6 +28,7 @@
   </section>
   <h2 class="sub-title">Buys behind the number</h2>
   <div class="table-wrap"><table><thead><tr><th>Time (UTC)</th><th class="num">USDC</th><th>Class</th><th>Signature</th></tr></thead><tbody id="rows"></tbody></table></div>
+
   <p class="note">Pass-through means the stock was traced into a second swap in the same transaction. A retained balance or an unreadable transaction never counts as demand. Routing is not intent.</p>
   <p class="note">The HP-only share is shown separately: it counts only buys routed into the token followed in the 13 Dec story. Tuesday's windows appear here once captured.</p>
 </main>
@@ -44,4 +54,4 @@ function draw(){
 poolSel.addEventListener("change",()=>{fillWindows();draw();});
 winSel.addEventListener("change",draw);
 fillWindows();draw();
-</script></body></html>
+</script><script src="../../assets/check.js?v=1797171355005"></script></body></html>
