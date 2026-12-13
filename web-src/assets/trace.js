@@ -41,6 +41,8 @@
   const first=outputs[0];
   if(!moves.some(m=>m.frame===first.frame&&m.mint===USDC&&m.targetOwner===r.pool&&BigInt(m.amount)===units(r.fromAmount,6)))return unknown;
   const incoming=stock.filter(m=>m.to===first.to), outgoing=stock.filter(m=>m.from===first.to);
+  // The buy was read and the buyer kept the stock: that is direct demand, not an unknown.
+  if(incoming.length===1&&!outgoing.length)return {state:'DIRECT',traced:null};
   if(incoming.length!==1||!outgoing.length||outgoing.some(m=>moves.indexOf(m)<=moves.indexOf(first)||m.frame===first.frame||m.frame!==outgoing[0].frame))return unknown;
   if(outgoing.reduce((s,m)=>s+BigInt(m.amount),0n)!==BigInt(first.amount))return unknown;
   const vault=outgoing.find(m=>2n*BigInt(m.amount)>BigInt(first.amount));
