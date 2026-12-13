@@ -95,7 +95,7 @@
       <div class="verdict">
         <p class="big">${share == null ? "—" : share + "%"}</p>
         <p class="note">of ${fmt(usdc)} USDC of buying left this pool in the same transaction to buy something else.</p>
-        <p class="note">${capped ? "Sampled share — the feed returns a limited number of recent trades, so this is not the full window. " : ""}${pass} routed · ${direct} direct · ${unresolved} unreadable${unresolved && rows.find((r) => r.why) ? ` (reason: ${rows.find((r) => r.why).why})` : ""}. Routing is not intent; an unreadable transaction is not zero.</p>
+        <p class="note">${buys.length < 10 ? `${buys.length} buys — treat this as a signal, not a rate. ` : ""}${capped ? "Sampled share — the feed returns a limited number of recent trades, so this is not the full window. " : ""}${pass} routed · ${direct} direct · ${unresolved} unreadable${unresolved && rows.find((r) => r.why) ? ` (reason: ${rows.find((r) => r.why).why})` : ""}. Routing is not intent; an unreadable transaction is not zero.</p>
       </div>
       <div class="table-wrap"><table><thead><tr><th>USDC</th><th>Class</th><th>Signature</th></tr></thead><tbody>
       ${rows.map((r) => `<tr><td class="num">${fmt(r.amount)}</td><td><span class="chip ${r.state === "PASS_THROUGH" ? "warn" : r.state === "DIRECT" ? "ok" : "unknown"}">${r.state.toLowerCase().replace(/_/g, " ")}</span></td><td><a href="https://explorer.solana.com/tx/${r.sig}" target="_blank" rel="noopener">${r.sig.slice(0, 10)}…</a></td></tr>`).join("")}

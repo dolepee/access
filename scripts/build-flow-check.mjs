@@ -20,6 +20,7 @@ const sum = (list) => {
   }
   s.passShare = s.usdc ? +(100 * s.passUsdc / s.usdc).toFixed(2) : null;
   s.hpShare = s.usdc ? +(100 * s.hpUsdc / s.usdc).toFixed(2) : null;
+  s.small = (s.buys || 0) < 10;
   return s;
 };
 
@@ -101,12 +102,12 @@ function draw(){
   const p=D.pools[poolSel.value]; const k=winSel.value; const s=p.windows[k]||Object.values(p.windows)[0]; const key=p.windows[k]?k:Object.keys(p.windows)[0];
   document.getElementById("kicker").textContent="Volume integrity · "+p.name;
   document.getElementById("lead").textContent = key==="hour"
-    ? \`In one hour, \${s.passShare}% of \${fmt(s.usdc)} USDC of \${p.name} buys left the pool in the same transaction to buy something else.\`
+    ? \`In one hour, \${s.passShare}% of \${fmt(s.usdc)} USDC of \${p.name} buys left the pool in the same transaction to buy something else.\${s.small?\` \${s.buys} buys, every one read — a signal, not a rate.\`:""}\`
     : key==="full" ? \`Across the captured span, \${s.passShare}% of \${fmt(s.usdc)} USDC was routed onward. Zoom into a single hour and the same activity can read as almost all of it.\`
-    : \`\${s.label}: \${s.passShare==null?"no usable buys":s.passShare+"% of "+fmt(s.usdc)+" USDC routed onward"}.\`;
-  const stats=[["Buys",s.buys],["USDC bought",fmt(s.usdc)],["Routed onward",fmt(s.passUsdc)],["Share routed",s.passShare==null?"—":s.passShare+"%"],["Into HP only",s.hpShare==null?"—":s.hpShare+"%"],["Direct",s.direct],["Unresolved",s.unresolved]];
+    : \`\${s.label}: \${s.passShare==null?"no usable buys":s.passShare+"% of "+fmt(s.usdc)+" USDC routed onward"}\${s.small?\` — \${s.buys} buys, small sample\`:""}.\`;
+  const stats=[["Buys",s.buys],["USDC bought",fmt(s.usdc)],["Routed onward",fmt(s.passUsdc)],["Share routed", s.passShare==null?"—":s.passShare+"%"+(s.small?" (small)":"")],["Into HP only", s.hpShare==null?"—":s.hpShare+"%"],["Direct",s.direct],["Unresolved",s.unresolved]];
   document.getElementById("stats").innerHTML=stats.map(([a,b])=>\`<div><dt>\${a}</dt><dd>\${b}</dd></div>\`).join("");
-  document.getElementById("note").textContent = s.unresolved ? \`\${s.unresolved} transaction(s) could not be read and are excluded from the share, not counted as zero or as direct.\` : "Every buy in this view was read from a finalized transaction.";
+  document.getElementById("note").textContent = s.small ? \`\${s.buys} buy\${s.buys===1?"":"s"} — treat the share as a signal, not a rate. Every row is real and readable.\` : s.unresolved ? \`\${s.unresolved} transaction(s) could not be read and are excluded from the share, not counted as zero or as direct.\` : "Every buy in this view was read from a finalized transaction.";
   const list=p.rows.filter(r=>r.w===(key==="hour"||key==="full"?"FULL":key) && (key!=="hour" || (Date.parse(r.t)>=${HOUR_START}&&Date.parse(r.t)<${HOUR_END}))).sort((a,b)=>a.t<b.t?1:-1);
   document.getElementById("rows").innerHTML=list.map(r=>\`<tr><td>\${r.t.slice(11,19)}</td><td class="num">\${fmt(r.usdc)}</td><td><span class="chip \${r.state==="PASS_THROUGH"?"warn":r.state==="DIRECT"?"ok":"unknown"}">\${r.state.toLowerCase().replace(/_/g," ")}</span></td><td><a href="https://explorer.solana.com/tx/\${r.sig}" target="_blank" rel="noopener">\${r.sig.slice(0,10)}…</a></td></tr>\`).join("")||'<tr><td colspan="4" class="empty">No captures for this window yet.</td></tr>';
 }
