@@ -661,7 +661,25 @@ ${foot("../")}`);
 
 // ---------- method ----------
 mkdirSync(join(OUT, "method"), { recursive: true });
-try { writeFileSync(join(OUT, "method/index.html"), readFileSync("docs/method.html", "utf8")); } catch {}
+try {
+  let method = readFileSync("docs/method.html", "utf8");
+  try {
+    const sens = JSON.parse(readFileSync("evidence/flow/sensitivity.json", "utf8"));
+    const row = (label, v, note) => `<tr><td>${label}</td><td class="num">${v.share}%</td><td class="num">${v.routed}</td><td class="num">${v.retained}</td><td class="num">${v.unresolved}</td><td>${note}</td></tr>`;
+    const table = `<section id="sensitivity"><h2>Sensitivity: how the answer moves with the assumption</h2>
+<p>Both rows below are computed from the same 125 recorded buys and the same stored transaction projections. They differ only in what they demand of a routed buy: that the stock arrive at the buyer in one transfer, or that it arrive in any number and be passed on in full.</p>
+<p>We publish the strict figure. The second row is here so a reader can see how much the answer depends on that choice, and neither is buried.</p>
+<div class="table-wrap"><table><thead><tr><th>Rule</th><th>Routed volume</th><th>Routed</th><th>Retained</th><th>Unresolved</th><th>What it demands</th></tr></thead><tbody>
+${row("Strict transfer matching (published)", sens.primary, "the stock reaches the buyer in a single transfer")}
+${row("Multi-hop matching, 1 raw unit tolerance", sens.sensitivity, "the stock may arrive in pieces, provided the buyer ends flat")}
+<tr><td>HP-specific routing</td><td class="num">${sens.primary.hpShare}%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>only the portion that went into HP</td></tr>
+</tbody></table></div>
+<p class="meta">Sample: ${sens.sample}. Retention is a fact about a transaction, not a claim about an investor.</p></section>`;
+    if (method.includes("<!--SENSITIVITY-->")) method = method.replace("<!--SENSITIVITY-->", table);
+    else method = method.replace("</main>", table + "\n</main>");
+  } catch (e) { console.error("sensitivity section skipped:", e.message); }
+  writeFileSync(join(OUT, "method/index.html"), method);
+} catch {}
 
 // ---------- evidence ----------
 const states = {}, states100 = {}, reasons = {};

@@ -125,6 +125,20 @@ The pool checker samples up to 20 recent USDC buys and traces the transfers in f
 
 Every commit in this repository is dated 12 December 2026 or later, and nothing here reuses pre-1 December code: the pipeline, the panel design, the capacity method and the site were all built after the hackathon opened. The official Builder Kit recipe is named in the README only to state what this adds to it, not as a base.
 
+## One finding, two assumptions
+
+The routed share depends on what the rule demands of a routed buy, so both answers are published:
+
+| Rule | Routed volume | Routed | Retained | Unresolved |
+|---|---:|---:|---:|---:|
+| Strict transfer matching (published) | 15.94% | 27 | 82 | 16 |
+| Multi-hop matching, one raw unit of dust tolerance | 20.55% | 29 | 82 | 14 |
+| HP-specific routing | 5.39% | — | — | — |
+
+`node scripts/sensitivity.mjs` recomputes the table from `evidence/flow/routes.json`, the stored projections of the same 125 buys, without touching the network. The published figure is the strict one; the second row exists so the dependence on the assumption is visible rather than argued about.
+
+"Retained" is a fact about a transaction — the buyer still held the stock at the end of it — and not a claim about intent. A retained buy may be sold a minute later in another transaction, which this method does not follow.
+
 ## Reproduce
 
 ```bash

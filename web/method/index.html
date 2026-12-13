@@ -77,6 +77,15 @@ node scripts/verify.mjs        # audits published numbers against the evidence</
   <h2 class="sub-title">Data and attribution</h2>
   <p>Identity, grouping, pool observations and reference prices from <a href="https://www.coingecko.com" rel="noopener">CoinGecko</a>.
      Routes and quotes from Jupiter. Supply, decimals and token program from Solana RPC. Data by CoinGecko API.</p>
+<section id="sensitivity"><h2>Sensitivity: how the answer moves with the assumption</h2>
+<p>Both rows below are computed from the same 125 recorded buys and the same stored transaction projections. They differ only in what they demand of a routed buy: that the stock arrive at the buyer in one transfer, or that it arrive in any number and be passed on in full.</p>
+<p>We publish the strict figure. The second row is here so a reader can see how much the answer depends on that choice, and neither is buried.</p>
+<div class="table-wrap"><table><thead><tr><th>Rule</th><th>Routed volume</th><th>Routed</th><th>Retained</th><th>Unresolved</th><th>What it demands</th></tr></thead><tbody>
+<tr><td>Strict transfer matching (published)</td><td class="num">15.94%</td><td class="num">27</td><td class="num">82</td><td class="num">16</td><td>the stock reaches the buyer in a single transfer</td></tr>
+<tr><td>Multi-hop matching, 1 raw unit tolerance</td><td class="num">20.55%</td><td class="num">29</td><td class="num">82</td><td class="num">14</td><td>the stock may arrive in pieces, provided the buyer ends flat</td></tr>
+<tr><td>HP-specific routing</td><td class="num">5.39%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>only the portion that went into HP</td></tr>
+</tbody></table></div>
+<p class="meta">Sample: 125 buys, TSLAx/USDC 8aDaBQk…, 03:12–11:05 UTC 13 Dec 2026. Retention is a fact about a transaction, not a claim about an investor.</p></section>
 </main>
 <footer>
   <p>Quotes only. Nothing executed.</p>

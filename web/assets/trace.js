@@ -52,5 +52,29 @@
   if(!other.length||new Set(other.map(m=>m.mint)).size!==1)return unknown;
   return {state:'PASS_THROUGH',traced:{owner:vault.targetOwner,mint:other[0].mint,account:first.to,rawIn:first.amount,rawToVault:vault.amount}};
  }
- root.accessTrace={classify,project,USDC};
+
+ // Sensitivity rule: same test, but the stock may arrive over several hops. A route that
+ // delivers in pieces and passes everything on counts, provided the buyer ends flat.
+ function classifyMultiHop(r,p){
+  const base=classify(r,p);
+  if(base.state!=='UNRESOLVED')return base;
+  if(!p||p.sig!==r.sig)return base;
+  const moves=p.moves, stock=moves.filter(m=>m.mint===r.to);
+  const outputs=stock.filter(m=>m.sourceOwner===r.pool&&BigInt(m.amount)===units(r.toAmount,m.decimals));
+  if(outputs.length!==1)return base;
+  const first=outputs[0];
+  if(!moves.some(m=>m.frame===first.frame&&m.mint===USDC&&m.targetOwner===r.pool&&BigInt(m.amount)===units(r.fromAmount,6)))return base;
+  const incoming=stock.filter(m=>m.to===first.to), outgoing=stock.filter(m=>m.from===first.to);
+  if(!incoming.length||!outgoing.length)return base;
+  const sum=a=>a.reduce((s,m)=>s+BigInt(m.amount),0n);
+  const totalIn=sum(incoming), totalOut=sum(outgoing);
+  const diff=totalIn>totalOut?totalIn-totalOut:totalOut-totalIn;
+  if(diff>1n)return base;
+  const vault=outgoing.reduce((a,b)=>BigInt(b.amount)>BigInt(a.amount)?b:a);
+  if(!vault?.targetOwner||vault.targetOwner===r.pool)return base;
+  const other=moves.filter(m=>m.frame===vault.frame&&m.sourceOwner===vault.targetOwner&&m.mint!==r.to&&m.mint!==USDC&&BigInt(m.amount)>0n);
+  if(!other.length||new Set(other.map(m=>m.mint)).size!==1)return base;
+  return {state:'PASS_THROUGH',traced:{owner:vault.targetOwner,mint:other[0].mint,account:first.to,rawIn:first.amount,rawToVault:vault.amount},multiHop:true};
+ }
+ root.accessTrace={classify,classifyMultiHop,project,USDC};
 })(globalThis);

@@ -1,0 +1,29 @@
+{
+ "generated_at": "2026-12-13T20:43:52.420Z",
+ "sample": "125 buys, TSLAx/USDC 8aDaBQk…, 03:12–11:05 UTC 13 Dec 2026",
+ "primary": {
+  "rule": "strict transfer matching",
+  "buys": 125,
+  "routed": 27,
+  "retained": 82,
+  "unresolved": 16,
+  "usdc": 22830.608038,
+  "routedUsdc": 3639.826636,
+  "hpUsdc": 1229.491229,
+  "share": 15.94,
+  "hpShare": 5.39
+ },
+ "sensitivity": {
+  "rule": "multi-hop matching, one raw unit of dust tolerance",
+  "buys": 125,
+  "routed": 29,
+  "retained": 82,
+  "unresolved": 14,
+  "usdc": 22830.608038,
+  "routedUsdc": 4691.350008,
+  "hpUsdc": 1229.491229,
+  "share": 20.55,
+  "hpShare": 5.39
+ },
+ "note": "The published figure uses strict matching. Multi-hop is shown so a reader can see how the answer moves when the assumption is relaxed."
+}
