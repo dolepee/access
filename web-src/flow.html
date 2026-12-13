@@ -1,0 +1,35 @@
+<main id="main" class="flow">
+<section class="intro">
+<p class="eyebrow">Access research　/　Solana　/　13 Dec 2026</p>
+<h1>Where did the <em>TSLAx go?</em></h1>
+<p>Eight transactions bought TSLAx with USDC, then used TSLAx to buy another token called HP. Change the window to see their share of this pool’s buy volume.</p>
+</section>
+<section class="window" aria-label="Window comparison">
+<div class="toggle"><button aria-pressed="true" id="hour">One hour</button><button aria-pressed="false" id="wide">8½ hours</button></div>
+<div id="numbers" aria-live="polite"></div>
+<div id="plot" aria-hidden="true"></div>
+<div class="legend"><span>HP match</span><span>Other buys</span><small>Each bar is one buy, ordered by time. Height uses a log scale.</small></div>
+</section>
+<p id="context"></p><p><small>Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/">GeckoTerminal</a> · Solana mainnet · <a href="#method">Method and downloads</a></small></p>
+<section id="trace">
+<p class="eyebrow">Transaction explorer　/　Finalized on Solana</p>
+<h2>Follow the tokens</h2>
+<p>Choose any of the nine buys from 10:30–11:30 UTC. Amounts are in USDC.</p>
+<div id="tickets"></div>
+<div id="receipt" aria-live="polite"></div>
+<div class="actions"><button id="share">Copy finding & link</button><button id="image">Save chart ↓</button><span role="status" id="status"></span></div>
+</section>
+<details id="method"><summary>How we checked the trades</summary>
+<p>Access · Flow v1 · Sunday, 13 December 2026. We took the first pool returned for each of four xStock mints by CoinGecko’s GeckoTerminal Solana pools endpoint and used each pool’s latest trades feed. Four feeds covered the hour. An Abbott request was rate limited. These are selected snapshots, with no guarantee of complete coverage.</p>
+<p>For TSLAx, we compared buys in <a href="https://www.geckoterminal.com/solana/pools/8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF">TSLAx / USDC</a> against 300 signatures from <a href="https://www.geckoterminal.com/solana/pools/DgwetEa55SfzBBeLHEgZ6ZyQf8srshFL7GF7jbBuJAzA">HP / TSLAx</a>. HP is the second pool’s token label. We chose this pair after seeing a match. Both windows end at 11:30 UTC, exclusive. Share divides matched USDC input by all observed buy input using unrounded amounts. Only the eight matches contribute to the numerator. Missing matches can reflect feed coverage.</p>
+<p>We checked each match with finalized Solana getTransaction, comparing signatures, slots, stock transfers, pool vault changes and HP output. We use raw token amounts scaled by mint decimals. The transfer into the HP vault can differ from the feed’s swap input. We show the vault change and leave any extra transfer unattributed. These are parts of transactions. They establish neither trading intent nor beneficial ownership. Access executed nothing.</p>
+<p><a download href="sample.json">Transaction extracts</a> · <a download href="window.json">Window inputs</a> · <a download href="replay.py">Replay in Python</a> · <a download href="results.json">Results</a></p>
+</details>
+<details id="all"><summary>Explore all 124 pool trades in the hour</summary>
+<p>This separate screen uses a stricter balance test on the stock account beside each pool. Matched means equal incoming and outgoing transfers of exactly the trade quantity with unchanged opening and closing balances. One way means a full net movement. Mixed covers other reconciled flows. Unresolved includes missing balances, even when we can separately verify a temporary account’s transfers in the HP study.</p>
+<label>Token <select id="ticker"><option value="">All</option><option>TSLAx</option><option>NVDAx</option><option>AAPLx</option><option>ORCLx</option></select></label>
+<label>Side <select id="side"><option value="">Both</option><option>buy</option><option>sell</option></select></label>
+<label>Account <select id="state"><option value="">All</option><option>Matched</option><option>One way</option><option>Mixed</option><option>Unresolved</option></select></label>
+<p id="count" role="status"></p><div id="list"></div>
+</details>
+</main>

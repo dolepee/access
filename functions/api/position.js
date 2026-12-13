@@ -1,0 +1,10 @@
+import { measure } from '../lib/position.mjs';
+import tokens from '../lib/position-tokens.json' with {type:'json'};
+const reply=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
+export async function onRequestGet({request,env={}}){
+ const q=new URL(request.url).searchParams;
+ const token=tokens.find(t=>t.mint===q.get('mint')),units=q.get('units')||'';
+ if(!token||!/^\d{1,9}(?:\.\d{1,8})?$/.test(units)||Number(units)<=0)return reply({reason:'INVALID_QUANTITY'},400);
+ try{return reply(await measure(token,units,fetch,env.SOLANA_RPC))}
+ catch(err){return reply({reason:['BELOW_PRECISION','PAUSED','ZERO_SUPPLY','MINT_UNKNOWN','UNIT_UNKNOWN','SUPPLY_UNKNOWN'].includes(err.message)?err.message:'RPC_UNAVAILABLE'})}
+}

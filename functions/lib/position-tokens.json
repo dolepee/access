@@ -1,0 +1,170 @@
+[
+  {
+    "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+    "symbol": "tslax",
+    "company": "Tesla",
+    "issuer": "xstock",
+    "coinId": "tesla-xstock"
+  },
+  {
+    "mint": "KeGv7bsfR4MheC1CkmnAVceoApjrkvBhHYjWb67ondo",
+    "symbol": "tslaon",
+    "company": "Tesla",
+    "issuer": "ondo",
+    "coinId": "tesla-ondo-tokenized-stock"
+  },
+  {
+    "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+    "symbol": "nvdax",
+    "company": "NVIDIA",
+    "issuer": "xstock",
+    "coinId": "nvidia-xstock"
+  },
+  {
+    "mint": "gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo",
+    "symbol": "nvdaon",
+    "company": "NVIDIA",
+    "issuer": "ondo",
+    "coinId": "nvidia-ondo-tokenized-stock"
+  },
+  {
+    "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+    "symbol": "aaplx",
+    "company": "Apple",
+    "issuer": "xstock",
+    "coinId": "apple-xstock"
+  },
+  {
+    "mint": "123mYEnRLM2LLYsJW3K6oyYh8uP1fngj732iG638ondo",
+    "symbol": "aaplon",
+    "company": "Apple",
+    "issuer": "ondo",
+    "coinId": "apple-ondo-tokenized-stock"
+  },
+  {
+    "mint": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX",
+    "symbol": "msftx",
+    "company": "Microsoft",
+    "issuer": "xstock",
+    "coinId": "microsoft-xstock"
+  },
+  {
+    "mint": "FRmH6iRkMr33DLG6zVLR7EM4LojBFAuq6NtFzG6ondo",
+    "symbol": "msfton",
+    "company": "Microsoft",
+    "issuer": "ondo",
+    "coinId": "microsoft-ondo-tokenized-stock"
+  },
+  {
+    "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg",
+    "symbol": "amznx",
+    "company": "Amazon",
+    "issuer": "xstock",
+    "coinId": "amazon-xstock"
+  },
+  {
+    "mint": "14Tqdo8V1FhzKsE3W2pFsZCzYPQxxupXRcqw9jv6ondo",
+    "symbol": "amznon",
+    "company": "Amazon",
+    "issuer": "ondo",
+    "coinId": "amazon-ondo-tokenized-stock"
+  },
+  {
+    "mint": "XsEH7wWfJJu2ZT3UCFeVfALnVA6CP5ur7Ee11KmzVpL",
+    "symbol": "nflxx",
+    "company": "Netflix",
+    "issuer": "xstock",
+    "coinId": "netflix-xstock"
+  },
+  {
+    "mint": "g4KnPrxPLeeKkwvDmZFMtYQPM64eHeShbD55vK6ondo",
+    "symbol": "nflxon",
+    "company": "Netflix",
+    "issuer": "ondo",
+    "coinId": "netflix-ondo-tokenized-stock"
+  },
+  {
+    "mint": "XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF",
+    "symbol": "amdx",
+    "company": "AMD",
+    "issuer": "xstock",
+    "coinId": "amd-xstock"
+  },
+  {
+    "mint": "14diAn5z8kjrKwSC8WLqvBqqe5YmihJhjxRxd8Z6ondo",
+    "symbol": "amdon",
+    "company": "AMD",
+    "issuer": "ondo",
+    "coinId": "amd-ondo-tokenized-stock"
+  },
+  {
+    "mint": "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu",
+    "symbol": "coinx",
+    "company": "Coinbase",
+    "issuer": "xstock",
+    "coinId": "coinbase-xstock"
+  },
+  {
+    "mint": "5u6KDiNJXxX4rGMfYT4BApZQC5CuDNrG6MHkwp1ondo",
+    "symbol": "coinon",
+    "company": "Coinbase",
+    "issuer": "ondo",
+    "coinId": "coinbase-ondo-tokenized-stock"
+  },
+  {
+    "mint": "XshPgPdXFRWB8tP1j82rebb2Q9rPgGX37RuqzohmArM",
+    "symbol": "intcx",
+    "company": "Intel",
+    "issuer": "xstock",
+    "coinId": "intel-xstock"
+  },
+  {
+    "mint": "cJpUMp5R7rZ6fGeLHbHhrRuJzK9mkyKDjZqNpT3ondo",
+    "symbol": "intcon",
+    "company": "Intel",
+    "issuer": "ondo",
+    "coinId": "intel-ondo-tokenized-stock"
+  },
+  {
+    "mint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL",
+    "symbol": "orclx",
+    "company": "Oracle",
+    "issuer": "xstock",
+    "coinId": "oracle-xstock"
+  },
+  {
+    "mint": "GmDADFpfwjfzZq9MfCafMDTS69MgVjtzD7Fd9a4ondo",
+    "symbol": "orclon",
+    "company": "Oracle",
+    "issuer": "ondo",
+    "coinId": "oracle-ondo-tokenized-stock"
+  },
+  {
+    "mint": "XsHtf5RpxsQ7jeJ9ivNewouZKJHbPxhPoEy6yYvULr7",
+    "symbol": "abtx",
+    "company": "Abbott",
+    "issuer": "xstock",
+    "coinId": "abbott-xstock"
+  },
+  {
+    "mint": "129gRoHKhVg7CvPMrqVsEB4uYZo6zV4yDZX6NBg9ondo",
+    "symbol": "abton",
+    "company": "Abbott",
+    "issuer": "ondo",
+    "coinId": "abbott-ondo-tokenized-stock"
+  },
+  {
+    "mint": "Xs5UJzmCRQ8DWZjskExdSQDnbE6iLkRu2jjrRAB1JSU",
+    "symbol": "acnx",
+    "company": "Accenture",
+    "issuer": "xstock",
+    "coinId": "accenture-xstock"
+  },
+  {
+    "mint": "12LxMMJYVSf4LoeqjFE47BQQNRciaH9E3nbDfjH4ondo",
+    "symbol": "acnon",
+    "company": "Accenture",
+    "issuer": "ondo",
+    "coinId": "accenture-ondo-tokenized-stock"
+  }
+]

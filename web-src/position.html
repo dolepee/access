@@ -1,0 +1,34 @@
+<section class="position" aria-labelledby="question">
+<p class="kicker">Solana · Direct sell quotes</p>
+<h1 class="page-title" id="question">Would both quotes cover your target?</h1>
+<p class="standfirst">Price the same token balance twice, seconds apart. See whether both sell quotes meet your USDC target. No wallet needed.</p>
+<div class="pickline" id="samples" aria-label="Recorded examples"></div>
+<form id="holding">
+<label>Token you hold<select id="holding-token"></select></label>
+<label>Token quantity<input id="quantity" inputmode="decimal" required maxlength="18" value="10"></label>
+<label>Target in USDC<input id="bill" inputmode="decimal" required maxlength="12" value="500"></label>
+<button class="ask" id="check">Check live twice</button>
+</form>
+<p id="progress" role="status"></p>
+<div id="output">
+<div class="pos-sheet">
+<section class="pos-lead">
+<div id="stamp"></div>
+<h2 id="pos-total"></h2>
+<p id="outcome" aria-live="polite"></p>
+<p id="context"></p>
+</section>
+<section class="pos-bench" aria-label="USDC comparison">
+<div id="bars"></div>
+<p id="difference"></p>
+</section>
+</div>
+<div class="pos-foot"><span>Quotes only. Nothing executed. Fees, timing and access can change the result.</span><div><button id="link-pos">Copy snapshot link</button><button id="pos-card">Save card ↓</button><button id="receipt">Evidence JSON ↓</button></div></div>
+<p id="share-status" role="status"></p>
+<div id="pair"></div>
+<details><summary>Check the quote inputs and method</summary>
+<p>We use CoinGecko IDs and Solana mint addresses to distinguish tokens with the same underlying stock. We read decimals, supply and the active Token-2022 multiplier from Solana, then round each displayed quantity down to raw units. Jupiter V2 quotes the token directly into USDC without a taker.</p>
+<p>The estimate multiplies the one-token quote by the quantity. It is a comparison only. Repeated smaller orders would change market conditions. The target stays in your browser unless you share it. Live checks send only the mint and quantity to the quote service.</p>
+<div id="proof"></div></details>
+</div>
+</section>

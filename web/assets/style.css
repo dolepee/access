@@ -267,3 +267,7 @@ main code, main .legend, main a {overflow-wrap:anywhere}
   select,input {font-size:16px}
 }
 @media(max-width:900px),(pointer:coarse){.examples a,.lname,.legend a,.standfirst a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}}
+.lede .pos-go{display:inline-flex;align-items:center;min-height:48px;background:white;color:#2432b5;padding:10px 20px;border-radius:10px;font-weight:650}
+.lede .pos-go:hover{background:#eef0ff}
+.lede .lede-stats{margin-bottom:14px}
+.masthead nav a{flex:none;min-height:44px}

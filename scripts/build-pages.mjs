@@ -183,20 +183,21 @@ const head = (title, rel = "") => `<!doctype html>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>${esc(title)} · Access</title>
 <meta property="og:title" content="${esc(title)} · Access"/>
-<meta property="og:description" content="Two-way quotes for tokenised stocks on Solana, by issuer and routing source. Quotes only, nothing executed."/>
+<meta property="og:description" content="Follow tokenised stocks across Solana pools. Explore observed trades and compare issuer quotes. Access executes nothing."/>
 <meta property="og:type" content="article"/>
 <meta property="og:image" content="https://access.dolepee.com/assets/og.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:image" content="https://access.dolepee.com/assets/og.png"/>
 <meta name="theme-color" content="#fbf9f5"/>
-<meta name="description" content="Two-way quotes for tokenised stocks on Solana, by issuer and routing source. Quotes only, nothing executed."/>
+<meta name="description" content="Follow tokenised stocks across Solana pools. Explore observed trades and compare issuer quotes. Access executes nothing."/>
+${title==='Size a position'?'<link rel="stylesheet" href="../assets/position.css"/>':''}
 <link rel="icon" href="${rel}assets/favicon.svg" type="image/svg+xml"/>
 <link rel="stylesheet" href="${rel}assets/style.css"/>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href="${rel}./">Access</a>
-  <nav><a href="${rel}./">Explore</a><a href="${rel}study/">Market study</a><a href="${rel}board/">Asset directory</a><a href="${rel}size/">Size a position</a><a href="${rel}method/">Methodology</a></nav>
+  <nav><a href="${rel}./">Explore</a><a href="${rel}flow/">Follow the stock</a><a href="${rel}study/">Market study</a><a href="${rel}board/">Asset directory</a><a href="${rel}size/">Check a balance</a><a href="${rel}method/">Methodology</a></nav>
 </header>`;
 
 const foot = (rel = "") => `<footer>
@@ -457,11 +458,11 @@ const boardHtml = panelCompanies.map((r) => `<tr>
 writeFileSync(join(OUT, "index.html"), `${head("Market intelligence")}
 <main id="main">
   <section class="lede">
-    <p class="kicker">Solana · tokenised stocks · 12 Dec 2026</p>
-    <h1>Same company.<br><em>Different access.</em></h1>
-    <p class="standfirst">Two issuers list the same company on Solana, and the one you pick decides the size you can exit. At 10 USDC they
-      look identical; at 1,000 they diverge; at 10,000 one book is gone. We quote the round trip at four sizes on both, publish
-      what comes back, and show where each book dies — with the route, the pool depth and the provider's own words attached.</p>
+    <p class="kicker">Solana · TSLAx / USDC · 13 Dec 2026</p>
+    <h1>One hour says 99.95%.<br><em>Zoom out. It’s 5.39%.</em></h1>
+    <p class="standfirst">Eight TSLAx buys also bought HP in the same transaction. How much of one pool’s buy volume did they account for? It depends on when you start counting.</p>
+    <a class="pos-go" href="/flow/">Follow the stock →</a>
+    <p class="disclaimer">1 hour vs 8½ hours ending 11:30 UTC · CoinGecko GeckoTerminal and finalized Solana records.</p>
     <p class="lede-stats"><span><strong>${[...byCompany.values()].filter((v) => new Set(v.items.map((i) => i.mint)).size > 1).length}</strong> <a href="/duplicates/">companies trade as more than one contract</a></span><span><strong>${assets.length.toLocaleString()}</strong> mints checked</span><span><strong>${new Set(panel.rows.map((r) => r.company)).size}</strong> companies quoted at four sizes on both issuers</span></p>
     <form class="searchbar" id="search" role="search" action="../../board/" method="get">
       <input id="q" name="q" type="search" aria-label="Search a company, ticker or token" placeholder="Search a company, ticker or token" list="companies" autocomplete="off"/><div id="ac" class="autocomplete" hidden></div>
@@ -469,7 +470,7 @@ writeFileSync(join(OUT, "index.html"), `${head("Market intelligence")}
     </form>
     <datalist id="companies">${[...byCompany.values()].slice(0, 400).map((v) => `<option value="${esc(v.name)}"></option>`).join("")}</datalist>
     <div class="examples">Try <a href="/c/abbott/">Abbott</a><a href="/c/tesla/">Tesla</a><a href="/c/nvidia/">NVIDIA</a><a href="/c/oracle/">Oracle</a></div>
-    <p class="disclaimer">For the treasury or portfolio manager holding tokenised small and mid caps, where the same company at the same minute can return 12.54 USDC on one issuer's mint and 982.69 on the other. Use it before you size a position and at month end when you mark it. <a href="/size/">Size a position →</a></p>
+    <p class="disclaimer">Browse the Saturday study below to compare buying and selling across issuers.</p>
   </section>
 
   ${featHtml}
@@ -876,10 +877,14 @@ for (const f of ["evidence/capacity-large.json", "evidence/capacity-large-2.json
 mkdirSync(join(OUT, "size"), { recursive: true });
 writeFileSync(join(OUT, "size/index.html"), `${head("Size a position", "../")}
 <main id="main">
-  <p class="kicker">Before you sign · month-end mark</p>
-  <h1 class="page-title">What is this position worth if you exit?</h1>
-  <p class="standfirst">Pick a company and a size. Every representation we quoted is shown with what comes back on that same ticket,
-    from the recorded runs of 12 December 2026. The mark is the exit value, not the last trade price.</p>
+
+  ${readFileSync("web-src/position.html","utf8")}
+  <script type="application/json" id="pos-data">${JSON.stringify({tokens:JSON.parse(readFileSync("functions/lib/position-tokens.json")),records:JSON.parse(readFileSync("evidence/positions-20261213.json"))}).replaceAll("<","&lt;")}</script>
+  <script src="../assets/position.js" defer></script>
+  <hr/>
+  <p class="kicker">Saturday study · 12 Dec 2026</p>
+  <h2 class="sub-title">What if you started with USDC?</h2>
+  <p class="standfirst">These separate round trips quote a purchase, then a sale of its exact output on the same mint.</p>
   <form class="size-form" id="size-form">
     <label>Company
       <select id="sz-co">${Object.keys(sizeMap).sort().map((c) => `<option>${esc(c)}</option>`).join("")}</select>
@@ -893,7 +898,7 @@ writeFileSync(join(OUT, "size/index.html"), `${head("Size a position", "../")}
   <p class="note">Recorded quotes, not live prices and not fills. Sizes are the rungs we tested; if a rung is missing for a
     representation, it says so rather than guessing. To check any company at any size right now:
     <code>node pipeline/check.mjs &lt;company&gt; &lt;size&gt;</code>.</p>
-  <p class="note">Issuer catalogue rules were not consulted, so this is exit capacity, not eligibility. Nothing on this page is
+  <p class="note">Issuer catalogue rules were not consulted, so these quotes cannot determine eligibility. Nothing on this page is
     financial advice and nothing is executed.</p>
 </main>
 <script>const SZ = ${JSON.stringify(sizeMap)};${readFileSync("web-src/assets/size.js", "utf8")}</script>
@@ -944,7 +949,7 @@ writeFileSync(join(OUT, "assets/favicon.svg"), `<svg xmlns="http://www.w3.org/20
 
 writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: https://access.dolepee.com/sitemap.xml\n`);
 
-const urls = ["/", "/study/", "/compare/", "/board/", "/method/", "/evidence/", "/duplicates/",
+const urls = ["/", "/flow/", "/size/", "/study/", "/compare/", "/board/", "/method/", "/evidence/", "/duplicates/",
   ...[...byCompany.values()].map((v) => `/c/${slug(v.name)}/`),
   ...assets.filter((a) => panelMints.has(a.mint)).map((a) => `/a/${a.mint}/`)];
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
@@ -956,7 +961,7 @@ writeFileSync(join(OUT, "_headers"), `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
 /assets/*
   Cache-Control: public, max-age=3600
 /a/*
@@ -976,3 +981,15 @@ writeFileSync(join(OUT, "assets", "search.json"), JSON.stringify(searchIndex));
 writeFileSync(join(OUT, "assets", "panel.json"), JSON.stringify(firstScreen));
 
 console.log(`pages: ${pageCount} (1 index + ${byCompany.size} companies + ${panelMints.size} panel mint pages + board/method/evidence)`);
+
+{ const flowDir=join(OUT,'flow');
+mkdirSync(flowDir,{recursive:true});
+for(const f of ['results.json','sample.json','window.json','replay.py']){
+ writeFileSync(join(flowDir,f),readFileSync('evidence/flow/'+f));
+}
+const rows=JSON.parse(readFileSync('evidence/flow/results.json'));
+const {buys}=JSON.parse(readFileSync('evidence/flow/window.json'));
+const embedded=JSON.stringify({rows,buys}).replaceAll('<',String.fromCharCode(92)+'u003c');
+writeFileSync(join(flowDir,'index.html'),head('Follow the stock','../').replace('</head>','<link rel="stylesheet" href="../assets/flow.css"/></head>')+
+ readFileSync('web-src/flow.html','utf8')+'<script type="application/json" id="flowdata">'+embedded+'</script><script src="../assets/flow.js"></script>'+foot('../'));
+}
