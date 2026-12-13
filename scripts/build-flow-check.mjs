@@ -11,14 +11,14 @@ const HP = "CHtVHoDYkU7Tn1DQTzdqKCBys8XBzJGrsJy3SyTSRt3g";
 const NAMES = { tslax: "TSLAx", nvdax: "NVDAx", aaplx: "AAPLx", orclx: "ORCLx" };
 
 const sum = (list) => {
-  const s = { buys: list.length, usdc: 0, passUsdc: 0, pass: 0, direct: 0, unresolved: 0, hpUsdc: 0, counts: {} };
+  const s = { buys: list.length, usdc: 0, passUsdc: 0, pass: 0, retained: 0, unresolved: 0, hpUsdc: 0, counts: {} };
   for (const r of list) {
     const usdc = Number(r.fromAmount || 0);
     s.counts[r.state] = (s.counts[r.state] || 0) + 1;
     s.usdc += usdc;
     if (r.state.startsWith("UNRESOLVED")) { s.unresolved++; continue; }
     if (r.state === "PASS_THROUGH") { s.passUsdc += usdc; s.pass++; if (r.traced?.mint === HP) s.hpUsdc += usdc; }
-    if (r.state === "DIRECT") s.direct++;
+    if (r.state === "RETAINED") s.retained++;
   }
   s.passShare = s.usdc ? +(100 * s.passUsdc / s.usdc).toFixed(2) : null;
   s.hpShare = s.usdc ? +(100 * s.hpUsdc / s.usdc).toFixed(2) : null;

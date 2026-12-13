@@ -1,4 +1,4 @@
-// Classify captured buys as direct or pass-through from finalized Solana transactions.
+// Classify captured buys as pass-through or retained from finalized Solana transactions.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 
 const RPCS = ["https://solana-rpc.publicnode.com", "https://api.mainnet-beta.solana.com"];

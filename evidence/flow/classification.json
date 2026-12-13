@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T17:00:30.048Z",
+ "generated_at": "2026-12-13T20:43:14.180Z",
  "rows": [
   {
    "sig": "2QYmnw3SPDkuyDKYdYG5d14ur4vx4iMXRUktX8L6zWefBCQS1V7haTkYRfsLtm2LZXn3fMbdYdra5ohGmq7Af9tL",
@@ -195,7 +195,7 @@
    "fromAmount": "258.044254",
    "toAmount": "0.72996316",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -252,7 +252,7 @@
    "fromAmount": "35.396198",
    "toAmount": "0.1001509",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -281,7 +281,7 @@
    "fromAmount": "338.794184",
    "toAmount": "0.95865914",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -296,7 +296,7 @@
    "fromAmount": "1.0",
    "toAmount": "0.00282979",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -388,7 +388,7 @@
    "fromAmount": "299.794785",
    "toAmount": "0.84874463",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -403,7 +403,7 @@
    "fromAmount": "126.94834",
    "toAmount": "0.35937308",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -418,7 +418,7 @@
    "fromAmount": "349.747914",
    "toAmount": "0.99",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -433,7 +433,7 @@
    "fromAmount": "126.928413",
    "toAmount": "0.35925303",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -630,7 +630,7 @@
    "fromAmount": "34.714462",
    "toAmount": "0.09835275",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -792,7 +792,7 @@
    "fromAmount": "350.112242",
    "toAmount": "0.9918842",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -849,7 +849,7 @@
    "fromAmount": "98.906897",
    "toAmount": "0.28023451",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -864,7 +864,7 @@
    "fromAmount": "75.329655",
    "toAmount": "0.21343964",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -879,7 +879,7 @@
    "fromAmount": "304.530438",
    "toAmount": "0.8629199",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -894,7 +894,7 @@
    "fromAmount": "76.135305",
    "toAmount": "0.21575287",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -909,7 +909,7 @@
    "fromAmount": "8.702431",
    "toAmount": "0.0246614",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -924,7 +924,7 @@
    "fromAmount": "239.280725",
    "toAmount": "0.67811649",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -939,7 +939,7 @@
    "fromAmount": "80.169979",
    "toAmount": "0.22721284",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -954,7 +954,7 @@
    "fromAmount": "316.007367",
    "toAmount": "0.89567138",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -969,7 +969,7 @@
    "fromAmount": "121.14786",
    "toAmount": "0.34340037",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -984,7 +984,7 @@
    "fromAmount": "560.219976",
    "toAmount": "1.58816592",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -999,7 +999,7 @@
    "fromAmount": "53.19099",
    "toAmount": "0.15080731",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1014,7 +1014,7 @@
    "fromAmount": "349.125107",
    "toAmount": "0.99",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1029,7 +1029,7 @@
    "fromAmount": "126.914878",
    "toAmount": "0.35984103",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1044,7 +1044,7 @@
    "fromAmount": "126.769001",
    "toAmount": "0.35944353",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1059,7 +1059,7 @@
    "fromAmount": "133.98827",
    "toAmount": "0.37997756",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1074,7 +1074,7 @@
    "fromAmount": "48.513347",
    "toAmount": "0.13758351",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1089,7 +1089,7 @@
    "fromAmount": "126.694385",
    "toAmount": "0.35931552",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1104,7 +1104,7 @@
    "fromAmount": "381.163465",
    "toAmount": "1.08110741",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1119,7 +1119,7 @@
    "fromAmount": "221.139071",
    "toAmount": "0.6272913",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1134,7 +1134,7 @@
    "fromAmount": "152.617294",
    "toAmount": "0.43294847",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1149,7 +1149,7 @@
    "fromAmount": "203.419859",
    "toAmount": "0.57710274",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1164,7 +1164,7 @@
    "fromAmount": "287.440294",
    "toAmount": "0.81553969",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1200,7 +1200,7 @@
    "fromAmount": "200.971072",
    "toAmount": "0.57025434",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1215,7 +1215,7 @@
    "fromAmount": "70.510469",
    "toAmount": "0.20008267",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1230,7 +1230,7 @@
    "fromAmount": "200.942681",
    "toAmount": "0.57030446",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1245,7 +1245,7 @@
    "fromAmount": "200.954039",
    "toAmount": "0.57026071",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1260,7 +1260,7 @@
    "fromAmount": "126.697883",
    "toAmount": "0.35956614",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1275,7 +1275,7 @@
    "fromAmount": "49.304425",
    "toAmount": "0.13992065",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1332,7 +1332,7 @@
    "fromAmount": "126.592402",
    "toAmount": "0.3593641",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1368,7 +1368,7 @@
    "fromAmount": "200.834354",
    "toAmount": "0.57019188",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1383,7 +1383,7 @@
    "fromAmount": "200.851386",
    "toAmount": "0.57019975",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1398,7 +1398,7 @@
    "fromAmount": "126.704668",
    "toAmount": "0.3596667",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1413,7 +1413,7 @@
    "fromAmount": "126.910568",
    "toAmount": "0.36023502",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1428,7 +1428,7 @@
    "fromAmount": "348.666312",
    "toAmount": "0.99",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1464,7 +1464,7 @@
    "fromAmount": "347.813777",
    "toAmount": "0.98777905",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1479,7 +1479,7 @@
    "fromAmount": "401.537807",
    "toAmount": "1.14049916",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1494,7 +1494,7 @@
    "fromAmount": "47.534651",
    "toAmount": "0.13502434",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1509,7 +1509,7 @@
    "fromAmount": "200.760385",
    "toAmount": "0.5702932",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1524,7 +1524,7 @@
    "fromAmount": "22.264962",
    "toAmount": "0.06324972",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1539,7 +1539,7 @@
    "fromAmount": "3.5",
    "toAmount": "0.00994275",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1554,7 +1554,7 @@
    "fromAmount": "77.15838",
    "toAmount": "0.21897015",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1569,7 +1569,7 @@
    "fromAmount": "641.310032",
    "toAmount": "1.82035407",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1584,7 +1584,7 @@
    "fromAmount": "200.877221",
    "toAmount": "0.5701037",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1599,7 +1599,7 @@
    "fromAmount": "80.21354",
    "toAmount": "0.22771462",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1614,7 +1614,7 @@
    "fromAmount": "18.569508",
    "toAmount": "0.05271706",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1629,7 +1629,7 @@
    "fromAmount": "243.992899",
    "toAmount": "0.69270476",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1644,7 +1644,7 @@
    "fromAmount": "80.21778",
    "toAmount": "0.22775426",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1659,7 +1659,7 @@
    "fromAmount": "235.980915",
    "toAmount": "0.67003432",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1674,7 +1674,7 @@
    "fromAmount": "80.222563",
    "toAmount": "0.22779331",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1689,7 +1689,7 @@
    "fromAmount": "80.231067",
    "toAmount": "0.22782392",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1704,7 +1704,7 @@
    "fromAmount": "83.540269",
    "toAmount": "0.23722759",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1719,7 +1719,7 @@
    "fromAmount": "85.010743",
    "toAmount": "0.24141047",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1734,7 +1734,7 @@
    "fromAmount": "240.706512",
    "toAmount": "0.68358912",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1749,7 +1749,7 @@
    "fromAmount": "80.237781",
    "toAmount": "0.22788244",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1764,7 +1764,7 @@
    "fromAmount": "80.23892",
    "toAmount": "0.22789214",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1779,7 +1779,7 @@
    "fromAmount": "91.95893",
    "toAmount": "0.26118691",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1794,7 +1794,7 @@
    "fromAmount": "152.19274",
    "toAmount": "0.43228502",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1809,7 +1809,7 @@
    "fromAmount": "240.733692",
    "toAmount": "0.68382238",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1824,7 +1824,7 @@
    "fromAmount": "66.974413",
    "toAmount": "0.19025627",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1839,7 +1839,7 @@
    "fromAmount": "160.497351",
    "toAmount": "0.45594809",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1854,7 +1854,7 @@
    "fromAmount": "278.336633",
    "toAmount": "0.7907726",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1869,7 +1869,7 @@
    "fromAmount": "0.001853",
    "toAmount": "0.00000526",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1884,7 +1884,7 @@
    "fromAmount": "200.649493",
    "toAmount": "0.57010665",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1899,7 +1899,7 @@
    "fromAmount": "624.704698",
    "toAmount": "1.77536251",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1914,7 +1914,7 @@
    "fromAmount": "200.638094",
    "toAmount": "0.57011472",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1929,7 +1929,7 @@
    "fromAmount": "129.788425",
    "toAmount": "0.36889791",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1944,7 +1944,7 @@
    "fromAmount": "763.298233",
    "toAmount": "2.17",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1959,7 +1959,7 @@
    "fromAmount": "1682.39387",
    "toAmount": "4.78490138",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1974,7 +1974,7 @@
    "fromAmount": "196.958098",
    "toAmount": "0.55984615",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -1989,7 +1989,7 @@
    "fromAmount": "200.450095",
    "toAmount": "0.57028249",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -2004,7 +2004,7 @@
    "fromAmount": "126.560762",
    "toAmount": "0.36008655",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   },
   {
@@ -2019,23 +2019,8 @@
    "fromAmount": "29.322513",
    "toAmount": "0.08342963",
    "window": "FULL",
-   "state": "DIRECT",
+   "state": "RETAINED",
    "traced": null
   }
- ],
- "summary": {
-  "tslax|FULL": {
-   "buys": 125,
-   "usdc": 22830.60803800001,
-   "passUsdc": 3639.826636,
-   "hpUsdc": 0,
-   "counts": {
-    "PASS_THROUGH": 27,
-    "UNRESOLVED": 16,
-    "DIRECT": 82
-   },
-   "unresolved": 16,
-   "passShare": 15.94
-  }
- }
+ ]
 }
