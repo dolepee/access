@@ -6,18 +6,16 @@ const rows = c.rows.filter((r) => r.side === "buy");
 const HOUR_START = Date.parse("2026-12-13T10:30:00Z");
 const HOUR_END = Date.parse("2026-12-13T11:30:00Z");
 const HP = "CHtVHoDYkU7Tn1DQTzdqKCBys8XBzJGrsJy3SyTSRt3g";
+const NAMES = { tslax: "TSLAx", nvdax: "NVDAx", aaplx: "AAPLx", orclx: "ORCLx" };
 
 const sum = (list) => {
-  const s = { buys: list.length, usdc: 0, passUsdc: 0, pass: 0, direct: 0, unresolved: 0, hpUsdc: 0 };
+  const s = { buys: list.length, usdc: 0, passUsdc: 0, pass: 0, direct: 0, unresolved: 0, hpUsdc: 0, counts: {} };
   for (const r of list) {
     const usdc = Number(r.fromAmount || 0);
+    s.counts[r.state] = (s.counts[r.state] || 0) + 1;
     if (r.state.startsWith("UNRESOLVED")) { s.unresolved++; continue; }
     s.usdc += usdc;
-    if (r.state === "PASS_THROUGH") {
-      s.passUsdc += usdc;
-      s.pass++;
-      if (r.traced?.mint === HP) s.hpUsdc += usdc;
-    }
+    if (r.state === "PASS_THROUGH") { s.passUsdc += usdc; s.pass++; if (r.traced?.mint === HP) s.hpUsdc += usdc; }
     if (r.state === "DIRECT") s.direct++;
   }
   s.passShare = s.usdc ? +(100 * s.passUsdc / s.usdc).toFixed(2) : null;
@@ -25,16 +23,38 @@ const sum = (list) => {
   return s;
 };
 
-const inHour = rows.filter((r) => Date.parse(r.ts) >= HOUR_START && Date.parse(r.ts) < HOUR_END);
-const data = {
-  ticker: "TSLAx",
-  pool: "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
-  windows: {
-    hour: { label: "10:30–11:30 UTC, 13 Dec", ...sum(inHour) },
-    full: { label: "Captured feed, 03:12–11:05 UTC", ...sum(rows) },
-  },
-  rows: rows.map((r) => ({ t: r.ts, sig: r.sig, usdc: +Number(r.fromAmount || 0).toFixed(6), state: r.state, mint: r.traced?.mint || null })),
-};
+// Group by ticker, then by capture window id.
+const pools = {};
+for (const r of rows) {
+  const t = (r.ticker || "").toLowerCase() === "tslax" ? "tslax" : (r.ticker || "").toLowerCase();
+  const p = (pools[t] ||= { name: NAMES[t] || t.toUpperCase(), windows: {}, rows: [] });
+  p.rows.push(r);
+  const w = r.window || "FULL";
+  (p.windows[w] ||= []).push(r);
+}
+
+const data = { pools: {} };
+for (const [t, p] of Object.entries(pools)) {
+  const out = { name: p.name, windows: {} };
+  const full = p.windows.FULL || [];
+  if (full.length) {
+    const hour = full.filter((r) => Date.parse(r.ts) >= HOUR_START && Date.parse(r.ts) < HOUR_END);
+    out.windows.hour = { label: "One hour · 10:30–11:30 UTC, 13 Dec", ...sum(hour) };
+    out.windows.full = { label: "Captured span · 03:12–11:05 UTC, 13 Dec", ...sum(full) };
+  }
+  for (const id of ["A", "B"]) {
+    if (!p.windows[id]) continue;
+    out.windows[id] = {
+      label: id === "A" ? "Monday 10:30–11:30 UTC" : "Monday 14:30–15:30 UTC",
+      ...sum(p.windows[id]),
+    };
+  }
+  out.rows = p.rows.map((r) => ({ t: r.ts, sig: r.sig, usdc: +Number(r.fromAmount || 0).toFixed(6), state: r.state, w: r.window || "FULL", mint: r.traced?.mint || null }));
+  data.pools[t] = out;
+}
+
+const firstPool = Object.keys(data.pools)[0] || "tslax";
+const firstWindow = data.pools[firstPool]?.windows?.hour ? "hour" : "A";
 
 mkdirSync("web/flow/check", { recursive: true });
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"/>
@@ -45,12 +65,12 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"/>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead"><a class="wordmark" href="/">Access</a><nav><a href="/">Explore</a><a href="/flow/">Follow the stock</a><a href="/study/">Market study</a><a href="/board/">Asset directory</a><a href="/method/">Methodology</a></nav></header>
 <main id="main">
-  <p class="kicker">Volume integrity · TSLAx / USDC</p>
+  <p class="kicker" id="kicker">Volume integrity</p>
   <h1 class="page-title">Is the volume real?</h1>
   <p class="standfirst" id="lead"></p>
-  <div class="segmented" id="win" role="group" aria-label="Window">
-    <button data-w="hour" class="on" aria-pressed="true">One hour</button>
-    <button data-w="full" aria-pressed="false">Captured span</button>
+  <div class="filters" id="ctl">
+    <label>Pool <select id="pool"></select></label>
+    <label>Window <select id="win"></select></label>
   </div>
   <section class="paper">
     <div class="facts" id="stats"></div>
@@ -59,24 +79,30 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"/>
   <h2 class="sub-title">Buys behind the number</h2>
   <div class="table-wrap"><table><thead><tr><th>Time (UTC)</th><th class="num">USDC</th><th>Class</th><th>Signature</th></tr></thead><tbody id="rows"></tbody></table></div>
   <p class="note">Pass-through means the stock was traced into a second swap in the same transaction. A retained balance or an unreadable transaction never counts as demand. Routing is not intent.</p>
-  <p class="note">HP-specific share is shown separately: it counts only buys routed into the token followed in the 13 Dec story.</p>
+  <p class="note">The HP-only share is shown separately: it counts only buys routed into the token followed in the 13 Dec story. Tuesday's windows appear here once captured.</p>
 </main>
 <script>const D=${JSON.stringify(data)};
 const fmt=(n)=>n.toLocaleString("en-US",{maximumFractionDigits:2});
-function draw(w){
-  const s=D.windows[w];
-  document.getElementById("lead").textContent = w==="hour"
-    ? \`In one hour, \${s.passShare}% of \${fmt(s.usdc)} USDC of TSLAx buys left the pool in the same transaction to buy something else.\`
-    : \`Across the captured span, \${s.passShare}% of \${fmt(s.usdc)} USDC was routed onward. Zoom into a single hour and the same activity can read as almost all of it.\`;
+const poolSel=document.getElementById("pool"), winSel=document.getElementById("win");
+Object.entries(D.pools).forEach(([k,v])=>{const o=document.createElement("option");o.value=k;o.textContent=v.name;poolSel.append(o);});
+poolSel.value=${JSON.stringify(firstPool)};
+function fillWindows(){const p=D.pools[poolSel.value];winSel.innerHTML="";Object.entries(p.windows).forEach(([k,v])=>{const o=document.createElement("option");o.value=k;o.textContent=v.label;winSel.append(o);});if(!p.windows[${JSON.stringify(firstWindow)}])winSel.selectedIndex=0;}
+function draw(){
+  const p=D.pools[poolSel.value]; const k=winSel.value; const s=p.windows[k]||Object.values(p.windows)[0]; const key=p.windows[k]?k:Object.keys(p.windows)[0];
+  document.getElementById("kicker").textContent="Volume integrity · "+p.name;
+  document.getElementById("lead").textContent = key==="hour"
+    ? \`In one hour, \${s.passShare}% of \${fmt(s.usdc)} USDC of \${p.name} buys left the pool in the same transaction to buy something else.\`
+    : key==="full" ? \`Across the captured span, \${s.passShare}% of \${fmt(s.usdc)} USDC was routed onward. Zoom into a single hour and the same activity can read as almost all of it.\`
+    : \`\${s.label}: \${s.passShare==null?"no usable buys":s.passShare+"% of "+fmt(s.usdc)+" USDC routed onward"}.\`;
   const stats=[["Buys",s.buys],["USDC bought",fmt(s.usdc)],["Routed onward",fmt(s.passUsdc)],["Share routed",s.passShare==null?"—":s.passShare+"%"],["Into HP only",s.hpShare==null?"—":s.hpShare+"%"],["Direct",s.direct],["Unresolved",s.unresolved]];
-  document.getElementById("stats").innerHTML=stats.map(([k,v])=>\`<div><dt>\${k}</dt><dd>\${v}</dd></div>\`).join("");
+  document.getElementById("stats").innerHTML=stats.map(([a,b])=>\`<div><dt>\${a}</dt><dd>\${b}</dd></div>\`).join("");
   document.getElementById("note").textContent = s.unresolved ? \`\${s.unresolved} transaction(s) could not be read and are excluded from the share, not counted as zero or as direct.\` : "Every buy in this view was read from a finalized transaction.";
-  const from=w==="hour"?${HOUR_START}:0, to=w==="hour"?${HOUR_END}:Infinity;
-  const list=D.rows.filter(r=>{const t=Date.parse(r.t);return t>=from&&t<to;}).sort((a,b)=>a.t<b.t?1:-1);
-  document.getElementById("rows").innerHTML=list.map(r=>\`<tr><td>\${r.t.slice(11,19)}</td><td class="num">\${fmt(r.usdc)}</td><td><span class="chip \${r.state==="PASS_THROUGH"?"warn":r.state==="DIRECT"?"ok":"unknown"}">\${r.state.toLowerCase().replace(/_/g," ")}</span></td><td><a href="https://explorer.solana.com/tx/\${r.sig}" target="_blank" rel="noopener">\${r.sig.slice(0,10)}…</a></td></tr>\`).join("");
+  const list=p.rows.filter(r=>r.w===(key==="hour"||key==="full"?"FULL":key) && (key!=="hour" || (Date.parse(r.t)>=${HOUR_START}&&Date.parse(r.t)<${HOUR_END}))).sort((a,b)=>a.t<b.t?1:-1);
+  document.getElementById("rows").innerHTML=list.map(r=>\`<tr><td>\${r.t.slice(11,19)}</td><td class="num">\${fmt(r.usdc)}</td><td><span class="chip \${r.state==="PASS_THROUGH"?"warn":r.state==="DIRECT"?"ok":"unknown"}">\${r.state.toLowerCase().replace(/_/g," ")}</span></td><td><a href="https://explorer.solana.com/tx/\${r.sig}" target="_blank" rel="noopener">\${r.sig.slice(0,10)}…</a></td></tr>\`).join("")||'<tr><td colspan="4" class="empty">No captures for this window yet.</td></tr>';
 }
-document.querySelectorAll("[data-w]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-w]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b?"true":"false")});draw(b.dataset.w)}));
-draw("hour");
+poolSel.addEventListener("change",()=>{fillWindows();draw();});
+winSel.addEventListener("change",draw);
+fillWindows();draw();
 </script></body></html>`;
 writeFileSync("web/flow/check/index.html", html);
-console.log("flow check built", JSON.stringify({ hour: data.windows.hour.passShare, full: data.windows.full.passShare, hp: data.windows.full.hpShare }));
+console.log("built", JSON.stringify(Object.fromEntries(Object.entries(data.pools).map(([k,v]) => [k, Object.fromEntries(Object.entries(v.windows).map(([w,s]) => [w, s.passShare]))]))));
