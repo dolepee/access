@@ -59,8 +59,12 @@
     const trades = (j?.data || []).map((t) => t.attributes || {});
     if (!trades.length) { status.textContent = "No trades returned for that pool."; return; }
     const cutoff = Date.now() - hours * 3600_000;
-    const buys = trades.filter((t) => t.kind === "buy" && Date.parse(t.block_timestamp) >= cutoff).slice(0, MAX_TX);
+    const allBuys = trades.filter((t) => t.kind === "buy" && Date.parse(t.block_timestamp) >= cutoff);
+    const buys = allBuys.slice(0, MAX_TX);
+    const capped = allBuys.length > buys.length;
     if (!buys.length) { status.textContent = "No buys in that window. Try a longer window."; return; }
+    const times = allBuys.map((t) => Date.parse(t.block_timestamp)).filter(Boolean).sort((a, b) => a - b);
+    const span = times.length ? `${new Date(times[0]).toISOString().slice(11, 16)}–${new Date(times[times.length - 1]).toISOString().slice(11, 16)} UTC` : "unknown";
     const stock = buys.map((b) => (b.to_token_address === USDC ? b.from_token_address : b.to_token_address)).find(Boolean);
     if (!stock) { status.textContent = "Could not identify the stock side of this pool."; return; }
 
@@ -84,12 +88,14 @@
       await new Promise((r) => setTimeout(r, 120));
     }
     const share = usdc ? (100 * passUsdc / usdc).toFixed(2) : null;
-    status.textContent = `${buys.length} buys read · ${unresolved} unreadable · window ${hours}h`;
+    status.textContent = capped
+      ? `Sampled the most recent ${buys.length} of ${allBuys.length} buys · ${unresolved} unreadable · feed covers ${span}`
+      : `${buys.length} buys read · ${unresolved} unreadable · feed covers ${span}`;
     out.innerHTML = `
       <div class="verdict">
         <p class="big">${share == null ? "—" : share + "%"}</p>
         <p class="note">of ${fmt(usdc)} USDC of buying left this pool in the same transaction to buy something else.</p>
-        <p class="note">${pass} routed · ${direct} direct · ${unresolved} unreadable${unresolved && rows.find((r) => r.why) ? ` (reason: ${rows.find((r) => r.why).why})` : ""}. Routing is not intent; an unreadable transaction is not zero.</p>
+        <p class="note">${capped ? "Sampled share — the feed returns a limited number of recent trades, so this is not the full window. " : ""}${pass} routed · ${direct} direct · ${unresolved} unreadable${unresolved && rows.find((r) => r.why) ? ` (reason: ${rows.find((r) => r.why).why})` : ""}. Routing is not intent; an unreadable transaction is not zero.</p>
       </div>
       <div class="table-wrap"><table><thead><tr><th>USDC</th><th>Class</th><th>Signature</th></tr></thead><tbody>
       ${rows.map((r) => `<tr><td class="num">${fmt(r.amount)}</td><td><span class="chip ${r.state === "PASS_THROUGH" ? "warn" : r.state === "DIRECT" ? "ok" : "unknown"}">${r.state.toLowerCase().replace(/_/g, " ")}</span></td><td><a href="https://explorer.solana.com/tx/${r.sig}" target="_blank" rel="noopener">${r.sig.slice(0, 10)}…</a></td></tr>`).join("")}
