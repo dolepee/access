@@ -5,3 +5,6 @@ out/
 dist/
 *.log
 .DS_Store
+
+# private working documents stay out of the repository
+docs/SUBMISSION.md
