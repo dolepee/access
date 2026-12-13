@@ -1,0 +1,141 @@
+{
+ "locked_at": "2026-12-13T13:07:51.110Z",
+ "rule": "largest USDC-side reserve at lock time",
+ "pools": {
+  "tslax": {
+   "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+   "chosen": {
+    "address": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+    "name": "TSLAx / USDC",
+    "reserve": 1905740.3183
+   },
+   "considered": [
+    {
+     "address": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+     "name": "TSLAx / USDC",
+     "reserve": 1905740.3183
+    },
+    {
+     "address": "HHQUnUbmWLrYzkscDY1C3deEFbGtiGBGoHjpANogmvum",
+     "name": "TSLAx / USDC",
+     "reserve": 304340.9704
+    },
+    {
+     "address": "6FQQyf7UcyU86TZC1cmAcfC4a18SJyDggEKtQfTJWmfs",
+     "name": "TSLAx / USDC",
+     "reserve": 133549.3233
+    },
+    {
+     "address": "9p7abUFv31ycgu9kckvnoqMMvBy67dqTDM2m6HP9xokN",
+     "name": "TSLAx / USDC",
+     "reserve": 47585.7393
+    }
+   ]
+  },
+  "nvdax": {
+   "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+   "chosen": {
+    "address": "49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6",
+    "name": "NVDAx / USDC",
+    "reserve": 2361962.4546
+   },
+   "considered": [
+    {
+     "address": "49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6",
+     "name": "NVDAx / USDC",
+     "reserve": 2361962.4546
+    },
+    {
+     "address": "GjLusGo2z3mnXPmebhhNt9ocMDJgfdxrDFctVF8Ev3Kg",
+     "name": "NVDAx / USDC",
+     "reserve": 195913.268
+    },
+    {
+     "address": "6R4r93V5fcMzc13CL2enEepDSYcr4Qx3ptZBDwudTXCo",
+     "name": "NVDAx / USDC",
+     "reserve": 127774.6939
+    },
+    {
+     "address": "8Xx3VeN92DsZksHs2nXMiJUcR5JBofqmbXqacoeUTj2g",
+     "name": "NVDAx / USDC",
+     "reserve": 66790.8671
+    },
+    {
+     "address": "4KqQN6u1pFKroFE2jVEhoepAMRKPcuAzWVDCgm9zRBYN",
+     "name": "NVDAx / USDC",
+     "reserve": 54036.0265
+    }
+   ]
+  },
+  "aaplx": {
+   "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+   "chosen": {
+    "address": "CKwJZwm7oj3nu4653N1EpDrqXbXAYXoPFiPeEnLouF8y",
+    "name": "AAPLx / USDC",
+    "reserve": 283643.6425
+   },
+   "considered": [
+    {
+     "address": "CKwJZwm7oj3nu4653N1EpDrqXbXAYXoPFiPeEnLouF8y",
+     "name": "AAPLx / USDC",
+     "reserve": 283643.6425
+    },
+    {
+     "address": "ApniVWuZbZoruTAJdyJcLBA4AVw4DKGdV5fHxo6qrAZT",
+     "name": "AAPLx / USDC",
+     "reserve": 258258.1985
+    },
+    {
+     "address": "EHdow7Yhmr1ac8Qff9Co1LhSosr38puA6zLd4cbJLdpV",
+     "name": "AAPLx / USDC",
+     "reserve": 34228.3007
+    },
+    {
+     "address": "9ZzFS5poUyyd1BMogv9LmcihFvC7KTBC1mioTDtnCuGB",
+     "name": "AAPLx / USDC",
+     "reserve": 17207.7893
+    },
+    {
+     "address": "Djdm88bGU5NLHvMEWCZqsbLGd28vL8KeS2mxejTnPzoW",
+     "name": "AAPLx / USDC",
+     "reserve": 12382.439
+    }
+   ]
+  },
+  "orclx": {
+   "mint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL",
+   "chosen": {
+    "address": "GWjPMHYsmdosbMCPx14N627qf5WhpaxAwNBRCfqP9CM9",
+    "name": "ORCLx / USDC",
+    "reserve": 10352.3272
+   },
+   "considered": [
+    {
+     "address": "GWjPMHYsmdosbMCPx14N627qf5WhpaxAwNBRCfqP9CM9",
+     "name": "ORCLx / USDC",
+     "reserve": 10352.3272
+    },
+    {
+     "address": "GKkhPDvEgCxdD28SWL5vmaESL375pquwevTkp17kWTLt",
+     "name": "ORCLx / USDC",
+     "reserve": 567.3113
+    },
+    {
+     "address": "Gv1aca3AFiGatT1KCRdsdgon41Q4RgmKBPUoF4Wrui2b",
+     "name": "ORCLx / USDC",
+     "reserve": 494.5524
+    },
+    {
+     "address": "JDZute66JX6JxnB3oUAKXDVL3PiHeBjFiuRic5AxXBgu",
+     "name": "ORCLx / USDC",
+     "reserve": 462.6952
+    },
+    {
+     "address": "Gfz5mufn8gDUucKHNMFmNYRHfGnG1ES3xitHMwtFqEo1",
+     "name": "ORCLx / USDC",
+     "reserve": 3.9356
+    }
+   ]
+  }
+ }
+}
