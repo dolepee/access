@@ -4,6 +4,16 @@
 
 Quotes only. Nothing is signed, executed or settled. A quoted amount is not proceeds.
 
+## Run it without a key
+
+```bash
+git clone https://github.com/dolepee/access && cd access
+node scripts/build-pages.mjs   # writes the static site to web/
+node scripts/audit.mjs         # checks the published numbers against the evidence
+```
+
+No API key is needed for that: every number the site shows comes from evidence committed alongside it, and the audit fails if a page and its evidence disagree. The interactive check at `/flow/check/` runs in the browser against public endpoints, so it needs no key either.
+
 ## The finding
 
 At 10 USDC, no company's two issuers differ by more than five points. At 1,000 they diverge, and at 10,000 the split is stark:
@@ -103,6 +113,8 @@ node pipeline/check.mjs abbott 1000
 Prints the buy quote, the exit quote, both routes, and the recorded value it is being compared against. Abbott at 1,000 USDC returns 12.54 USDC on xStocks and 982.69 on Ondo; the command re-runs it live and says so if it has moved.
 
 ## The tool, not just the study
+
+`/flow/check/` takes any Solana pool address and a window, reads the buys from GeckoTerminal, verifies each one against finalized Solana transactions in the browser, and reports the share that left the pool in the same transaction to buy something else. It states how many buys it read, how many the feed offered and the exact span covered, and it reports an unreadable transaction rather than counting it as zero.
 
 `/size/` takes a company and a ticket and returns every representation's exit, the best mint to hold, and the gap between them. It reads the same committed evidence; nothing is interpolated, and a size we did not test says so.
 

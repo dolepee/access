@@ -89,7 +89,7 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"/>
   <div class="table-wrap"><table><thead><tr><th>Time (UTC)</th><th class="num">USDC</th><th>Class</th><th>Signature</th></tr></thead><tbody id="rows"></tbody></table></div>
 
   <p class="note">Pass-through means the stock was traced into a second swap in the same transaction. A retained balance or an unreadable transaction never counts as demand. Routing is not intent.</p>
-  <p class="note">The HP-only share is shown separately: it counts only buys routed into the token followed in the 13 Dec story. Tuesday's windows appear here once captured.</p>
+  <p class="note">The HP-only share is shown separately: it counts only buys routed into the token followed in the 13 Dec story. Monday's windows appear here once captured.</p>
 </main>
 <script>const D=${JSON.stringify(data)};
 const fmt=(n)=>n.toLocaleString("en-US",{maximumFractionDigits:2});

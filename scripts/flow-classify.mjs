@@ -1,7 +1,9 @@
 // Classify captured buys as direct or pass-through from finalized Solana transactions.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 
-const RPC = "https://api.mainnet-beta.solana.com";
+const RPCS = ["https://solana-rpc.publicnode.com", "https://api.mainnet-beta.solana.com"];
+let rpcIdx = 0;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
 const prereg = JSON.parse(readFileSync("evidence/flow/prereg-pools.json", "utf8"));
 const INDEX = "evidence/flow/raw/index.jsonl";
@@ -12,14 +14,19 @@ const stockOf = Object.fromEntries(Object.entries(prereg.pools).map(([t, p]) => 
 
 let rpcId = 0;
 async function tx(sig) {
-  for (let i = 0; i < 3; i++) {
-    const res = await fetch(RPC, {
-      method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ jsonrpc: "2.0", id: ++rpcId, method: "getTransaction", params: [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 1, commitment: "finalized" }] }),
-    });
-    if (res.status === 429) { await new Promise((r) => setTimeout(r, 2000)); continue; }
-    const j = await res.json();
-    return j?.result || null;
+  for (let i = 0; i < 6; i++) {
+    const url = RPCS[rpcIdx % RPCS.length];
+    try {
+      const res = await fetch(url, {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: ++rpcId, method: "getTransaction", params: [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 1, commitment: "finalized" }] }),
+      });
+      if (res.status === 429 || res.status === 403) { rpcIdx++; await sleep(1500 * (i + 1)); continue; }
+      const j = await res.json();
+      if (j?.result) return j.result;
+      if (j?.error) { await sleep(600); continue; }
+      return null;
+    } catch { rpcIdx++; await sleep(800); }
   }
   return null;
 }

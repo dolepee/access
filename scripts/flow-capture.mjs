@@ -4,8 +4,11 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, appendFileSync } fr
 import { join } from "node:path";
 
 const KEY = process.env.COINGECKO_API_KEY;
-if (!KEY) { console.error("COINGECKO_API_KEY not set"); process.exit(1); }
-const H = { "x-cg-pro-api-key": KEY };
+// Public GeckoTerminal works without a key at a lower rate. Monday must not depend on a key we may not have.
+const H = KEY ? { "x-cg-pro-api-key": KEY } : {};
+const PACE = KEY ? 0 : 2200;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+if (!KEY) console.error("no key: using the public feed, paced at one request every 2.2s");
 const GT = "https://api.geckoterminal.com/api/v2";
 const prereg = JSON.parse(readFileSync("evidence/flow/prereg-pools.json", "utf8"));
 const RAW = "evidence/flow/raw";
