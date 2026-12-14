@@ -36,6 +36,22 @@ check(!/loses 108/.test(study), "study does not claim a realised loss for Oracle
 const home = read("web/index.html");
 check(home.includes("99.95%") && home.includes("15.94%") && home.includes("5.39%") && home.includes("href=\"/flow/\""), "home states both windows and the HP-only share, and links to the story");
 check(home.includes("chart"), "home renders the distribution chart");
+// The routed-share headline must be reproducible from the classification file
+const sat = JSON.parse(read("evidence/flow/classification.json")).rows.filter((r) => r.side === "buy" && r.window === "FULL");
+const HP = "CHtVHoDYkU7Tn1DQTzdqKCBys8XBzJGrsJy3SyTSRt3g";
+const usdOf = (r) => Number(r.fromAmount || 0);
+const totalSat = sat.reduce((a, r) => a + usdOf(r), 0);
+const passSat = sat.filter((r) => r.state === "PASS_THROUGH");
+const share = (100 * passSat.reduce((a, r) => a + usdOf(r), 0) / totalSat).toFixed(2);
+const hpShare = (100 * passSat.filter((r) => r.traced?.mint === HP).reduce((a, r) => a + usdOf(r), 0) / totalSat).toFixed(2);
+const hour = sat.filter((r) => Date.parse(r.ts) >= Date.parse("2026-12-13T10:30:00Z") && Date.parse(r.ts) < Date.parse("2026-12-13T11:30:00Z"));
+const hourPass = hour.filter((r) => r.state === "PASS_THROUGH");
+const hourShare = (100 * hourPass.reduce((a, r) => a + usdOf(r), 0) / hour.reduce((a, r) => a + usdOf(r), 0)).toFixed(2);
+check(sat.length === 125 && passSat.length === 27, `classification: 125 buys, 27 pass-through (${sat.length}, ${passSat.length})`);
+check(share === "15.94" && hpShare === "5.39", `classification gives 15.94% (got ${share}) and 5.39% HP (got ${hpShare})`);
+check(hour.length === 9 && hourPass.length === 8 && hourShare === "99.95", `hour gives 8 of 9 and 99.95% (got ${hourPass.length}/${hour.length}, ${hourShare}%)`);
+check(home.includes(share + "%") && home.includes(hpShare + "%") && home.includes(hourShare + "%"), "home numbers match the classification");
+
 
 const evidencePage = read("web/evidence/index.html");
 check(evidencePage.includes("1,338"), "evidence page states 1,338 mints");
