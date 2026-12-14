@@ -15,6 +15,11 @@ for (const r of rows) {
   await new Promise((s) => setTimeout(s, 900));
 }
 const at = new Date().toISOString();
-writeFileSync("evidence/requote.json", JSON.stringify({ at, size_usdc: 1000, rows: out }, null, 1));
+// A second run must not overwrite the study's baseline re-quote, which is the
+// evidence behind the "3h later" column. Label it instead.
+const label = (process.env.RUN_LABEL || "").trim().toLowerCase();
+const outPath = label && label !== "saturday" ? `evidence/requote-${label}.json` : "evidence/requote.json";
+writeFileSync(outPath, JSON.stringify({ at, size_usdc: 1000, label: label || "saturday", rows: out }, null, 1));
+console.log("wrote " + outPath);
 const two = out.filter((r) => r.state === "TWO_WAY");
 console.log(`re-quoted ${out.length}; two-way ${two.length}; within 1pp ${two.filter((r) => Math.abs(r.delta) <= 1).length}; largest move ${Math.max(...two.map((r) => Math.abs(r.delta))).toFixed(2)}pp`);
