@@ -790,7 +790,7 @@ writeFileSync(join(OUT, "study/index.html"), `${head("Saturday: what came back",
 
   <h2 class="sub-title">What it does not show</h2>
   <ul class="files">
-    <li>It is a Saturday. Ondo instruments run a 24/5 schedule, so some absences are market hours. The panel re-runs Monday at 14:45 UTC and is published beside this one.</li>
+    <li>It is a Saturday. Ondo instruments run a 24/5 schedule, so some absences are market hours. The same panel ran again on Monday during US hours and is published beside this one.</li>
     <li>Two sequential quotes cannot measure how a real first leg would move the market, nor network fees or eligibility.</li>
     <li>Extreme returns usually indicate a thin or mispriced pool. Route and pool depth are on every row so the reader can judge.</li>
   </ul>
@@ -834,7 +834,7 @@ writeFileSync(join(OUT, "compare/index.html"), `${head("Saturday vs Monday", "..
   <p class="kicker">Comparison${comparison ? ` · ${esc(comparison.from.label)} → ${esc(comparison.to.label)}` : " · pending"}</p>
   <h1 class="page-title">${comparison ? "What changed when the market opened" : "Same panel, market open"}</h1>
   <p class="standfirst">${comparison
-    ? "Every leg quoted again at 14:45 UTC. A change is only claimed where both runs returned a number; anything else is listed as unresolved with its reason."
+    ? `Every leg quoted again at ${esc(new Date(comparison.to.at).toISOString().slice(0,16).replace("T"," "))} UTC, the same twelve companies and the same two sizes as Saturday. A change is only claimed where both runs returned a number; anything else is listed as unresolved with its reason.`
     : "On Saturday, one Ondo representation returned nothing at either size because these instruments trade 24/5. Monday re-runs the identical panel during US hours and this page shows what moved, what did not, and what stayed unknown."}</p>
   ${cmpBody}
 </main>

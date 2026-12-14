@@ -27,7 +27,16 @@ for (const c of list) {
 }
 
 const all = [...groups.entries()].filter(([, g]) => g.xstock && g.ondo);
-const wanted = (process.env.PANEL_LIST || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+// The panel is pinned: without an explicit PANEL_LIST the run must use the same
+// companies as the baseline, or the comparison silently compares different assets.
+let pinned = process.env.PANEL_LIST || "";
+if (!pinned) {
+  try {
+    pinned = JSON.parse(readFileSync("evidence/panel-list.json", "utf8")).companies.join(",");
+    console.log("panel pinned from evidence/panel-list.json");
+  } catch {}
+}
+const wanted = pinned.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
 const chosen = wanted.length
   ? wanted.map((w) => all.find(([k]) => k === w || k.startsWith(w))).filter(Boolean)
   : all.sort((a, b) => a[0].localeCompare(b[0])).slice(0, Number(process.env.PANEL_SIZE || 12));

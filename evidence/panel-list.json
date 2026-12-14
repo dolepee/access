@@ -1,0 +1,17 @@
+{
+ "note": "The matched panel is pinned. pipeline/panel.mjs reads this list when PANEL_LIST is unset, so a later run compares like with like even if CoinGecko adds assets.",
+ "companies": [
+  "Tesla",
+  "NVIDIA",
+  "Apple",
+  "Microsoft",
+  "Amazon",
+  "Netflix",
+  "AMD",
+  "Coinbase",
+  "Intel",
+  "Oracle",
+  "Abbott",
+  "Accenture"
+ ]
+}

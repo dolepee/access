@@ -12,7 +12,7 @@
 <meta name="description" content="Follow tokenised stocks across Solana pools. Explore observed trades and compare issuer quotes. Access executes nothing."/>
 
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"/>
-<link rel="stylesheet" href="../assets/style.css?v=1797267015622"/>
+<link rel="stylesheet" href="../assets/style.css?v=1797267384925"/>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
@@ -20,13 +20,207 @@
   <nav><a href=".././">Explore</a><a href="../flow/">Volume story</a><a href="../study/">Market study</a><a href="../board/">Asset directory</a><a href="../flow/check/">Check a pool</a><a href="../method/">Methodology</a></nav>
 </header>
 <main id="main">
-  <p class="kicker">Comparison · pending</p>
-  <h1 class="page-title">Same panel, market open</h1>
-  <p class="standfirst">On Saturday, one Ondo representation returned nothing at either size because these instruments trade 24/5. Monday re-runs the identical panel during US hours and this page shows what moved, what did not, and what stayed unknown.</p>
-  <p class="standfirst">The weekday comparison fills at <strong>14:45 UTC on Monday 14 December</strong>, after the US market opens.
-      Until then this page says nothing rather than guessing.</p>
-     <p class="legend">Method: identical panel, identical parameters, one command —
-       <code>node pipeline/panel.mjs</code> then <code>node scripts/compare.mjs evidence/panel-saturday.json evidence/panel-monday.json</code>.</p>
+  <p class="kicker">Comparison · saturday → monday</p>
+  <h1 class="page-title">What changed when the market opened</h1>
+  <p class="standfirst">Every leg quoted again at 2026-12-14 16:55 UTC, the same twelve companies and the same two sizes as Saturday. A change is only claimed where both runs returned a number; anything else is listed as unresolved with its reason.</p>
+  <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Company</th><th scope="col">Ticker</th><th scope="col">Size</th><th scope="col" class="num">saturday</th><th scope="col" class="num">monday</th><th scope="col">Status</th></tr></thead>
+      <tbody><tr>
+        <td>Abbott</td><td>abton</td><td>100</td>
+        <td class="num">98.27%</td>
+        <td class="num">99.69%</td>
+        <td class="small">changed +1.42 pp</td></tr><tr>
+        <td>Abbott</td><td>abton</td><td>1,000</td>
+        <td class="num">98.27%</td>
+        <td class="num">99.64%</td>
+        <td class="small">changed +1.37 pp</td></tr><tr>
+        <td>Abbott</td><td>abtx</td><td>100</td>
+        <td class="num">94.68%</td>
+        <td class="num">99.01%</td>
+        <td class="small">changed +4.33 pp</td></tr><tr>
+        <td>Abbott</td><td>abtx</td><td>1,000</td>
+        <td class="num">1.25%</td>
+        <td class="num">99.39%</td>
+        <td class="small">changed +98.14 pp</td></tr><tr>
+        <td>Accenture</td><td>acnon</td><td>100</td>
+        <td class="num">95.76%</td>
+        <td class="num">99.64%</td>
+        <td class="small">changed +3.88 pp</td></tr><tr>
+        <td>Accenture</td><td>acnon</td><td>1,000</td>
+        <td class="num">95.76%</td>
+        <td class="num">99.64%</td>
+        <td class="small">changed +3.88 pp</td></tr><tr>
+        <td>Accenture</td><td>acnx</td><td>100</td>
+        <td class="num">65.01%</td>
+        <td class="num">99.42%</td>
+        <td class="small">changed +34.41 pp</td></tr><tr>
+        <td>Accenture</td><td>acnx</td><td>1,000</td>
+        <td class="num">7.50%</td>
+        <td class="num">99.42%</td>
+        <td class="small">changed +91.92 pp</td></tr><tr>
+        <td>Amazon</td><td>amznon</td><td>100</td>
+        <td class="num">99.53%</td>
+        <td class="num">99.64%</td>
+        <td class="small">changed +0.11 pp</td></tr><tr>
+        <td>Amazon</td><td>amznon</td><td>1,000</td>
+        <td class="num">99.55%</td>
+        <td class="num">99.64%</td>
+        <td class="small">changed +0.09 pp</td></tr><tr>
+        <td>Amazon</td><td>amznx</td><td>100</td>
+        <td class="num">99.72%</td>
+        <td class="num">99.71%</td>
+        <td class="small">unchanged</td></tr><tr>
+        <td>Amazon</td><td>amznx</td><td>1,000</td>
+        <td class="num">99.72%</td>
+        <td class="num">99.64%</td>
+        <td class="small">changed -0.08 pp</td></tr><tr>
+        <td>AMD</td><td>amdon</td><td>100</td>
+        <td class="num">99.53%</td>
+        <td class="num">99.65%</td>
+        <td class="small">changed +0.12 pp</td></tr><tr>
+        <td>AMD</td><td>amdon</td><td>1,000</td>
+        <td class="num">99.55%</td>
+        <td class="num">99.67%</td>
+        <td class="small">changed +0.12 pp</td></tr><tr>
+        <td>AMD</td><td>amdx</td><td>100</td>
+        <td class="num">98.90%</td>
+        <td class="num">99.51%</td>
+        <td class="small">changed +0.61 pp</td></tr><tr>
+        <td>AMD</td><td>amdx</td><td>1,000</td>
+        <td class="num">98.29%</td>
+        <td class="num">99.64%</td>
+        <td class="small">changed +1.35 pp</td></tr><tr>
+        <td>Apple</td><td>aaplon</td><td>100</td>
+        <td class="num">99.52%</td>
+        <td class="num">99.64%</td>
+        <td class="small">changed +0.12 pp</td></tr><tr>
+        <td>Apple</td><td>aaplon</td><td>1,000</td>
+        <td class="num">99.55%</td>
+        <td class="num">99.65%</td>
+        <td class="small">changed +0.11 pp</td></tr><tr>
+        <td>Apple</td><td>aaplx</td><td>100</td>
+        <td class="num">99.75%</td>
+        <td class="num">99.72%</td>
+        <td class="small">unchanged</td></tr><tr>
+        <td>Apple</td><td>aaplx</td><td>1,000</td>
+        <td class="num">99.75%</td>
+        <td class="num">99.73%</td>
+        <td class="small">unchanged</td></tr><tr>
+        <td>Coinbase</td><td>coinon</td><td>100</td>
+        <td class="num">99.56%</td>
+        <td class="num">99.64%</td>
+        <td class="small">changed +0.08 pp</td></tr><tr>
+        <td>Coinbase</td><td>coinon</td><td>1,000</td>
+        <td class="num">99.57%</td>
+        <td class="num">99.64%</td>
+        <td class="small">changed +0.07 pp</td></tr><tr>
+        <td>Coinbase</td><td>coinx</td><td>100</td>
+        <td class="num">99.71%</td>
+        <td class="num">99.76%</td>
+        <td class="small">changed +0.05 pp</td></tr><tr>
+        <td>Coinbase</td><td>coinx</td><td>1,000</td>
+        <td class="num">99.73%</td>
+        <td class="num">99.66%</td>
+        <td class="small">changed -0.07 pp</td></tr><tr>
+        <td>Intel</td><td>intcon</td><td>100</td>
+        <td class="num">99.53%</td>
+        <td class="num">99.76%</td>
+        <td class="small">changed +0.23 pp</td></tr><tr>
+        <td>Intel</td><td>intcon</td><td>1,000</td>
+        <td class="num">99.55%</td>
+        <td class="num">99.76%</td>
+        <td class="small">changed +0.21 pp</td></tr><tr>
+        <td>Intel</td><td>intcx</td><td>100</td>
+        <td class="num">99.78%</td>
+        <td class="num">99.71%</td>
+        <td class="small">changed -0.07 pp</td></tr><tr>
+        <td>Intel</td><td>intcx</td><td>1,000</td>
+        <td class="num">99.75%</td>
+        <td class="num">99.64%</td>
+        <td class="small">changed -0.1 pp</td></tr><tr>
+        <td>Microsoft</td><td>msfton</td><td>100</td>
+        <td class="num">99.52%</td>
+        <td class="num">99.65%</td>
+        <td class="small">changed +0.13 pp</td></tr><tr>
+        <td>Microsoft</td><td>msfton</td><td>1,000</td>
+        <td class="num">99.55%</td>
+        <td class="num">99.67%</td>
+        <td class="small">changed +0.12 pp</td></tr><tr>
+        <td>Microsoft</td><td>msftx</td><td>100</td>
+        <td class="num">99.75%</td>
+        <td class="num">99.73%</td>
+        <td class="small">unchanged</td></tr><tr>
+        <td>Microsoft</td><td>msftx</td><td>1,000</td>
+        <td class="num">99.75%</td>
+        <td class="num">99.69%</td>
+        <td class="small">changed -0.05 pp</td></tr><tr>
+        <td>Netflix</td><td>nflxon</td><td>100</td>
+        <td class="num">—</td>
+        <td class="num">99.65%</td>
+        <td class="small">gained (TWO_WAY)</td></tr><tr>
+        <td>Netflix</td><td>nflxon</td><td>1,000</td>
+        <td class="num">—</td>
+        <td class="num">99.64%</td>
+        <td class="small">gained (TWO_WAY)</td></tr><tr>
+        <td>Netflix</td><td>nflxx</td><td>100</td>
+        <td class="num">97.40%</td>
+        <td class="num">99.55%</td>
+        <td class="small">changed +2.15 pp</td></tr><tr>
+        <td>Netflix</td><td>nflxx</td><td>1,000</td>
+        <td class="num">93.94%</td>
+        <td class="num">99.58%</td>
+        <td class="small">changed +5.64 pp</td></tr><tr>
+        <td>NVIDIA</td><td>nvdaon</td><td>100</td>
+        <td class="num">99.66%</td>
+        <td class="num">99.70%</td>
+        <td class="small">unchanged</td></tr><tr>
+        <td>NVIDIA</td><td>nvdaon</td><td>1,000</td>
+        <td class="num">99.65%</td>
+        <td class="num">99.64%</td>
+        <td class="small">unchanged</td></tr><tr>
+        <td>NVIDIA</td><td>nvdax</td><td>100</td>
+        <td class="num">99.77%</td>
+        <td class="num">99.81%</td>
+        <td class="small">unchanged</td></tr><tr>
+        <td>NVIDIA</td><td>nvdax</td><td>1,000</td>
+        <td class="num">99.75%</td>
+        <td class="num">99.80%</td>
+        <td class="small">changed +0.05 pp</td></tr><tr>
+        <td>Oracle</td><td>orclon</td><td>100</td>
+        <td class="num">99.53%</td>
+        <td class="num">99.64%</td>
+        <td class="small">changed +0.11 pp</td></tr><tr>
+        <td>Oracle</td><td>orclon</td><td>1,000</td>
+        <td class="num">99.55%</td>
+        <td class="num">99.64%</td>
+        <td class="small">changed +0.09 pp</td></tr><tr>
+        <td>Oracle</td><td>orclx</td><td>100</td>
+        <td class="num">99.35%</td>
+        <td class="num">99.63%</td>
+        <td class="small">changed +0.28 pp</td></tr><tr>
+        <td>Oracle</td><td>orclx</td><td>1,000</td>
+        <td class="num">89.18%</td>
+        <td class="num">99.57%</td>
+        <td class="small">changed +10.39 pp</td></tr><tr>
+        <td>Tesla</td><td>tslaon</td><td>100</td>
+        <td class="num">99.53%</td>
+        <td class="num">99.65%</td>
+        <td class="small">changed +0.12 pp</td></tr><tr>
+        <td>Tesla</td><td>tslaon</td><td>1,000</td>
+        <td class="num">99.55%</td>
+        <td class="num">99.65%</td>
+        <td class="small">changed +0.11 pp</td></tr><tr>
+        <td>Tesla</td><td>tslax</td><td>100</td>
+        <td class="num">99.83%</td>
+        <td class="num">99.79%</td>
+        <td class="small">unchanged</td></tr><tr>
+        <td>Tesla</td><td>tslax</td><td>1,000</td>
+        <td class="num">99.83%</td>
+        <td class="num">99.80%</td>
+        <td class="small">unchanged</td></tr></tbody>
+    </table></div>
+    <h2 class="sub-title">Counts</h2>
+    <ul class="states"><li>unchanged — 9</li><li>changed — 37</li><li>gained (TWO_WAY) — 2</li></ul>
 </main>
 <footer>
   <div class="foot-cols">
@@ -39,6 +233,7 @@
       <a href="../study/">Market study</a>
       <a href="../runs/">Runs</a>
       <a href="../duplicates/">Duplicates</a>
+      <a href="../compare/">Saturday vs Monday</a>
     </div>
     <div>
       <p class="foot-head">Evidence</p>

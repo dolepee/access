@@ -91,10 +91,22 @@ const identity = read("web/duplicates/index.html");
 const stats = JSON.parse(read("web/assets/stats.json"));
 check(identity.includes(`${stats.multiCompanies} companies`), `identity page counts ${stats.multiCompanies} companies with multiple contracts`);
 
-// Compare page must be honest while empty
+// Compare page: honest while empty, and reproducible once the second run exists
 const compare = read("web/compare/index.html");
-check(!/TWO_WAY/.test(compare), "compare page carries no data before Monday");
-check(/14:45 UTC on Monday/.test(compare), "compare page states when it fills");
+let cmp = null;
+try { cmp = JSON.parse(read("evidence/comparison.json")); } catch {}
+if (cmp) {
+  const at = new Date(cmp.to.at).toISOString().slice(0, 16).replace("T", " ");
+  check(compare.includes(at + " UTC"), `compare page states the second run time (${at} UTC)`);
+  check(Object.entries(cmp.counts).every(([k, v]) => compare.includes(`${k} — ${v}`)), "compare page states every count from the file");
+  const worst = cmp.rows.filter((r) => r.before != null && r.after != null).sort((a, b) => Math.abs(b.after - b.before) - Math.abs(a.after - a.before))[0];
+  check(compare.includes(worst.before.toFixed(2) + "%") && compare.includes(worst.after.toFixed(2) + "%"),
+    `compare page shows the largest mover ${worst.company} ${worst.issuer} (${worst.before}% to ${worst.after}%)`);
+  check(cmp.rows.length === 48 && cmp.rows.every((r) => r.before_state || r.after_state), "comparison covers all 48 legs with both states");
+} else {
+  check(!/TWO_WAY/.test(compare), "compare page carries no data before Monday");
+  check(/fills at/.test(compare), "compare page states that it is pending");
+}
 
 // Method page states the things we do not do
 const method = read("web/method/index.html");
