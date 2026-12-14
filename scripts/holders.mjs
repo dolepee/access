@@ -18,5 +18,6 @@ for (const mint of mints) {
   await new Promise((r) => setTimeout(r, 900));
 }
 writeFileSync("evidence/holders.json", JSON.stringify(out, null, 1));
-const ok = Object.values(out).filter((x) => x.ok);
-console.log(`holders read for ${ok.length}/${mints.length}; median top-10 ${ok.length ? ok.map(x=>x.top10_pct).sort((a,b)=>a-b)[Math.floor(ok.length/2)] : "-"}%`);
+const ok = Object.values(out).filter((x) => x.ok).map(x=>x.top10_pct).sort((a,b)=>a-b);
+const med=ok.length?((ok[Math.floor((ok.length-1)/2)]+ok[Math.floor(ok.length/2)])/2).toFixed(3):"-";
+console.log(`holders read for ${ok.length}/${mints.length}; median top-10 ${med}%`);

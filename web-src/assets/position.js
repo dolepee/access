@@ -8,14 +8,20 @@ const label=t=>t.issuer==='xstock'?'xStocks':'Ondo';
 const money=n=>n==null?'Unknown':n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const out=q=>q?.out?Number(q.out)/1e6:null;
 const time=q=>q?.at?q.at.slice(11,19)+' UTC':'';
-const reason=q=>({ABOVE_SUPPLY:'Quantity exceeds observed Solana supply',HOURS:'Market-hours response',NO_MAKER:'No market maker quoted',RATE_LIMIT:'Rate limited',PAUSED:'Mint paused',ZERO_SUPPLY:'Zero supply',BELOW_PRECISION:'Below one raw unit',RPC_UNAVAILABLE:'Solana mint check unavailable',INVALID_QUANTITY:'Invalid quantity'}[q?.reason]||'No confirmed quote');
+const reason=q=>({ABOVE_SUPPLY:'Quantity exceeds observed Solana supply',HOURS:'Market-hours response',NO_MAKER:'No market maker quoted',RATE_LIMIT:'Rate limited',PAUSED:'Mint paused',ZERO_SUPPLY:'Zero supply',BELOW_PRECISION:'Below one raw unit',RPC_UNAVAILABLE:'Solana mint check unavailable',UNIT_UNKNOWN:'Active Solana display multiplier could not be verified',INVALID_QUANTITY:'Invalid quantity'}[q?.reason]||'No confirmed quote');
 const make=(tag,value,parent)=>{const el=document.createElement(tag);el.textContent=value;parent.append(el);return el};
 const validGoal=()=>/^\d{1,9}(\.\d{1,2})?$/.test(goal.value)&&Number(goal.value)>0;
 const validQty=()=>/^\d{1,9}(\.\d{1,8})?$/.test(qty.value)&&Number(qty.value)>0;
 let current=null,live=false,seq=0,controller;
+const arriving=new URL(location.href);
+const archiveContext=arriving.searchParams.get('view')==='archive'||arriving.hash==='#archived-quotes';
 const base=new URL(location.href);base.search='';base.hash='';
 const shareURL=()=>base.href+'?snapshot=20261213&token='+sym.value+'&target='+goal.value;
-function setURL(url){if(location.protocol!=='file:')history.replaceState(null,'',url)}
+function setURL(url){
+ if(location.protocol==='file:'||archiveContext||new URL(location.href).searchParams.get('view')==='archive'||location.hash==='#archived-quotes')return;
+ const updated=new URL(url);if(location.hash==='#sell-balance')updated.hash=location.hash;
+ history.replaceState(null,'',updated);
+}
 function invalidate(){
  seq++;controller?.abort();$('check').disabled=false;current=null;$('output').hidden=true;
  $('share-status').textContent='';setURL(base.href);
@@ -95,6 +101,7 @@ sym.onchange=()=>{if(saved(sym.value)&&qty.value==='10')load(sym.value);else inv
 qty.oninput=invalidate;goal.oninput=()=>{$('share-status').textContent='';render()};
 $('holding').onsubmit=async e=>{
  e.preventDefault();invalidate();
+ if(!token(sym.value)){$('progress').textContent='Choose the exact token you hold first.';return}
  if(!validQty()||!validGoal()){$('progress').textContent='Use positive numbers with up to 8 token decimals and 2 USDC decimals.';return}
  const n=seq,t=token(sym.value),units=qty.value;
  controller=new AbortController();const own=controller;const timer=setTimeout(()=>own.abort(),42000);
@@ -139,6 +146,13 @@ $('pos-card').onclick=()=>{
 };
 const p=new URLSearchParams(location.search);
 if(p.has('target'))goal.value=p.get('target');
-if(p.has('snapshot')&&(p.get('snapshot')!=='20261213'||!saved(p.get('token')))){invalidate();$('progress').textContent='Snapshot unavailable. Pick a recorded example.'}
+if(archiveContext){
+ sym.prepend(new Option('Choose a holding',''));
+ const mint=p.get('mint');const matching=quotesMint(mint,p.get('company'));
+ sym.value=matching?.symbol||'';
+ $('output').hidden=true;
+ $('progress').textContent='This is the separate sell-only tool. Choose your holding or a recorded example when needed.';
+}else if(p.has('snapshot')&&(p.get('snapshot')!=='20261213'||!saved(p.get('token')))){invalidate();$('progress').textContent='Snapshot unavailable. Pick a recorded example.'}
 else load(saved(p.get('token'))?.symbol||'orclx');
+function quotesMint(mint,co){return mint&&co?tokens.find(t=>t.mint===mint&&t.company===co):null}
 })();

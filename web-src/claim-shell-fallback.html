@@ -1,0 +1,25 @@
+<!doctype html><html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{CLAIM_TITLE}}</title><meta name="robots" content="noindex"><link rel="stylesheet" href="{{CLAIM_CSS}}">
+<style>
+ .claim{max-width:960px;margin:auto;padding:0 18px 3rem} .claim nav,.claim-controls{display:flex;flex-wrap:wrap;gap:.65rem;margin:1rem 0}
+ .claim-controls label{display:grid;gap:.25rem;min-width:0;max-width:100%} .claim-controls select,.claim button{font:inherit;min-height:44px;padding:.35rem .55rem;max-width:100%}
+ .claim h1{line-height:1.12} .claim-caption{color:#424757} .claim section{border-top:1px solid #cfd4e3;margin:1rem 0;padding:.85rem 0}
+ .claim-metrics,.claim-receipts{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:.6rem}
+ .claim-metric,.claim-receipt-choice{background:#f6f7fd;border:1px solid #c5cade;border-radius:.55rem;padding:.6rem .75rem;display:grid;gap:.2rem;min-width:0}
+ .claim-receipt-choice[aria-current="true"]{border:2px solid #3244ac} .claim-metric-label,.claim-metric-count{font-size:.85rem} .claim-metric strong{overflow-wrap:anywhere}
+ .claim-result{font-weight:650} .claim-chip{display:inline-block;margin:.25rem .3rem .25rem 0;padding:.4rem .6rem;border:1px solid #c5cade;border-radius:.4rem}
+ .claim dl{display:grid;grid-template-columns:minmax(105px,160px) minmax(0,1fr);gap:.25rem .75rem} .claim dd{margin:0;overflow-wrap:anywhere}
+ .claim #claim-status{overflow-wrap:anywhere;white-space:pre-line} .claim a,.claim button,.claim select{min-height:44px} .claim code{overflow-wrap:anywhere}
+ @media(max-width:420px){.claim-metrics,.claim-receipts{grid-template-columns:1fr 1fr}.claim-controls label{width:100%}.claim dl{display:block}.claim dd{margin-bottom:.5rem}}
+</style></head><body><main id="main" class="claim"><nav aria-label="Access tools"><a href="/">Access home</a> · <a href="/flow/">Volume story</a> · <a href="/flow/check/">Recorded and live pool checker</a></nav>
+<h1>Claim checker</h1><p>Test a market headline against the recorded buys. Change the pool, hour or scope, inspect a real receipt and share what the evidence supports.</p>
+<div class="claim-controls"><label>Scope <select id="claim-scope"></select></label><label>Window <select id="claim-window"></select></label></div>
+<div id="claim-identity"></div><p class="claim-caption" id="claim-caption"></p>
+<section><h2>Observed input</h2><div id="claim-metrics" class="claim-metrics"></div><h2>How far uncertainty can move the share</h2><div id="claim-bounds"></div></section>
+<section><h2>Compare against the other hour</h2><div id="claim-control"></div><h2>How the conclusion changes without Apple</h2><div id="claim-scope-note"></div></section>
+<div id="claim-case"></div>
+<section><h2>Inspect an example receipt</h2><div id="claim-receipts" class="claim-receipts"></div><div id="claim-receipt" tabindex="-1"></div></section>
+<section><h2>Share a cited finding</h2><button id="claim-copy" type="button">Copy finding and replay link</button> <button id="claim-export" type="button">Download receipt JSON</button><p id="claim-status" role="status"></p></section>
+<details><summary>Sources and limits</summary><div id="claim-source"></div></details>
+<noscript>Enable JavaScript to compare a scope and open a receipt. The recorded study remains available in the Volume story.</noscript>
+</main><script type="application/json" id="claim-data">{{CLAIM_DATA}}</script><script type="module" src="{{CLAIM_JS}}"></script></body></html>

@@ -1,338 +1,152 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Market intelligence · Access</title>
-<meta property="og:title" content="Market intelligence · Access"/>
-<meta property="og:description" content="Follow tokenised stocks across Solana pools. Explore observed trades and compare issuer quotes. Access executes nothing."/>
-<meta property="og:type" content="article"/>
-<meta property="og:image" content="https://access.dolepee.com/assets/og.png"/>
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://access.dolepee.com/assets/og.png"/>
-<meta name="theme-color" content="#fbf9f5"/>
-<meta name="description" content="Follow tokenised stocks across Solana pools. Explore observed trades and compare issuer quotes. Access executes nothing."/>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#11101e">
+  <link rel="canonical" href="https://access.dolepee.com/">
+  <title>Access · Read past the buy</title>
+  <meta name="description" content="Trace observed stock token buys on Solana, verify each receipt and compare quoted exits across issuers.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/claim.css?v=access-private-combined">
+  <link rel="stylesheet" href="/assets/claim-home.css?v=access-private-combined">
+  <script defer src="/assets/claim-replay.js?v=access-private-combined"></script>
+  <script>{const q=new URLSearchParams(location.search);if(q.has("size")||q.has("th"))location.replace("/explore/"+location.search+location.hash);}</script>
+  <link rel="stylesheet" href="/assets/journey.css?v=journey-1">
+<link rel="stylesheet" href="/assets/desktop-controls.css?v=access-private-combined">
+</head>
+<body class="signal">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="frame topbar">
+      <a class="site-brand" href="/" aria-label="Access home">
+        <svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true"><path d="M13 2H22L9 26H0Z" fill="#bf94ff"/><path d="M25 2H32L19 26H10Z" fill="#7857fe"/></svg>access.
+      </a>
+      <nav aria-label="Research">
+        <a href="/claim/">Check a claim</a>
+        <a href="/board/">Find a token</a>
+        <a href="/compare/">Compare quotes</a>
+        <a href="#route">Transaction study</a>
+      </nav>
+      <a href="/evidence/" class="top-source">Evidence <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10H18m-6-6 6 6-6 6"/></svg></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="filaments" aria-hidden="true">
+        <svg viewBox="0 0 1000 610" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="thread"><stop stop-color="#a17bf9" stop-opacity="0"/><stop offset=".48" stop-color="#a17bf9" stop-opacity=".68"/><stop offset=".8" stop-color="#d4a5ff" stop-opacity=".82"/><stop offset="1" stop-color="#d4a5ff" stop-opacity=".04"/></linearGradient>
+            <linearGradient id="fog" x1="0" y1="0" x2=".9" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#31205e" stop-opacity=".05"/><stop offset=".52" stop-color="#7b44b6" stop-opacity=".55"/><stop offset="1" stop-color="#ad75d7" stop-opacity=".12"/></linearGradient>
+            <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+          </defs>
+          <path d="M-210 510C95 535 236 508 402 429C560 350 471 101 643 47C736 18 833 73 1013 110L1078 242C857 132 699 126 602 221C497 323 554 404 438 481C243 602 45 627-210 598Z" fill="url(#fog)" filter="url(#soft)"/>
+          <path d="M-150 540C79 616 274 529 422 452C593 363 453 141 666 84C752 61 855 71 1026 169M-131 605C78 612 304 589 472 482C618 389 535 222 674 152C794 91 897 141 1080 226M-108 564C124 616 285 560 438 471C597 379 483 188 668 121C763 86 888 122 1042 202" fill="none" stroke="url(#thread)" stroke-width="1.3"/>
+          <path d="M190 630C484 586 508 521 630 439C803 323 676 225 864 230C952 232 986 294 1100 327" fill="none" stroke="url(#thread)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="frame hero-inner">
+        <h1 id="hero-title">Read past<br><span>the buy.</span></h1>
+        <p>Trace tokenised stock buys on Solana, then check what moved next and what the evidence cannot tell you.</p>
+        <div class="hero-actions">
+          <a class="action filled" href="#route" data-trigger-replay>Replay the Apple case <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10H18m-6-6 6 6-6 6"/></svg></a>
+          <a class="action quiet" href="/claim/">Open the claim checker <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10H18m-6-6 6 6-6 6"/></svg></a>
+        </div>
+        <p class="hero-source">Trade data provided by <a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/">GeckoTerminal</a></p>
+      </div>
+    </section>
 
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/>
-<link rel="stylesheet" href="assets/style.css?v=access-checks-20261214"/>
-</head><body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="masthead">
-  <a class="wordmark" href="./">Access</a>
-  <nav><a href="./">Explore</a><a href="flow/">Volume story</a><a href="study/">Market study</a><a href="board/">Asset directory</a><a href="flow/check/">Check a pool</a><a href="method/">Methodology</a></nav>
-</header>
-<main id="main">
-  <section class="lede">
-    <p class="kicker">Solana · TSLAx / USDC · 14 Dec 2026</p>
-    <h1>Buy volume rose 30×.<br><em>What went onward?</em></h1>
-    <p class="standfirst">In the first hour of US trading, just 2 of 1,112 observed TSLAx buys matched a second swap in the same transaction. Their share of buy volume fell from 3.15% in an earlier hour to 0.0008%.</p>
-    <p class="disclaimer">Confirmed matches only. 14,207.68 USDC (3.78%) of opening-hour buy volume remained unresolved, enough to outweigh the change. This cannot establish a fall in actual routing or investor demand.</p>
-    <p class="lede-cta"><a class="pos-go" href="/flow/#monday">Read the findings →</a><a class="pos-alt" href="/flow/check/">Check a USDC pool</a></p>
-    <p class="disclaimer">10:30–11:30 and 14:30–15:30 UTC · Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/">GeckoTerminal</a> and Solana.</p>
-    <p class="disclaimer">Sunday’s small sample of nine buys showed 99.95% routed by volume. <a href="/flow/">Across 125 buys, 15.94% matched a second swap, including 5.39% linked to HP.</a></p>
-    <p class="lede-stats"><span><strong>193</strong> <a href="/duplicates/">company name groups mapped to more than one Solana mint</a></span><span><strong>1,338</strong> mints in the census</span><span><strong>12</strong> companies tested across ticket sizes on both issuers</span></p>
-    <form class="searchbar" id="search" role="search" action="../../board/" method="get">
-      <input id="q" name="q" type="search" aria-label="Search a company, ticker or token" placeholder="Search a company, ticker or token" list="companies" autocomplete="off"/><div id="ac" class="autocomplete" hidden></div>
-      <button type="submit">Explore asset →</button>
-    </form>
-    <datalist id="companies"><option value="3M"></option><option value="3x Short Semiconductor ETF"></option><option value="AAON"></option><option value="Abbott"></option><option value="AbbVie"></option><option value="abrdn Physical Palladium Shares ETF"></option><option value="abrdn Physical Palladium Shares"></option><option value="abrdn Physical Platinum Shares ETF"></option><option value="abrdn Physical Platinum Shares"></option><option value="abrdn Physical Precious Metals Basket Shares ETF"></option><option value="AB Ultra Short Income ETF"></option><option value="Accenture"></option><option value="ACM Research"></option><option value="Adobe"></option><option value="Advanced Drainage Systems"></option><option value="Advanced Energy Industries"></option><option value="Aehr Test Systems"></option><option value="Affirm"></option><option value="Aflac"></option><option value="Agilent"></option><option value="AGNC Investment"></option><option value="AIA"></option><option value="Airbnb"></option><option value="Air Products and Chemicals"></option><option value="Akamai"></option><option value="Albemarle"></option><option value="Alcoa"></option><option value="Alibaba"></option><option value="Align"></option><option value="Alliant Energy"></option><option value="Allison Transmission"></option><option value="Allstate"></option><option value="Ally Financial"></option><option value="Alnylam Pharmaceuticals"></option><option value="Alpha and Omega Semiconductor"></option><option value="Alphabet"></option><option value="Altria"></option><option value="Amazon"></option><option value="Amber"></option><option value="AMC Entertainment"></option><option value="AMD"></option><option value="Ameren"></option><option value="American Airlines"></option><option value="American Electric Power"></option><option value="American Express"></option><option value="American Financial"></option><option value="American Healthcare REIT"></option><option value="American Homes 4 Rent"></option><option value="American International"></option><option value="American Tower"></option><option value="American Water Works"></option><option value="Ameriprise Financial"></option><option value="AMETEK"></option><option value="Amgen"></option><option value="Amkor"></option><option value="Amphenol"></option><option value="Analog Devices"></option><option value="Annaly Capital Management"></option><option value="ANTA Sports Products"></option><option value="Antero Midstream"></option><option value="Antero Resources"></option><option value="Anthropic"></option><option value="APA"></option><option value="APi"></option><option value="Apollo Diversified Credit Securitize Fund"></option><option value="Apollo Global Management"></option><option value="Apple"></option><option value="Applied Digital"></option><option value="Applied Industrial"></option><option value="Applied Materials"></option><option value="Applied Optoelectronics"></option><option value="AppLovin"></option><option value="Aramark"></option><option value="Archer Aviation"></option><option value="Archer-Daniels-Midland"></option><option value="Ares Management"></option><option value="Arista Networks"></option><option value="Arm Holdings"></option><option value="ARM"></option><option value="Arqit Quantum"></option><option value="Arrow Electronics"></option><option value="Arrowhead Pharmaceuticals"></option><option value="Arteris"></option><option value="Arthur J. Gallagher"></option><option value="ASML Holding"></option><option value="ASML"></option><option value="ASMPT"></option><option value="Assurant"></option><option value="Astera Labs"></option><option value="AstraZeneca"></option><option value="AST SpaceMobile"></option><option value="ATI"></option><option value="Atkore"></option><option value="Atlassian"></option><option value="Atmos Energy"></option><option value="AT&amp;T"></option><option value="Aurora Innovation"></option><option value="Autodesk"></option><option value="Automatic Data Processing"></option><option value="AutoZone"></option><option value="AvalonBay Communities"></option><option value="Avery Dennison"></option><option value="Axcelis"></option><option value="Axon Enterprise"></option><option value="Axsome Therapeutics"></option><option value="AXT"></option><option value="B2Gold"></option><option value="Backed By Belief"></option><option value="Baidu"></option><option value="Baker Hughes"></option><option value="Ball"></option><option value="Bank of America"></option><option value="Bank Of China"></option><option value="Bank of Communications"></option><option value="Bank of New York Mellon"></option><option value="Baxter International"></option><option value="Becton Dickinson"></option><option value="Bending Spoons"></option><option value="Bentley Systems"></option><option value="Berkshire Hathaway"></option><option value="Best Buy"></option><option value="Better Home &amp; Finance"></option><option value="BigBear.ai"></option><option value="Bilibili"></option><option value="Biogen"></option><option value="BioMarin Pharmaceutical"></option><option value="BioNTech"></option><option value="Bitdeer"></option><option value="Bit Digital"></option><option value="BitFuFu"></option><option value="BitGo"></option><option value="BitMine Immersion"></option><option value="Bitmine"></option><option value="BJ&#39;s Wholesale Club"></option><option value="Blackrock"></option><option value="Blackstone"></option><option value="Block"></option><option value="Bloom Energy"></option><option value="Blue Owl Capital"></option><option value="BOC Hong Kong"></option><option value="Boeing"></option><option value="Booking"></option><option value="BorgWarner"></option><option value="Boston Scientific"></option><option value="Breakwave Tanker Shipping ETF"></option><option value="Brera"></option><option value="BridgeBio Pharma"></option><option value="Bristol-Myers Squibb"></option><option value="Broadcom"></option><option value="Broadridge Financial Solutions"></option><option value="Brookfield Asset Management"></option><option value="Brown &amp; Brown"></option><option value="Budweiser Brewing Co APAC"></option><option value="Bullish"></option><option value="Burlington Stores"></option><option value="BWX"></option><option value="BXP"></option><option value="BYD"></option><option value="C3.ai"></option><option value="CACI International"></option><option value="Cadence Design Systems"></option><option value="Camden Property Trust"></option><option value="Cameco"></option><option value="Camtek"></option><option value="Capital One Financial"></option><option value="Capital One"></option><option value="Capricor Therapeutics"></option><option value="Cardinal Health"></option><option value="Caris Life Sciences"></option><option value="Carlisle Companies"></option><option value="Carpenter"></option><option value="Carrier Global"></option><option value="Carvana"></option><option value="Casey&#39;s General Stores"></option><option value="Caterpillar"></option><option value="Cathay Pacific Airways"></option><option value="Cboe Global Markets"></option><option value="CBRE"></option><option value="CDW"></option><option value="Celestica"></option><option value="Cencora"></option><option value="Centene"></option><option value="CenterPoint Energy"></option><option value="Cerebras Systems"></option><option value="CEVA"></option><option value="CF Industries"></option><option value="Charles Schwab"></option><option value="Charter Communications"></option><option value="Cheniere Energy"></option><option value="Chery Automobile"></option><option value="Chevron"></option><option value="China Construction Bank"></option><option value="China Hongqiao"></option><option value="China Life Insurance"></option><option value="China Longyuan Power"></option><option value="China Mengniu Dairy"></option><option value="China Merchants Port"></option><option value="China Overseas Land &amp; Investment"></option><option value="China Petroleum &amp; Chemical"></option><option value="China Resources Beer"></option><option value="China Resources Land"></option><option value="China Resources Mixc Lifestyle Services"></option><option value="China Resources Power"></option><option value="China Shenhua Energy"></option><option value="China Taiping Insurance"></option><option value="Chipotle Mexican Grill"></option><option value="Chipotle"></option><option value="Chow Tai Fook Jewellery"></option><option value="C.H. Robinson Worldwide"></option><option value="Church &amp; Dwight"></option><option value="Ciena"></option><option value="Cincinnati Financial"></option><option value="Cintas"></option><option value="Cipher Mining"></option><option value="Circle Internet"></option><option value="Circle"></option><option value="Cisco Systems"></option><option value="Cisco"></option><option value="CITIC"></option><option value="Citigroup"></option><option value="Citizens Financial"></option><option value="CK Asset"></option><option value="CK Hutchison"></option><option value="CK Infrastructure"></option><option value="Clean Harbors"></option><option value="Cleveland-Cliffs"></option><option value="Clorox"></option><option value="Cloudflare"></option><option value="CLP"></option><option value="CME"></option><option value="CMS Energy"></option><option value="CNA Financial"></option><option value="Coca-Cola"></option><option value="Coeur Mining"></option><option value="Cognizant Technology Solutions"></option><option value="Coherent"></option><option value="Cohu"></option><option value="Coinbase"></option><option value="Colgate-Palmolive"></option><option value="Comcast"></option><option value="Comfort Systems USA"></option><option value="ConocoPhillips"></option><option value="Consolidated Edison"></option><option value="Constellation Brands"></option><option value="Constellation Energy"></option><option value="Copart"></option><option value="Corcept Therapeutics"></option><option value="Corebridge Financial"></option><option value="Core MSCI Emerging Markets"></option><option value="Core Scientific"></option><option value="CoreWeave"></option><option value="Corning"></option><option value="Corpay"></option><option value="Corteva"></option><option value="COSCO SHIPPING"></option><option value="CoStar"></option><option value="Costco"></option><option value="Coupang"></option><option value="Crane"></option><option value="Credo Technology Group Holding"></option><option value="CrowdStrike"></option><option value="Crown Castle"></option><option value="Crown"></option><option value="CSPC Pharmaceutical"></option><option value="CSX"></option><option value="Cummins"></option><option value="Curtiss-Wright"></option><option value="CVS Health"></option><option value="Danaher"></option><option value="Darden Restaurants"></option><option value="Datadog"></option><option value="DaVita"></option><option value="Deckers Outdoor"></option><option value="Deere"></option><option value="Defiance Quantum ETF"></option><option value="Dell Technologies"></option><option value="Dell"></option><option value="Delta Air Lines"></option><option value="Denison Mines"></option><option value="Devon Energy"></option><option value="DexCom"></option><option value="DFDV"></option><option value="Diamondback Energy"></option><option value="Dick&#39;s Sporting Goods"></option><option value="Digi Power X"></option><option value="DigitalOcean"></option><option value="Digital Realty Trust"></option><option value="Direxion Daily Semi Bear 3X ETF"></option><option value="Direxion Daily Semi Bull 3X ETF"></option><option value="Direxion Semiconductor Bull 3X"></option><option value="Disney"></option><option value="Docusign"></option><option value="Dollar General"></option><option value="Dollar Tree"></option><option value="Dominion Energy"></option><option value="Domino&#39;s Pizza"></option><option value="Donaldson"></option><option value="DoorDash"></option><option value="Dover"></option><option value="Dow"></option><option value="DraftKings"></option><option value="D.R. Horton"></option><option value="DTE Energy"></option><option value="Duke Energy"></option><option value="Duolingo"></option><option value="D-Wave Quantum"></option><option value="Dycom Industries"></option><option value="Dynatrace"></option><option value="EastGroup Properties"></option><option value="East West Bancorp"></option><option value="Eaton"></option><option value="eBay"></option><option value="Ecolab"></option><option value="Edison International"></option><option value="Edwards Lifesciences"></option><option value="Elanco Animal Health"></option><option value="Elevance Health"></option><option value="Eli Lilly"></option><option value="EMCOR"></option><option value="Emerson Electric"></option><option value="Enbridge"></option><option value="Encompass Health"></option><option value="Energy Fuels"></option><option value="Energy Select Sector SPDR Fund"></option><option value="Enhanced"></option><option value="Enlivex Therapeutics"></option><option value="ENN Energy"></option><option value="Enphase Energy"></option><option value="Entegris"></option><option value="Entergy"></option><option value="EOG Resources"></option><option value="EQT"></option><option value="Equifax"></option><option value="Equinix"></option><option value="Equitable"></option><option value="Equity Lifestyle Properties"></option><option value="Erasca"></option><option value="Essential Utilities"></option><option value="Essex Property Trust"></option><option value="Evercore"></option><option value="Everest"></option><option value="Evergy"></option><option value="Everpure"></option><option value="Eversource Energy"></option><option value="Exelixis"></option><option value="Exelon"></option><option value="Exodus Movement"></option><option value="Expand Energy"></option><option value="Expedia"></option><option value="Expeditors International of Washington"></option><option value="Extra Space Storage"></option><option value="Extreme Networks"></option><option value="Exxon Mobil"></option><option value="F5"></option><option value="Fabrinet"></option><option value="FactSet Research Systems"></option><option value="Fair Isaac"></option><option value="Fastenal"></option><option value="FedEx Freight"></option><option value="FedEx"></option><option value="Ferguson Enterprises"></option><option value="Fidelity AAA CLO"></option><option value="Fidelity National Financial"></option><option value="Fidelity National Information Services"></option><option value="Fidelity Solana Fund"></option><option value="Fifth Third Bancorp"></option><option value="Figma Ord Shs"></option><option value="Figma"></option><option value="Figure Technology Solutions"></option><option value="First Citizens BancShares"></option><option value="FirstEnergy"></option><option value="First Horizon"></option><option value="First Majestic Silver"></option><option value="First Solar"></option><option value="First Trust Global Tactical Commodity Strategy Fund"></option><option value="First Trust NASDAQ Cybersecurity ETF"></option><option value="Fiserv"></option><option value="Five Below"></option><option value="Flex"></option><option value="Fluence Energy"></option><option value="Ford Motor"></option><option value="Forgent Power Solutions"></option><option value="FormFactor"></option><option value="Fortinet"></option><option value="Fortive"></option><option value="Franklin ClearBridge Enhanced Income"></option><option value="Franklin Focused Growth ETF"></option><option value="Franklin High Yield Corporate ETF"></option><option value="Franklin Income Equity Focus ETF"></option><option value="Franklin Intelligent Machines"></option><option value="Franklin Responsibly Sourced Gold ETF"></option><option value="Franklin Senior Loan"></option><option value="Franklin Small Cap Enhanced"></option><option value="Franklin Templeton"></option><option value="Franklin US Core Bond ETF"></option><option value="Franklin US Equity Bitcoin DRIP Index ETF"></option><option value="Franklin US Equity Index ETF"></option><option value="Franklin U.S. Equity Index"></option><option value="Franklin US Large Cap Multifactor Index ETF"></option><option value="Franklin U.S. Mid Cap Multi-Factor"></option></datalist>
-    <div class="examples">Try <a href="/c/abbott/">Abbott</a><a href="/c/tesla/">Tesla</a><a href="/c/nvidia/">NVIDIA</a><a href="/c/oracle/">Oracle</a></div>
-    <p class="disclaimer">Browse the Saturday study below to compare buying and selling across issuers.</p>
-  </section>
+    <section class="frame routes" id="route" aria-labelledby="apple-title">
+      <div class="route-intro">
+        <div>
+          <h2 id="apple-title">12 buys. 5 mints.<br>One displayed name.</h2>
+          <p>Each of the 12 observed buys in this Apple stock token pool matched a second swap to a third mint in the same transaction. Five distinct destination tokens all displayed the name <strong>Hotd0g</strong>.</p>
+        </div>
+        <div class="sample">
+          <strong>Exploratory case</strong>
+          <p>AAPLx / USDC · 14 Dec 2026<br>10:30 to 11:30 UTC</p>
+          <p>One recorded pool, not evidence of investor demand.</p>
+        </div>
+      </div>
+      <div class="route-deck">
+        <figure class="playback" aria-labelledby="map-caption">
+          <div class="map-labels"><span>Observed AAPLx buys</span><span>Destination mints</span></div>
+          <div class="map" id="route-map"><svg aria-hidden="true" viewBox="0 0 300 370" preserveAspectRatio="none"><g><circle cx="10" cy="20" r="3.6"/><path d="M10 20H33 C150 20 145 37 276 37H288"/><circle cx="10" cy="50" r="3.6"/><path d="M10 50H33 C150 50 145 37 276 37H288"/><circle cx="10" cy="80" r="3.6"/><path d="M10 80H33 C150 80 145 37 276 37H288"/><circle cx="10" cy="110" r="3.6"/><path d="M10 110H33 C150 110 145 37 276 37H288"/><circle cx="10" cy="140" r="3.6"/><path d="M10 140H33 C150 140 145 37 276 37H288"/><circle cx="10" cy="170" r="3.6"/><path d="M10 170H33 C150 170 145 37 276 37H288"/><circle cx="10" cy="200" r="3.6"/><path d="M10 200H33 C150 200 145 37 276 37H288"/><circle cx="288" cy="37" r="5"/></g><g><circle cx="10" cy="230" r="3.6"/><path d="M10 230H33 C150 230 145 111 276 111H288"/><circle cx="10" cy="260" r="3.6"/><path d="M10 260H33 C150 260 145 111 276 111H288"/><circle cx="288" cy="111" r="5"/></g><g><circle cx="10" cy="290" r="3.6"/><path d="M10 290H33 C150 290 145 185 276 185H288"/><circle cx="288" cy="185" r="5"/></g><g><circle cx="10" cy="320" r="3.6"/><path d="M10 320H33 C150 320 145 259 276 259H288"/><circle cx="288" cy="259" r="5"/></g><g><circle cx="10" cy="350" r="3.6"/><path d="M10 350H33 C150 350 145 333 276 333H288"/><circle cx="288" cy="333" r="5"/></g></svg><ol><li><a href="/claim/?snapshot=monday-v1-175db1fb63ea-5434a2-5be6744c-f332315b&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-372#transactions" aria-label="Open a recorded buy for Hotd0g mint 8bo2Wh…jhaB"><span>Hotd0g<small>8bo2Wh…jhaB</small></span><b>7 buys</b></a></li><li><a href="/claim/?snapshot=monday-v1-175db1fb63ea-5434a2-5be6744c-f332315b&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-270#transactions" aria-label="Open a recorded buy for Hotd0g mint 71eaRc…8Xeu"><span>Hotd0g<small>71eaRc…8Xeu</small></span><b>2 buys</b></a></li><li><a href="/claim/?snapshot=monday-v1-175db1fb63ea-5434a2-5be6744c-f332315b&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-269#transactions" aria-label="Open a recorded buy for Hotd0g mint 8GtBiJ…pump"><span>Hotd0g<small>8GtBiJ…pump</small></span><b>1 buy</b></a></li><li><a href="/claim/?snapshot=monday-v1-175db1fb63ea-5434a2-5be6744c-f332315b&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-268#transactions" aria-label="Open a recorded buy for Hotd0g mint BY57nr…Hf1M"><span>Hotd0g<small>BY57nr…Hf1M</small></span><b>1 buy</b></a></li><li><a href="/claim/?snapshot=monday-v1-175db1fb63ea-5434a2-5be6744c-f332315b&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-272#transactions" aria-label="Open a recorded buy for Hotd0g mint DsXzZh…pump"><span>Hotd0g<small>DsXzZh…pump</small></span><b>1 buy</b></a></li></ol></div>
+          <figcaption id="map-caption">Each line is one recorded buy. Select a mint address to open one of its exact Solana receipts.</figcaption>
+          <div class="play-tools">
+            <button type="button" id="case-replay" aria-controls="route-map" hidden>
+              <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3 17 10 6 17Z" fill="currentColor"/></svg>
+              Replay the 12 routes
+            </button>
+            <span id="case-progress" role="status">Verified transaction sample</span>
+          </div>
+        </figure>
+        <aside class="specimen" aria-labelledby="receipt-title">
+          <div class="receipt-stamp"><span>Largest buy in the sample</span><time datetime="2026-12-14T11:18:13.000Z">11:18:13 UTC</time></div>
+          <h3 id="receipt-title">Follow one buy</h3>
+          <ol><li><span>Buy input</span><strong>514.524615 USDC</strong></li><li><span>Stock credited</span><strong>1.50470708 AAPLx</strong></li><li><span>Next swap</span><strong>Hotd0g<code>8bo2Wh…jhaB</code></strong></li></ol>
+          <p>Stock received and stock sent to the next vault differ. This stock amount is raw units divided by 10 to the eighth power, before any display multiplier. The receipt shows both raw amounts.</p>
+          <div class="receipt-actions"><a class="inline-action" href="/claim/?snapshot=monday-v1-175db1fb63ea-5434a2-5be6744c-f332315b&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-372#transactions">Open exact receipt <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10H18m-6-6 6 6-6 6"/></svg></a>
+          <a class="inline-action" href="/claim/?snapshot=monday-v1-175db1fb63ea-5434a2-5be6744c-f332315b&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-372#transactions">Inspect the Apple case <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10H18m-6-6 6 6-6 6"/></svg></a>
+        </div></aside>
+      </div>
+    </section>
 
-  <section class="feature">
-  <div class="feature-copy">
-    <p class="eyebrow">Featured observation</p>
-    <h2>One company.<br>Two very different exits.</h2>
-    <p class="sub">The same 1,000 USDC ticket, the same minute. Abbott comes back at 98.27% on Ondo and 1.25% on xStocks. This is quoted friction, not a trade.</p>
-    <a class="link" href="c/abbott/">See the Abbott comparison →</a>
-  </div>
-  <div class="feature-visual">
-    <div class="fv-head"><div class="coicon">ABT</div><div><b>Abbott</b><div class="tiny">Two representations · Solana</div></div><span class="tiny">1,000 USDC</span></div>
-    <div class="lane"><div class="lanehead"><b>Ondo</b><strong>982.69 <span class="tiny">USDC</span></strong></div><div class="track"><div class="fill ondo" style="width:98.269%"></div></div></div>
-    <div class="lane"><div class="lanehead"><b>xStocks</b><strong>12.54 <span class="tiny">USDC</span></strong></div><div class="track"><div class="fill low" style="width:1.254%"></div></div></div>
-    <p class="tiny">Quoted round trip at 1,000 USDC · 12 Dec 2026 · nothing executed</p>
-  </div>
-</section>
+    <section class="analysis" id="uncertainty">
+      <div class="frame analysis-inner">
+        <div class="signal-analysis-copy"><div class="analysis-intro">
+          <h2>Could unresolved volume<br>change the TSLAx story?</h2>
+          <p class="sample-context"><strong>TSLAx / USDC · 14 Dec 2026.</strong> In the later captured hour, GeckoTerminal recorded 1,112 buys, 56 unresolved. A separate saved Solana index counted 1,121. The strict match requires a second swap to a distinct third mint in the same transaction; USDC returns are excluded. Historical pool sample, not the full market.</p>
+          <p>The share of input matching the strict onward rule fell in the later TSLAx hour. But when you include unresolved volume, the ranges overlap. The observed buys do not establish a fall in onward share.</p>
+        </div><div class="analysis-actions">
+            <a class="action filled" href="/claim/?snapshot=monday-v1-175db1fb63ea-5434a2-5be6744c-f332315b&amp;scope=tslax&amp;window=B">Test the finding <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10H18m-6-6 6 6-6 6"/></svg></a>
+            <a class="inline-action" href="/flow/#monday">Read the study <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10H18m-6-6 6 6-6 6"/></svg></a>
+          </div></div>
+        <figure class="bands">
+          <h3>Possible onward share of observed USDC input</h3>
+          <div class="intervals"><div class="range-label"><span>10:30 to 11:30 UTC</span><strong>3.1545% to 16.0829%</strong></div><div aria-hidden="true" class="range"><span style="left:15.7723298826639%;width:64.64227345988928%"></span></div><div class="range-label"><span>14:30 to 15:30 UTC</span><strong>0.0008% to 3.7814%</strong></div><div aria-hidden="true" class="range"><span style="left:0.004011621605373468%;width:18.903182599687295%"></span></div><div class="ticks" aria-hidden="true"><span>0%</span><span>5%</span><span>10%</span><span>15%</span><span>20%</span></div></div>
+          <figcaption><strong>Confirmed:</strong> the dots. <strong>Unresolved:</strong> the hatched extensions. These ranges are conditional on recorded labels, not bounds on missed trades or instructions.</figcaption>
+        </figure>
+      </div>
+    </section>
 
+    <section class="frame workspace" aria-label="Access tools">
+      <div class="browse">
+        <h2>Find a stock token.</h2>
+        <p>Check which mint represents a company before comparing it with another issuer.</p>
+        <form action="/board/" role="search">
+          <label for="asset">Company, ticker or mint</label>
+          <div><input id="asset" name="q" type="search" placeholder="e.g. Tesla or NVDAx" required autocomplete="off"><button class="action filled" type="submit">Search</button></div>
+        </form>
+        <a class="inline-action" href="/duplicates/">See names with multiple mints <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10H18m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <div class="quote">
+        <h2>Check a ticket size.</h2>
+        <p>See if both sell quotes cover your USDC target. Quotes are indicative. Nothing is signed or executed.</p>
+        <a class="inline-action" href="/size/">Open the quote tool <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10H18m-6-6 6 6-6 6"/></svg></a>
+        <a class="inline-action" href="/compare/">Compare recorded issuer quotes <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10H18m-6-6 6 6-6 6"/></svg></a>
+      </div>
+    </section>
 
-
-  <section id="result" class="result" hidden></section>
-
-  <section class="paper">
-  <div class="charthead">
-    <h2>What 1,000 USDC comes back as</h2>
-    <div class="legend"><span>xStocks</span><span>Ondo</span></div>
-  </div>
-  <div class="lanes">
-    <div class="lrow">
-      <a class="lname" href="c/abbott/">Abbott</a>
-      <div class="lbars">
-        <div class="track" title="xStocks 1.25%"><div class="fill low" style="width:1.254%"></div></div>
-        <div class="track" title="Ondo 98.27%"><div class="fill ondo " style="width:98.269%"></div></div>
+    <section class="provenance">
+      <div class="frame">
+        <h2>Go back to the records.</h2>
+        <p>Every finding stays tied to an asset, a pool and a time window. The <a href="/flow/check/">pool checker</a> can inspect supported USDC pools. The <a href="/evidence/">evidence</a> and <a href="/method/">methodology</a> explain how the samples were collected and where the measurements stop. The <a href="/explore/">historical dashboard</a> keeps the original comparison view available.</p>
       </div>
-      <div class="lval"><b>1.25%</b><span>98.27%</span></div>
-    </div><div class="lrow">
-      <a class="lname" href="c/accenture/">Accenture</a>
-      <div class="lbars">
-        <div class="track" title="xStocks 7.50%"><div class="fill low" style="width:7.497%"></div></div>
-        <div class="track" title="Ondo 95.76%"><div class="fill ondo " style="width:95.764%"></div></div>
-      </div>
-      <div class="lval"><b>7.50%</b><span>95.76%</span></div>
-    </div><div class="lrow">
-      <a class="lname" href="c/oracle/">Oracle</a>
-      <div class="lbars">
-        <div class="track" title="xStocks 89.18%"><div class="fill " style="width:89.182%"></div></div>
-        <div class="track" title="Ondo 99.55%"><div class="fill ondo " style="width:99.549%"></div></div>
-      </div>
-      <div class="lval"><b>89.18%</b><span>99.55%</span></div>
-    </div><div class="lrow">
-      <a class="lname" href="c/netflix/">Netflix</a>
-      <div class="lbars">
-        <div class="track" title="xStocks 93.94%"><div class="fill " style="width:93.94%"></div></div>
-        <div class="track" title="Ondo no quote"><div class="fill ondo " style="width:0%"></div></div>
-      </div>
-      <div class="lval"><b>93.94%</b><span>unknown</span></div>
-    </div><div class="lrow">
-      <a class="lname" href="c/amd/">AMD</a>
-      <div class="lbars">
-        <div class="track" title="xStocks 98.29%"><div class="fill " style="width:98.293%"></div></div>
-        <div class="track" title="Ondo 99.55%"><div class="fill ondo " style="width:99.549%"></div></div>
-      </div>
-      <div class="lval"><b>98.29%</b><span>99.55%</span></div>
-    </div><div class="lrow">
-      <a class="lname" href="c/apple/">Apple</a>
-      <div class="lbars">
-        <div class="track" title="xStocks 99.75%"><div class="fill " style="width:99.747%"></div></div>
-        <div class="track" title="Ondo 99.55%"><div class="fill ondo " style="width:99.548%"></div></div>
-      </div>
-      <div class="lval"><b>99.75%</b><span>99.55%</span></div>
-    </div><div class="lrow">
-      <a class="lname" href="c/tesla/">Tesla</a>
-      <div class="lbars">
-        <div class="track" title="xStocks 99.83%"><div class="fill " style="width:99.827%"></div></div>
-        <div class="track" title="Ondo 99.55%"><div class="fill ondo " style="width:99.548%"></div></div>
-      </div>
-      <div class="lval"><b>99.83%</b><span>99.55%</span></div>
-    </div><div class="lrow">
-      <a class="lname" href="c/amazon/">Amazon</a>
-      <div class="lbars">
-        <div class="track" title="xStocks 99.72%"><div class="fill " style="width:99.716%"></div></div>
-        <div class="track" title="Ondo 99.55%"><div class="fill ondo " style="width:99.549%"></div></div>
-      </div>
-      <div class="lval"><b>99.72%</b><span>99.55%</span></div>
-    </div><div class="lrow">
-      <a class="lname" href="c/intel/">Intel</a>
-      <div class="lbars">
-        <div class="track" title="xStocks 99.75%"><div class="fill " style="width:99.747%"></div></div>
-        <div class="track" title="Ondo 99.55%"><div class="fill ondo " style="width:99.549%"></div></div>
-      </div>
-      <div class="lval"><b>99.75%</b><span>99.55%</span></div>
-    </div><div class="lrow">
-      <a class="lname" href="c/microsoft/">Microsoft</a>
-      <div class="lbars">
-        <div class="track" title="xStocks 99.75%"><div class="fill " style="width:99.746%"></div></div>
-        <div class="track" title="Ondo 99.55%"><div class="fill ondo " style="width:99.549%"></div></div>
-      </div>
-      <div class="lval"><b>99.75%</b><span>99.55%</span></div>
-    </div><div class="lrow">
-      <a class="lname" href="c/coinbase/">Coinbase</a>
-      <div class="lbars">
-        <div class="track" title="xStocks 99.73%"><div class="fill " style="width:99.728%"></div></div>
-        <div class="track" title="Ondo 99.57%"><div class="fill ondo " style="width:99.57%"></div></div>
-      </div>
-      <div class="lval"><b>99.73%</b><span>99.57%</span></div>
-    </div><div class="lrow">
-      <a class="lname" href="c/nvidia/">NVIDIA</a>
-      <div class="lbars">
-        <div class="track" title="xStocks 99.75%"><div class="fill " style="width:99.754%"></div></div>
-        <div class="track" title="Ondo 99.65%"><div class="fill ondo " style="width:99.65%"></div></div>
-      </div>
-      <div class="lval"><b>99.75%</b><span>99.65%</span></div>
+    </section>
+  </main>
+  <footer>
+    <div class="frame foot">
+      <a class="brand" href="/">Access</a>
+      <nav aria-label="More research">
+        <a href="/board/">Asset directory</a>
+        <a href="/compare/">Issuer quotes</a>
+        <a href="/method/">Methodology</a>
+        <a href="/evidence/">Evidence</a>
+        <a href="https://github.com/dolepee/access">Repository</a>
+      </nav>
     </div>
-  </div>
-  <div class="laxis"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
-  <p class="chart-note">Each bar is a quoted round trip — buy, then quote the exit — not an execution. A missing quote is shown as an empty track, never as zero.</p>
-</section>
-
-  <section class="headline" id="headline">
-    <p class="hl-figure"><span id="hl-count">9</span> <span class="hl-of">of 12 companies</span></p>
-    <p class="hl-say" id="hl-say">returned at least 99% of a 1,000 USDC round trip</p>
-    <p class="hl-meta" id="hl-meta">7 did so on both issuers · 1 quotes unknown · sample 12 companies, 24 mints · observed 12 Dec 2026, 11:40 UTC</p>
-    <div class="hl-controls">
-      <div class="segmented" role="group" aria-label="Ticket size">
-        <button type="button" data-hl-size="100" aria-pressed="false">100 USDC</button>
-        <button type="button" data-hl-size="1000" class="on" aria-pressed="true">1,000 USDC</button>
-      </div>
-      <div class="segmented" role="group" aria-label="Return threshold">
-        <button type="button" data-hl-th="95" aria-pressed="false">95%</button>
-        <button type="button" data-hl-th="98" aria-pressed="false">98%</button>
-        <button type="button" data-hl-th="99" class="on" aria-pressed="true">99%</button>
-        <button type="button" data-hl-th="99.5" aria-pressed="false">99.5%</button>
-      </div>
-    </div>
-  </section>
-  
-  <section class="board">
-    <div class="board-head">
-      <h2>Where the books run out</h2>
-      <p>Largest ticket at which the round trip still returned at least 95%. Tested at 10, 100, 1,000 and 10,000 USDC for every
-        company, and at 30,000 and 100,000 for all twelve. At 10 USDC no company's two issuers differed by more than five points;
-        the gap opens as size grows. Exit controls are read from each mint's Token-2022 extensions.</p>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th scope="col">Company</th><th scope="col" class="num">xStocks capacity</th><th scope="col" class="num">Ondo capacity</th><th scope="col">Exit controls</th></tr></thead>
-        <tbody><tr>
-          <td><a href="c/amd/">AMD</a></td>
-          <td class="num">1,000 — fails at ≥ 10,000 (11.7%)</td>
-          <td class="num">≥ 100,000</td>
-          <td class="small">x freeze · delegate / o freeze</td></tr><tr>
-          <td><a href="c/abbott/">Abbott</a></td>
-          <td class="num">10 — fails at 100 (94.7%)</td>
-          <td class="num">≥ 100,000 (nothing larger tested)</td>
-          <td class="small">x freeze · delegate · scaled / o freeze · scaled</td></tr><tr>
-          <td><a href="c/accenture/">Accenture</a></td>
-          <td class="num">no size qualified</td>
-          <td class="num">≥ 100,000 (nothing larger tested)</td>
-          <td class="small">x freeze · delegate · scaled / o freeze · scaled</td></tr><tr>
-          <td><a href="c/amazon/">Amazon</a></td>
-          <td class="num">≥ 100,000</td>
-          <td class="num">≥ 100,000</td>
-          <td class="small">x freeze · delegate / o freeze</td></tr><tr>
-          <td><a href="c/apple/">Apple</a></td>
-          <td class="num">≥ 100,000</td>
-          <td class="num">≥ 100,000</td>
-          <td class="small">x freeze · delegate · scaled / o freeze · scaled</td></tr><tr>
-          <td><a href="c/coinbase/">Coinbase</a></td>
-          <td class="num">≥ 100,000</td>
-          <td class="num">≥ 100,000</td>
-          <td class="small">x freeze · delegate / o freeze</td></tr><tr>
-          <td><a href="c/intel/">Intel</a></td>
-          <td class="num">≥ 100,000</td>
-          <td class="num">≥ 100,000</td>
-          <td class="small">x freeze · delegate / o freeze</td></tr><tr>
-          <td><a href="c/microsoft/">Microsoft</a></td>
-          <td class="num">≥ 100,000</td>
-          <td class="num">≥ 100,000</td>
-          <td class="small">x freeze · delegate · scaled / o freeze · scaled</td></tr><tr>
-          <td><a href="c/nvidia/">NVIDIA</a></td>
-          <td class="num">≥ 100,000</td>
-          <td class="num">≥ 100,000</td>
-          <td class="small">x freeze · delegate · scaled / o freeze · scaled</td></tr><tr>
-          <td><a href="c/netflix/">Netflix</a></td>
-          <td class="num">100 — fails at 1,000 (93.9%)</td>
-          <td class="num">untested — no buy quote</td>
-          <td class="small">x freeze · delegate / o freeze · scaled</td></tr><tr>
-          <td><a href="c/oracle/">Oracle</a></td>
-          <td class="num">100 — fails at 1,000 (0.2%)</td>
-          <td class="num">≥ 100,000</td>
-          <td class="small">x freeze · delegate · scaled / o freeze · scaled</td></tr><tr>
-          <td><a href="c/tesla/">Tesla</a></td>
-          <td class="num">≥ 100,000</td>
-          <td class="num">≥ 100,000</td>
-          <td class="small">x freeze · delegate / o freeze</td></tr></tbody>
-      </table>
-    </div>
-    <p class="legend">"Untested" means the provider gave no usable quote at that size — it is not a failure.
-      11 of 12 Ondo books absorbed 10,000 USDC at 95%+; 7 of 12 xStocks books did.
-      Abbott, Netflix, Oracle had a highest qualifying xStocks size below 1,000 USDC.</p>
-  </section>
-
-  <section class="board">
-    <div class="board-head">
-      <h2>Where the issuers disagree</h2>
-      <p>At 1,000 USDC. Only companies with a quote on both issuers are ranked; everything else keeps its state in the
-        <a href="board/">full board</a>.</p>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th scope="col">Company</th><th scope="col">xStocks</th><th scope="col">Ondo</th><th scope="col" class="num">Gap</th></tr></thead>
-        <tbody><tr>
-  <td><a href="c/abbott/">Abbott</a></td>
-  <td>12.54 <span class="small">(1.25%)</span></td>
-  <td>982.69 <span class="small">(98.27%)</span></td>
-  <td class="num">97.02 pp</td>
-</tr><tr>
-  <td><a href="c/accenture/">Accenture</a></td>
-  <td>74.97 <span class="small">(7.50%)</span></td>
-  <td>957.64 <span class="small">(95.76%)</span></td>
-  <td class="num">88.27 pp</td>
-</tr><tr>
-  <td><a href="c/oracle/">Oracle</a></td>
-  <td>891.82 <span class="small">(89.18%)</span></td>
-  <td>995.49 <span class="small">(99.55%)</span></td>
-  <td class="num">10.37 pp</td>
-</tr><tr>
-  <td><a href="c/amd/">AMD</a></td>
-  <td>982.93 <span class="small">(98.29%)</span></td>
-  <td>995.49 <span class="small">(99.55%)</span></td>
-  <td class="num">1.26 pp</td>
-</tr><tr>
-  <td><a href="c/tesla/">Tesla</a></td>
-  <td>998.27 <span class="small">(99.83%)</span></td>
-  <td>995.48 <span class="small">(99.55%)</span></td>
-  <td class="num">0.28 pp</td>
-</tr><tr>
-  <td><a href="c/apple/">Apple</a></td>
-  <td>997.47 <span class="small">(99.75%)</span></td>
-  <td>995.48 <span class="small">(99.55%)</span></td>
-  <td class="num">0.20 pp</td>
-</tr><tr>
-  <td><a href="c/intel/">Intel</a></td>
-  <td>997.47 <span class="small">(99.75%)</span></td>
-  <td>995.49 <span class="small">(99.55%)</span></td>
-  <td class="num">0.20 pp</td>
-</tr><tr>
-  <td><a href="c/microsoft/">Microsoft</a></td>
-  <td>997.46 <span class="small">(99.75%)</span></td>
-  <td>995.49 <span class="small">(99.55%)</span></td>
-  <td class="num">0.20 pp</td>
-</tr><tr>
-  <td><a href="c/amazon/">Amazon</a></td>
-  <td>997.16 <span class="small">(99.72%)</span></td>
-  <td>995.49 <span class="small">(99.55%)</span></td>
-  <td class="num">0.17 pp</td>
-</tr><tr>
-  <td><a href="c/coinbase/">Coinbase</a></td>
-  <td>997.28 <span class="small">(99.73%)</span></td>
-  <td>995.70 <span class="small">(99.57%)</span></td>
-  <td class="num">0.16 pp</td>
-</tr><tr>
-  <td><a href="c/nvidia/">NVIDIA</a></td>
-  <td>997.54 <span class="small">(99.75%)</span></td>
-  <td>996.50 <span class="small">(99.65%)</span></td>
-  <td class="num">0.10 pp</td>
-</tr><tr>
-  <td><a href="c/netflix/">Netflix</a></td>
-  <td>939.40 <span class="small">(93.94%)</span></td>
-  <td><span class="small">unknown — market hours</span></td>
-  <td class="num">—</td>
-</tr></tbody>
-      </table>
-    </div>
-    <p class="legend"><span class="chip ok">quoted</span> <span class="chip unknown">unknown</span>
-      A missing quote is unknown, never zero. An extreme return usually means a thin or mispriced pool.</p>
-  </section>
-</main>
-<script>window.__OBS__="2026-12-12T11:40:17.320Z";</script>
-<script src="assets/app.js?v=access-checks-20261214"></script>
-<footer>
-  <div class="foot-cols">
-    <div>
-      <p class="foot-brand">access.</p>
-      <p class="small">Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko. Onchain reads over Solana RPC. Nothing signed, nothing executed.</p>
-    </div>
-    <div>
-      <p class="foot-head">Research</p>
-      <a href="study/">Market study</a>
-      <a href="runs/">Runs</a>
-      <a href="duplicates/">Duplicates</a>
-    </div>
-    <div>
-      <p class="foot-head">Evidence</p>
-      <a href="evidence/">Provenance</a>
-      <a href="method/">Method and limits</a>
-      <a href="https://github.com/dolepee/access">Repository</a>
-    </div>
-  </div>
-  <p class="small foot-fine">Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> · method 0.2.0 · Saturday issuer panel 2026-12-12 11:40 UTC</p>
-</footer></body></html>
+  </footer>
+</body>
+</html>

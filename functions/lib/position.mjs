@@ -16,8 +16,15 @@ export function metadata(acc,at){
   if(ext.pausableConfig?.paused)fail('PAUSED');
   if(!/^\d+$/.test(info.supply))fail('SUPPLY_UNKNOWN');
   if(!BigInt(info.supply))fail('ZERO_SUPPLY');
-  if(sc&&!Number.isFinite(Number(sc.newMultiplierEffectiveTimestamp)))fail('UNIT_UNKNOWN');
-  const multiplier=sc?String(Number(sc.newMultiplierEffectiveTimestamp)<=at/1000?sc.newMultiplier:sc.multiplier):'1';
+  let multiplier='1';
+  if(sc){
+   const epoch=sc.newMultiplierEffectiveTimestamp;
+   const old=String(sc.multiplier??''),next=String(sc.newMultiplier??'');
+   if(!Number.isFinite(at) || !(typeof epoch==='number'||(typeof epoch==='string'&&/^(?:0|[1-9]\d*)$/.test(epoch))) ||
+      !Number.isSafeInteger(Number(epoch))||Number(epoch)<0||Number(epoch)>8640000000000||
+      ![old,next].every(s=>/^\d+(?:\.\d+)?$/.test(s)&&Number.isFinite(Number(s))&&Number(s)>0))fail('UNIT_UNKNOWN');
+   multiplier=Number(epoch)*1000<=at?next:old;
+  }
   return {decimals:info.decimals,supply:info.supply,multiplier,program:acc.owner};
 }
 export function decode(d,status,mint,amount,at){

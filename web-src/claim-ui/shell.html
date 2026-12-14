@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where did the buys go? · Access claim checker</title>
+  <meta name="description" content="Compare recorded Solana stock token buys with onward swaps in the same transaction. Inspect the receipts and see what unresolved volume could change.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#11101e">
+  <meta property="og:title" content="Where did the buys go? · Access">
+  <meta property="og:description" content="Check a claim against the pool, hour and Solana receipts behind it.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="{{CLAIM_CSS}}">
+  <link rel="stylesheet" href="/assets/journey.css?v=journey-1">
+</head>
+<body class="signal-claim">
+  <a class="skip" href="#main">Skip to claim checker</a>
+  <div class="claim-band"><header class="frame mast">
+    <a class="brand" href="/" aria-label="Access home">
+      <svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true"><path d="M13 2H22L9 26H0Z" fill="#bf94ff"/><path d="M25 2H32L19 26H10Z" fill="#7857fe"/></svg>access.
+    </a>
+    <nav aria-label="Research">
+      <a href="/claim/" aria-current="page">Check a claim</a>
+      <a href="/board/">Find a token</a>
+      <a href="/compare/">Compare quotes</a>
+      <a href="/flow/check/">Check a pool</a>
+    </nav>
+  </header></div>
+  <main id="main">
+    <div class="frame">
+      <section aria-labelledby="question" class="lead">
+        <div>
+          <h1 id="question">Where did the buys <em>go?</em></h1>
+          <p>Compare a pool and an hour. Check which stock token buys matched a second swap to a third mint in the same Solana transaction.</p>
+        </div>
+        <div class="filters">
+          <div class="dateline"><span>Captured trades</span><time datetime="2026-12-14">14 Dec 2026</time></div>
+          <div class="pickers">
+            <label for="claim-scope">Pool or group
+              <select id="claim-scope" aria-controls="result"></select>
+            </label>
+            <label for="claim-window">Hour · UTC
+              <select id="claim-window" aria-controls="result"></select>
+            </label>
+          </div>
+          <details class="addresses">
+            <summary>Check pool and mint addresses</summary>
+            <div id="claim-identity"></div>
+          </details>
+        </div>
+      </section>
+      <noscript><p>Turn on JavaScript for the interactive check, or <a href="/flow/#monday">read the recorded findings</a>.</p></noscript>
+      <section class="result" id="result" aria-label="Observed buys">
+        <div class="result-heading">
+          <div id="claim-caption" role="status" aria-atomic="true"></div>
+          <a class="jump" href="#transactions">View receipts
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg>
+          </a>
+        </div>
+        <div id="claim-metrics"></div>
+        <div class="result-foot">
+          <p>Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/">GeckoTerminal</a>. These are observed buys, not the full market.</p>
+          <div class="tools">
+            <button type="button" id="claim-copy">
+              <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.8.1l4-4a4.2 4.2 0 0 0-6-6l-2 2m2.2 4a4 4 0 0 0-5.8-.1l-4 4a4.2 4.2 0 0 0 6 6l2-2"/></svg>
+              Copy finding + link
+            </button>
+            <button type="button" id="claim-export">
+              <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+              Save cited JSON
+            </button>
+            <p id="claim-status" role="status" aria-atomic="true"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="frame comparison" aria-labelledby="comparison-heading">
+      <h2 id="comparison-heading">Could unresolved volume change the story?</h2>
+      <div class="columns">
+        <div>
+          <h3>Possible share of onward swaps</h3>
+          <div id="claim-bounds"></div>
+        </div>
+        <div>
+          <h3>Compare both hours</h3>
+          <div id="claim-control"></div>
+        </div>
+      </div>
+      <div id="claim-scope-note"></div>
+    </section>
+
+    <section class="casefile" aria-label="Exploratory Apple case">
+      <div class="frame" id="claim-case"></div>
+    </section>
+
+    <section class="frame transactions" id="transactions" aria-labelledby="transaction-heading">
+      <h2 id="transaction-heading">Transaction receipts</h2>
+      <p>These examples link back to exact transactions. Select one to inspect its classification.</p>
+      <div class="ledger">
+        <nav id="claim-receipts" aria-label="Choose a receipt"></nav>
+        <div id="claim-receipt" role="region" aria-label="Selected receipt" tabindex="-1"></div>
+      </div>
+    </section>
+
+    <section class="frame sourcing" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Sources and limits</h2>
+      <div id="claim-source"></div>
+    </section>
+  </main>
+  <footer>
+    <div class="frame foot">
+      <a class="brand" href="/">Access</a>
+      <nav aria-label="More research">
+        <a href="/board/">Asset directory</a>
+        <a href="/compare/">Issuer quotes</a>
+        <a href="/method/">Methodology</a>
+        <a href="/evidence/">Evidence</a>
+        <a href="https://github.com/dolepee/access">Repository</a>
+      </nav>
+    </div>
+  </footer>
+  <script type="application/json" id="claim-data">{{CLAIM_DATA}}</script>
+  <script type="module" src="{{CLAIM_JS}}"></script>
+</body>
+</html>

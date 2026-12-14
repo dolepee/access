@@ -27,6 +27,6 @@ for(const [a,n,t,q] of [[rows,27,22830608038,3639826636],[rows.filter(r=>r.ts.sl
  assert.equal(ok.length,n);assert.equal(sums(a),t);assert.equal(sums(ok),q);
  assert.equal(sums(ok.filter(x=>x.traced.mint==='CHtVHoDYkU7Tn1DQTzdqKCBys8XBzJGrsJy3SyTSRt3g')),1229491229);
  const pct=(100*q/t).toFixed(2);
- assert(fs.readFileSync('web/index.html','utf8').includes(pct+'%'));
+ assert(fs.readFileSync('web/explore/index.html','utf8').includes(pct+'%'));
  console.log(a.length,n,pct);
 }

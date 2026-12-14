@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Oracle Quote Audit · Access</title>
+<meta property="og:title" content="Oracle Quote Audit · Access"/>
+<meta property="og:description" content="Follow tokenised stocks across Solana pools. Explore observed trades and compare issuer quotes. Access executes nothing."/>
+<meta property="og:type" content="article"/>
+<meta property="og:image" content="https://access.dolepee.com/assets/og.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://access.dolepee.com/assets/og.png"/>
+<meta name="theme-color" content="#fbf9f5"/>
+<meta name="description" content="Follow tokenised stocks across Solana pools. Explore observed trades and compare issuer quotes. Access executes nothing."/>
+
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="../assets/style.css?v=access-private-combined"/>
+<link rel="stylesheet" href="/assets/journey.css?v=access-private-combined">
+<script defer src="/assets/journey.js?v=access-private-combined"></script>
+<meta name="robots" content="noindex"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="wordmark" href=".././">Access</a>
+  <nav aria-label="Research"><a href="/claim/">Check a claim</a><a href="/board/">Find a token</a><a href="/compare/">Compare quotes</a><a href="/flow/">Transaction study</a><a href="/flow/check/">Check a pool</a><a href="/method/">Methodology</a></nav>
+</header><main id="main" class="oracle-research">
+ <p class="kicker">Analyst workflow · archived evidence · Solana</p>
+ <h1 class="page-title">Oracle Quote Audit</h1>
+ <p class="standfirst">Can you report that a 1,000 USDC Oracle xStock exit held up? Check the same-mint quote history first. Then see whether an actual trade is comparable.</p>
+ <section aria-labelledby="quote-history">
+  <h2 class="sub-title" id="quote-history">1. Decide what the archived quotes support</h2>
+  <p>Each row is a pair of sequential quotes: buy the same ORCLx mint with 1,000 USDC, then request an exit quote for the exact raw stock amount returned by the buy quote. Nothing executed. The repeat archive records the run completion and rounded percentage, not each individual quote’s timestamp or unrounded proceeds.</p>
+  <div class="table-wrap"><table>
+   <thead><tr><th scope="col">Observation</th><th scope="col">Recorded time (UTC)</th><th scope="col">Quoted return</th><th scope="col">Quoted USDC back</th></tr></thead>
+   <tbody><tr><th scope="row"><a href="https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/evidence/panel-saturday.json">Saturday panel</a></th><td><time datetime="2026-12-12T11:39:55.560Z">2026-12-12 11:39:55.560 UTC</time><br><small>Row saved</small></td><td>89.182%</td><td>891.82 USDC</td></tr><tr><th scope="row"><a href="https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/evidence/requote.json">Saturday repeat</a></th><td><time datetime="2026-12-12T14:32:08.105Z">2026-12-12 14:32:08.105 UTC</time><br><small>Run completed, not an individual quote timestamp</small></td><td>0.17%</td><td>Raw proceeds not saved</td></tr><tr><th scope="row"><a href="https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/evidence/requote-monday.json">Monday repeat</a></th><td><time datetime="2026-12-14T14:47:00.455Z">2026-12-14 14:47:00.455 UTC</time><br><small>Run completed, not an individual quote timestamp</small></td><td>99.57%</td><td>Raw proceeds not saved</td></tr><tr><th scope="row"><a href="https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/evidence/panel-monday.json">Monday panel</a></th><td><time datetime="2026-12-14T16:55:26.099Z">2026-12-14 16:55:26.099 UTC</time><br><small>Row saved</small></td><td>99.573%</td><td>995.73 USDC</td></tr></tbody>
+  </table></div>
+  <form class="size-form" id="oracle-floor-form">
+   <label for="oracle-floor">Reporting threshold (%)
+    <input inputmode="decimal" id="oracle-floor" value="95" maxlength="6" required>
+   </label>
+   <button type="submit">Check threshold</button>
+  </form>
+  <p class="note" id="oracle-verdict" role="status">2 of 4 archived quotes were at or above a 95% reporting threshold. The Saturday repeat quoted 0.17% back. These are quotes, not fills. Neither cause nor a durable recovery was established.</p>
+  <p class="note"><button type="button" id="oracle-copy">Copy sourced finding</button> <a href="./oracle-quote-coverage.json" download>Download comparison evidence</a></p>
+  <p id="oracle-copy-status" role="status"></p>
+ </section>
+ <section aria-labelledby="observed-check">
+  <h2 class="sub-title" id="observed-check">2. Check whether a real trade is comparable</h2>
+  <p><strong>Not comparable. No execution gap can be measured from these records.</strong> An eligible comparison needs the same pool, the same ordered input and output mints, the exact raw input amount, and a finalized trade within 60 seconds after the quote response.</p>
+  <div class="table-wrap"><table>
+   <thead><tr><th scope="col">Record</th><th scope="col">Time (UTC)</th><th scope="col">ORCLx input (raw)</th><th scope="col">USDC output</th></tr></thead>
+   <tbody><tr><th scope="row">Unsigned Jupiter sell quote</th><td>2026-12-13 11:39:47.688 UTC</td><td>98821834</td><td>96.204528 quoted</td></tr>
+   <tr><th scope="row"><a href="https://explorer.solana.com/tx/2S72eFyHpyz6Sm7fjczRnwJMoBpHHbVPUNedhfpmrtzNNp1hFAEwnGkHqqwYDxW6aUx77AUvW3ZgaHhHqywgfLvz">Finalized Solana pool leg</a></th><td>2026-12-13 11:14:38.000 UTC</td><td>33092</td><td>0.032749 observed in that leg</td></tr></tbody>
+  </table></div>
+  <p>Both are sales of the same mint against the same USDC mint and <a href="https://www.geckoterminal.com/solana/pools/GWjPMHYsmdosbMCPx14N627qf5WhpaxAwNBRCfqP9CM9">the same Raydium pool</a>. The observed swap was 25 minutes 9.688 seconds <strong>before</strong> the quote and used a different raw amount. It is not a fill of that quote. This is a Sunday direct-sell example, separate from the Saturday and Monday round-trip observations above.</p>
+  <details><summary>What the comparison covered</summary>
+   <ol>
+    <li>357 saved Jupiter order attempts; 266 verified unsigned exact-input quotes.</li>
+    <li>218 have one complete route leg with an identified address. This alone does not verify that each address is a pool.</li>
+    <li>5 have a saved trade with the same pool and ordered mints. None is within 60 seconds after the quote response, and none matches the raw input amount.</li>
+    <li>0 eligible execution pairs in these records. This is bounded archive coverage, not a count of all market activity.</li>
+   </ol>
+   <p><a href="./oracle-quote-coverage.json">Normalized comparison packet</a> · <a href="https://developers.jup.ag/docs/api-reference/swap/order">Jupiter order fields</a> · <a href="https://solana.com/developers/docs/rpc/http/gettransaction">Solana receipt fields</a> · <a href="https://docs.coingecko.com/reference/pool-trades-contract-address">CoinGecko trade fields</a></p>
+  </details>
+  <p class="legend"><a href="/compare/">Compare archived issuer quotes</a> · <a href="/size/">Open the separate quote tool</a></p>
+ </section>
+</main>
+<script id="oracle-research-data" type="application/json">{"case":"Oracle Quote Audit","assetMint":"XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL","quoteTicket":1000,"outcome":{"status":"NOT_COMPARABLE","reasons":["RAW_SIZE_NOT_EQUAL","OUTSIDE_QUOTE_WINDOW"],"elapsedMs":-1509688,"rawDifference":null},"timeline":[{"title":"Saturday panel","timeUtc":"2026-12-12T11:39:55.560Z","timeKind":"Row saved","returnedPct":89.182,"backUsdc":891.82,"source":"https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/evidence/panel-saturday.json","kind":"ROUND_TRIP_QUOTE_ONLY"},{"title":"Saturday repeat","timeUtc":"2026-12-12T14:32:08.105Z","timeKind":"Run completed, not an individual quote timestamp","returnedPct":0.17,"backUsdc":null,"source":"https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/evidence/requote.json","kind":"ROUND_TRIP_QUOTE_ONLY"},{"title":"Monday repeat","timeUtc":"2026-12-14T14:47:00.455Z","timeKind":"Run completed, not an individual quote timestamp","returnedPct":99.57,"backUsdc":null,"source":"https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/evidence/requote-monday.json","kind":"ROUND_TRIP_QUOTE_ONLY"},{"title":"Monday panel","timeUtc":"2026-12-14T16:55:26.099Z","timeKind":"Row saved","returnedPct":99.573,"backUsdc":995.73,"source":"https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/evidence/panel-monday.json","kind":"ROUND_TRIP_QUOTE_ONLY"}],"coverage":{"addressedSingleLeg":218,"attempted":357,"exactRawSize":0,"fullyMatched":0,"inside60Seconds":0,"samePoolAndDirection":5,"unsignedExactIn":266},"example":{"exactSizeRecords":0,"nearestOffsetMs":-1509688,"quote":{"id":"position/orclx-1.json","inputMint":"XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL","inputRaw":"98821834","kind":"UNSIGNED_QUOTE","outputMint":"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v","outputRaw":"96204528","pool":"GWjPMHYsmdosbMCPx14N627qf5WhpaxAwNBRCfqP9CM9","routeLabel":"Raydium CLMM","sourceSha256":"a8d91a70c8fe563704ff532e15287cdfc169928c70a1fb8170acea4813f6d342","timeUtc":"2026-12-13T11:39:47.688Z"},"sameMarketRecords":9,"trade":{"explorerUrl":"https://explorer.solana.com/tx/2S72eFyHpyz6Sm7fjczRnwJMoBpHHbVPUNedhfpmrtzNNp1hFAEwnGkHqqwYDxW6aUx77AUvW3ZgaHhHqywgfLvz","inputDisplay":"0.00033092","inputMint":"XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL","inputRaw":"33092","kind":"OBSERVED_FINALIZED_TRADE","outputDisplay":"0.032749","outputMint":"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v","outputRaw":"32749","pool":"GWjPMHYsmdosbMCPx14N627qf5WhpaxAwNBRCfqP9CM9","poolProgram":"CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK","poolVaultBalanceChanges":[{"account":"5VXqzPRxJFbUSpFcKRE9gCyNKBA28nAG72cmUAk5cc9f","accountIndex":28,"afterRaw":"9706137847","beforeRaw":"9706104755","deltaRaw":"33092","mint":"XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL"},{"account":"9bVTXVhL7vp35awuExT6xafbhBhcESPqWLzcMqSbWC6C","accountIndex":29,"afterRaw":"727037473","beforeRaw":"727070222","deltaRaw":"-32749","mint":"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"}],"sig":"2S72eFyHpyz6Sm7fjczRnwJMoBpHHbVPUNedhfpmrtzNNp1hFAEwnGkHqqwYDxW6aUx77AUvW3ZgaHhHqywgfLvz","slot":480987266,"sourceSha256":"b607d3f9e8c693c9d71cc20ee5d8c4a00d31b853f4bf20b527cab2a2cd60c552","timeUtc":"2026-12-13T11:14:38.000Z"},"withinWindowRecords":0},"packetHash":"6b779fd963639fe52d601c2b6c0a446e972ee349adf540dbe93c586946427427","packetPath":"claim-evidence/oracle-quote-coverage.json","sources":{"coingecko":"https://docs.coingecko.com/reference/pool-trades-contract-address","jupiter":"https://developers.jup.ag/docs/api-reference/swap/order","solana":"https://solana.com/developers/docs/rpc/http/gettransaction"},"baseline":"f7d645b86785cb84a8fd38a8510360fb8e7b087f"}</script><script src="/assets/oracle-research.js?v=access-private-combined" defer></script><footer>
+  <div class="foot-cols">
+    <div>
+      <p class="foot-brand">access.</p>
+      <p class="small">Quotes from Jupiter V2. Mint candidates, pool data and grouping from CoinGecko. Onchain reads over Solana RPC. Nothing signed, nothing executed.</p>
+    </div>
+    <div>
+      <p class="foot-head">Research</p>
+      <a href="../study/">Market study</a>
+      <a href="../runs/">Runs</a>
+      <a href="../duplicates/">Duplicates</a>
+      <a href="../compare/">Saturday vs Monday</a>
+    </div>
+    <div>
+      <p class="foot-head">Evidence</p>
+      <a href="../evidence/">Provenance</a>
+      <a href="../method/">Method and limits</a>
+      <a href="https://github.com/dolepee/access">Repository</a>
+    </div>
+  </div>
+  <p class="small foot-fine">Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> · method 0.2.0 · Saturday issuer panel 2026-12-12 11:40 UTC</p>
+</footer></body></html>

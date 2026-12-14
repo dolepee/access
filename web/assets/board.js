@@ -27,7 +27,7 @@ function cell(r) {
   return `<tr>
     <td><a href="../c/${r.c.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}/">${r.c}</a></td>
     <td>${r.pg ? `<a href="../a/${r.m}/">${r.s}</a>` : `<a href="https://explorer.solana.com/address/${r.m}" aria-label="${r.s} on Solana Explorer">${r.s} ↗</a>`}</td>
-    <td>${({xstock:"xStocks",ondo:"Ondo",securitize:"Securitize",dinari:"Dinari",backed:"Backed",other:"Other"}[r.i] || r.i)}</td>
+    <td>${r.identityQuarantined ? "Other · not a verified stock/issuer entry" : (({xstock:"xStocks",ondo:"Ondo",securitize:"Securitize",dinari:"Dinari",backed:"Backed",other:"Other"}[r.i] || r.i))}</td>
     <td class="small">${String(r.k === "unchecked" || !r.k ? "Not checked" : r.k).replace(/,/g, " · ")}</td>
     <td class="num">${r.p ?? "—"}</td>
     <td>${one}</td>

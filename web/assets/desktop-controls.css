@@ -1,0 +1,66 @@
+/* Desktop actions on the right; phone source order and semantics stay intact. */
+@media(min-width:1024px) {
+  .signal .hero-inner {position:relative}
+  .signal .hero-inner>p:not(.hero-source) {max-width:min(46ch,58%);margin-right:34%}
+  .signal .hero-actions {position:absolute;right:0;bottom:clamp(68px,7vw,108px);display:grid;justify-items:stretch;gap:10px;width:clamp(240px,24vw,331px);z-index:1}
+  .signal .hero-actions .action {justify-content:space-between;min-height:51px}
+  .signal .hero .hero-source {margin-top:28px}
+  .signal .play-tools {justify-content:space-between;flex-direction:row-reverse}
+  .signal .analysis-inner {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px 7%}
+  .signal .signal-analysis-copy {display:contents}
+  .signal .analysis-intro {grid-column:1;grid-row:1}
+  .signal .analysis .bands {grid-column:2;grid-row:1}
+  .signal .analysis-actions {grid-column:2;grid-row:2;justify-content:end;margin:0}
+  .signal .workspace {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .signal .workspace .browse {grid-column:2;grid-row:1}
+  .signal .workspace .quote {grid-column:1;grid-row:1}
+  .signal .workspace .quote .inline-action {justify-content:start}
+  .signal .receipt-actions {display:flex;flex-wrap:wrap;justify-content:end;gap:0 15px}
+  .signal .specimen a.inline-action {margin-right:0}
+  .signal-claim .filters {justify-self:end;width:100%}
+  .signal-claim .result-foot {display:grid;grid-template-columns:1fr max-content;align-items:start}
+  .signal-claim .result-foot .tools {justify-content:end;grid-column:2}
+  .signal-claim .result-foot #claim-status {text-align:right}
+  .signal-claim .claim-premise div,.signal-claim .claim-premise>summary {margin-inline-start:auto}
+  .signal-claim .columns #claim-control>a {display:block;text-align:right}
+  .signal-claim #claim-scope-note {display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,31%);gap:9px 24px}
+  .signal-claim #claim-scope-note>p {grid-column:1}
+  .signal-claim #claim-scope-note>p:first-of-type {grid-row:1}
+  .signal-claim #claim-scope-note>p:nth-of-type(2) {grid-row:2/span 2;margin-top:5px}
+  .signal-claim #claim-scope-note>a {grid-column:2;justify-self:end;margin:0;max-width:100%;text-align:right}
+  .signal-claim #claim-scope-note>a:nth-of-type(1) {grid-row:1}
+  .signal-claim #claim-scope-note>a:nth-of-type(2) {grid-row:2}
+  .signal-claim #claim-scope-note>a:nth-of-type(3) {grid-row:3}
+  .signal-claim .ledger {grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);align-items:start}
+  .signal-claim #claim-receipt {grid-column:1;grid-row:1}
+  .signal-claim #claim-receipts {grid-column:2;grid-row:1}
+  .access-layout-board .controls {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,730px);margin-inline-start:auto;gap:9px
+  }
+  .access-layout-board .controls #f {grid-column:1/-1;min-width:0}
+  .access-layout-board .controls :is(select,input) {width:100%;min-height:44px}
+  .access-layout-board :is(.pager,.paging) {justify-content:end}
+  .access-layout-size #samples,.access-layout-size #holding {width:min(100%,870px);margin-inline-start:auto}
+  .access-layout-size #samples {justify-content:end}
+  .access-layout-size #size-form {justify-content:end}
+  .access-layout-flow .actions {justify-content:end}
+  .access-layout-flow #tickets {justify-content:end}
+  .access-layout-flow #tickets button {flex:0 1 auto;min-width:44px}
+  .access-layout-flow .flow-filter-row {display:flex;justify-content:end;flex-wrap:wrap;gap:10px}
+  .access-layout-pool .filters {justify-content:end;margin-inline-start:auto;width:min(100%,780px)}
+  .access-layout-pool #any input {min-width:0}
+  .access-layout-explore .hl-controls {justify-content:end}
+}
+
+@media(min-width:1024px) {
+  .signal .workspace {grid-template-columns:1fr}
+  .signal .workspace .browse,.signal .workspace .quote {grid-column:1;grid-row:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:7%}
+  .signal .workspace .browse h2,.signal .workspace .quote h2 {grid-column:1;grid-row:1}
+  .signal .workspace .browse p,.signal .workspace .quote p {grid-column:1;grid-row:2}
+  .signal .workspace .browse form {grid-column:2;grid-row:1/span 2;margin:0}
+  .signal .workspace .browse .inline-action {grid-column:2;justify-self:end;margin-top:6px}
+  .signal .workspace .quote {border-top:1px solid var(--line);padding-top:38px}
+  .signal .workspace .quote .inline-action {grid-column:2;justify-self:end}
+  .signal .workspace .quote .inline-action:first-of-type {grid-row:1;margin:0}
+  .signal .workspace .quote .inline-action:last-of-type {grid-row:2}
+}

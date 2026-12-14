@@ -1,0 +1,42 @@
+<main id="main" class="oracle-research">
+ <p class="kicker">Analyst workflow · archived evidence · Solana</p>
+ <h1 class="page-title">Oracle Quote Audit</h1>
+ <p class="standfirst">Can you report that a 1,000 USDC Oracle xStock exit held up? Check the same-mint quote history first. Then see whether an actual trade is comparable.</p>
+ <section aria-labelledby="quote-history">
+  <h2 class="sub-title" id="quote-history">1. Decide what the archived quotes support</h2>
+  <p>Each row is a pair of sequential quotes: buy the same ORCLx mint with 1,000 USDC, then request an exit quote for the exact raw stock amount returned by the buy quote. Nothing executed. The repeat archive records the run completion and rounded percentage, not each individual quote’s timestamp or unrounded proceeds.</p>
+  <div class="table-wrap"><table>
+   <thead><tr><th scope="col">Observation</th><th scope="col">Recorded time (UTC)</th><th scope="col">Quoted return</th><th scope="col">Quoted USDC back</th></tr></thead>
+   <tbody>{{TIMELINE}}</tbody>
+  </table></div>
+  <form class="size-form" id="oracle-floor-form">
+   <label for="oracle-floor">Reporting threshold (%)
+    <input inputmode="decimal" id="oracle-floor" value="95" maxlength="6" required>
+   </label>
+   <button type="submit">Check threshold</button>
+  </form>
+  <p class="note" id="oracle-verdict" role="status">2 of 4 archived quotes were at or above a 95% reporting threshold. The Saturday repeat quoted 0.17% back. These are quotes, not fills. Neither cause nor a durable recovery was established.</p>
+  <p class="note"><button type="button" id="oracle-copy">Copy sourced finding</button> <a href="./oracle-quote-coverage.json" download>Download comparison evidence</a></p>
+  <p id="oracle-copy-status" role="status"></p>
+ </section>
+ <section aria-labelledby="observed-check">
+  <h2 class="sub-title" id="observed-check">2. Check whether a real trade is comparable</h2>
+  <p><strong>Not comparable. No execution gap can be measured from these records.</strong> An eligible comparison needs the same pool, the same ordered input and output mints, the exact raw input amount, and a finalized trade within 60 seconds after the quote response.</p>
+  <div class="table-wrap"><table>
+   <thead><tr><th scope="col">Record</th><th scope="col">Time (UTC)</th><th scope="col">ORCLx input (raw)</th><th scope="col">USDC output</th></tr></thead>
+   <tbody><tr><th scope="row">Unsigned Jupiter sell quote</th><td>{{QUOTE_TIME}}</td><td>{{QUOTE_IN}}</td><td>{{QUOTE_OUT}} quoted</td></tr>
+   <tr><th scope="row"><a href="{{TX_LINK}}">Finalized Solana pool leg</a></th><td>{{TX_TIME}}</td><td>{{TX_IN}}</td><td>{{TX_OUT}} observed in that leg</td></tr></tbody>
+  </table></div>
+  <p>Both are sales of the same mint against the same USDC mint and <a href="{{POOL_LINK}}">the same Raydium pool</a>. The observed swap was 25 minutes 9.688 seconds <strong>before</strong> the quote and used a different raw amount. It is not a fill of that quote. This is a Sunday direct-sell example, separate from the Saturday and Monday round-trip observations above.</p>
+  <details><summary>What the comparison covered</summary>
+   <ol>
+    <li>{{ATTEMPTS}} saved Jupiter order attempts; {{QUOTE_COUNT}} verified unsigned exact-input quotes.</li>
+    <li>{{DIRECT}} have one complete route leg with an identified address. This alone does not verify that each address is a pool.</li>
+    <li>{{SAME_MARKET}} have a saved trade with the same pool and ordered mints. None is within 60 seconds after the quote response, and none matches the raw input amount.</li>
+    <li>{{MATCHES}} eligible execution pairs in these records. This is bounded archive coverage, not a count of all market activity.</li>
+   </ol>
+   <p><a href="./oracle-quote-coverage.json">Normalized comparison packet</a> · <a href="{{JUPITER}}">Jupiter order fields</a> · <a href="{{SOLANA}}">Solana receipt fields</a> · <a href="{{COINGECKO}}">CoinGecko trade fields</a></p>
+  </details>
+  <p class="legend"><a href="/compare/">Compare archived issuer quotes</a> · <a href="/size/">Open the separate quote tool</a></p>
+ </section>
+</main>

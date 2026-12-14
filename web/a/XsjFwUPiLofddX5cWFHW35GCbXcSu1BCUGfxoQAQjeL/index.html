@@ -12,12 +12,14 @@
 <meta name="description" content="Follow tokenised stocks across Solana pools. Explore observed trades and compare issuer quotes. Access executes nothing."/>
 
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"/>
-<link rel="stylesheet" href="../../assets/style.css?v=access-checks-20261214"/>
+<link rel="stylesheet" href="../../assets/style.css?v=access-private-combined"/>
+<link rel="stylesheet" href="/assets/journey.css?v=access-private-combined">
+<script defer src="/assets/journey.js?v=access-private-combined"></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href="../.././">Access</a>
-  <nav><a href="../.././">Explore</a><a href="../../flow/">Volume story</a><a href="../../study/">Market study</a><a href="../../board/">Asset directory</a><a href="../../flow/check/">Check a pool</a><a href="../../method/">Methodology</a></nav>
+  <nav aria-label="Research"><a href="/claim/">Check a claim</a><a href="/board/">Find a token</a><a href="/compare/">Compare quotes</a><a href="/flow/">Transaction study</a><a href="/flow/check/">Check a pool</a><a href="/method/">Methodology</a></nav>
 </header>
 <main id="main">
   <p class="kicker"><a href="../../board/">Board</a> · <a href="../../c/oracle/">Oracle</a> · mint</p>
@@ -28,45 +30,45 @@
   <dl class="facts">
     <div><dt>Mint</dt><dd><code>XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL</code></dd></div>
     <div><dt>Pools</dt><dd>12 · deepest $10,366</dd></div>
-    <div><dt>Supply</dt><dd>128,403.793</dd></div>
+    <div><dt>Archived display supply</dt><dd>128,403.793</dd></div>
     <div><dt>Token program</dt><dd>Token-2022</dd></div>
     <div><dt>Decimals</dt><dd>8</dd></div>
-    <div><dt>Scaled UI amount</dt><dd>configured, multiplier 1.00932</dd></div>
+    <div><dt>Scaled UI amount</dt><dd>Configured. See each quote's display multiplier.</dd></div>
     <div><dt>Paused</dt><dd>no</dd></div>
-    <div><dt>Scale multiplier</dt><dd>1.00932</dd></div>
     <div><dt>Mint authority</dt><dd><code class="mint">7pt9tk…taCj</code></dd></div>
     <div><dt>Top-10 holders</dt><dd>97.07% of supply</dd></div>
-    <div><dt>Reference price</dt><dd>$99.99</dd></div>
   </dl>
 
   <div class="table-wrap">
     <table>
-      <thead><tr><th scope="col">Size</th><th scope="col">Buy output (units)</th><th scope="col">Back (USDC)</th><th scope="col">Return</th><th scope="col">State</th><th scope="col">Buy route</th><th scope="col">Exit route</th><th scope="col">Premium vs reference</th><th scope="col">Quoted at</th></tr></thead>
-      <tbody><tr><td>100 USDC</td><td>1.008997</td><td>99.35</td><td>99.35%</td>
+      <thead><tr><th scope="col">Size</th><th scope="col">Buy output (display units)</th><th scope="col">Back (USDC)</th><th scope="col">Return</th><th scope="col">State</th><th scope="col">Buy route</th><th scope="col">Exit route</th><th scope="col">Quoted at</th></tr></thead>
+      <tbody><tr><td>100 USDC</td><td>1.011599967678410891644985<details><summary>Raw output</summary><code>99968165</code> · display multiplier 1.0119221130831109</details></td><td>99.35</td><td>99.35%</td>
       <td>quoted</td><td>JupiterZ</td><td>JupiterZ</td>
-      <td>-0.88%</td><td class="small">2026-12-12 11:39:54</td></tr><tr><td>1,000 USDC</td><td>9.060663</td><td>891.82</td><td>89.18%</td>
+      <td class="small">2026-12-12 11:39:54</td></tr><tr><td>1,000 USDC</td><td>9.084034199784295960569152<details><summary>Raw output</summary><code>897700928</code> · display multiplier 1.0119221130831109</details></td><td>891.82</td><td>89.18%</td>
       <td>quoted</td><td>Raydium CLMM</td><td>JupiterZ</td>
-      <td>10.38%</td><td class="small">2026-12-12 11:39:55</td></tr></tbody>
+      <td class="small">2026-12-12 11:39:55</td></tr></tbody>
     </table>
   </div>
 
   <div class="actions">
+    <a class="pos-alt" href="/claim/?scope=orclx&amp;window=B">Check captured ORCLX buys</a>
     <button class="refresh" type="button" data-mint="XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL" data-size="100">Refresh 100 USDC</button>
     <button class="refresh" type="button" data-mint="XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL" data-size="1000">Refresh 1,000 USDC</button>
     <span class="refresh-note" aria-live="polite"></span>
   </div>
 
+  <p class="legend">Display quantities are reconstructed at the recorded quote time from archived mint facts and a later matching finalized configuration (slot 481549467). The <a href="https://solana.com/developers/docs/tokens/extensions/scaled-ui-amount/integration-guide">Solana display multiplier</a> changes presentation, not raw units or the recorded USDC return. Historical quote-time supply and same-time, same-unit reference prices were not verified. <a href="../../assets/scale-config-reconstruction.json">Download the reconstruction</a>.</p>
   <p class="legend">Quotes only. Nothing executed. A missing quote is unknown, never zero. Quotes decay: the refresh button above asks again and may return a different number.</p>
-  <p class="small"><a href="https://solscan.io/token/XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL" rel="noopener">Mint on Solscan</a> ·
+  <p class="small"><span class="archive-links">Archived quotes: <a href="/size/?view=archive&amp;company=Oracle&amp;size=100&amp;mint=XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL#archived-quotes">100 USDC</a> <a href="/size/?view=archive&amp;company=Oracle&amp;size=1000&amp;mint=XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL#archived-quotes">1,000 USDC</a></span> · <a href="https://solscan.io/token/XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL" rel="noopener">Mint on Solscan</a> ·
      <a href="https://jup.ag/swap/USDC-XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL" rel="noopener">Quote on Jupiter</a> ·
      <a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/panel-saturday.json" rel="noopener">Evidence file</a></p>
 </main>
-<script src="../../assets/app.js?v=access-checks-20261214"></script>
+<script src="../../assets/app.js?v=access-private-combined"></script>
 <footer>
   <div class="foot-cols">
     <div>
       <p class="foot-brand">access.</p>
-      <p class="small">Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko. Onchain reads over Solana RPC. Nothing signed, nothing executed.</p>
+      <p class="small">Quotes from Jupiter V2. Mint candidates, pool data and grouping from CoinGecko. Onchain reads over Solana RPC. Nothing signed, nothing executed.</p>
     </div>
     <div>
       <p class="foot-head">Research</p>
