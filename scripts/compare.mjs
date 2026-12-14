@@ -67,6 +67,8 @@ const out = {
 };
 const file = `evidence/comparison-${before.run}-to-${after.run}.json`;
 writeFileSync(file, JSON.stringify(out, null, 1));
+// the site reads evidence/comparison.json; keep the dated copy as history
+writeFileSync("evidence/comparison.json", JSON.stringify(out, null, 1));
 
 console.log(`compared ${rows.length} legs`);
 for (const [k, v] of Object.entries(summary)) console.log(`  ${k.padEnd(22)} ${v}`);
