@@ -112,10 +112,10 @@ function fillWindows(){const p=D.pools[poolSel.value];winSel.innerHTML="";Object
 function draw(){
   const p=D.pools[poolSel.value]; const k=winSel.value; const s=p.windows[k]||Object.values(p.windows)[0]; const key=p.windows[k]?k:Object.keys(p.windows)[0];
   document.getElementById("kicker").textContent="Volume integrity · "+p.name;
-  document.getElementById("lead").textContent = s.pass ? fmt(s.passShare)+"% of observed "+p.name+" buy volume matched a second swap. "+s.pass+" of "+s.buys+" buys met the test." : "No matching routes confirmed.";
+  document.getElementById("lead").textContent = s.pass ? fmt(s.passShare)+"%"+(s.small?" (small)":"")+" of observed "+p.name+" buy volume matched a second swap. "+s.pass+" of "+s.buys+" buys met the test." : "No matching routes confirmed.";
   const stats=[["Buys",s.buys],["Total USDC",fmt(s.usdc)],["Routed USDC",fmt(s.passUsdc)],["Retained USDC",fmt(s.retainedUsdc)],["Unresolved USDC",fmt(s.unresolvedUsdc)],["HP share",s.hpShare==null?"—":fmt(s.hpShare)+"%"],["Routed",s.pass],["Retained",s.retained],["Unresolved",s.unresolved]];
   document.getElementById("stats").innerHTML=stats.map(([a,b])=>\`<div><dt>\${a}</dt><dd>\${b}</dd></div>\`).join("");
-  document.getElementById("note").textContent=(s.buys<20?"Small sample. ":"")+"All observed buys count toward total volume. Unresolved buys may contain other routes.";
+  document.getElementById("note").textContent=(s.small?"Small sample: under ten buys. ":"")+"All observed buys count toward total volume. Unresolved buys may contain other routes.";
   const list=p.rows.filter(r=>r.w===(key==="hour"||key==="full"?"FULL":key) && (key!=="hour" || (Date.parse(r.t)>=${HOUR_START}&&Date.parse(r.t)<${HOUR_END}))).sort((a,b)=>a.t<b.t?1:-1);
   document.getElementById("rows").innerHTML=list.map(r=>\`<tr><td>\${r.t.slice(11,19)}</td><td class="num">\${fmt(r.usdc)}</td><td><span class="chip \${r.state==="PASS_THROUGH"?"warn":r.state==="RETAINED"?"ok":"unknown"}">\${r.state.toLowerCase().replace(/_/g," ")}</span></td><td><a href="https://explorer.solana.com/tx/\${r.sig}" target="_blank" rel="noopener">\${r.sig.slice(0,10)}…</a></td></tr>\`).join("")||'<tr><td colspan="4" class="empty">No captures for this window yet.</td></tr>';
 }

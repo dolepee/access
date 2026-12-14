@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="description" content="Decompose a tokenised-equity pool's buy volume into matched routes and unresolved buys, by window, with the transactions behind it."/>
 <title>Volume check · Access</title>
-<link rel="stylesheet" href="../../assets/style.css?v=1797247427723"/><style>
+<link rel="stylesheet" href="../../assets/style.css?v=1797247477714"/><style>
 #any{align-items:end;gap:14px}#any label,#any input,#any select,#ctl select{max-width:100%;min-width:0}
 #any label:first-child{flex:1 0 min(100%,380px)}#pooladdr{width:100%}
 #any button{background:#3045f5;color:white;border:0;padding:10px 18px;min-height:46px;font-weight:600;border-radius:7px}
@@ -50,14 +50,14 @@ function fillWindows(){const p=D.pools[poolSel.value];winSel.innerHTML="";Object
 function draw(){
   const p=D.pools[poolSel.value]; const k=winSel.value; const s=p.windows[k]||Object.values(p.windows)[0]; const key=p.windows[k]?k:Object.keys(p.windows)[0];
   document.getElementById("kicker").textContent="Volume integrity · "+p.name;
-  document.getElementById("lead").textContent = s.pass ? fmt(s.passShare)+"% of observed "+p.name+" buy volume matched a second swap. "+s.pass+" of "+s.buys+" buys met the test." : "No matching routes confirmed.";
+  document.getElementById("lead").textContent = s.pass ? fmt(s.passShare)+"%"+(s.small?" (small)":"")+" of observed "+p.name+" buy volume matched a second swap. "+s.pass+" of "+s.buys+" buys met the test." : "No matching routes confirmed.";
   const stats=[["Buys",s.buys],["Total USDC",fmt(s.usdc)],["Routed USDC",fmt(s.passUsdc)],["Retained USDC",fmt(s.retainedUsdc)],["Unresolved USDC",fmt(s.unresolvedUsdc)],["HP share",s.hpShare==null?"—":fmt(s.hpShare)+"%"],["Routed",s.pass],["Retained",s.retained],["Unresolved",s.unresolved]];
   document.getElementById("stats").innerHTML=stats.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
-  document.getElementById("note").textContent=(s.buys<20?"Small sample. ":"")+"All observed buys count toward total volume. Unresolved buys may contain other routes.";
+  document.getElementById("note").textContent=(s.small?"Small sample: under ten buys. ":"")+"All observed buys count toward total volume. Unresolved buys may contain other routes.";
   const list=p.rows.filter(r=>r.w===(key==="hour"||key==="full"?"FULL":key) && (key!=="hour" || (Date.parse(r.t)>=1797157800000&&Date.parse(r.t)<1797161400000))).sort((a,b)=>a.t<b.t?1:-1);
   document.getElementById("rows").innerHTML=list.map(r=>`<tr><td>${r.t.slice(11,19)}</td><td class="num">${fmt(r.usdc)}</td><td><span class="chip ${r.state==="PASS_THROUGH"?"warn":r.state==="RETAINED"?"ok":"unknown"}">${r.state.toLowerCase().replace(/_/g," ")}</span></td><td><a href="https://explorer.solana.com/tx/${r.sig}" target="_blank" rel="noopener">${r.sig.slice(0,10)}…</a></td></tr>`).join("")||'<tr><td colspan="4" class="empty">No captures for this window yet.</td></tr>';
 }
 poolSel.addEventListener("change",()=>{fillWindows();draw();});
 winSel.addEventListener("change",draw);
 fillWindows();draw();
-</script><script src="../../assets/trace.js?v=r3-1797247427723"></script><script src="../../assets/check.js?v=1797247427724"></script></body></html>
+</script><script src="../../assets/trace.js?v=r3-1797247477714"></script><script src="../../assets/check.js?v=1797247477715"></script></body></html>
