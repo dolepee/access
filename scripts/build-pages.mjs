@@ -20,6 +20,8 @@ try { requote = JSON.parse(readFileSync("evidence/requote.json", "utf8")); } cat
 try { holders = JSON.parse(readFileSync("evidence/holders.json", "utf8")); } catch {}
 let facts = {};
 try { facts = JSON.parse(readFileSync("evidence/mint-facts.json", "utf8")); } catch {}
+let dupGaps = null;
+try { dupGaps = JSON.parse(readFileSync("evidence/duplicate-gaps.json", "utf8")); } catch {}
 const OUT = "web";
 
 const issuerOf = (c) => {
@@ -728,7 +730,8 @@ writeFileSync(join(OUT, "evidence/index.html"), `${head("Evidence", "../")}
     <li><a href="https://github.com/dolepee/access/blob/main/evidence/census-saturday.json">evidence/census-saturday.json</a> — per-mint buy quotes, pools, supply</li>
     <li><a href="https://github.com/dolepee/access/blob/main/evidence/methodology.json">evidence/methodology.json</a> — thresholds and rules</li>
     <li><a href="https://github.com/dolepee/access/blob/main/pipeline/panel.mjs">pipeline/panel.mjs</a> — regenerates the panel</li>
-    <li><a href="../duplicates/">One company, several contracts</a> — ${multi.length} companies with more than one mint</li>
+    <li><a href="../duplicates/">One company, several contracts</a> — ${multi.length} companies with more than one mint${dupGaps ? `, ${dupGaps.companies_priced} priced on two or more contracts` : ""}</li>
+    ${dupGaps ? `<li><a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/duplicate-gaps.json">evidence/duplicate-gaps.json</a> — spot prices per contract of the same company, with CoinGecko ids</li>` : ""}
   </ul>
   <h2 class="sub-title">Rebuild</h2>
   <pre class="code">git clone https://github.com/dolepee/access
@@ -844,6 +847,21 @@ writeFileSync(join(OUT, "duplicates/index.html"), `${head("One company, several 
   <h1 class="page-title">One company, several contracts</h1>
   <p class="standfirst">The same underlying company trades as more than one Solana mint. The tickers differ, the rights may differ,
     and the exit certainly does. ${multi.length} companies fall into this group.</p>
+  ${dupGaps ? (() => {
+    const rows = dupGaps.rows || [];
+    const over1 = rows.filter((r) => r.gap_pct > 1).length;
+    return `<section class="board"><div class="board-head"><h2>Where the same company trades at two prices</h2>
+    <p>Spot prices reported by CoinGecko for each contract of one company, read at the same moment
+    (${esc(String(dupGaps.fetched_at).slice(0, 16).replace("T", " "))} UTC). ${rows.length} of ${multi.length} companies had a price
+    on two or more contracts; ${over1} of those differed by more than 1%. A gap is a difference in quoted price, not a tradable spread:
+    each contract has its own book, its own exit, and often one side has almost no volume.</p></div>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Company</th><th scope="col">Contracts and price</th><th scope="col" class="num">Gap</th></tr></thead>
+    <tbody>${rows.slice(0, 25).map((r) => `<tr>
+      <td><a href="../c/${slug(r.company)}/">${esc(r.company)}</a></td>
+      <td class="small">${r.contracts.map((c) => `${esc(ISSUER_LABEL[c.issuer] || c.issuer)} <code>${esc(c.symbol)}</code> ${c.price >= 0.01 ? "$" + usd(c.price) : "$" + c.price.toPrecision(4)}${c.vol24 ? "" : " (no 24h volume)"}`).join(" · ")}</td>
+      <td class="num">${r.gap_pct.toFixed(2)}%</td></tr>`).join("")}</tbody></table></div>
+    <p class="legend">All ${rows.length} priced companies, with CoinGecko ids and mints, are in <a href="../evidence/">evidence/duplicate-gaps.json</a>.</p></section>`;
+  })() : ""}
   <div class="table-wrap">
     <table>
       <thead><tr><th scope="col">Company</th><th scope="col">Issuer</th><th scope="col">Ticker</th><th scope="col">Mint</th><th scope="col">Type</th></tr></thead>
