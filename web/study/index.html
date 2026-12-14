@@ -12,12 +12,14 @@
 <meta name="description" content="Follow tokenised stocks across Solana pools. Explore observed trades and compare issuer quotes. Access executes nothing."/>
 
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"/>
-<link rel="stylesheet" href="../assets/style.css?v=1797267384925"/>
+<link rel="stylesheet" href="../assets/style.css?v=access-private-combined"/>
+<link rel="stylesheet" href="/assets/journey.css?v=access-private-combined">
+<script defer src="/assets/journey.js?v=access-private-combined"></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href=".././">Access</a>
-  <nav><a href=".././">Explore</a><a href="../flow/">Volume story</a><a href="../study/">Market study</a><a href="../board/">Asset directory</a><a href="../flow/check/">Check a pool</a><a href="../method/">Methodology</a></nav>
+  <nav aria-label="Research"><a href="/claim/">Check a claim</a><a href="/board/">Find a token</a><a href="/compare/">Compare quotes</a><a href="/flow/">Transaction study</a><a href="/flow/check/">Check a pool</a><a href="/method/">Methodology</a></nav>
 </header>
 <main id="main">
   <p class="kicker">Study · Saturday 12 December 2026, 11:40 UTC · quotes only</p>
@@ -97,7 +99,7 @@
     <div class="board-head">
       <h2>Where the books run out</h2>
       <p>Largest ticket at which the round trip still returned at least 95%. Tested at 10, 100, 1,000 and 10,000 USDC for every
-        company, and at 30,000 and 100,000 for all twelve. At 10 USDC no company's two issuers differed by more than five points;
+        company, and at 30,000 and 100,000 for all twelve. At 10 USDC none of the nine issuer pairs with two recorded quotes differed by more than five points;
         the gap opens as size grows. Exit controls are read from each mint's Token-2022 extensions.</p>
     </div>
     <div class="table-wrap">
@@ -107,7 +109,7 @@
           <td><a href="../c/amd/">AMD</a></td>
           <td class="num">1,000 — fails at ≥ 10,000 (11.7%)</td>
           <td class="num">≥ 100,000</td>
-          <td class="small">x freeze · delegate / o freeze</td></tr><tr>
+          <td class="small">x freeze · delegate · scaled / o freeze · scaled</td></tr><tr>
           <td><a href="../c/abbott/">Abbott</a></td>
           <td class="num">10 — fails at 100 (94.7%)</td>
           <td class="num">≥ 100,000 (nothing larger tested)</td>
@@ -119,7 +121,7 @@
           <td><a href="../c/amazon/">Amazon</a></td>
           <td class="num">≥ 100,000</td>
           <td class="num">≥ 100,000</td>
-          <td class="small">x freeze · delegate / o freeze</td></tr><tr>
+          <td class="small">x freeze · delegate · scaled / o freeze · scaled</td></tr><tr>
           <td><a href="../c/apple/">Apple</a></td>
           <td class="num">≥ 100,000</td>
           <td class="num">≥ 100,000</td>
@@ -127,11 +129,11 @@
           <td><a href="../c/coinbase/">Coinbase</a></td>
           <td class="num">≥ 100,000</td>
           <td class="num">≥ 100,000</td>
-          <td class="small">x freeze · delegate / o freeze</td></tr><tr>
+          <td class="small">x freeze · delegate · scaled / o freeze · scaled</td></tr><tr>
           <td><a href="../c/intel/">Intel</a></td>
           <td class="num">≥ 100,000</td>
           <td class="num">≥ 100,000</td>
-          <td class="small">x freeze · delegate / o freeze</td></tr><tr>
+          <td class="small">x freeze · delegate · scaled / o freeze · scaled</td></tr><tr>
           <td><a href="../c/microsoft/">Microsoft</a></td>
           <td class="num">≥ 100,000</td>
           <td class="num">≥ 100,000</td>
@@ -143,7 +145,7 @@
           <td><a href="../c/netflix/">Netflix</a></td>
           <td class="num">100 — fails at 1,000 (93.9%)</td>
           <td class="num">untested — no buy quote</td>
-          <td class="small">x freeze · delegate / o freeze · scaled</td></tr><tr>
+          <td class="small">x freeze · delegate · scaled / o freeze · scaled</td></tr><tr>
           <td><a href="../c/oracle/">Oracle</a></td>
           <td class="num">100 — fails at 1,000 (0.2%)</td>
           <td class="num">≥ 100,000</td>
@@ -151,48 +153,50 @@
           <td><a href="../c/tesla/">Tesla</a></td>
           <td class="num">≥ 100,000</td>
           <td class="num">≥ 100,000</td>
-          <td class="small">x freeze · delegate / o freeze</td></tr></tbody>
+          <td class="small">x freeze · delegate · scaled / o freeze · scaled</td></tr></tbody>
       </table>
     </div>
     <p class="legend">"Untested" means the provider gave no usable quote at that size — it is not a failure.
       11 of 12 Ondo books absorbed 10,000 USDC at 95%+; 7 of 12 xStocks books did.
       Abbott, Netflix, Oracle had a highest qualifying xStocks size below 1,000 USDC.</p>
   </section>
+  <p class="note"><a href="../assets/capacity-states.json" download>Download capacity observations and quote states</a> · corrected derived export; the original evidence files are unchanged.</p>
 
+  <p class="note"><a href="/research/">Open the Oracle Quote Audit</a> to compare exact evidence and test what you can report.</p>
   <h2 class="sub-title">What the numbers show</h2>
   <ul class="files">
-    <li><strong>The gap is capacity, not issuer quality.</strong> At 10 USDC no company's two issuers differ by more than five points. At 1,000 they diverge sharply. The difference appears as size grows, which is a statement about depth.</li>
-    <li><strong>Eleven of twelve Ondo books absorbed 10,000 USDC and still returned 95%; seven xStocks books did.</strong> The table shows the highest tested size meeting the threshold on Saturday.</li>
+    <li><strong>Quote differences increased with ticket size in the measured panel.</strong> At 10 USDC none of the nine issuer pairs with two recorded quotes differs by more than five points. At 1,000 they diverge sharply. This is a quote observation, not an explanation of the difference.</li>
+    <li><strong>At 10,000 USDC, the recorded round-trip quotes returned at least 95% for eleven of twelve Ondo mints and seven xStocks mints.</strong> The table shows the highest tested size meeting the threshold on Saturday, not actual fills or capacity.</li>
     <li>At 1,000 the raw figures: Abbott <strong>12.54</strong> against 982.69; Accenture <strong>74.97</strong> against 957.64; Oracle 891.82 against 995.49.</li>
     <li>At 14:32 UTC on Saturday, 22 of 23 comparable 1,000 USDC round-trip quotes were within one percentage point of the earlier observation.</li>
     <li>At 14:47 UTC on Monday, the 1,000 USDC round-trip quotes for Oracle and Abbott xStocks returned <strong>99.57%</strong> and <strong>99.40%</strong> respectively. The <a href="/compare/">full matched comparison</a> uses a separate panel from 16:55 UTC.</li>
     <li>In three further tests, the reverse quote for a 1,000 USDC Airbnb xStock purchase ranged from 0.000013 to 993.76 USDC. Quotes can change sharply even for the same mint and size. Nothing was executed.</li>
-    <li>A third issuer exists but cannot be priced: eleven Securitize tokenised stocks cover Alphabet, Amazon, Apple, Circle, Meta, Microsoft, NVIDIA, Netflix, Palantir, SpaceX and Tesla. None has an indexed pool, and a live re-check of Alphabet returned no Jupiter route at 100 USDC on either V1 or V2.</li>
-    <li>Most of the tail cannot be traded at all: of 1,338 mints, 385 have any pool and 51 hold $5,000 or more in reserves. That is why the panel is small and why "listed" is not the same as "buyable".</li>
-    <li>Supply is concentrated: across the 24 panel mints the median top-10 holder share is <strong>95.3%</strong>. These are custodied instruments, not distributed floats — the capacity measured here is the issuer's book, which is why it can vanish between quotes.</li>
-    <li>Every Ondo buy was also requested with <code>excludeRouters=jupiterz</code>. All 24 returned no quote: 18 said "No market maker quoted this Ondo swap", 6 said trading is not available outside market hours. Restoring defaults brought the quote back. The provider's exact words are on the <a href="../evidence/">evidence page</a>.</li>
+    <li>A third issuer was not priced in this comparison: eleven Securitize tokenised stocks cover Alphabet, Amazon, Apple, Circle, Meta, Microsoft, NVIDIA, Netflix, Palantir, SpaceX and Tesla. None has an indexed pool, and a live re-check of Alphabet returned no Jupiter route at 100 USDC on either V1 or V2.</li>
+    <li>No indexed pool does not imply no quote. In the captured census, 58 of 953 mints without an indexed pool still returned a 1,000 USDC buy quote. 385 had an indexed pool in this capture. The Abbott and Accenture Ondo panel rows returned quotes for both legs. A quote is not an executed trade or proof of complete coverage.</li>
+    <li>In the saved holder snapshot, the median of the top-10 holder shares is <strong>95.0%</strong> across 24 mints with data. Holder concentration does not identify quote providers, available inventory, or future capacity.</li>
+    <li>Every Ondo buy was also requested with <code>excludeRouters=jupiterz</code>. All 24 returned no quote: 18 said "No market maker quoted this Ondo swap", 6 said trading is not available outside market hours. The saved default-router retries returned buy quotes for 21 of 24 requests, not every case. The provider's exact words are on the <a href="../evidence/">evidence page</a>.</li>
   </ul>
 
   <h2 class="sub-title">What it does not show</h2>
   <ul class="files">
     <li>It is a Saturday. Ondo instruments run a 24/5 schedule, so some absences are market hours. The same panel ran again on Monday during US hours and is published beside this one.</li>
     <li>Two sequential quotes cannot measure how a real first leg would move the market, nor network fees or eligibility.</li>
-    <li>Extreme returns usually indicate a thin or mispriced pool. Route and pool depth are on every row so the reader can judge.</li>
+    <li>An unusually low return may reflect the route or liquidity, but these quotes do not establish the cause. Routes and observed pool depth can be inspected on the mint pages.</li>
   </ul>
 
   <h2 class="sub-title">Share one finding</h2>
   <div class="cards">
-    <a class="card" href="../assets/cards/abbott.png"><img src="../assets/cards/abbott.png" alt="Abbott on xStocks returns 12.54 USDC from a 1,000 USDC round trip; Ondo returns 982.69." loading="lazy" width="1200" height="630"><span>Abbott · open full size</span></a><a class="card" href="../assets/cards/accenture.png"><img src="../assets/cards/accenture.png" alt="Accenture on xStocks returns 74.97 USDC; Ondo returns 957.64." loading="lazy" width="1200" height="630"><span>Accenture · open full size</span></a><a class="card" href="../assets/cards/oracle.png"><img src="../assets/cards/oracle.png" alt="Oracle on xStocks quoted 89.18% at 1,000 and 0.17% at 2,000." loading="lazy" width="1200" height="630"><span>Oracle · open full size</span></a>
+    <a class="card" href="../assets/cards/abbott.png"><img src="../assets/cards/abbott.png" alt="Abbott on xStocks returns 12.54 USDC from a 1,000 USDC round trip; Ondo returns 982.69." loading="lazy" width="1200" height="630"><span>Abbott · open full size</span></a><a class="card" href="../assets/cards/accenture.png"><img src="../assets/cards/accenture.png" alt="Accenture on xStocks returns 74.97 USDC; Ondo returns 957.64." loading="lazy" width="1200" height="630"><span>Accenture · open full size</span></a><a class="card" href="../assets/cards/oracle.png"><img src="../assets/cards/oracle.png" alt="Oracle xStocks, 12 December 2026. Same 1,000 USDC ticket: 89.182% in the panel at 11:39 UTC and 0.17% in the repeat run at 14:32 UTC. Quotes only, not trades." loading="lazy" width="1200" height="630"><span>Oracle · open full size</span></a>
   </div>
 
   <p class="legend">Permalink: <code>/study/</code> · evidence: <a href="../evidence/">provenance</a> ·
-    rebuild: <code>node pipeline/panel.mjs</code></p>
+    rebuild from recorded files: <code>node scripts/build-pages.mjs</code> (no key)</p>
 </main>
 <footer>
   <div class="foot-cols">
     <div>
       <p class="foot-brand">access.</p>
-      <p class="small">Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko. Onchain reads over Solana RPC. Nothing signed, nothing executed.</p>
+      <p class="small">Quotes from Jupiter V2. Mint candidates, pool data and grouping from CoinGecko. Onchain reads over Solana RPC. Nothing signed, nothing executed.</p>
     </div>
     <div>
       <p class="foot-head">Research</p>
@@ -207,5 +211,5 @@
       <a href="https://github.com/dolepee/access">Repository</a>
     </div>
   </div>
-  <p class="small foot-fine">Data by CoinGecko API · method 0.2.0 · observation 2026-12-12 11:40 UTC</p>
+  <p class="small foot-fine">Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> · method 0.2.0 · Saturday issuer panel 2026-12-12 11:40 UTC</p>
 </footer></body></html>

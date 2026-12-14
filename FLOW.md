@@ -14,7 +14,7 @@ The HP study uses the first returned TSLAx / USDC pool, with HP / TSLAx chosen a
 
 ## Monday 14 Dec follow-up: report against the pre-registration
 
-The two selected UTC windows were 10:30 to 11:30 and 14:30 to 15:30 on 14 Dec. The
+The two selected UTC windows were 10:30 to 11:30 and 14:30 to 15:30 on 14 Dec. The [first scope commit](https://github.com/dolepee/access/commit/92ff49eeac926f82cfbe608979b66b0094e626e9), [third-mint amendment](https://github.com/dolepee/access/commit/54bd73dac4a2327d7c7b73c20ed41c37e49da0e3), and [classifier commit](https://github.com/dolepee/access/commit/0f9225f8287b678d78ebe16c4abc582e997d7f62) are dated Sunday before capture. The [release merge](https://github.com/dolepee/access/commit/f6cc779428f5ec54eff7c74bb9a51aac149f092b) and [final methodology amendment](https://github.com/dolepee/access/commit/ef15223a81b1ee467d7ee7f5bfcf49275f9483b3) occurred during the first window. The
 report uses the strict published route check and includes every classified USDC buy in the
 GeckoTerminal feed extract, with unresolved buys in the denominator. Nine additional TSLAx
 buys found by a separate Solana count are disclosed and not silently added to the feed totals.
@@ -26,4 +26,4 @@ Only the confirmed-match change is established.
 Unlike Sunday, full transfer projections for the 2,557 Monday feed buys are not present in the
 published evidence; an offline rerun does not independently classify them. The pre-registration
 also called for a multi-hop sensitivity result. It is not reported, so these findings apply to the
-strict classifier only, not mixed or split routes. The original pre-registration is unchanged.
+strict classifier only, not mixed or split routes. It requires a third mint and excludes a return to USDC. The original pre-registration is unchanged. Raw polling responses and last-page saturation logs are absent. The legacy projector checks inner transfer instructions only, so no detected onward transfer does not establish retention. The new Claim Checker reports conditional sensitivities from those recorded labels and separately sourced exploratory receipts; it does not amend the original observations.

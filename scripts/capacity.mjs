@@ -8,7 +8,7 @@ const large = ["evidence/capacity-large.json", "evidence/capacity-large-2.json"]
 for (const l of large) {
   for (const r of l.rows) {
     if (!r.c) continue; // only well-formed rows
-    depth.rows.push({ company: r.c, symbol: "", issuer: r.i, mint: "", size_usdc: r.size, return_pct: r.pct ?? null, back_usdc: r.back ?? null });
+    depth.rows.push({ company: r.c, symbol: "", issuer: r.i, mint: "", size_usdc: r.size, return_pct: r.pct ?? null, back_usdc: r.back ?? null, state: r.state ?? (r.pct == null ? "UNKNOWN" : "TWO_WAY") });
   }
 }
 const facts = JSON.parse(readFileSync("evidence/mint-facts.json", "utf8"));
@@ -53,12 +53,14 @@ for (const [k, list] of byKey) {
     returns: Object.fromEntries(sorted.map((r) => [r.size_usdc, r.return_pct])),
     capacity: Object.fromEntries(THRESHOLDS.map((t) => [t, capacity(t)])),
     outcome: Object.fromEntries(THRESHOLDS.map((t) => [t, outcome(t)])),
-    states: Object.fromEntries(sorted.map((r) => [r.size_usdc, r.state || "TWO_WAY"])),
+    states: Object.fromEntries(sorted.map((r) => [r.size_usdc, r.state || (r.return_pct == null ? "UNKNOWN" : "TWO_WAY")])),
   });
 }
 
 rows.sort((a, b) => (a.company + a.issuer).localeCompare(b.company + b.issuer));
-writeFileSync("evidence/capacity.json", JSON.stringify({ thresholds: THRESHOLDS, sizes, rows }, null, 1));
+const output=process.argv[2] || "web/assets/capacity-rebuilt.json";
+if(!output.startsWith("web/"))throw Error("Write the reproduction under web/, not into historical evidence.");
+writeFileSync(output, JSON.stringify({ thresholds: THRESHOLDS, sizes, rows }, null, 1));
 
 // headline arithmetic
 const comps = [...new Set(rows.map((r) => r.company))];

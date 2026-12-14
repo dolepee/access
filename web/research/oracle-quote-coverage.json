@@ -1,0 +1,350 @@
+{
+  "archive": {
+    "dataBasis": "archived original Jupiter captures, saved trade feed and finalized public Solana receipt",
+    "quoteScope": "four saved local archive folders, Dec 12\u201313 UTC; original request and response bodies not served",
+    "tradeFiles": {
+      "index.jsonl": "aa1fb3b62186be312356ba10136f6dbaf18a42a22666a9ca5567d78c17265727",
+      "orclx.json": "1780edaa69cc42bbe0d9a06fafc093ae9e873b08fe61d848a7ed29bf6534f1ff"
+    },
+    "tradeScope": "saved public trade projections relevant to recovered route addresses; not exhaustive history"
+  },
+  "baseline": "f7d645b86785cb84a8fd38a8510360fb8e7b087f",
+  "coverage": {
+    "addressedSingleLeg": 218,
+    "attempted": 357,
+    "exactRawSize": 0,
+    "fullyMatched": 0,
+    "inside60Seconds": 0,
+    "samePoolAndDirection": 5,
+    "unsignedExactIn": 266
+  },
+  "matchPolicy": {
+    "amount": "exact raw input amount in base units",
+    "clock": "response received UTC; finalized Solana blockTime",
+    "maxMillisecondsAfterQuote": 60000,
+    "pool": "one explicit route address equal to observed pool",
+    "side": "same ordered input/output mints",
+    "status": "unsigned exact-input quote versus finalized public transaction; no presumed link to taker"
+  },
+  "nearestVerified": {
+    "exactSizeRecords": 0,
+    "nearestOffsetMs": -1509688,
+    "quote": {
+      "id": "position/orclx-1.json",
+      "inputMint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL",
+      "inputRaw": "98821834",
+      "kind": "UNSIGNED_QUOTE",
+      "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "outputRaw": "96204528",
+      "pool": "GWjPMHYsmdosbMCPx14N627qf5WhpaxAwNBRCfqP9CM9",
+      "routeLabel": "Raydium CLMM",
+      "sourceSha256": "a8d91a70c8fe563704ff532e15287cdfc169928c70a1fb8170acea4813f6d342",
+      "timeUtc": "2026-12-13T11:39:47.688Z"
+    },
+    "sameMarketRecords": 9,
+    "trade": {
+      "explorerUrl": "https://explorer.solana.com/tx/2S72eFyHpyz6Sm7fjczRnwJMoBpHHbVPUNedhfpmrtzNNp1hFAEwnGkHqqwYDxW6aUx77AUvW3ZgaHhHqywgfLvz",
+      "inputDisplay": "0.00033092",
+      "inputMint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL",
+      "inputRaw": "33092",
+      "kind": "OBSERVED_FINALIZED_TRADE",
+      "outputDisplay": "0.032749",
+      "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "outputRaw": "32749",
+      "pool": "GWjPMHYsmdosbMCPx14N627qf5WhpaxAwNBRCfqP9CM9",
+      "poolProgram": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+      "poolVaultBalanceChanges": [
+        {
+          "account": "5VXqzPRxJFbUSpFcKRE9gCyNKBA28nAG72cmUAk5cc9f",
+          "accountIndex": 28,
+          "afterRaw": "9706137847",
+          "beforeRaw": "9706104755",
+          "deltaRaw": "33092",
+          "mint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL"
+        },
+        {
+          "account": "9bVTXVhL7vp35awuExT6xafbhBhcESPqWLzcMqSbWC6C",
+          "accountIndex": 29,
+          "afterRaw": "727037473",
+          "beforeRaw": "727070222",
+          "deltaRaw": "-32749",
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+        }
+      ],
+      "sig": "2S72eFyHpyz6Sm7fjczRnwJMoBpHHbVPUNedhfpmrtzNNp1hFAEwnGkHqqwYDxW6aUx77AUvW3ZgaHhHqywgfLvz",
+      "slot": 480987266,
+      "sourceSha256": "b607d3f9e8c693c9d71cc20ee5d8c4a00d31b853f4bf20b527cab2a2cd60c552",
+      "timeUtc": "2026-12-13T11:14:38.000Z"
+    },
+    "withinWindowRecords": 0
+  },
+  "samePoolAndDirectionCases": [
+    {
+      "exactSizeRecords": 0,
+      "nearestOffsetMs": -1519689,
+      "quote": {
+        "id": "position/orclx-1-repeat.json",
+        "inputMint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL",
+        "inputRaw": "98821834",
+        "kind": "UNSIGNED_QUOTE",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "outputRaw": "96204528",
+        "pool": "GWjPMHYsmdosbMCPx14N627qf5WhpaxAwNBRCfqP9CM9",
+        "routeLabel": "Raydium CLMM",
+        "sourceSha256": "e3913bec1b07437fc841d2c078c5339355f2e06db446834b0895abc219d7d579",
+        "timeUtc": "2026-12-13T11:39:57.689Z"
+      },
+      "sameMarketRecords": 9,
+      "trade": {
+        "explorerUrl": "https://explorer.solana.com/tx/2S72eFyHpyz6Sm7fjczRnwJMoBpHHbVPUNedhfpmrtzNNp1hFAEwnGkHqqwYDxW6aUx77AUvW3ZgaHhHqywgfLvz",
+        "inputDisplay": "0.00033092",
+        "inputMint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL",
+        "inputRaw": "33092",
+        "kind": "OBSERVED_FINALIZED_TRADE",
+        "outputDisplay": "0.032749",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "outputRaw": "32749",
+        "pool": "GWjPMHYsmdosbMCPx14N627qf5WhpaxAwNBRCfqP9CM9",
+        "poolProgram": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+        "poolVaultBalanceChanges": [
+          {
+            "account": "5VXqzPRxJFbUSpFcKRE9gCyNKBA28nAG72cmUAk5cc9f",
+            "accountIndex": 28,
+            "afterRaw": "9706137847",
+            "beforeRaw": "9706104755",
+            "deltaRaw": "33092",
+            "mint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL"
+          },
+          {
+            "account": "9bVTXVhL7vp35awuExT6xafbhBhcESPqWLzcMqSbWC6C",
+            "accountIndex": 29,
+            "afterRaw": "727037473",
+            "beforeRaw": "727070222",
+            "deltaRaw": "-32749",
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+          }
+        ],
+        "sig": "2S72eFyHpyz6Sm7fjczRnwJMoBpHHbVPUNedhfpmrtzNNp1hFAEwnGkHqqwYDxW6aUx77AUvW3ZgaHhHqywgfLvz",
+        "slot": 480987266,
+        "sourceSha256": "b607d3f9e8c693c9d71cc20ee5d8c4a00d31b853f4bf20b527cab2a2cd60c552",
+        "timeUtc": "2026-12-13T11:14:38.000Z"
+      },
+      "withinWindowRecords": 0
+    },
+    {
+      "exactSizeRecords": 0,
+      "nearestOffsetMs": -1509688,
+      "quote": {
+        "id": "position/orclx-1.json",
+        "inputMint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL",
+        "inputRaw": "98821834",
+        "kind": "UNSIGNED_QUOTE",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "outputRaw": "96204528",
+        "pool": "GWjPMHYsmdosbMCPx14N627qf5WhpaxAwNBRCfqP9CM9",
+        "routeLabel": "Raydium CLMM",
+        "sourceSha256": "a8d91a70c8fe563704ff532e15287cdfc169928c70a1fb8170acea4813f6d342",
+        "timeUtc": "2026-12-13T11:39:47.688Z"
+      },
+      "sameMarketRecords": 9,
+      "trade": {
+        "explorerUrl": "https://explorer.solana.com/tx/2S72eFyHpyz6Sm7fjczRnwJMoBpHHbVPUNedhfpmrtzNNp1hFAEwnGkHqqwYDxW6aUx77AUvW3ZgaHhHqywgfLvz",
+        "inputDisplay": "0.00033092",
+        "inputMint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL",
+        "inputRaw": "33092",
+        "kind": "OBSERVED_FINALIZED_TRADE",
+        "outputDisplay": "0.032749",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "outputRaw": "32749",
+        "pool": "GWjPMHYsmdosbMCPx14N627qf5WhpaxAwNBRCfqP9CM9",
+        "poolProgram": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+        "poolVaultBalanceChanges": [
+          {
+            "account": "5VXqzPRxJFbUSpFcKRE9gCyNKBA28nAG72cmUAk5cc9f",
+            "accountIndex": 28,
+            "afterRaw": "9706137847",
+            "beforeRaw": "9706104755",
+            "deltaRaw": "33092",
+            "mint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL"
+          },
+          {
+            "account": "9bVTXVhL7vp35awuExT6xafbhBhcESPqWLzcMqSbWC6C",
+            "accountIndex": 29,
+            "afterRaw": "727037473",
+            "beforeRaw": "727070222",
+            "deltaRaw": "-32749",
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+          }
+        ],
+        "sig": "2S72eFyHpyz6Sm7fjczRnwJMoBpHHbVPUNedhfpmrtzNNp1hFAEwnGkHqqwYDxW6aUx77AUvW3ZgaHhHqywgfLvz",
+        "slot": 480987266,
+        "sourceSha256": "b607d3f9e8c693c9d71cc20ee5d8c4a00d31b853f4bf20b527cab2a2cd60c552",
+        "timeUtc": "2026-12-13T11:14:38.000Z"
+      },
+      "withinWindowRecords": 0
+    },
+    {
+      "exactSizeRecords": 0,
+      "nearestOffsetMs": -1602933,
+      "quote": {
+        "id": "position/repeat/orclx-1.json",
+        "inputMint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL",
+        "inputRaw": "98821834",
+        "kind": "UNSIGNED_QUOTE",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "outputRaw": "96204528",
+        "pool": "GWjPMHYsmdosbMCPx14N627qf5WhpaxAwNBRCfqP9CM9",
+        "routeLabel": "Raydium CLMM",
+        "sourceSha256": "4a601188d475e0c7e089eb6c3b6f6a9f9673a01fec2316acfb381f56eb065b36",
+        "timeUtc": "2026-12-13T11:41:20.933Z"
+      },
+      "sameMarketRecords": 9,
+      "trade": {
+        "explorerUrl": "https://explorer.solana.com/tx/2S72eFyHpyz6Sm7fjczRnwJMoBpHHbVPUNedhfpmrtzNNp1hFAEwnGkHqqwYDxW6aUx77AUvW3ZgaHhHqywgfLvz",
+        "inputDisplay": "0.00033092",
+        "inputMint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL",
+        "inputRaw": "33092",
+        "kind": "OBSERVED_FINALIZED_TRADE",
+        "outputDisplay": "0.032749",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "outputRaw": "32749",
+        "pool": "GWjPMHYsmdosbMCPx14N627qf5WhpaxAwNBRCfqP9CM9",
+        "poolProgram": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+        "poolVaultBalanceChanges": [
+          {
+            "account": "5VXqzPRxJFbUSpFcKRE9gCyNKBA28nAG72cmUAk5cc9f",
+            "accountIndex": 28,
+            "afterRaw": "9706137847",
+            "beforeRaw": "9706104755",
+            "deltaRaw": "33092",
+            "mint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL"
+          },
+          {
+            "account": "9bVTXVhL7vp35awuExT6xafbhBhcESPqWLzcMqSbWC6C",
+            "accountIndex": 29,
+            "afterRaw": "727037473",
+            "beforeRaw": "727070222",
+            "deltaRaw": "-32749",
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+          }
+        ],
+        "sig": "2S72eFyHpyz6Sm7fjczRnwJMoBpHHbVPUNedhfpmrtzNNp1hFAEwnGkHqqwYDxW6aUx77AUvW3ZgaHhHqywgfLvz",
+        "slot": 480987266,
+        "sourceSha256": "b607d3f9e8c693c9d71cc20ee5d8c4a00d31b853f4bf20b527cab2a2cd60c552",
+        "timeUtc": "2026-12-13T11:14:38.000Z"
+      },
+      "withinWindowRecords": 0
+    },
+    {
+      "exactSizeRecords": 0,
+      "nearestOffsetMs": -1611284,
+      "quote": {
+        "id": "position/repeat/orclx-2.json",
+        "inputMint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL",
+        "inputRaw": "197643669",
+        "kind": "UNSIGNED_QUOTE",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "outputRaw": "189508333",
+        "pool": "GWjPMHYsmdosbMCPx14N627qf5WhpaxAwNBRCfqP9CM9",
+        "routeLabel": "Raydium CLMM",
+        "sourceSha256": "0b1ef41af719f9ced975d84b441df9615005f125918144b3ebf840c87891f1c7",
+        "timeUtc": "2026-12-13T11:41:29.284Z"
+      },
+      "sameMarketRecords": 9,
+      "trade": {
+        "explorerUrl": "https://explorer.solana.com/tx/2S72eFyHpyz6Sm7fjczRnwJMoBpHHbVPUNedhfpmrtzNNp1hFAEwnGkHqqwYDxW6aUx77AUvW3ZgaHhHqywgfLvz",
+        "inputDisplay": "0.00033092",
+        "inputMint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL",
+        "inputRaw": "33092",
+        "kind": "OBSERVED_FINALIZED_TRADE",
+        "outputDisplay": "0.032749",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "outputRaw": "32749",
+        "pool": "GWjPMHYsmdosbMCPx14N627qf5WhpaxAwNBRCfqP9CM9",
+        "poolProgram": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+        "poolVaultBalanceChanges": [
+          {
+            "account": "5VXqzPRxJFbUSpFcKRE9gCyNKBA28nAG72cmUAk5cc9f",
+            "accountIndex": 28,
+            "afterRaw": "9706137847",
+            "beforeRaw": "9706104755",
+            "deltaRaw": "33092",
+            "mint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL"
+          },
+          {
+            "account": "9bVTXVhL7vp35awuExT6xafbhBhcESPqWLzcMqSbWC6C",
+            "accountIndex": 29,
+            "afterRaw": "727037473",
+            "beforeRaw": "727070222",
+            "deltaRaw": "-32749",
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+          }
+        ],
+        "sig": "2S72eFyHpyz6Sm7fjczRnwJMoBpHHbVPUNedhfpmrtzNNp1hFAEwnGkHqqwYDxW6aUx77AUvW3ZgaHhHqywgfLvz",
+        "slot": 480987266,
+        "sourceSha256": "b607d3f9e8c693c9d71cc20ee5d8c4a00d31b853f4bf20b527cab2a2cd60c552",
+        "timeUtc": "2026-12-13T11:14:38.000Z"
+      },
+      "withinWindowRecords": 0
+    },
+    {
+      "exactSizeRecords": 0,
+      "nearestOffsetMs": -1607283,
+      "quote": {
+        "id": "position/repeat/orclx-5.json",
+        "inputMint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL",
+        "inputRaw": "494109174",
+        "kind": "UNSIGNED_QUOTE",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "outputRaw": "449425151",
+        "pool": "GWjPMHYsmdosbMCPx14N627qf5WhpaxAwNBRCfqP9CM9",
+        "routeLabel": "Raydium CLMM",
+        "sourceSha256": "606975a3648cdd1f3aafd62e84c15d6d304cbca8e8fb08fa9b409134b0a2f10b",
+        "timeUtc": "2026-12-13T11:41:25.283Z"
+      },
+      "sameMarketRecords": 9,
+      "trade": {
+        "explorerUrl": "https://explorer.solana.com/tx/2S72eFyHpyz6Sm7fjczRnwJMoBpHHbVPUNedhfpmrtzNNp1hFAEwnGkHqqwYDxW6aUx77AUvW3ZgaHhHqywgfLvz",
+        "inputDisplay": "0.00033092",
+        "inputMint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL",
+        "inputRaw": "33092",
+        "kind": "OBSERVED_FINALIZED_TRADE",
+        "outputDisplay": "0.032749",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "outputRaw": "32749",
+        "pool": "GWjPMHYsmdosbMCPx14N627qf5WhpaxAwNBRCfqP9CM9",
+        "poolProgram": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+        "poolVaultBalanceChanges": [
+          {
+            "account": "5VXqzPRxJFbUSpFcKRE9gCyNKBA28nAG72cmUAk5cc9f",
+            "accountIndex": 28,
+            "afterRaw": "9706137847",
+            "beforeRaw": "9706104755",
+            "deltaRaw": "33092",
+            "mint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL"
+          },
+          {
+            "account": "9bVTXVhL7vp35awuExT6xafbhBhcESPqWLzcMqSbWC6C",
+            "accountIndex": 29,
+            "afterRaw": "727037473",
+            "beforeRaw": "727070222",
+            "deltaRaw": "-32749",
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+          }
+        ],
+        "sig": "2S72eFyHpyz6Sm7fjczRnwJMoBpHHbVPUNedhfpmrtzNNp1hFAEwnGkHqqwYDxW6aUx77AUvW3ZgaHhHqywgfLvz",
+        "slot": 480987266,
+        "sourceSha256": "b607d3f9e8c693c9d71cc20ee5d8c4a00d31b853f4bf20b527cab2a2cd60c552",
+        "timeUtc": "2026-12-13T11:14:38.000Z"
+      },
+      "withinWindowRecords": 0
+    }
+  ],
+  "scopeNote": "No order was signed or submitted. Without an eligible match, report no execution gap, not zero slippage.",
+  "sources": {
+    "coingecko": "https://docs.coingecko.com/reference/pool-trades-contract-address",
+    "jupiter": "https://developers.jup.ag/docs/api-reference/swap/order",
+    "solana": "https://solana.com/developers/docs/rpc/http/gettransaction"
+  },
+  "version": "access-quote-comparability-v1"
+}

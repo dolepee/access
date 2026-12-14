@@ -8,8 +8,16 @@
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { oracleCard } from "./oracle-card-data.mjs";
+import { buildOracleResearch } from "./build-oracle-research.mjs";
+import {activeMultiplier,displayedAmount,rawVsLaterSupply,readScaleProof,scaleConfigured,SOLANA_SCALE_GUIDE} from "./scaled-display.mjs";
+const oracleShare=oracleCard();
+const scaleProof=readScaleProof();
 
-const BUILD = process.env.ACCESS_BUILD || Date.now();
+const stamp=process.env.SOURCE_DATE_EPOCH;
+if(stamp!=null&&(!/^\d+$/.test(stamp)||!Number.isSafeInteger(Number(stamp))||Number(stamp)>8640000000000))throw Error("Invalid SOURCE_DATE_EPOCH");
+const buildTime=stamp==null?Date.now():Number(stamp)*1000;
+const BUILD = process.env.ACCESS_BUILD || buildTime;
 
 const census = JSON.parse(readFileSync("evidence/census-saturday.json", "utf8"));
 const panel = JSON.parse(readFileSync("evidence/panel-saturday.json", "utf8"));
@@ -20,11 +28,15 @@ try { requote = JSON.parse(readFileSync("evidence/requote.json", "utf8")); } cat
 try { holders = JSON.parse(readFileSync("evidence/holders.json", "utf8")); } catch {}
 let facts = {};
 try { facts = JSON.parse(readFileSync("evidence/mint-facts.json", "utf8")); } catch {}
+const observedHolderRanks = Object.values(holders).filter(x=>x.ok&&Number.isFinite(x.top10_pct)).map(x=>x.top10_pct).sort((a,b)=>a-b);
+const holderMedian = observedHolderRanks.length ? (observedHolderRanks[Math.floor((observedHolderRanks.length-1)/2)] + observedHolderRanks[Math.floor(observedHolderRanks.length/2)])/2 : null;
 let dupGaps = null;
 try { dupGaps = JSON.parse(readFileSync("evidence/duplicate-gaps.json", "utf8")); } catch {}
 const OUT = "web";
 
+const quarantined = c => c.coingecko_id === "backed-by-belief" || c.mint === "51SfaAyrYaR8FpibXT4TXtxEpnZSNoDwYVRojtKupump";
 const issuerOf = (c) => {
+  if (quarantined(c)) return "other";
   const id = String(c.coingecko_id || "").toLowerCase();
   const n = String(c.name || "").toLowerCase();
   if (id.includes("ondo") || n.includes("ondo tokenized")) return "ondo";
@@ -52,7 +64,8 @@ const companyOf = (name = "") => {
 
 const assetType = (name = "") => {
   const n = name.toLowerCase();
-  if (/\b(etf|fund|trust|shares)\b/.test(n) && !/stock/.test(n)) {
+  if (/\betf\b/.test(n)) return "etf";
+  if (/\b(fund|trust|shares)\b/.test(n) && !/stock/.test(n)) {
     if (/(gold|silver|platinum|palladium|copper|oil|crude|natural gas|commodity)/.test(n)) return "commodity";
     return "etf";
   }
@@ -65,24 +78,25 @@ const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g
 const panelOf = new Map();
 for (const r of panel.rows) panelOf.set(`${r.mint}:${r.size_usdc}`, r);
 
+const quoteDisplay=(p,f)=>{
+ const buyRaw=p.buy?.out_raw ?? null;
+ const config=scaleProof.rows.get(p.mint);
+ const scale=buyRaw===null?null:activeMultiplier(f,p.quoted_at,config);
+ return {buyRaw,scale,buyUnits:displayedAmount(buyRaw,f.decimals,scale),aboveSupply:rawVsLaterSupply(buyRaw,p.quoted_at,f,config)};
+};
 const slot = (c, size) => {
   const f = facts[c.mint] || {};
   const supplyUi = f.supply_ui ?? c.supply ?? null;
   if (supplyUi === 0) return { state: "ZERO_SUPPLY", back: null, ret: null, route: null, routing: null, at: c.checked_at, warning: "mint exists with zero supply" };
   const p = panelOf.get(`${c.mint}:${size}`);
   if (p) {
-    const f = facts[c.mint] || {};
-    const mult = f.multiplier ?? (f.multiplier === null ? 1 : null);
-    const buyUnits = p.buy?.out_raw && f.decimals != null
-      ? (Number(p.buy.out_raw) / 10 ** f.decimals) * (mult ?? 1)
-      : null;
-    const aboveSupply = buyUnits != null && f.supply_ui != null && buyUnits > f.supply_ui;
+    const display=quoteDisplay(p,f);
     return {
       state: p.state, back: p.back_usdc, ret: p.return_pct,
       route: p.buy?.route ?? null, reverseRoute: p.reverse?.route ?? null,
       routing: p.routing_test ?? null, at: p.quoted_at,
-      buyUnits, aboveSupply,
-      warning: aboveSupply ? "quoted buy output exceeds observed supply — excluded from threshold counts" : null,
+      ...display,
+      warning: display.aboveSupply===true ? "Quoted output exceeds a later raw supply snapshot; supply at quote time is unknown. Excluded from threshold counts as a conservative screen." : null,
     };
   }
   const q = size === 100 ? c.v2_100 : c.v2_1000;
@@ -97,7 +111,8 @@ const assets = census.map((c) => {
   return {
     mint: c.mint, symbol: c.symbol, name,
     company: companyOf(name), issuer: issuerOf(c),
-    type: assetType(name),
+    type: quarantined(c) ? "other" : assetType(name),
+    identityQuarantined: quarantined(c),
     pools: c.pools ?? null, reserve: c.reserve_usd ?? null, supply: c.supply ?? null,
     at100: slot(c, 100), at1000: slot(c, 1000),
   };
@@ -150,7 +165,7 @@ const controlsFor = (mint) => {
   if (f.permanent_delegate) bits.push("delegate");
   if (f.transfer_hook_program) bits.push("hook");
   if (f.paused === true) bits.push("paused");
-  if (f.multiplier != null && f.multiplier !== 1) bits.push("scaled");
+  if (scaleConfigured(f)) bits.push("scaled");
   return bits;
 };
 
@@ -197,18 +212,20 @@ const head = (title, rel = "") => `<!doctype html>
 ${title==='Size a position'?'<link rel="stylesheet" href="../assets/position.css"/>':''}
 <link rel="icon" href="${rel}assets/favicon.svg" type="image/svg+xml"/>
 <link rel="stylesheet" href="${rel}assets/style.css?v=${BUILD}"/>
+<link rel="stylesheet" href="/assets/journey.css?v=${BUILD}">
+<script defer src="/assets/journey.js?v=${BUILD}"></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href="${rel}./">Access</a>
-  <nav><a href="${rel}./">Explore</a><a href="${rel}flow/">Volume story</a><a href="${rel}study/">Market study</a><a href="${rel}board/">Asset directory</a><a href="${rel}flow/check/">Check a pool</a><a href="${rel}method/">Methodology</a></nav>
+  <nav aria-label="Research"><a href="/claim/">Check a claim</a><a href="/board/">Find a token</a><a href="/compare/">Compare quotes</a><a href="/flow/">Transaction study</a><a href="/flow/check/">Check a pool</a><a href="/method/">Methodology</a></nav>
 </header>`;
 
 const foot = (rel = "") => `<footer>
   <div class="foot-cols">
     <div>
       <p class="foot-brand">access.</p>
-      <p class="small">Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko. Onchain reads over Solana RPC. Nothing signed, nothing executed.</p>
+      <p class="small">Quotes from Jupiter V2. Mint candidates, pool data and grouping from CoinGecko. Onchain reads over Solana RPC. Nothing signed, nothing executed.</p>
     </div>
     <div>
       <p class="foot-head">Research</p>
@@ -237,14 +254,12 @@ const boardRows = assets
     r1: a.at100.ret, r2: a.at1000.ret,
     b1: a.at100.back ?? null, b2: a.at1000.back ?? null,
     pg: panelMints.has(a.mint),
-    t: a.type, ex: Boolean(a.at1000.aboveSupply), k: facts[a.mint]?.checked_at ? (controlsFor(a.mint).join(",") || "none") : "unchecked",
+    t: a.type, ...(a.identityQuarantined ? { identityQuarantined:true } : {}), ex: Boolean(a.at1000.aboveSupply), k: facts[a.mint]?.checked_at ? (controlsFor(a.mint).join(",") || "none") : "unchecked",
   }));
 
 const firstScreen = panel.rows.map((r) => {
-  const f = facts[r.mint] || {};
-  const units = r.buy?.out_raw && f.decimals != null ? Number(r.buy.out_raw) / 10 ** f.decimals : null;
-  const above = units != null && f.supply_ui != null && units > f.supply_ui;
-  return { n: r.company, i: r.issuer, s: r.size_usdc, st: r.state, r: r.return_pct, ex: Boolean(above) };
+  const {aboveSupply}=quoteDisplay(r,facts[r.mint] || {});
+  return { n: r.company, i: r.issuer, s: r.size_usdc, st: r.state, r: r.return_pct, ex: aboveSupply===true };
 });
 
 const hlDefault = (() => {
@@ -434,7 +449,7 @@ const capBlockHtml = (prefix = "") => capRows.length ? `
     <div class="board-head">
       <h2>Where the books run out</h2>
       <p>Largest ticket at which the round trip still returned at least 95%. Tested at 10, 100, 1,000 and 10,000 USDC for every
-        company, and at 30,000 and 100,000 for all twelve. At 10 USDC no company's two issuers differed by more than five points;
+        company, and at 30,000 and 100,000 for all twelve. At 10 USDC none of the nine issuer pairs with two recorded quotes differed by more than five points;
         the gap opens as size grows. Exit controls are read from each mint's Token-2022 extensions.</p>
     </div>
     <div class="table-wrap">
@@ -466,7 +481,7 @@ writeFileSync(join(OUT, "index.html"), `${head("Market intelligence")}
     <h1>Buy volume rose 30×.<br><em>What went onward?</em></h1>
     <p class="standfirst">In the first hour of US trading, just 2 of 1,112 observed TSLAx buys matched a second swap in the same transaction. Their share of buy volume fell from 3.15% in an earlier hour to 0.0008%.</p>
     <p class="disclaimer">Confirmed matches only. 14,207.68 USDC (3.78%) of opening-hour buy volume remained unresolved, enough to outweigh the change. This cannot establish a fall in actual routing or investor demand.</p>
-    <p class="lede-cta"><a class="pos-go" href="/flow/#monday">Read the findings →</a><a class="pos-alt" href="/flow/check/">Check a USDC pool</a></p>
+    <p class="lede-cta"><a class="pos-go" href="/claim/">Test the finding →</a><a class="pos-alt" href="/flow/#monday">Read the findings</a><a class="pos-alt" href="/flow/check/">Check a USDC pool</a></p>
     <p class="disclaimer">10:30–11:30 and 14:30–15:30 UTC · Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/">GeckoTerminal</a> and Solana.</p>
     <p class="disclaimer">Sunday’s small sample of nine buys showed 99.95% routed by volume. <a href="/flow/">Across 125 buys, 15.94% matched a second swap, including 5.39% linked to HP.</a></p>
     <p class="lede-stats"><span><strong>${[...byCompany.values()].filter((v) => new Set(v.items.map((i) => i.mint)).size > 1).length}</strong> <a href="/duplicates/">company name groups mapped to more than one Solana mint</a></span><span><strong>${assets.length.toLocaleString()}</strong> mints in the census</span><span><strong>${new Set(panel.rows.map((r) => r.company)).size}</strong> companies tested across ticket sizes on both issuers</span></p>
@@ -519,7 +534,7 @@ writeFileSync(join(OUT, "index.html"), `${head("Market intelligence")}
       </table>
     </div>
     <p class="legend"><span class="chip ok">quoted</span> <span class="chip unknown">unknown</span>
-      A missing quote is unknown, never zero. An extreme return usually means a thin or mispriced pool.</p>
+      A missing quote is unknown, never zero. An unusually low return is a quote observation; the cause was not established.</p>
   </section>
 </main>
 <script>window.__OBS__="${esc(panel.quoted_at)}";</script>
@@ -532,6 +547,7 @@ for (const [k, v] of byCompany) {
   const dir = join(OUT, "c", slug(v.name));
   mkdirSync(dir, { recursive: true });
   const items = v.items.sort((a, b) => (b.at1000.ret ?? -1) - (a.at1000.ret ?? -1));
+  const inArchivedDepth=depth?.rows?.some(r=>r.company.toLowerCase()===v.name.toLowerCase());
   const gapRow = (() => {
     const x = items.find((i) => i.issuer === "xstock")?.at1000.ret;
     const o = items.find((i) => i.issuer === "ondo")?.at1000.ret;
@@ -539,7 +555,7 @@ for (const [k, v] of byCompany) {
   })();
 
   writeFileSync(join(dir, "index.html"), `${head(v.name, "../../")}
-<main id="main">
+<main id="main" class="topic-company">
   <p class="kicker"><a href="../../board/">Board</a> · company</p>
   <h1 class="page-title">${esc(v.name)}</h1>
   <p class="standfirst">${items.length} representation${items.length === 1 ? "" : "s"} on Solana · 12 Dec 2026 UTC<span id="size-gap">${gapRow ? ` · ${gapRow} percentage points between the best and worst quoted exit at 1,000 USDC` : ""}</span>.</p>
@@ -551,7 +567,7 @@ for (const [k, v] of byCompany) {
     ${items.map((a) => card(a, 1000, "h2")).join("")}
   </div>
   ${gapRow ? `<div class="callout"><div><div class="tiny">Difference between the two quoted exits</div><strong id="size-difference" aria-live="polite">${gapRow} pp</strong></div><p class="tiny">Same company, same minute, same ticket. This is quoted friction, not a realised return, and nothing was executed.</p></div>` : ""}
-  <p class="legend">Quotes only. Nothing executed. Each card links to the evidence for that mint.</p>
+  <p class="legend">Quotes only. Nothing executed. Each card links to the evidence for that mint. ${inArchivedDepth?'<a id="archive-company-link" href="/size/?view=archive&amp;company='+encodeURIComponent(v.name)+'&amp;size=1000#archived-quotes">Compare these archived quotes by ticket size</a>.':""}</p>
 </main>
 <script>
   const cards = ${embed(items.map((a) => ({ a, c100: card(a, 100, "h2"), c1000: card(a, 1000, "h2") })))};
@@ -574,6 +590,12 @@ for (const [k, v] of byCompany) {
     const p = new URLSearchParams(location.search);
     p.set("size", String(size));
     if (push) history.replaceState(null, "", "?" + p.toString());
+    const archiveLink = document.getElementById("archive-company-link");
+    if (archiveLink) {
+      const url = new URL(archiveLink.href);
+      url.searchParams.set("size", String(size));
+      archiveLink.href = url.pathname + url.search + url.hash;
+    }
   };
   document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => setSize(Number(b.dataset.size), true)));
   const q = new URLSearchParams(location.search);
@@ -584,21 +606,20 @@ ${foot("../../")}`);
 }
 
 // ---------- asset pages ----------
+const capturedPoolByMint = new Map(Object.entries(JSON.parse(readFileSync("evidence/flow/prereg-pools.json","utf8")).pools).map(([scope,pool])=>[pool.mint,scope]));
 for (const a of assets.filter((x) => panelMints.has(x.mint))) {
+  const claimScope = capturedPoolByMint.get(a.mint);
   const dir = join(OUT, "a", a.mint);
   mkdirSync(dir, { recursive: true });
   const f = facts[a.mint] || {};
-  const premium = (size, v) => {
-    if (!v.buyUnits || !f.reference_price_usd) return "—";
-    const effective = size / v.buyUnits;
-    return `${(((effective / f.reference_price_usd) - 1) * 100).toFixed(2)}%`;
-  };
+  const scaleConfig = scaleProof.rows.get(a.mint);
   const rows = [100, 1000].map((size) => {
     const v = size === 100 ? a.at100 : a.at1000;
-    const units = v.buyUnits != null ? v.buyUnits.toLocaleString(undefined, { maximumFractionDigits: 6 }) : "—";
-    return `<tr><td>${size.toLocaleString()} USDC</td><td>${units}</td><td>${usd(v.back)}</td><td>${pct(v.ret)}</td>
+    const units = v.buyUnits ?? (v.buyRaw==null ? "—" : "Unknown");
+    const raw = v.buyRaw==null ? "" : ("<details><summary>Raw output</summary><code>"+esc(v.buyRaw)+"</code>"+(v.scale==null?"":" · display multiplier "+esc(v.scale))+"</details>");
+    return `<tr><td>${size.toLocaleString()} USDC</td><td>${esc(units)}${raw}</td><td>${usd(v.back)}</td><td>${pct(v.ret)}</td>
       <td>${esc(stateText(v.state))}</td><td>${esc(v.route || "—")}</td><td>${esc(v.reverseRoute || "—")}</td>
-      <td>${esc(premium(size, v))}</td><td class="small">${esc((v.at || "").slice(0, 19).replace("T", " "))}</td></tr>`;
+      <td class="small">${esc((v.at || "").slice(0, 19).replace("T", " "))}</td></tr>`;
   }).join("");
 
   writeFileSync(join(dir, "index.html"), `${head(a.symbol, "../../")}
@@ -611,32 +632,32 @@ for (const a of assets.filter((x) => panelMints.has(x.mint))) {
   <dl class="facts">
     <div><dt>Mint</dt><dd><code>${esc(a.mint)}</code></dd></div>
     <div><dt>Pools</dt><dd>${poolsLabel(a.mint)}${f.deepest_reserve_usd ? ` · deepest $${f.deepest_reserve_usd.toLocaleString()}` : ""}</dd></div>
-    <div><dt>Supply</dt><dd>${(facts[a.mint]?.supply_ui ?? a.supply) == null ? "—" : Number(facts[a.mint]?.supply_ui ?? a.supply).toLocaleString()}</dd></div>
+    <div><dt>Archived display supply</dt><dd>${(facts[a.mint]?.supply_ui ?? a.supply) == null ? "—" : Number(facts[a.mint]?.supply_ui ?? a.supply).toLocaleString()}</dd></div>
     <div><dt>Token program</dt><dd>${facts[a.mint] ? (facts[a.mint].token_2022 ? "Token-2022" : "SPL Token") : "not checked"}</dd></div>
     <div><dt>Decimals</dt><dd>${facts[a.mint]?.decimals ?? "onchain read failed"}</dd></div>
-    <div><dt>Scaled UI amount</dt><dd>${facts[a.mint]?.multiplier == null ? "none" : facts[a.mint].multiplier === 1 ? "configured, multiplier 1 (no effect)" : `configured, multiplier ${Number(facts[a.mint].multiplier.toPrecision(6))}`}</dd></div>
+    <div><dt>Scaled UI amount</dt><dd>${!f.checked_at?"Not checked":scaleConfigured(f)?"Configured. See each quote's display multiplier.":"None observed"}</dd></div>
     <div><dt>Paused</dt><dd>${facts[a.mint]?.paused == null ? "not checked" : facts[a.mint].paused ? "yes" : "no"}</dd></div>
-    <div><dt>Scale multiplier</dt><dd>${facts[a.mint]?.multiplier == null ? "none" : Number(facts[a.mint].multiplier.toPrecision(6))}</dd></div>
     <div><dt>Mint authority</dt><dd><code class="mint">${facts[a.mint]?.mint_authority ? facts[a.mint].mint_authority.slice(0, 6) + "…" + facts[a.mint].mint_authority.slice(-4) : "—"}</code></dd></div>
     <div><dt>Top-10 holders</dt><dd>${holders[a.mint]?.ok ? `${holders[a.mint].top10_pct}% of supply` : "not available"}</dd></div>
-    <div><dt>Reference price</dt><dd>${f.reference_price_usd ? `$${f.reference_price_usd.toLocaleString(undefined, { maximumFractionDigits: 6 })}` : "—"}</dd></div>
   </dl>
 
   <div class="table-wrap">
     <table>
-      <thead><tr><th scope="col">Size</th><th scope="col">Buy output (units)</th><th scope="col">Back (USDC)</th><th scope="col">Return</th><th scope="col">State</th><th scope="col">Buy route</th><th scope="col">Exit route</th><th scope="col">Premium vs reference</th><th scope="col">Quoted at</th></tr></thead>
+      <thead><tr><th scope="col">Size</th><th scope="col">Buy output (display units)</th><th scope="col">Back (USDC)</th><th scope="col">Return</th><th scope="col">State</th><th scope="col">Buy route</th><th scope="col">Exit route</th><th scope="col">Quoted at</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>
   </div>
 
   <div class="actions">
+    ${claimScope?'<a class="pos-alt" href="/claim/?scope='+encodeURIComponent(claimScope)+'&amp;window=B">Check captured '+esc(a.symbol.toUpperCase())+' buys</a>':""}
     <button class="refresh" type="button" data-mint="${a.mint}" data-size="100">Refresh 100 USDC</button>
     <button class="refresh" type="button" data-mint="${a.mint}" data-size="1000">Refresh 1,000 USDC</button>
     <span class="refresh-note" aria-live="polite"></span>
   </div>
 
+  <p class="legend">Display quantities are reconstructed at the recorded quote time from archived mint facts and a later matching finalized configuration${scaleConfig?" (slot "+esc(scaleConfig.observedSlot)+")":""}. The <a href="${esc(SOLANA_SCALE_GUIDE)}">Solana display multiplier</a> changes presentation, not raw units or the recorded USDC return. Historical quote-time supply and same-time, same-unit reference prices were not verified. <a href="../../assets/scale-config-reconstruction.json">Download the reconstruction</a>.</p>
   <p class="legend">Quotes only. Nothing executed. A missing quote is unknown, never zero. Quotes decay: the refresh button above asks again and may return a different number.</p>
-  <p class="small"><a href="https://solscan.io/token/${a.mint}" rel="noopener">Mint on Solscan</a> ·
+  <p class="small">${depth?.rows?.some(r=>r.company.toLowerCase()===a.company.toLowerCase()&&r.issuer===a.issuer)?'<span class="archive-links">Archived quotes: '+[100,1000].map(ticket=>'<a href="/size/?view=archive&amp;company='+encodeURIComponent(a.company)+'&amp;size='+ticket+'&amp;mint='+encodeURIComponent(a.mint)+'#archived-quotes">'+ticket.toLocaleString("en-US")+' USDC</a>').join(" ")+'</span> · ':""}<a href="https://solscan.io/token/${a.mint}" rel="noopener">Mint on Solscan</a> ·
      <a href="https://jup.ag/swap/USDC-${a.mint}" rel="noopener">Quote on Jupiter</a> ·
      <a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/panel-saturday.json" rel="noopener">Evidence file</a></p>
 </main>
@@ -652,12 +673,12 @@ writeFileSync(join(OUT, "board/index.html"), `${head("Full board", "../")}
   <p class="kicker">Full census · ${assets.length.toLocaleString()} mints</p>
   <h1 class="page-title">Every mint we checked</h1>
   <p class="standfirst">Buy-side quotes at both sizes. Only the matched panel has a reverse leg, so only those rows carry a
-    return; everything else shows its state and stays out of the ranking.</p>
+    return; everything else shows its state and stays out of the ranking. Directory labels are not verified issuer or listing status.</p>
   <div class="controls">
     <input id="f" type="search" aria-label="Filter by company, ticker or mint" placeholder="Filter by company, ticker or mint" />
     <select id="issuer" aria-label="Filter by issuer"><option value="">All issuers</option><option value="xstock">xStocks</option><option value="ondo">Ondo</option><option value="securitize">Securitize</option></select>
     <select id="typef" aria-label="Filter by asset type"><option value="">All types</option><option value="stock">Stocks</option><option value="etf">ETFs</option><option value="commodity">Commodities</option><option value="other">Other</option></select>
-    <select id="ctl" aria-label="Filter by transfer controls"><option value="">Any controls</option><option value="freeze">Freeze authority</option><option value="delegate">Permanent delegate</option><option value="scaled">Scaled multiplier</option><option value="unchecked">Not checked</option><option value="none">None observed</option></select>
+    <select id="ctl" aria-label="Filter by transfer controls"><option value="">Any controls</option><option value="freeze">Freeze authority</option><option value="delegate">Permanent delegate</option><option value="scaled">Scaled UI configured</option><option value="unchecked">Not checked</option><option value="none">None observed</option></select>
     <select id="statef" aria-label="Filter by state"><option value="">All states</option><option value="TWO_WAY">Quoted both ways</option><option value="BUY_ONLY">Buy quoted, no exit</option><option value="NO_BUY_QUOTE">No buy quote</option><option value="ZERO_SUPPLY">Zero supply</option><option value="UNKNOWN">Unknown</option></select>
   </div>
   <div class="table-wrap">
@@ -708,7 +729,7 @@ writeFileSync(join(OUT, "evidence/index.html"), `${head("Evidence", "../")}
     </table>
   </div>
   <h2 class="sub-title">How issuer identity was checked</h2>
-  <p>Mints were taken from CoinGecko's RWA mappings, then grouped onchain by mint authority. The panel's 24 mints fall into two clusters of twelve, matching the two issuers — evidence that the mapping and the chain agree. Pause status and scale multipliers were read from each mint's Token-2022 extensions. Each panel mint shows its own check time.</p>
+  <p>Mints were taken from CoinGecko's RWA mappings, then grouped onchain by mint authority. The panel's 24 mints fall into two clusters of twelve, matching the two issuers — evidence that the mapping and the chain agree. Pause status and scale multiplier values were read from each mint's Token-2022 extensions. Buy display units select the multiplier at recorded quote UTC using the <a href="../assets/scale-config-reconstruction.json">audited reconstruction for these two panels</a>. Supply at quote time was not recorded. Threshold counts conservatively omit rows over a later raw supply observation. The original quotes and USDC returns are unchanged. We do not show a premium against later prices whose unit basis is not established.</p>
   <ul class="states">${Object.entries(authorityClusters).map(([auth, mints]) => `<li><code class="mint">${esc(auth.slice(0, 8))}…${esc(auth.slice(-4))}</code> — ${mints.length} mints</li>`).join("")}</ul>
 
   <h2 class="sub-title">What the router exclusion actually said</h2>
@@ -729,7 +750,7 @@ writeFileSync(join(OUT, "evidence/index.html"), `${head("Evidence", "../")}
   <div class="cards">
     ${[["abbott", "Abbott on xStocks returns 12.54 USDC from a 1,000 USDC round trip; Ondo returns 982.69."],
        ["accenture", "Accenture on xStocks returns 74.97 USDC; Ondo returns 957.64."],
-       ["oracle", "Oracle on xStocks quoted 89.18% at 1,000 and 0.17% at 2,000."]].map(([slug, alt]) => `<a class="card" href="../assets/cards/${slug}.png"><img src="../assets/cards/${slug}.png" alt="${esc(alt)}" loading="lazy" width="1200" height="630"><span>${esc(slug[0].toUpperCase() + slug.slice(1))} · open full size</span></a>`).join("")}
+       ["oracle", oracleShare.alt]].map(([slug, alt]) => `<a class="card" href="../assets/cards/${slug}.png"><img src="../assets/cards/${slug}.png" alt="${esc(alt)}" loading="lazy" width="1200" height="630"><span>${esc(slug[0].toUpperCase() + slug.slice(1))} · open full size</span></a>`).join("")}
   </div>
 
   <h2 class="sub-title">Why a panel quote is missing</h2>
@@ -739,15 +760,17 @@ writeFileSync(join(OUT, "evidence/index.html"), `${head("Evidence", "../")}
     <li><a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/panel-saturday.json">evidence/panel-saturday.json</a> — every panel row, both legs, timestamps, provider errors</li>
     <li><a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/census-saturday.json">evidence/census-saturday.json</a> — per-mint buy quotes, pools, supply</li>
     <li><a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/methodology.json">evidence/methodology.json</a> — thresholds and rules</li>
-    <li><a href="https://github.com/dolepee/access/blob/release/route-evidence/pipeline/panel.mjs">pipeline/panel.mjs</a> — regenerates the panel</li>
+    <li><a href="https://github.com/dolepee/access/blob/release/route-evidence/pipeline/panel.mjs">pipeline/panel.mjs</a> — optional new quote capture, separately configured</li>
     <li><a href="../duplicates/">Company names, multiple mints</a> — ${multi.length} company name groups mapped to more than one mint${dupGaps ? `, ${dupGaps.companies_priced} priced on two or more contracts` : ""}</li>
     ${dupGaps ? `<li><a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/duplicate-gaps.json">evidence/duplicate-gaps.json</a> — spot prices per contract within the same name group, with CoinGecko ids</li>` : ""}
   </ul>
   <h2 class="sub-title">Rebuild</h2>
   <pre class="code">git clone https://github.com/dolepee/access
 cd access
-node pipeline/panel.mjs
-node scripts/build-pages.mjs</pre>
+node scripts/build-pages.mjs
+node scripts/audit.mjs
+node scripts/verify-routes.mjs</pre>
+  <p class="note">Rebuild uses recorded evidence without a provider key. A fresh quote capture is separate and must use a new <code>RUN_LABEL</code> to avoid overwriting the archived panel.</p>
 </main>
 ${foot("../")}`);
 
@@ -783,37 +806,39 @@ writeFileSync(join(OUT, "study/index.html"), `${head("Saturday: what came back",
   </div>
 
   ${capBlockHtml("../")}
+  <p class="note"><a href="../assets/capacity-states.json" download>Download capacity observations and quote states</a> · corrected derived export; the original evidence files are unchanged.</p>
 
+  <p class="note"><a href="/research/">Open the Oracle Quote Audit</a> to compare exact evidence and test what you can report.</p>
   <h2 class="sub-title">What the numbers show</h2>
   <ul class="files">
-    <li><strong>The gap is capacity, not issuer quality.</strong> At 10 USDC no company's two issuers differ by more than five points. At 1,000 they diverge sharply. The difference appears as size grows, which is a statement about depth.</li>
-    <li><strong>Eleven of twelve Ondo books absorbed 10,000 USDC and still returned 95%; seven xStocks books did.</strong> The table shows the highest tested size meeting the threshold on Saturday.</li>
+    <li><strong>Quote differences increased with ticket size in the measured panel.</strong> At 10 USDC none of the nine issuer pairs with two recorded quotes differs by more than five points. At 1,000 they diverge sharply. This is a quote observation, not an explanation of the difference.</li>
+    <li><strong>At 10,000 USDC, the recorded round-trip quotes returned at least 95% for eleven of twelve Ondo mints and seven xStocks mints.</strong> The table shows the highest tested size meeting the threshold on Saturday, not actual fills or capacity.</li>
     <li>At 1,000 the raw figures: Abbott <strong>12.54</strong> against 982.69; Accenture <strong>74.97</strong> against 957.64; Oracle 891.82 against 995.49.</li>
     <li>At 14:32 UTC on Saturday, 22 of 23 comparable 1,000 USDC round-trip quotes were within one percentage point of the earlier observation.</li>
     <li>At 14:47 UTC on Monday, the 1,000 USDC round-trip quotes for Oracle and Abbott xStocks returned <strong>99.57%</strong> and <strong>99.40%</strong> respectively. The <a href="/compare/">full matched comparison</a> uses a separate panel from 16:55 UTC.</li>
     <li>In three further tests, the reverse quote for a 1,000 USDC Airbnb xStock purchase ranged from 0.000013 to 993.76 USDC. Quotes can change sharply even for the same mint and size. Nothing was executed.</li>
-    <li>A third issuer exists but cannot be priced: eleven Securitize tokenised stocks cover Alphabet, Amazon, Apple, Circle, Meta, Microsoft, NVIDIA, Netflix, Palantir, SpaceX and Tesla. None has an indexed pool, and a live re-check of Alphabet returned no Jupiter route at 100 USDC on either V1 or V2.</li>
-    <li>Most of the tail cannot be traded at all: of ${assets.length.toLocaleString()} mints, ${assets.filter((a) => (a.pools || 0) > 0).length} have any pool and ${assets.filter((a) => (a.reserve || 0) >= 5000).length} hold $5,000 or more in reserves. That is why the panel is small and why "listed" is not the same as "buyable".</li>
-    <li>Supply is concentrated: across the 24 panel mints the median top-10 holder share is <strong>95.3%</strong>. These are custodied instruments, not distributed floats — the capacity measured here is the issuer's book, which is why it can vanish between quotes.</li>
-    <li>Every Ondo buy was also requested with <code>excludeRouters=jupiterz</code>. All 24 returned no quote: 18 said "No market maker quoted this Ondo swap", 6 said trading is not available outside market hours. Restoring defaults brought the quote back. The provider's exact words are on the <a href="../evidence/">evidence page</a>.</li>
+    <li>A third issuer was not priced in this comparison: eleven Securitize tokenised stocks cover Alphabet, Amazon, Apple, Circle, Meta, Microsoft, NVIDIA, Netflix, Palantir, SpaceX and Tesla. None has an indexed pool, and a live re-check of Alphabet returned no Jupiter route at 100 USDC on either V1 or V2.</li>
+    <li>No indexed pool does not imply no quote. In the captured census, ${census.filter(c => !(c.pools > 0) && c.v2_1000?.ok).length} of ${census.filter(c => !(c.pools > 0)).length} mints without an indexed pool still returned a 1,000 USDC buy quote. ${census.filter(c => c.pools > 0).length} had an indexed pool in this capture. The Abbott and Accenture Ondo panel rows returned quotes for both legs. A quote is not an executed trade or proof of complete coverage.</li>
+    <li>In the saved holder snapshot, the median of the top-10 holder shares is <strong>${holderMedian===null?"unknown":holderMedian.toFixed(1)+"%"}</strong> across ${observedHolderRanks.length} mints with data. Holder concentration does not identify quote providers, available inventory, or future capacity.</li>
+    <li>Every Ondo buy was also requested with <code>excludeRouters=jupiterz</code>. All 24 returned no quote: 18 said "No market maker quoted this Ondo swap", 6 said trading is not available outside market hours. The saved default-router retries returned buy quotes for ${panel.rows.filter(r=>r.issuer==="ondo"&&r.routing_test?.default_retry?.quoted===true).length} of ${panel.rows.filter(r=>r.issuer==="ondo").length} requests, not every case. The provider's exact words are on the <a href="../evidence/">evidence page</a>.</li>
   </ul>
 
   <h2 class="sub-title">What it does not show</h2>
   <ul class="files">
     <li>It is a Saturday. Ondo instruments run a 24/5 schedule, so some absences are market hours. The same panel ran again on Monday during US hours and is published beside this one.</li>
     <li>Two sequential quotes cannot measure how a real first leg would move the market, nor network fees or eligibility.</li>
-    <li>Extreme returns usually indicate a thin or mispriced pool. Route and pool depth are on every row so the reader can judge.</li>
+    <li>An unusually low return may reflect the route or liquidity, but these quotes do not establish the cause. Routes and observed pool depth can be inspected on the mint pages.</li>
   </ul>
 
   <h2 class="sub-title">Share one finding</h2>
   <div class="cards">
     ${[["abbott", "Abbott on xStocks returns 12.54 USDC from a 1,000 USDC round trip; Ondo returns 982.69."],
        ["accenture", "Accenture on xStocks returns 74.97 USDC; Ondo returns 957.64."],
-       ["oracle", "Oracle on xStocks quoted 89.18% at 1,000 and 0.17% at 2,000."]].map(([slug, alt]) => `<a class="card" href="../assets/cards/${slug}.png"><img src="../assets/cards/${slug}.png" alt="${esc(alt)}" loading="lazy" width="1200" height="630"><span>${esc(slug[0].toUpperCase() + slug.slice(1))} · open full size</span></a>`).join("")}
+       ["oracle", oracleShare.alt]].map(([slug, alt]) => `<a class="card" href="../assets/cards/${slug}.png"><img src="../assets/cards/${slug}.png" alt="${esc(alt)}" loading="lazy" width="1200" height="630"><span>${esc(slug[0].toUpperCase() + slug.slice(1))} · open full size</span></a>`).join("")}
   </div>
 
   <p class="legend">Permalink: <code>/study/</code> · evidence: <a href="../evidence/">provenance</a> ·
-    rebuild: <code>node pipeline/panel.mjs</code></p>
+    rebuild from recorded files: <code>node scripts/build-pages.mjs</code> (no key)</p>
 </main>
 ${foot("../")}`);
 
@@ -836,8 +861,7 @@ const cmpBody = comparison
     <ul class="states">${Object.entries(comparison.counts).map(([k, v]) => `<li>${esc(k)} — ${v}</li>`).join("")}</ul>`
   : `<p class="standfirst">The weekday comparison fills at <strong>14:45 UTC on Monday 14 December</strong>, after the US market opens.
       Until then this page says nothing rather than guessing.</p>
-     <p class="legend">Method: identical panel, identical parameters, one command —
-       <code>node pipeline/panel.mjs</code> then <code>node scripts/compare.mjs evidence/panel-saturday.json evidence/panel-monday.json</code>.</p>`;
+     <p class="legend">Rebuild an existing comparison without a key: <code>node scripts/build-pages.mjs</code>. Only an explicitly requested fresh quote capture uses the quote APIs.</p>`;
 
 writeFileSync(join(OUT, "compare/index.html"), `${head("Saturday vs Monday", "../")}
 <main id="main">
@@ -846,6 +870,7 @@ writeFileSync(join(OUT, "compare/index.html"), `${head("Saturday vs Monday", "..
   <p class="standfirst">${comparison
     ? `The same quote requests ran again at ${esc(new Date(comparison.to.at).toISOString().slice(0,16).replace("T"," "))} UTC, the same twelve companies and the same two sizes as Saturday. A change is only claimed where both runs returned a number; anything else is listed as unresolved with its reason.`
     : "On Saturday, one Ondo representation returned nothing at either size because these instruments trade 24/5. Monday re-runs the identical panel during US hours and this page shows what moved, what did not, and what stayed unknown."}</p>
+  <p class="note"><a href="/research/">Investigate Oracle: what the quote and actual receipt support</a>.</p>
   ${cmpBody}
 </main>
 ${foot("../")}`);
@@ -911,25 +936,28 @@ writeFileSync(join(OUT, "size/index.html"), `${head("Size a position", "../")}
   ${readFileSync("web-src/position.html","utf8")}
   <script type="application/json" id="pos-data">${JSON.stringify({tokens:JSON.parse(readFileSync("functions/lib/position-tokens.json")),records:JSON.parse(readFileSync("evidence/positions-20261213.json"))}).replaceAll("<","&lt;")}</script>
   <script src="../assets/position.js?v=${BUILD}" defer></script>
-  <hr/>
-  <p class="kicker">Saturday study · 12 Dec 2026</p>
-  <h2 class="sub-title">What if you started with USDC?</h2>
-  <p class="standfirst">These separate round trips quote a purchase, then a sale of its exact output on the same mint.</p>
+  <section id="archived-quotes" aria-labelledby="archive-title">
+  <p class="kicker quote-kicker">Recorded buy and sell quotes · 12 Dec 2026</p>
+  <h2 class="sub-title" id="archive-title">Compare archived round trips</h2>
+  <p class="standfirst">Start with the stated USDC ticket. The archive quotes a purchase, then a sale of its exact output on the same mint. These are not the sell-only balance checks above.</p>
+  <p id="sz-origin" role="status"></p>
   <form class="size-form" id="size-form">
     <label>Company
-      <select id="sz-co">${Object.keys(sizeMap).sort().map((c) => `<option>${esc(c)}</option>`).join("")}</select>
+      <select id="sz-co"><option value="">Choose a company</option>${Object.keys(sizeMap).sort().map((c) => `<option>${esc(c)}</option>`).join("")}</select>
     </label>
-    <label>Ticket
-      <select id="sz-size"><option>100</option><option selected>1000</option><option>10000</option><option>30000</option><option>100000</option></select>
+    <label>Starting ticket · USDC
+      <select id="sz-size"><option value="">Choose a ticket</option><option>100</option><option selected>1000</option><option>10000</option><option>30000</option><option>100000</option></select>
     </label>
   </form>
-  <div class="table-wrap"><table id="sz-out"><thead><tr><th scope="col">Representation</th><th scope="col" class="num">Comes back</th><th scope="col" class="num">% of ticket</th><th scope="col">State</th></tr></thead><tbody></tbody></table></div>
-  <p class="legend" id="sz-verdict"></p>
+  <div class="table-wrap"><table id="sz-out"><thead><tr><th scope="col">Representation</th><th scope="col" class="num">USDC returned</th><th scope="col" class="num">% of starting ticket</th><th scope="col">State</th></tr></thead><tbody></tbody></table></div>
+  <p class="legend" id="sz-verdict" role="status"></p>
   <p class="note">Recorded quotes, not live prices and not fills. Sizes are the rungs we tested; if a rung is missing for a
     representation, it says so rather than guessing. To check any company at any size right now:
     <code>node pipeline/check.mjs &lt;company&gt; &lt;size&gt;</code>.</p>
   <p class="note">Issuer catalogue rules were not consulted, so these quotes cannot determine eligibility. Nothing on this page is
     financial advice and nothing is executed.</p>
+  <a href="#sell-balance">Go to the separate sell-balance tool</a>
+  </section>
 </main>
 <script>const SZ = ${JSON.stringify(sizeMap)};${readFileSync("web-src/assets/size.js", "utf8")}</script>
 ${foot("../")}`);
@@ -1001,13 +1029,14 @@ writeFileSync(join(OUT, "_headers"), `/*
 `);
 
 // ---------- write payloads ----------
+writeFileSync(join(OUT, "assets", "scale-config-reconstruction.json"), scaleProof.bytes);
 writeFileSync(join(OUT, "assets", "board.json"), JSON.stringify(boardRows));
 writeFileSync(join(OUT, "assets", "stats.json"), JSON.stringify({
   mints: assets.length,
   companies: byCompany.size,
   multiCompanies: multi.length,
   panel: { companies: new Set(panel.rows.map((r) => r.company)).size, observations: panel.rows.length },
-  generated_at: new Date().toISOString(),
+  generated_at: new Date(buildTime).toISOString(),
 }, null, 1));
 writeFileSync(join(OUT, "assets", "search.json"), JSON.stringify(searchIndex));
 writeFileSync(join(OUT, "assets", "panel.json"), JSON.stringify(firstScreen));
@@ -1030,7 +1059,21 @@ writeFileSync(join(flowDir,'index.html'),head('Follow the stock','../').replace(
 // Running it from here removes the ordering trap that silently deletes /flow/check/.
 try {
   const { execFileSync } = await import("node:child_process");
+  execFileSync(process.execPath, ["scripts/build-capacity-states.mjs"], { stdio: "inherit" });
   execFileSync(process.execPath, ["scripts/build-flow-check.mjs"], { stdio: "ignore" });
+  execFileSync(process.execPath, ["scripts/build-claim-check.mjs"], { stdio: "inherit" });
+  buildOracleResearch({out:OUT,head,foot,build:BUILD});
+  const priorHome = readFileSync("web/index.html", "utf8");
+  if (readFileSync("web/claim/index.html", "utf8").includes('"apple"')) {
+    const explore=priorHome
+      .replace(/(href|src)="([^"#]+)"/g,(m,attr,value)=>/^(?:[a-z]+:|\/)/i.test(value)?m:attr+'="/'+value.replace(/^(?:\.\.?\/)+/,"")+'"')
+      .replace('<link rel="canonical" href="https://access.dolepee.com/">', '<link rel="canonical" href="https://access.dolepee.com/explore/">');
+    mkdirSync("web/explore", { recursive: true });
+    writeFileSync("web/explore/index.html", explore);
+    writeFileSync("web/assets/claim-home.css", readFileSync("web-src/home-concept/home.css"));
+    execFileSync(process.execPath, ["web-src/home-concept/render.cjs", "web/claim/index.html", "web/index.html"], { stdio: "inherit" });
+    execFileSync(process.execPath, ["scripts/apply-desktop-controls.cjs", "web"], { stdio: "inherit" });
+  }
 } catch (e) {
   throw e;
 }

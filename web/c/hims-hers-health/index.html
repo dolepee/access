@@ -12,17 +12,19 @@
 <meta name="description" content="Follow tokenised stocks across Solana pools. Explore observed trades and compare issuer quotes. Access executes nothing."/>
 
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"/>
-<link rel="stylesheet" href="../../assets/style.css?v=1797267384925"/>
+<link rel="stylesheet" href="../../assets/style.css?v=access-private-combined"/>
+<link rel="stylesheet" href="/assets/journey.css?v=access-private-combined">
+<script defer src="/assets/journey.js?v=access-private-combined"></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href="../.././">Access</a>
-  <nav><a href="../.././">Explore</a><a href="../../flow/">Volume story</a><a href="../../study/">Market study</a><a href="../../board/">Asset directory</a><a href="../../flow/check/">Check a pool</a><a href="../../method/">Methodology</a></nav>
+  <nav aria-label="Research"><a href="/claim/">Check a claim</a><a href="/board/">Find a token</a><a href="/compare/">Compare quotes</a><a href="/flow/">Transaction study</a><a href="/flow/check/">Check a pool</a><a href="/method/">Methodology</a></nav>
 </header>
-<main id="main">
+<main id="main" class="topic-company">
   <p class="kicker"><a href="../../board/">Board</a> · company</p>
   <h1 class="page-title">Hims &amp; Hers Health</h1>
-  <p class="standfirst">1 representation on Solana.</p>
+  <p class="standfirst">1 representation on Solana · 12 Dec 2026 UTC<span id="size-gap"></span>.</p>
   <div class="segmented" role="group" aria-label="Ticket size" data-company>
     <button type="button" data-size="100" aria-pressed="false">100 USDC</button>
     <button type="button" data-size="1000" class="on" aria-pressed="true">1,000 USDC</button>
@@ -40,10 +42,10 @@
   </article>
   </div>
   
-  <p class="legend">Quotes only. Nothing executed. Each card links to the evidence for that mint.</p>
+  <p class="legend">Quotes only. Nothing executed. Each card links to the evidence for that mint. </p>
 </main>
 <script>
-  const cards = [{"a":{"mint":"bdh3njeo19d2TBLAKTGvCWdSoArfVw8uZBAJHY4ondo","symbol":"himson","name":"Hims & Hers Health (Ondo Tokenized Stock)","company":"Hims & Hers Health","issuer":"ondo","type":"stock","pools":2,"reserve":0,"supply":37039.694640933,"at100":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T10:58:09.585Z"},"at1000":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T10:58:09.585Z"}},"c100":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">Ondo\u003c/p>\n    \u003ch2>himson\u003c/h2>\n    \u003cp class=\"big word\">Exit not measured\u003c/p>\n    \n    \u003cp class=\"meta\">no buy quote\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip unknown\">unknown\u003c/span> · 2 pools\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ccode class=\"mint\">bdh3njeo…ondo\u003c/code>\u003c/p>\n  \u003c/article>","c1000":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">Ondo\u003c/p>\n    \u003ch2>himson\u003c/h2>\n    \u003cp class=\"big word\">Exit not measured\u003c/p>\n    \n    \u003cp class=\"meta\">no buy quote\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip unknown\">unknown\u003c/span> · 2 pools\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ccode class=\"mint\">bdh3njeo…ondo\u003c/code>\u003c/p>\n  \u003c/article>"}];
+  const cards = [{"a":{"mint":"bdh3njeo19d2TBLAKTGvCWdSoArfVw8uZBAJHY4ondo","symbol":"himson","name":"Hims & Hers Health (Ondo Tokenized Stock)","company":"Hims & Hers Health","issuer":"ondo","type":"stock","identityQuarantined":false,"pools":2,"reserve":0,"supply":37039.694640933,"at100":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T10:58:09.585Z"},"at1000":{"state":"NO_BUY_QUOTE","back":null,"ret":null,"route":null,"routing":null,"at":"2026-12-12T10:58:09.585Z"}},"c100":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">Ondo\u003c/p>\n    \u003ch2>himson\u003c/h2>\n    \u003cp class=\"big word\">Exit not measured\u003c/p>\n    \n    \u003cp class=\"meta\">no buy quote\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip unknown\">unknown\u003c/span> · 2 pools\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ccode class=\"mint\">bdh3njeo…ondo\u003c/code>\u003c/p>\n  \u003c/article>","c1000":"\u003carticle class=\"card unknown\">\n    \u003cp class=\"issuer\">Ondo\u003c/p>\n    \u003ch2>himson\u003c/h2>\n    \u003cp class=\"big word\">Exit not measured\u003c/p>\n    \n    \u003cp class=\"meta\">no buy quote\u003c/p>\n    \u003cp class=\"meta\">\u003cspan class=\"chip unknown\">unknown\u003c/span> · 2 pools\u003c/p>\n    \n    \u003cp class=\"meta\">\u003ccode class=\"mint\">bdh3njeo…ondo\u003c/code>\u003c/p>\n  \u003c/article>"}];
   const box = document.getElementById("company-cards");
   const setSize = (size, push) => {
     document.querySelectorAll("[data-company] button").forEach((x) => {
@@ -52,19 +54,33 @@
       x.setAttribute("aria-pressed", on ? "true" : "false");
     });
     box.innerHTML = cards.map((x) => size === 100 ? x.c100 : x.c1000).join("");
+    const output = document.getElementById("size-difference");
+    if (output) {
+      const field = size === 100 ? "at100" : "at1000";
+      const returns = ["xstock", "ondo"].map(i => cards.find(x => x.a.issuer === i)?.a[field]?.ret);
+      const spread = returns.every(Number.isFinite) ? Math.abs(returns[0] - returns[1]).toFixed(2) : null;
+      document.getElementById("size-gap").textContent = spread == null ? "" : " · " + spread + " percentage points between the two quoted exits at " + size.toLocaleString("en-US") + " USDC";
+      output.textContent = spread == null ? "Not comparable" : spread + " pp";
+    }
     const p = new URLSearchParams(location.search);
     p.set("size", String(size));
     if (push) history.replaceState(null, "", "?" + p.toString());
+    const archiveLink = document.getElementById("archive-company-link");
+    if (archiveLink) {
+      const url = new URL(archiveLink.href);
+      url.searchParams.set("size", String(size));
+      archiveLink.href = url.pathname + url.search + url.hash;
+    }
   };
   document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => setSize(Number(b.dataset.size), true)));
   const q = new URLSearchParams(location.search);
-  if (q.get("size")) setSize(Number(q.get("size")), false);
+  if (["100", "1000"].includes(q.get("size"))) setSize(Number(q.get("size")), false);
 </script>
 <footer>
   <div class="foot-cols">
     <div>
       <p class="foot-brand">access.</p>
-      <p class="small">Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko. Onchain reads over Solana RPC. Nothing signed, nothing executed.</p>
+      <p class="small">Quotes from Jupiter V2. Mint candidates, pool data and grouping from CoinGecko. Onchain reads over Solana RPC. Nothing signed, nothing executed.</p>
     </div>
     <div>
       <p class="foot-head">Research</p>
@@ -79,5 +95,5 @@
       <a href="https://github.com/dolepee/access">Repository</a>
     </div>
   </div>
-  <p class="small foot-fine">Data by CoinGecko API · method 0.2.0 · observation 2026-12-12 11:40 UTC</p>
+  <p class="small foot-fine">Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> · method 0.2.0 · Saturday issuer panel 2026-12-12 11:40 UTC</p>
 </footer></body></html>

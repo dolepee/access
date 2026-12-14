@@ -9,7 +9,7 @@ let active = -1;
 
 async function ensureIndex() {
   if (INDEX.length) return INDEX;
-  loading = loading || fetch("assets/search.json").then((r) => r.json()).then((d) => (INDEX = d));
+  loading = loading || fetch("/assets/search.json").then((r) => r.json()).then((d) => (INDEX = d));
   await loading;
   return INDEX;
 }
@@ -78,16 +78,16 @@ document.addEventListener("click", async (e) => {
   let ROWS = window.__PANEL__ || [];
   const ready = ROWS.length
     ? Promise.resolve(ROWS)
-    : fetch("assets/panel.json").then((r) => r.json()).then((d) => (ROWS = d));
+    : fetch("/assets/panel.json").then((r) => r.json()).then((d) => (ROWS = d));
   const st = { size: 1000, th: 99 };
 
-  const excluded = (r) => false; // above-supply rows are excluded in the data build
+  // The static panel uses a conservative comparison with later raw supply, not historical verification.
   function calc() {
     const byCompany = new Map();
     let met = 0, both = 0, unknownCompanies = 0, unknownQuotes = 0;
     for (const r of ROWS) {
       if (r.s !== st.size) continue;
-      if (r.ex) continue; // quoted buy output above observed supply is excluded
+      if (r.ex) continue; // quote output exceeds later raw supply; quote-time supply is unknown
       if (!byCompany.has(r.n)) byCompany.set(r.n, { quoted: false, unknown: 0, met: 0 });
       const c = byCompany.get(r.n);
       if (r.st === "TWO_WAY" && r.r != null) {
@@ -115,7 +115,7 @@ document.addEventListener("click", async (e) => {
       `${c.both} did so on both issuers · ${c.unknownQuotes} quotes unknown · sample ${c.total} companies, ${c.total * 2} mints · observed 12 Dec 2026, 11:40 UTC`;
     const p = new URLSearchParams(location.search);
     p.set("size", String(st.size)); p.set("th", String(st.th));
-    history.replaceState(null, "", `?${p}`);
+    history.replaceState(null, "", `${location.pathname}?${p}`);
   }
 
   document.querySelectorAll("[data-hl-size]").forEach((b) => b.addEventListener("click", () => {

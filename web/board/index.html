@@ -12,23 +12,26 @@
 <meta name="description" content="Follow tokenised stocks across Solana pools. Explore observed trades and compare issuer quotes. Access executes nothing."/>
 
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"/>
-<link rel="stylesheet" href="../assets/style.css?v=access-checks-20261214"/>
-</head><body>
+<link rel="stylesheet" href="../assets/style.css?v=access-private-combined"/>
+<link rel="stylesheet" href="/assets/journey.css?v=access-private-combined">
+<script defer src="/assets/journey.js?v=access-private-combined"></script>
+<link rel="stylesheet" href="/assets/desktop-controls.css?v=access-private-combined">
+</head><body class="access-layout-board">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="wordmark" href=".././">Access</a>
-  <nav><a href=".././">Explore</a><a href="../flow/">Volume story</a><a href="../study/">Market study</a><a href="../board/">Asset directory</a><a href="../flow/check/">Check a pool</a><a href="../method/">Methodology</a></nav>
+  <nav aria-label="Research"><a href="/claim/">Check a claim</a><a href="/board/">Find a token</a><a href="/compare/">Compare quotes</a><a href="/flow/">Transaction study</a><a href="/flow/check/">Check a pool</a><a href="/method/">Methodology</a></nav>
 </header>
 <main id="main">
   <p class="kicker">Full census · 1,338 mints</p>
   <h1 class="page-title">Every mint we checked</h1>
   <p class="standfirst">Buy-side quotes at both sizes. Only the matched panel has a reverse leg, so only those rows carry a
-    return; everything else shows its state and stays out of the ranking.</p>
+    return; everything else shows its state and stays out of the ranking. Directory labels are not verified issuer or listing status.</p>
   <div class="controls">
     <input id="f" type="search" aria-label="Filter by company, ticker or mint" placeholder="Filter by company, ticker or mint" />
     <select id="issuer" aria-label="Filter by issuer"><option value="">All issuers</option><option value="xstock">xStocks</option><option value="ondo">Ondo</option><option value="securitize">Securitize</option></select>
     <select id="typef" aria-label="Filter by asset type"><option value="">All types</option><option value="stock">Stocks</option><option value="etf">ETFs</option><option value="commodity">Commodities</option><option value="other">Other</option></select>
-    <select id="ctl" aria-label="Filter by transfer controls"><option value="">Any controls</option><option value="freeze">Freeze authority</option><option value="delegate">Permanent delegate</option><option value="scaled">Scaled multiplier</option><option value="unchecked">Not checked</option><option value="none">None observed</option></select>
+    <select id="ctl" aria-label="Filter by transfer controls"><option value="">Any controls</option><option value="freeze">Freeze authority</option><option value="delegate">Permanent delegate</option><option value="scaled">Scaled UI configured</option><option value="unchecked">Not checked</option><option value="none">None observed</option></select>
     <select id="statef" aria-label="Filter by state"><option value="">All states</option><option value="TWO_WAY">Quoted both ways</option><option value="BUY_ONLY">Buy quoted, no exit</option><option value="NO_BUY_QUOTE">No buy quote</option><option value="ZERO_SUPPLY">Zero supply</option><option value="UNKNOWN">Unknown</option></select>
   </div>
   <div class="table-wrap">
@@ -39,12 +42,12 @@
   </div>
   <div class="pager"><button id="prev">← Previous</button><span id="count"></span><button id="next">Next →</button></div>
 </main>
-<script data-rows="../assets/board.json?v=access-checks-20261214" src="../assets/board.js?v=access-checks-20261214"></script>
+<script data-rows="../assets/board.json?v=access-private-combined" src="../assets/board.js?v=access-private-combined"></script>
 <footer>
   <div class="foot-cols">
     <div>
       <p class="foot-brand">access.</p>
-      <p class="small">Quotes from Jupiter V2. Identity, grouping and reference prices from CoinGecko. Onchain reads over Solana RPC. Nothing signed, nothing executed.</p>
+      <p class="small">Quotes from Jupiter V2. Mint candidates, pool data and grouping from CoinGecko. Onchain reads over Solana RPC. Nothing signed, nothing executed.</p>
     </div>
     <div>
       <p class="foot-head">Research</p>

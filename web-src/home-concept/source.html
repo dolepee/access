@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#11101e">
+  <link rel="canonical" href="https://access.dolepee.com/">
+  <title>Access · Read past the buy</title>
+  <meta name="description" content="Trace observed stock token buys on Solana, verify each receipt and compare quoted exits across issuers.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="{{SHEET}}">
+  <link rel="stylesheet" href="/assets/claim-home.css?v={{BUILD}}">
+  <script defer src="/assets/claim-replay.js?v={{BUILD}}"></script>
+  <script>{const q=new URLSearchParams(location.search);if(q.has("size")||q.has("th"))location.replace("/explore/"+location.search+location.hash);}</script>
+  <link rel="stylesheet" href="/assets/journey.css?v=journey-1">
+</head>
+<body class="signal">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="frame topbar">
+      <a class="site-brand" href="/" aria-label="Access home">
+        <svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true"><path d="M13 2H22L9 26H0Z" fill="#bf94ff"/><path d="M25 2H32L19 26H10Z" fill="#7857fe"/></svg>access.
+      </a>
+      <nav aria-label="Research">
+        <a href="/claim/">Check a claim</a>
+        <a href="/board/">Find a token</a>
+        <a href="/compare/">Compare quotes</a>
+        <a href="#route">Transaction study</a>
+      </nav>
+      <a href="/evidence/" class="top-source">Evidence {{ARROW}}</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="filaments" aria-hidden="true">
+        <svg viewBox="0 0 1000 610" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="thread"><stop stop-color="#a17bf9" stop-opacity="0"/><stop offset=".48" stop-color="#a17bf9" stop-opacity=".68"/><stop offset=".8" stop-color="#d4a5ff" stop-opacity=".82"/><stop offset="1" stop-color="#d4a5ff" stop-opacity=".04"/></linearGradient>
+            <linearGradient id="fog" x1="0" y1="0" x2=".9" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#31205e" stop-opacity=".05"/><stop offset=".52" stop-color="#7b44b6" stop-opacity=".55"/><stop offset="1" stop-color="#ad75d7" stop-opacity=".12"/></linearGradient>
+            <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+          </defs>
+          <path d="M-210 510C95 535 236 508 402 429C560 350 471 101 643 47C736 18 833 73 1013 110L1078 242C857 132 699 126 602 221C497 323 554 404 438 481C243 602 45 627-210 598Z" fill="url(#fog)" filter="url(#soft)"/>
+          <path d="M-150 540C79 616 274 529 422 452C593 363 453 141 666 84C752 61 855 71 1026 169M-131 605C78 612 304 589 472 482C618 389 535 222 674 152C794 91 897 141 1080 226M-108 564C124 616 285 560 438 471C597 379 483 188 668 121C763 86 888 122 1042 202" fill="none" stroke="url(#thread)" stroke-width="1.3"/>
+          <path d="M190 630C484 586 508 521 630 439C803 323 676 225 864 230C952 232 986 294 1100 327" fill="none" stroke="url(#thread)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="frame hero-inner">
+        <h1 id="hero-title">Read past<br><span>the buy.</span></h1>
+        <p>Trace tokenised stock buys on Solana, then check what moved next and what the evidence cannot tell you.</p>
+        <div class="hero-actions">
+          <a class="action filled" href="#route" data-trigger-replay>Replay the Apple case {{ARROW}}</a>
+          <a class="action quiet" href="/claim/">Open the claim checker {{ARROW}}</a>
+        </div>
+        <p class="hero-source">Trade data provided by <a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/">GeckoTerminal</a></p>
+      </div>
+    </section>
+
+    <section class="frame routes" id="route" aria-labelledby="apple-title">
+      <div class="route-intro">
+        <div>
+          <h2 id="apple-title">12 buys. 5 mints.<br>One displayed name.</h2>
+          <p>Each of the 12 observed buys in this Apple stock token pool matched a second swap to a third mint in the same transaction. Five distinct destination tokens all displayed the name <strong>Hotd0g</strong>.</p>
+        </div>
+        <div class="sample">
+          <strong>Exploratory case</strong>
+          <p>AAPLx / USDC · 14 Dec 2026<br>10:30 to 11:30 UTC</p>
+          <p>One recorded pool, not evidence of investor demand.</p>
+        </div>
+      </div>
+      <div class="route-deck">
+        <figure class="playback" aria-labelledby="map-caption">
+          <div class="map-labels"><span>Observed AAPLx buys</span><span>Destination mints</span></div>
+          <div class="map" id="route-map">{{ROUTES}}<ol>{{MINTS}}</ol></div>
+          <figcaption id="map-caption">Each line is one recorded buy. Select a mint address to open one of its exact Solana receipts.</figcaption>
+          <div class="play-tools">
+            <button type="button" id="case-replay" aria-controls="route-map" hidden>
+              <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3 17 10 6 17Z" fill="currentColor"/></svg>
+              Replay the 12 routes
+            </button>
+            <span id="case-progress" role="status">Verified transaction sample</span>
+          </div>
+        </figure>
+        <aside class="specimen" aria-labelledby="receipt-title">
+          <div class="receipt-stamp"><span>Largest buy in the sample</span><time datetime="{{RECEIPT_TIME}}">{{RECEIPT_CLOCK}} UTC</time></div>
+          <h3 id="receipt-title">Follow one buy</h3>
+          {{ROUTE_DETAIL}}
+          <p>Stock received and stock sent to the next vault differ. This stock amount is raw units divided by 10 to the eighth power, before any display multiplier. The receipt shows both raw amounts.</p>
+          <a class="inline-action" href="{{RECEIPT}}">Open exact receipt {{ARROW}}</a>
+          <a class="inline-action" href="{{CASE}}">Inspect the Apple case {{ARROW}}</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="analysis" id="uncertainty">
+      <div class="frame analysis-inner">
+        <div>
+          <h2>Could unresolved volume<br>change the TSLAx story?</h2>
+          <p class="sample-context"><strong>TSLAx / USDC · 14 Dec 2026.</strong> In the later captured hour, GeckoTerminal recorded 1,112 buys, 56 unresolved. A separate saved Solana index counted 1,121. The strict match requires a second swap to a distinct third mint in the same transaction; USDC returns are excluded. Historical pool sample, not the full market.</p>
+          <p>The share of input matching the strict onward rule fell in the later TSLAx hour. But when you include unresolved volume, the ranges overlap. The observed buys do not establish a fall in onward share.</p>
+          <div class="analysis-actions">
+            <a class="action filled" href="{{TESLA}}">Test the finding {{ARROW}}</a>
+            <a class="inline-action" href="/flow/#monday">Read the study {{ARROW}}</a>
+          </div>
+        </div>
+        <figure class="bands">
+          <h3>Possible onward share of observed USDC input</h3>
+          <div class="intervals">{{BOUNDS}}<div class="ticks" aria-hidden="true"><span>0%</span><span>5%</span><span>10%</span><span>15%</span><span>20%</span></div></div>
+          <figcaption><strong>Confirmed:</strong> the dots. <strong>Unresolved:</strong> the hatched extensions. These ranges are conditional on recorded labels, not bounds on missed trades or instructions.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="frame workspace" aria-label="Access tools">
+      <div class="browse">
+        <h2>Find a stock token.</h2>
+        <p>Check which mint represents a company before comparing it with another issuer.</p>
+        <form action="/board/" role="search">
+          <label for="asset">Company, ticker or mint</label>
+          <div><input id="asset" name="q" type="search" placeholder="e.g. Tesla or NVDAx" required autocomplete="off"><button class="action filled" type="submit">Search</button></div>
+        </form>
+        <a class="inline-action" href="/duplicates/">See names with multiple mints {{ARROW}}</a>
+      </div>
+      <div class="quote">
+        <h2>Check a ticket size.</h2>
+        <p>See if both sell quotes cover your USDC target. Quotes are indicative. Nothing is signed or executed.</p>
+        <a class="inline-action" href="/size/">Open the quote tool {{ARROW}}</a>
+        <a class="inline-action" href="/compare/">Compare recorded issuer quotes {{ARROW}}</a>
+      </div>
+    </section>
+
+    <section class="provenance">
+      <div class="frame">
+        <h2>Go back to the records.</h2>
+        <p>Every finding stays tied to an asset, a pool and a time window. The <a href="/flow/check/">pool checker</a> can inspect supported USDC pools. The <a href="/evidence/">evidence</a> and <a href="/method/">methodology</a> explain how the samples were collected and where the measurements stop. The <a href="/explore/">historical dashboard</a> keeps the original comparison view available.</p>
+      </div>
+    </section>
+  </main>
+  {{FOOT}}
+</body>
+</html>

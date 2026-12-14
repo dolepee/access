@@ -1,6 +1,7 @@
 // Share cards: one stat per pathological company, 1200x630.
 import { execFileSync } from "node:child_process";
 import { writeFileSync, mkdirSync } from "node:fs";
+import { oracleCard } from "./oracle-card-data.mjs";
 
 const cards = [
   {
@@ -19,15 +20,7 @@ const cards = [
     sub: "Accenture on xStocks. The same entry on Ondo returns 957.64.",
     foot: "Round trip at 1,000 USDC · 12 December 2026 · quotes only",
   },
-  {
-    slug: "oracle",
-    name: "Oracle",
-    big: "0.17%",
-    unit: "back at 2,000 USDC",
-    sub: "Oracle on xStocks quoted 89.18% at 1,000. At 2,000 the exit is worth 1.70 USDC.",
-    foot: "Quote decay · 12 December 2026 · quotes only",
-  },
-];
+  oracleCard(),];
 
 mkdirSync("web-src/assets/cards", { recursive: true });
 for (const c of cards) {

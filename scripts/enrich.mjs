@@ -1,9 +1,12 @@
 // Onchain and market facts for every panel mint.
-// Usage: COINGECKO_API_KEY=... node scripts/enrich.mjs
-// Writes evidence/mint-facts.json.
+// Usage: ENRICH_OUT=evidence/mint-facts-new.json COINGECKO_API_KEY=... node scripts/enrich.mjs
+// Requires a new output path; never overwrite the pinned archive.
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import {effectiveTimestamp} from "./scaled-display.mjs";
 
+const output=process.env.ENRICH_OUT;
+if(!output||existsSync(output))throw new Error("ENRICH_OUT must name a new capture file");
 const KEY = process.env.COINGECKO_API_KEY;
 if (!KEY) throw new Error("COINGECKO_API_KEY is not set");
 const H = { "x-cg-pro-api-key": KEY };
@@ -40,8 +43,9 @@ async function cg(path, tries = 4) {
 
 const facts = {};
 for (const mint of mints) {
-  const acct = await rpc("getAccountInfo", [mint, { encoding: "jsonParsed" }]);
-  const sup = await rpc("getTokenSupply", [mint]);
+  const acct = await rpc("getAccountInfo", [mint, { encoding: "jsonParsed", commitment: "finalized" }]);
+  const observedAt = new Date().toISOString();
+  const sup = await rpc("getTokenSupply", [mint, {commitment:"finalized"}]);
   const info = acct?.value?.data?.parsed?.info ?? {};
   const ext = info.extensions ?? [];
   const find = (n) => ext.find((e) => String(e.extension ?? "").toLowerCase().includes(n))?.state ?? null;
@@ -49,7 +53,7 @@ for (const mint of mints) {
   const pause = find("pausable");
   const hook = find("transferhook");
   const delegated = find("permanentdelegate");
-  const mult = scale?.multiplier != null ? Number(scale.multiplier) : null;
+  const mult = scale?.multiplier != null ? String(scale.multiplier) : null;
 
   // exact pool count, capped at ten pages and labelled when capped
   let page = 1, pools = 0, deepest = 0, capped = false;
@@ -67,6 +71,10 @@ for (const mint of mints) {
   facts[mint] = {
     decimals: sup?.value?.decimals ?? info.decimals ?? null,
     supply_ui: sup?.value?.uiAmount ?? null,
+    supply_raw: info.supply ?? null,
+    mint_observed_slot: acct?.context?.slot ?? null,
+    mint_observed_at: observedAt,
+    quote_display_schedule_scope: "configuration captured at observation time, not full chain history",
     program: acct?.value?.owner ?? null,
     token_2022: acct?.value?.owner === "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
     mint_authority: info.mintAuthority ?? null,
@@ -74,8 +82,9 @@ for (const mint of mints) {
     permanent_delegate: delegated?.delegate ?? null,
     transfer_hook_program: hook?.programId ?? null,
     multiplier: mult,
-    new_multiplier: scale?.newMultiplier != null ? Number(scale.newMultiplier) : null,
-    scaled_effective: mult != null && mult !== 1,
+    new_multiplier: scale?.newMultiplier != null ? String(scale.newMultiplier) : null,
+    new_multiplier_effective_timestamp: effectiveTimestamp(scale?.newMultiplierEffectiveTimestamp),
+    scaled_ui_configured: scale!=null,
     paused: pause ? Boolean(pause.paused) : null,
     extensions: ext.map((e) => e.extension),
     pools_exact: pools,
@@ -93,10 +102,10 @@ for (const mint of mints) {
   facts[mint].priced_at = new Date().toISOString();
 }
 
-writeFileSync("evidence/mint-facts.json", JSON.stringify(facts, null, 1));
+writeFileSync(output, JSON.stringify(facts, null, 1), {flag:"wx"});
 const vals = Object.values(facts);
 console.log(
   `mints ${vals.length} · decimals missing ${vals.filter((f) => f.decimals == null).length} · ` +
-  `multiplier≠1 ${vals.filter((f) => f.scaled_effective).length} · paused ${vals.filter((f) => f.paused).length} · ` +
+  `scaled configured ${vals.filter((f) => f.scaled_ui_configured).length} · paused ${vals.filter((f) => f.paused).length} · ` +
   `priced ${vals.filter((f) => f.reference_price_usd != null).length}`
 );

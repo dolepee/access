@@ -33,7 +33,9 @@ check(study.includes("12.54"), "study shows Abbott 12.54 USDC back");
 check(study.includes("982.69"), "study shows Abbott Ondo 982.69");
 check(!/loses 108/.test(study), "study does not claim a realised loss for Oracle");
 
-const home = read("web/index.html");
+const home = read("web/explore/index.html");
+const editorial = read("web/index.html");
+check(editorial.includes("/claim/?snapshot=") && editorial.includes("/explore/"), "homepage leads to pinned claim and preserved quote dashboard");
 check(home.includes("99.95%") && home.includes("15.94%") && home.includes("5.39%") && home.includes("href=\"/flow/\""), "home states both windows and the HP-only share, and links to the story");
 check(home.includes("chart"), "home renders the distribution chart");
 // The routed-share headline must be reproducible from the classification file
@@ -125,9 +127,9 @@ check(docs.includes(`${stats.companies.toLocaleString()} companies`), `docs stat
   const rows = cap.rows;
   const ondo = rows.filter((r) => r.issuer === "ondo" && r.capacity["95"] >= 10000).length;
   const xs = rows.filter((r) => r.issuer === "xstock" && r.capacity["95"] >= 10000).length;
-  check(ondo === 11, `11 Ondo books absorbed 10,000 USDC (${ondo})`);
-  check(xs === 7, `7 xStocks books absorbed 10,000 USDC (${xs})`);
-  check(study.includes("Eleven of twelve"), "study states the Ondo capacity finding");
+  check(ondo === 11, `11 Ondo mints quoted at least 95% at 10,000 USDC (${ondo})`);
+  check(xs === 7, `7 xStocks mints quoted at least 95% at 10,000 USDC (${xs})`);
+  check(/eleven of twelve Ondo mints and seven xStocks mints/.test(study), "study states both capacity findings as recorded quotes");
   check(/twenty-two of 23|22 of 23/i.test(study) || study.includes("22 of 23"), "study states the re-quote result");
   const rq = JSON.parse(read("evidence/requote.json"));
   const two = rq.rows.filter((r) => r.state === "TWO_WAY");
@@ -143,16 +145,19 @@ check(docs.includes(`${stats.companies.toLocaleString()} companies`), `docs stat
   check(c.length === 1338, "census holds 1,338 mints");
   check(pooled === 385, `pooled mints match (${pooled})`);
   check(deep === 51, `deep-book mints match (${deep})`);
-  check(read("web/study/index.html").includes(`${pooled} have any pool`), "study states the pooled count");
+  const noPool=c.filter(r=>!(r.pools>0));
+  const received=noPool.filter(r=>r.v2_1000?.ok).length;
+  const study=read("web/study/index.html");
+  check(study.includes(`${pooled} had an indexed pool`)&&study.includes(`${received} of ${noPool.length} mints without an indexed pool still returned a 1,000 USDC buy quote`), "study states both indexed pool and no-indexed-pool observations");
 }
 
 // Holder concentration claim must match the file
 {
   const h = JSON.parse(read("evidence/holders.json"));
   const ok = Object.values(h).filter((x) => x.ok).map((x) => x.top10_pct).sort((a, b) => a - b);
-  const median = ok[Math.floor(ok.length / 2)];
-  check(Math.abs(median - 95.31) < 0.1, `median top-10 holder share matches (${median})`);
-  check(read("web/study/index.html").includes("95.3%"), "study states the holder concentration");
+  const median = (ok[Math.floor((ok.length-1)/2)]+ok[Math.floor(ok.length/2)])/2;
+  check(Math.abs(median - 94.985) < 0.00001, `median top-10 holder share matches (${median})`);
+  check(read("web/study/index.html").includes(median.toFixed(1)+"%"), "study states the holder concentration");
 }
 
 // No secrets anywhere in the built site

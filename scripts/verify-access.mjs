@@ -32,11 +32,19 @@ class Field {
 }
 let els={};
 const field=id=>els[id]??=new Field();
-const ctx=search=>({location:{search,hash:""},document:{getElementById:field,createElement:()=>new Field(),querySelectorAll:()=>[]},history:{replaceState(a,b,v){this.url=v}},URLSearchParams, Event});
+const ctx=search=>({location:new URL(search,"https://localhost/c/oracle/"),document:{getElementById(id){
+ const el=field(id);
+ if(id==="archive-company-link"&&!el.href){
+  let href="https://localhost/size/?view=archive&company=Oracle&size=1000#archived-quotes";
+  Object.defineProperty(el,"href",{get:()=>href,set:v=>{href=new URL(v,"https://localhost/").href;}});
+ }
+ return el;
+ },createElement:()=>new Field(),querySelectorAll:()=>[]},history:{replaceState(a,b,v){this.url=v}},URL,URLSearchParams,Event});
 for(const [ticket,gap] of [[100,"0.18 pp"],[1000,"10.37 pp"]]){
   const env=ctx("?size="+ticket);
   run(code("web/c/oracle/index.html"),env);
   assert.equal(field("size-difference").textContent,gap);
+  assert.equal(new URL(field("archive-company-link").href,"https://localhost").searchParams.get("size"),String(ticket));
 }
 const check=code("web/flow/check/index.html");
 let env=ctx("?pool=tslax&window=B");
@@ -77,7 +85,7 @@ field("pool").value="tslax";field("pool").events.change();
 assert.equal(field("live").innerHTML,"");
 console.log("Access checks passed: README, 1,338 status rows, 24 timestamps, Oracle sizes, both Monday sums, NVDAx link replay, live checker (mock feed and RPC).");
 
-const home=txt("web/index.html"), story=txt("web/flow/index.html"), compare=txt("web/compare/index.html");
+const home=txt("web/explore/index.html"), story=txt("web/flow/index.html"), compare=txt("web/compare/index.html");
 assert.match(home,/14,207\.68 USDC \(3\.78%\)/);
 assert.match(home,/companies tested across ticket sizes/);
 assert.match(story,/Copy Monday finding and link/);
