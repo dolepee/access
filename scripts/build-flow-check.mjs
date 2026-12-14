@@ -21,7 +21,7 @@ const sum = (list) => {
     if (r.state === "RETAINED") { s.retained++; s.retainedUsdc += usdc; }
   }
   s.passShare = s.usdc ? 100 * s.passUsdc / s.usdc : null;
-  s.hpShare = s.usdc ? +(100 * s.hpUsdc / s.usdc).toFixed(2) : null;
+  s.hpShare = s.usdc ? 100 * s.hpUsdc / s.usdc : null;
   s.small = (s.buys || 0) < 10;
   return s;
 };
@@ -38,12 +38,13 @@ for (const r of rows) {
 
 const data = { pools: {} };
 for (const [t, p] of Object.entries(pools)) {
-  const out = { name: p.name, windows: {} };
+  if (new Set(p.rows.map(r => r.pool)).size !== 1) throw Error('Each recorded option must identify exactly one pool');
+  const out = { name: p.name, address: p.rows[0].pool, windows: {} };
   const full = p.windows.FULL || [];
   if (full.length) {
     const hour = full.filter((r) => Date.parse(r.ts) >= HOUR_START && Date.parse(r.ts) < HOUR_END);
     out.windows.hour = { label: "One hour · 10:30–11:30 UTC, 13 Dec", ...sum(hour) };
-    out.windows.full = { label: "8½ hours · 03:00–11:30 UTC, 13 Dec", ...sum(full) };
+    out.windows.full = { label: "Wide window · 03:00–11:30 UTC, 13 Dec", ...sum(full) };
   }
   for (const id of ["A", "B"]) {
     if (!p.windows[id]) continue;
@@ -65,7 +66,7 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"/>
 <meta name="description" content="Decompose a tokenised-equity pool's buy volume into matched routes and unresolved buys, by window, with the transactions behind it."/>
 <title>Volume check · Access</title>
 <link rel="stylesheet" href="../../assets/style.css?v=${BUILD}"/><style>
-#any{align-items:end;gap:14px}#any label,#any input,#any select,#ctl select{max-width:100%;min-width:0}
+#livestatus{overflow-wrap:anywhere}#any{align-items:end;gap:14px}#any label,#any input,#any select,#ctl select{max-width:100%;min-width:0}
 #any label:first-child{flex:1 0 min(100%,380px)}#pooladdr{width:100%}
 #any button{background:#3045f5;color:white;border:0;padding:10px 18px;min-height:46px;font-weight:600;border-radius:7px}
 #any button:disabled{opacity:.65}#any input,#any select,#ctl select{min-height:46px}
@@ -77,10 +78,10 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"/>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead"><a class="wordmark" href="/">Access</a><nav><a href="../../">Explore</a><a href="../">Volume story</a><a href="../../study/">Market study</a><a href="../../board/">Asset directory</a><a href="./" aria-current="page">Check a pool</a><a href="../../method/">Methodology</a></nav></header>
 <main id="main">
-  <p class="kicker" id="kicker">Volume integrity</p>
+  <p class="kicker">Access · Volume integrity</p>
   <h1 class="page-title">Where did the buys go?</h1>
-  <p class="standfirst" id="lead"></p>
-  <h2 class="sub-title">Check a USDC pool</h2>
+  <h2 class="sub-title" id="live-title">Check a USDC pool live</h2>
+  <p class="note">Current sample, not a replay. Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/">GeckoTerminal</a> and Solana.</p>
   <form id="any" class="filters">
     <label>Pool address <input id="pooladdr" value="8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF" spellcheck="false" autocomplete="off"/></label>
     <label>Window <select id="hours"><option value="2">2 hours</option><option value="8">8 hours</option></select></label>
@@ -93,6 +94,8 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"/>
     <label>Pool <select id="pool"></select></label>
     <label>Window <select id="win"></select></label>
   </div>
+  <p class="kicker" id="kicker"></p>
+  <p class="standfirst" id="lead"></p>
   <section class="paper">
     <div class="facts" id="stats"></div>
     <p class="note" id="note"></p>
@@ -104,14 +107,22 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"/>
 <p class="note">The HP share uses the same total as the all-destination share. <a href="../">See the eight HP matches</a> · <a href="../routes.json" download>Sunday transfer evidence</a> · <a href="https://github.com/dolepee/access/tree/release/route-evidence/evidence/flow">Monday evidence</a> · <a href="https://www.coingecko.com/">Data provided by CoinGecko</a> via GeckoTerminal.</p>
 </main>
 <script>const D=${JSON.stringify(data)};
-const fmt=(n)=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt=(n)=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:n>0&&n<0.01?6:2});
 const poolSel=document.getElementById("pool"), winSel=document.getElementById("win");
-Object.entries(D.pools).forEach(([k,v])=>{const o=document.createElement("option");o.value=k;o.textContent=v.name;poolSel.append(o);});
-poolSel.value=${JSON.stringify(firstPool)};
+Object.entries(D.pools).forEach(([k,v])=>{const o=document.createElement("option");o.value=k;o.dataset.address=v.address;o.textContent=v.name;poolSel.append(o);});
+const state = new URLSearchParams(location.search);
+poolSel.value=Object.hasOwn(D.pools,state.get("pool")) ? state.get("pool") : ${JSON.stringify(firstPool)};
+const address = document.getElementById("pooladdr");
+function alignLive(){
+  address.value=D.pools[poolSel.value].address;
+  address.dispatchEvent(new Event("input"));
+}
 function fillWindows(){const p=D.pools[poolSel.value];winSel.innerHTML="";Object.entries(p.windows).forEach(([k,v])=>{const o=document.createElement("option");o.value=k;o.textContent=v.label;winSel.append(o);});if(p.windows[${JSON.stringify(firstWindow)}])winSel.value=${JSON.stringify(firstWindow)};else winSel.selectedIndex=0;}
 function draw(){
   const p=D.pools[poolSel.value]; const k=winSel.value; const s=p.windows[k]||Object.values(p.windows)[0]; const key=p.windows[k]?k:Object.keys(p.windows)[0];
-  document.getElementById("kicker").textContent="Volume integrity · "+p.name;
+  state.set("pool",poolSel.value);state.set("window",key);
+  history.replaceState(null,"","?"+state.toString()+location.hash);
+  document.getElementById("kicker").textContent="Recorded · "+p.name+" · "+s.label;
   document.getElementById("lead").textContent = s.pass ? (s.passShare<0.01?s.passShare.toFixed(4):fmt(s.passShare))+"%"+(s.small?" (small)":"")+" of observed "+p.name+" buy volume matched a second swap. "+s.pass+" of "+s.buys+" buys met the test." : "No matching routes confirmed.";
   const stats=[["Buys",s.buys],["Total USDC",fmt(s.usdc)],["Routed USDC",fmt(s.passUsdc)],["Retained USDC",fmt(s.retainedUsdc)],["Unresolved USDC",fmt(s.unresolvedUsdc)],["HP share",s.hpShare==null?"—":fmt(s.hpShare)+"%"],["Routed",s.pass],["Retained",s.retained],["Unresolved",s.unresolved]];
   document.getElementById("stats").innerHTML=stats.map(([a,b])=>\`<div><dt>\${a}</dt><dd>\${b}</dd></div>\`).join("");
@@ -119,9 +130,11 @@ function draw(){
   const list=p.rows.filter(r=>r.w===(key==="hour"||key==="full"?"FULL":key) && (key!=="hour" || (Date.parse(r.t)>=${HOUR_START}&&Date.parse(r.t)<${HOUR_END}))).sort((a,b)=>a.t<b.t?1:-1);
   document.getElementById("rows").innerHTML=list.map(r=>\`<tr><td>\${r.t.slice(11,19)}</td><td class="num">\${fmt(r.usdc)}</td><td><span class="chip \${r.state==="PASS_THROUGH"?"warn":r.state==="RETAINED"?"ok":"unknown"}">\${r.state.toLowerCase().replace(/_/g," ")}</span></td><td><a href="https://explorer.solana.com/tx/\${r.sig}" target="_blank" rel="noopener">\${r.sig.slice(0,10)}…</a></td></tr>\`).join("")||'<tr><td colspan="4" class="empty">No captures for this window yet.</td></tr>';
 }
-poolSel.addEventListener("change",()=>{fillWindows();draw();});
+poolSel.addEventListener("change",()=>{alignLive();fillWindows();draw();});
 winSel.addEventListener("change",draw);
-fillWindows();draw();
+fillWindows();
+if(Object.hasOwn(D.pools[poolSel.value].windows,state.get("window")))winSel.value=state.get("window");
+alignLive();draw();
 </script><script src="../../assets/trace.js?v=r3-${BUILD}"></script><script src="../../assets/check.js?v=${Date.now()}"></script></body></html>`;
 writeFileSync("web/flow/check/index.html", html);
 console.log("built", JSON.stringify(Object.fromEntries(Object.entries(data.pools).map(([k,v]) => [k, Object.fromEntries(Object.entries(v.windows).map(([w,s]) => [w, s.passShare]))]))));

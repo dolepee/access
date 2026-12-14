@@ -90,7 +90,7 @@ check(abbott.includes("982.69") && abbott.includes("12.54"), "Abbott page shows 
 check(abbott.includes("97.02"), "Abbott page states the 97.02 pp gap");
 const identity = read("web/duplicates/index.html");
 const stats = JSON.parse(read("web/assets/stats.json"));
-check(identity.includes(`${stats.multiCompanies} companies`), `identity page counts ${stats.multiCompanies} companies with multiple contracts`);
+check(identity.includes(`${stats.multiCompanies} company name groups`), `identity page counts ${stats.multiCompanies} company name groups with multiple contracts`);
 
 // Compare page: honest while empty, and reproducible once the second run exists
 const compare = read("web/compare/index.html");
@@ -116,7 +116,7 @@ check(/multiplier/i.test(method), "method page explains how the scaled multiplie
 
 // Documentation must agree with the generated statistics
 const docs = ["README.md", "docs/AUDIT.md"].map((f) => readFileSync(f, "utf8")).join("\n");
-check(docs.includes(`${stats.multiCompanies} companies`), `docs state ${stats.multiCompanies} multi-contract companies`);
+check(docs.includes(`${stats.multiCompanies} company name groups`), `docs state ${stats.multiCompanies} company name groups with multiple mints`);
 check(docs.includes(`${stats.companies.toLocaleString()} companies`), `docs state ${stats.companies.toLocaleString()} companies`);
 
 // Capacity claims must match the depth run

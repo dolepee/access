@@ -11,7 +11,9 @@ const link=a=>'<a href="https://solscan.io/account/'+a+'">'+a.slice(0,5)+'…'+a
 const url=new URL(location.href)
 let wide=url.searchParams.get('window')==='wide'
 let selected=tickets.find(r=>r.sig===url.searchParams.get('tx'))||tickets.find(r=>r.sig.startsWith('2QYmn'))
-function sync(){
+function sync(interacted=false){
+ if(url.hash==='#monday'&&!interacted)return;
+ if(url.hash==='#monday')url.hash='trace';
  url.searchParams.set('window',wide?'wide':'hour')
  url.searchParams.set('tx',selected.sig)
  history.replaceState(null,'',url)
@@ -41,12 +43,18 @@ function receipt(){
 tickets.forEach(r=>{
  const b=document.createElement('button')
  b.textContent=cash(r);b.setAttribute('aria-label',cash(r)+' USDC at '+r.time.slice(11,19)+' UTC')
- b.onclick=()=>{selected=r;receipt();sync()}
+ b.onclick=()=>{selected=r;receipt();sync(true)}
  $('tickets').append(b)
 })
-$('wide').onclick=()=>{wide=true;chart();sync()}
-$('hour').onclick=()=>{wide=false;chart();sync()}
+$('wide').onclick=()=>{wide=true;chart();sync(true)}
+$('hour').onclick=()=>{wide=false;chart();sync(true)}
+$('share-monday').onclick=async()=>{
+ const target=new URL("/flow/#monday",location.origin);
+ const line="Access, 14 Dec. TSLAx / USDC: recorded buy volume rose 30× between two hours. Confirmed same-transaction swap share fell from 3.15% to 0.0008%; 3.78% of opening-hour volume was unresolved. These are confirmed matches, not actual routing or demand. "+target.href;
+ try{await navigator.clipboard.writeText(line);$('status-monday').textContent='Copied'}catch{$('status-monday').textContent=line}
+}
 $('share').onclick=async()=>{
+ sync(true);
  const line=(location.hostname==='127.0.0.1'?'Local preview · ':'')+'One TSLAx / USDC pool on Solana, 13 Dec 2026. Eight buys also bought HP. Their share of observed buy volume was 99.95% over one hour and 5.39% over 8½ hours ending 11:30 UTC. Source: Access, GeckoTerminal + finalized Solana records. '+url.href.split('#')[0]+'#trace'
  try{await navigator.clipboard.writeText(line);$('status').textContent='Copied'}catch{$('status').textContent=line}
 }

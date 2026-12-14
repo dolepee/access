@@ -12,7 +12,7 @@
 <meta name="description" content="Follow tokenised stocks across Solana pools. Explore observed trades and compare issuer quotes. Access executes nothing."/>
 
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"/>
-<link rel="stylesheet" href="../assets/style.css?v=1797267384925"/>
+<link rel="stylesheet" href="../assets/style.css?v=access-checks-20261214"/>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
@@ -28,7 +28,7 @@
     <input id="f" type="search" aria-label="Filter by company, ticker or mint" placeholder="Filter by company, ticker or mint" />
     <select id="issuer" aria-label="Filter by issuer"><option value="">All issuers</option><option value="xstock">xStocks</option><option value="ondo">Ondo</option><option value="securitize">Securitize</option></select>
     <select id="typef" aria-label="Filter by asset type"><option value="">All types</option><option value="stock">Stocks</option><option value="etf">ETFs</option><option value="commodity">Commodities</option><option value="other">Other</option></select>
-    <select id="ctl" aria-label="Filter by transfer controls"><option value="">Any controls</option><option value="freeze">Freeze authority</option><option value="delegate">Permanent delegate</option><option value="scaled">Scaled multiplier</option><option value="none">No controls</option></select>
+    <select id="ctl" aria-label="Filter by transfer controls"><option value="">Any controls</option><option value="freeze">Freeze authority</option><option value="delegate">Permanent delegate</option><option value="scaled">Scaled multiplier</option><option value="unchecked">Not checked</option><option value="none">None observed</option></select>
     <select id="statef" aria-label="Filter by state"><option value="">All states</option><option value="TWO_WAY">Quoted both ways</option><option value="BUY_ONLY">Buy quoted, no exit</option><option value="NO_BUY_QUOTE">No buy quote</option><option value="ZERO_SUPPLY">Zero supply</option><option value="UNKNOWN">Unknown</option></select>
   </div>
   <div class="table-wrap">
@@ -39,7 +39,7 @@
   </div>
   <div class="pager"><button id="prev">← Previous</button><span id="count"></span><button id="next">Next →</button></div>
 </main>
-<script src="../assets/board.js?v=1797267384925"></script>
+<script data-rows="../assets/board.json?v=access-checks-20261214" src="../assets/board.js?v=access-checks-20261214"></script>
 <footer>
   <div class="foot-cols">
     <div>
@@ -59,5 +59,5 @@
       <a href="https://github.com/dolepee/access">Repository</a>
     </div>
   </div>
-  <p class="small foot-fine">Data by CoinGecko API · method 0.2.0 · observation 2026-12-12 11:40 UTC</p>
+  <p class="small foot-fine">Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> · method 0.2.0 · Saturday issuer panel 2026-12-12 11:40 UTC</p>
 </footer></body></html>

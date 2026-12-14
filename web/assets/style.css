@@ -275,3 +275,14 @@ main code, main .legend, main a {overflow-wrap:anywhere}
 .lede .pos-alt:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 .lede .lede-stats{margin-bottom:14px}
 .masthead nav a{flex:none;min-height:44px}
+
+
+@media(max-width:660px){
+  .comparison-wrap{overflow:visible;background:transparent;border:0}
+  .comparison-wrap table,.comparison-wrap tbody{display:block;min-width:0}
+  .comparison-wrap thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+  .comparison-wrap tr{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--line);padding:12px 14px;margin-bottom:10px;border-radius:10px;gap:10px}
+  .comparison-wrap td{display:block;border:0;text-align:left;min-width:0;padding:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  .comparison-wrap td::before{content:attr(data-field);display:block;font-size:.75rem;color:var(--muted);font-weight:500;margin-bottom:2px}
+  .comparison-wrap td:first-child{font-weight:700}
+}

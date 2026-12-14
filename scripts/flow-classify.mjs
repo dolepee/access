@@ -51,7 +51,7 @@ for (const row of out) {
   if (row.state.startsWith("UNRESOLVED")) { s.unresolved++; continue; }
   if (row.state === "PASS_THROUGH") s.passUsdc += usdc;
 }
-for (const s of Object.values(summary)) s.passShare = s.usdc ? +(100 * s.passUsdc / s.usdc).toFixed(2) : null;
+for (const s of Object.values(summary)) s.passShare = s.usdc ? 100 * s.passUsdc / s.usdc : null;
 
 mkdirSync("evidence/flow", { recursive: true });
 writeFileSync("evidence/flow/classification.json", JSON.stringify({ generated_at: new Date().toISOString(), rows: [...JSON.parse(readFileSync("evidence/flow/classification.json","utf8")).rows.filter(r=>r.window==="FULL"), ...out], summary }, null, 1));
