@@ -224,7 +224,7 @@ const foot = (rel = "") => `<footer>
       <a href="https://github.com/dolepee/access">Repository</a>
     </div>
   </div>
-  <p class="small foot-fine">Data by CoinGecko API · method ${esc(panel.methodology)} · observation ${esc(panel.quoted_at.slice(0, 16).replace("T", " "))} UTC</p>
+  <p class="small foot-fine">Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> · method ${esc(panel.methodology)} · Saturday issuer panel ${esc(panel.quoted_at.slice(0, 16).replace("T", " "))} UTC</p>
 </footer></body></html>`;
 
 // ---------- data payloads ----------
@@ -237,7 +237,7 @@ const boardRows = assets
     r1: a.at100.ret, r2: a.at1000.ret,
     b1: a.at100.back ?? null, b2: a.at1000.back ?? null,
     pg: panelMints.has(a.mint),
-    t: a.type, ex: Boolean(a.at1000.aboveSupply), k: controlsFor(a.mint).join(",") || "none",
+    t: a.type, ex: Boolean(a.at1000.aboveSupply), k: facts[a.mint]?.checked_at ? (controlsFor(a.mint).join(",") || "none") : "unchecked",
   }));
 
 const firstScreen = panel.rows.map((r) => {
@@ -465,10 +465,11 @@ writeFileSync(join(OUT, "index.html"), `${head("Market intelligence")}
     <p class="kicker">Solana · TSLAx / USDC · 14 Dec 2026</p>
     <h1>Buy volume rose 30×.<br><em>What went onward?</em></h1>
     <p class="standfirst">In the first hour of US trading, just 2 of 1,112 observed TSLAx buys matched a second swap in the same transaction. Their share of buy volume fell from 3.15% in an earlier hour to 0.0008%.</p>
+    <p class="disclaimer">Confirmed matches only. 14,207.68 USDC (3.78%) of opening-hour buy volume remained unresolved, enough to outweigh the change. This cannot establish a fall in actual routing or investor demand.</p>
     <p class="lede-cta"><a class="pos-go" href="/flow/#monday">Read the findings →</a><a class="pos-alt" href="/flow/check/">Check a USDC pool</a></p>
-    <p class="disclaimer">10:30–11:30 and 14:30–15:30 UTC · GeckoTerminal and Solana · 56 opening-hour buys remain unresolved.</p>
+    <p class="disclaimer">10:30–11:30 and 14:30–15:30 UTC · Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/">GeckoTerminal</a> and Solana.</p>
     <p class="disclaimer">Sunday’s small sample of nine buys showed 99.95% routed by volume. <a href="/flow/">Across 125 buys, 15.94% matched a second swap, including 5.39% linked to HP.</a></p>
-    <p class="lede-stats"><span><strong>${[...byCompany.values()].filter((v) => new Set(v.items.map((i) => i.mint)).size > 1).length}</strong> <a href="/duplicates/">companies trade as more than one contract</a></span><span><strong>${assets.length.toLocaleString()}</strong> mints checked</span><span><strong>${new Set(panel.rows.map((r) => r.company)).size}</strong> companies quoted at four sizes on both issuers</span></p>
+    <p class="lede-stats"><span><strong>${[...byCompany.values()].filter((v) => new Set(v.items.map((i) => i.mint)).size > 1).length}</strong> <a href="/duplicates/">company name groups mapped to more than one Solana mint</a></span><span><strong>${assets.length.toLocaleString()}</strong> mints in the census</span><span><strong>${new Set(panel.rows.map((r) => r.company)).size}</strong> companies tested across ticket sizes on both issuers</span></p>
     <form class="searchbar" id="search" role="search" action="../../board/" method="get">
       <input id="q" name="q" type="search" aria-label="Search a company, ticker or token" placeholder="Search a company, ticker or token" list="companies" autocomplete="off"/><div id="ac" class="autocomplete" hidden></div>
       <button type="submit">Explore asset →</button>
@@ -541,7 +542,7 @@ for (const [k, v] of byCompany) {
 <main id="main">
   <p class="kicker"><a href="../../board/">Board</a> · company</p>
   <h1 class="page-title">${esc(v.name)}</h1>
-  <p class="standfirst">${items.length} representation${items.length === 1 ? "" : "s"} on Solana${gapRow ? ` · ${gapRow} percentage points between the best and worst quoted exit at 1,000 USDC` : ""}.</p>
+  <p class="standfirst">${items.length} representation${items.length === 1 ? "" : "s"} on Solana · 12 Dec 2026 UTC<span id="size-gap">${gapRow ? ` · ${gapRow} percentage points between the best and worst quoted exit at 1,000 USDC` : ""}</span>.</p>
   <div class="segmented" role="group" aria-label="Ticket size" data-company>
     <button type="button" data-size="100" aria-pressed="false">100 USDC</button>
     <button type="button" data-size="1000" class="on" aria-pressed="true">1,000 USDC</button>
@@ -549,7 +550,7 @@ for (const [k, v] of byCompany) {
   <div class="cards" id="company-cards">
     ${items.map((a) => card(a, 1000, "h2")).join("")}
   </div>
-  ${gapRow ? `<div class="callout"><div><div class="tiny">Difference between the two quoted exits</div><strong>${gapRow} pp</strong></div><p class="tiny">Same company, same minute, same ticket. This is quoted friction, not a realised return, and nothing was executed.</p></div>` : ""}
+  ${gapRow ? `<div class="callout"><div><div class="tiny">Difference between the two quoted exits</div><strong id="size-difference" aria-live="polite">${gapRow} pp</strong></div><p class="tiny">Same company, same minute, same ticket. This is quoted friction, not a realised return, and nothing was executed.</p></div>` : ""}
   <p class="legend">Quotes only. Nothing executed. Each card links to the evidence for that mint.</p>
 </main>
 <script>
@@ -562,13 +563,21 @@ for (const [k, v] of byCompany) {
       x.setAttribute("aria-pressed", on ? "true" : "false");
     });
     box.innerHTML = cards.map((x) => size === 100 ? x.c100 : x.c1000).join("");
+    const output = document.getElementById("size-difference");
+    if (output) {
+      const field = size === 100 ? "at100" : "at1000";
+      const returns = ["xstock", "ondo"].map(i => cards.find(x => x.a.issuer === i)?.a[field]?.ret);
+      const spread = returns.every(Number.isFinite) ? Math.abs(returns[0] - returns[1]).toFixed(2) : null;
+      document.getElementById("size-gap").textContent = spread == null ? "" : " · " + spread + " percentage points between the two quoted exits at " + size.toLocaleString("en-US") + " USDC";
+      output.textContent = spread == null ? "Not comparable" : spread + " pp";
+    }
     const p = new URLSearchParams(location.search);
     p.set("size", String(size));
     if (push) history.replaceState(null, "", "?" + p.toString());
   };
   document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => setSize(Number(b.dataset.size), true)));
   const q = new URLSearchParams(location.search);
-  if (q.get("size")) setSize(Number(q.get("size")), false);
+  if (["100", "1000"].includes(q.get("size"))) setSize(Number(q.get("size")), false);
 </script>
 ${foot("../../")}`);
   pageCount++;
@@ -598,7 +607,7 @@ for (const a of assets.filter((x) => panelMints.has(x.mint))) {
   <h1 class="page-title">${esc(a.symbol)}</h1>
   <p class="standfirst">${esc(a.name)} · ${esc(ISSUER_LABEL[a.issuer] || a.issuer)}</p>
 
-  ${(() => { const c = clusterOf(a.mint); return c ? `<p class="legend">Issuer identity: this mint shares its mint authority with ${c.size - 1} other mints in the census (${c.size} in total) (${c.issuers.map((i) => ISSUER_LABEL[i] || i).join(", ")}), checked onchain at ${esc((facts[a.mint].extensions_checked_at || "").slice(0, 16).replace("T", " "))} UTC.</p>` : ""; })()}
+  ${(() => { const c = clusterOf(a.mint); return c ? `<p class="legend">Issuer identity: this mint shares its mint authority with ${c.size - 1} other mints in the matched panel (${c.size} in total) (${c.issuers.map((i) => ISSUER_LABEL[i] || i).join(", ")}), ${facts[a.mint]?.checked_at ? "checked onchain at " + esc(facts[a.mint].checked_at.slice(0, 16).replace("T", " ")) + " UTC" : "check time unavailable"}.</p>` : ""; })()}
   <dl class="facts">
     <div><dt>Mint</dt><dd><code>${esc(a.mint)}</code></dd></div>
     <div><dt>Pools</dt><dd>${poolsLabel(a.mint)}${f.deepest_reserve_usd ? ` · deepest $${f.deepest_reserve_usd.toLocaleString()}` : ""}</dd></div>
@@ -648,7 +657,7 @@ writeFileSync(join(OUT, "board/index.html"), `${head("Full board", "../")}
     <input id="f" type="search" aria-label="Filter by company, ticker or mint" placeholder="Filter by company, ticker or mint" />
     <select id="issuer" aria-label="Filter by issuer"><option value="">All issuers</option><option value="xstock">xStocks</option><option value="ondo">Ondo</option><option value="securitize">Securitize</option></select>
     <select id="typef" aria-label="Filter by asset type"><option value="">All types</option><option value="stock">Stocks</option><option value="etf">ETFs</option><option value="commodity">Commodities</option><option value="other">Other</option></select>
-    <select id="ctl" aria-label="Filter by transfer controls"><option value="">Any controls</option><option value="freeze">Freeze authority</option><option value="delegate">Permanent delegate</option><option value="scaled">Scaled multiplier</option><option value="none">No controls</option></select>
+    <select id="ctl" aria-label="Filter by transfer controls"><option value="">Any controls</option><option value="freeze">Freeze authority</option><option value="delegate">Permanent delegate</option><option value="scaled">Scaled multiplier</option><option value="unchecked">Not checked</option><option value="none">None observed</option></select>
     <select id="statef" aria-label="Filter by state"><option value="">All states</option><option value="TWO_WAY">Quoted both ways</option><option value="BUY_ONLY">Buy quoted, no exit</option><option value="NO_BUY_QUOTE">No buy quote</option><option value="ZERO_SUPPLY">Zero supply</option><option value="UNKNOWN">Unknown</option></select>
   </div>
   <div class="table-wrap">
@@ -659,7 +668,7 @@ writeFileSync(join(OUT, "board/index.html"), `${head("Full board", "../")}
   </div>
   <div class="pager"><button id="prev">← Previous</button><span id="count"></span><button id="next">Next →</button></div>
 </main>
-<script src="../assets/board.js?v=${BUILD}"></script>
+<script data-rows="../assets/board.json?v=${BUILD}" src="../assets/board.js?v=${BUILD}"></script>
 ${foot("../")}`);
 
 // ---------- method ----------
@@ -699,7 +708,7 @@ writeFileSync(join(OUT, "evidence/index.html"), `${head("Evidence", "../")}
     </table>
   </div>
   <h2 class="sub-title">How issuer identity was checked</h2>
-  <p>Mints were taken from CoinGecko's RWA mappings, then grouped onchain by mint authority. The panel's 24 mints fall into two clusters of twelve, matching the two issuers — evidence that the mapping and the chain agree. Pause status and scale multipliers were read from each mint's Token-2022 extensions at ${esc((Object.values(facts)[0]?.extensions_checked_at || "").slice(0, 16).replace("T", " "))} UTC.</p>
+  <p>Mints were taken from CoinGecko's RWA mappings, then grouped onchain by mint authority. The panel's 24 mints fall into two clusters of twelve, matching the two issuers — evidence that the mapping and the chain agree. Pause status and scale multipliers were read from each mint's Token-2022 extensions. Each panel mint shows its own check time.</p>
   <ul class="states">${Object.entries(authorityClusters).map(([auth, mints]) => `<li><code class="mint">${esc(auth.slice(0, 8))}…${esc(auth.slice(-4))}</code> — ${mints.length} mints</li>`).join("")}</ul>
 
   <h2 class="sub-title">What the router exclusion actually said</h2>
@@ -731,8 +740,8 @@ writeFileSync(join(OUT, "evidence/index.html"), `${head("Evidence", "../")}
     <li><a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/census-saturday.json">evidence/census-saturday.json</a> — per-mint buy quotes, pools, supply</li>
     <li><a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/methodology.json">evidence/methodology.json</a> — thresholds and rules</li>
     <li><a href="https://github.com/dolepee/access/blob/release/route-evidence/pipeline/panel.mjs">pipeline/panel.mjs</a> — regenerates the panel</li>
-    <li><a href="../duplicates/">One company, several contracts</a> — ${multi.length} companies with more than one mint${dupGaps ? `, ${dupGaps.companies_priced} priced on two or more contracts` : ""}</li>
-    ${dupGaps ? `<li><a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/duplicate-gaps.json">evidence/duplicate-gaps.json</a> — spot prices per contract of the same company, with CoinGecko ids</li>` : ""}
+    <li><a href="../duplicates/">Company names, multiple mints</a> — ${multi.length} company name groups mapped to more than one mint${dupGaps ? `, ${dupGaps.companies_priced} priced on two or more contracts` : ""}</li>
+    ${dupGaps ? `<li><a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/duplicate-gaps.json">evidence/duplicate-gaps.json</a> — spot prices per contract within the same name group, with CoinGecko ids</li>` : ""}
   </ul>
   <h2 class="sub-title">Rebuild</h2>
   <pre class="code">git clone https://github.com/dolepee/access
@@ -815,13 +824,13 @@ comparison = (() => {
 })();
 mkdirSync(join(OUT, "compare"), { recursive: true });
 const cmpBody = comparison
-  ? `<div class="table-wrap"><table>
-      <thead><tr><th scope="col">Company</th><th scope="col">Ticker</th><th scope="col">Size</th><th scope="col" class="num">${esc(comparison.from.label)}</th><th scope="col" class="num">${esc(comparison.to.label)}</th><th scope="col">Status</th></tr></thead>
-      <tbody>${comparison.rows.map((r) => `<tr>
-        <td>${esc(r.company)}</td><td>${esc(r.symbol)}</td><td>${r.size_usdc.toLocaleString()}</td>
-        <td class="num">${r.before == null ? "—" : r.before.toFixed(2) + "%"}</td>
-        <td class="num">${r.after == null ? "—" : r.after.toFixed(2) + "%"}</td>
-        <td class="small">${esc(r.status)}</td></tr>`).join("")}</tbody>
+  ? `<div class="table-wrap comparison-wrap"><table role="table" aria-label="Recorded Saturday and Monday quotes">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Company</th><th role="columnheader" scope="col">Ticker</th><th role="columnheader" scope="col">Size (USDC)</th><th role="columnheader" scope="col" class="num">${esc(comparison.from.label)}</th><th role="columnheader" scope="col" class="num">${esc(comparison.to.label)}</th><th role="columnheader" scope="col">Status</th></tr></thead>
+      <tbody role="rowgroup">${comparison.rows.map((r) => `<tr role="row">
+        <td role="cell" data-field="Company">${esc(r.company)}</td><td role="cell" data-field="Ticker">${esc(r.symbol)}</td><td role="cell" data-field="Size (USDC)">${r.size_usdc.toLocaleString()}</td>
+        <td role="cell" data-field="Saturday" class="num">${r.before == null ? "—" : r.before.toFixed(2) + "%"}</td>
+        <td role="cell" data-field="Monday" class="num">${r.after == null ? "—" : r.after.toFixed(2) + "%"}</td>
+        <td role="cell" data-field="Status" class="small">${esc(r.status.replaceAll("_"," ").toLowerCase())}</td></tr>`).join("")}</tbody>
     </table></div>
     <h2 class="sub-title">Counts</h2>
     <ul class="states">${Object.entries(comparison.counts).map(([k, v]) => `<li>${esc(k)} — ${v}</li>`).join("")}</ul>`
@@ -833,9 +842,9 @@ const cmpBody = comparison
 writeFileSync(join(OUT, "compare/index.html"), `${head("Saturday vs Monday", "../")}
 <main id="main">
   <p class="kicker">Comparison${comparison ? ` · ${esc(comparison.from.label)} → ${esc(comparison.to.label)}` : " · pending"}</p>
-  <h1 class="page-title">${comparison ? "What changed when the market opened" : "Same panel, market open"}</h1>
+  <h1 class="page-title">${comparison ? "What changed between Saturday and Monday" : "Same panel, market open"}</h1>
   <p class="standfirst">${comparison
-    ? `Every leg quoted again at ${esc(new Date(comparison.to.at).toISOString().slice(0,16).replace("T"," "))} UTC, the same twelve companies and the same two sizes as Saturday. A change is only claimed where both runs returned a number; anything else is listed as unresolved with its reason.`
+    ? `The same quote requests ran again at ${esc(new Date(comparison.to.at).toISOString().slice(0,16).replace("T"," "))} UTC, the same twelve companies and the same two sizes as Saturday. A change is only claimed where both runs returned a number; anything else is listed as unresolved with its reason.`
     : "On Saturday, one Ondo representation returned nothing at either size because these instruments trade 24/5. Monday re-runs the identical panel during US hours and this page shows what moved, what did not, and what stayed unknown."}</p>
   ${cmpBody}
 </main>
@@ -843,18 +852,17 @@ ${foot("../")}`);
 
 // ---------- identity: one company, several contracts ----------
 mkdirSync(join(OUT, "duplicates"), { recursive: true });
-writeFileSync(join(OUT, "duplicates/index.html"), `${head("One company, several contracts", "../")}
+writeFileSync(join(OUT, "duplicates/index.html"), `${head("Company names, multiple mints", "../")}
 <main id="main">
   <p class="kicker">Identity check</p>
-  <h1 class="page-title">One company, several contracts</h1>
-  <p class="standfirst">The same underlying company trades as more than one Solana mint. The tickers differ, the rights may differ,
-    and the exit certainly does. ${multi.length} companies fall into this group.</p>
+  <h1 class="page-title">Company names, multiple mints</h1>
+  <p class="standfirst">The census maps ${multi.length} company name groups to multiple Solana mints. A matching name is not proof of equivalent rights, an active market or a comparable exit.</p>
   ${dupGaps ? (() => {
     const rows = dupGaps.rows || [];
     const over1 = rows.filter((r) => r.gap_pct > 1).length;
-    return `<section class="board"><div class="board-head"><h2>Where the same company trades at two prices</h2>
-    <p>Spot prices reported by CoinGecko for each contract of one company, read at the same moment
-    (${esc(String(dupGaps.fetched_at).slice(0, 16).replace("T", " "))} UTC). ${rows.length} of ${multi.length} companies had a price
+    return `<section class="board"><div class="board-head"><h2>Company groups with more than one observed price</h2>
+    <p>Spot prices reported by CoinGecko for contracts in a company name group, read at the same moment
+    (${esc(String(dupGaps.fetched_at).slice(0, 16).replace("T", " "))} UTC). ${rows.length} of ${multi.length} company name groups had a price
     on two or more contracts; ${over1} of those differed by more than 1%. A gap is a difference in quoted price, not a tradable spread:
     each contract has its own book, its own exit, and often one side has almost no volume.</p></div>
     <div class="table-wrap"><table><thead><tr><th scope="col">Company</th><th scope="col">Contracts and price</th><th scope="col" class="num">Gap</th></tr></thead>
@@ -862,7 +870,7 @@ writeFileSync(join(OUT, "duplicates/index.html"), `${head("One company, several 
       <td><a href="../c/${slug(r.company)}/">${esc(r.company)}</a></td>
       <td class="small">${r.contracts.map((c) => `${esc(ISSUER_LABEL[c.issuer] || c.issuer)} <code>${esc(c.symbol)}</code> ${c.price >= 0.01 ? "$" + usd(c.price) : "$" + c.price.toPrecision(4)}${c.vol24 ? "" : " (no 24h volume)"}`).join(" · ")}</td>
       <td class="num">${r.gap_pct.toFixed(2)}%</td></tr>`).join("")}</tbody></table></div>
-    <p class="legend">All ${rows.length} priced companies, with CoinGecko ids and mints, are in <a href="../evidence/">evidence/duplicate-gaps.json</a>.</p></section>`;
+    <p class="legend">All ${rows.length} priced groups, with CoinGecko ids and mints, are in <a href="../evidence/">evidence/duplicate-gaps.json</a>.</p></section>`;
   })() : ""}
   <div class="table-wrap">
     <table>

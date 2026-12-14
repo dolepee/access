@@ -1,8 +1,8 @@
 # Access
 
-**Where did the buys go?** In a Solana TSLAx pool, observed buy volume rose 30× between two hours on 14 December. The share matching a second swap in the same transaction fell from 3.15% to 0.0008%. [Inspect the two hours](https://access.dolepee.com/flow/#monday) or [compare the issuer quotes](https://access.dolepee.com/compare/).
+**Where did the buys go?** In a Solana TSLAx pool, observed buy volume rose 30× between two hours on 14 December. The share matching a second swap in the same transaction fell from 3.15% to 0.0008%. Another 3.78% of opening-hour volume remained unresolved, enough to outweigh that change. [Inspect the two hours](https://access.dolepee.com/flow/#monday) or [compare the issuer quotes](https://access.dolepee.com/compare/).
 
-On Sunday, 13 December, a small TSLAx sample linked 8 of 9 buys to a second swap over an hour and 27 of 125 over 8½ hours. Those buys accounted for 99.95% and 15.94% of sampled USDC input. The HP subset alone represents 5.39% across the wider window. Unresolved trades stay in the denominator.
+On Sunday, 13 December, a small TSLAx sample linked 8 of 9 buys to a second swap over an hour and 27 of 125 in the 03:00 to 11:30 UTC window (observed buys from 03:12:21 to 11:05:28). Those buys accounted for 99.95% and 15.94% of sampled USDC input. The HP subset alone represents 5.39% across the wider window. Unresolved trades stay in the denominator.
 
 [Check a pool](https://access.dolepee.com/flow/check/) · [Inspect the eight HP matches](https://access.dolepee.com/flow/) · [Method](FLOW.md) · [Pre-registered definitions](docs/PREREGISTRATION-AMENDMENT-2.md)
 
@@ -10,14 +10,40 @@ Access also compares round-trip quotes by issuer. We observe public transactions
 
 ## Run it without a key
 
+Use a clean folder with Git, Node.js 22 or newer and Python 3. No package install is required.
+
 ```bash
 git clone -b release/route-evidence https://github.com/dolepee/access && cd access
 node scripts/build-pages.mjs   # writes the static site to web/
 node scripts/verify-routes.mjs  # replay 125 buys and reject mismatched evidence
-node scripts/audit.mjs         # checks the published numbers against the evidence
+node scripts/audit.mjs         # structural and selected consistency checks
+node scripts/verify-access.mjs # verify the Monday totals, screen states and README
+python3 -m http.server 8080 --bind 127.0.0.1 --directory web
 ```
 
-No API key is needed for that: every number the site shows comes from evidence committed alongside it, and the audit fails if a page and its evidence disagree. The interactive check at `/flow/check/` runs in the browser against public endpoints, so it needs no key either.
+Open [the local site](http://127.0.0.1:8080/), then [recorded buys](http://127.0.0.1:8080/flow/check/). The recorded examples work without API keys. Checking a pool live requires internet access to GeckoTerminal and Solana RPC. For live issuer refreshes use [the hosted app](https://access.dolepee.com/): a static Python server does not run Cloudflare Pages Functions. The [environment template](.env.example) is for **new** pipeline captures only. Do not put secrets in the site or commit a populated environment file.
+
+## How Coingecko API is used
+
+[Data provided by CoinGecko](https://www.coingecko.com/). The [census](pipeline/census.mjs) uses `/coins/list?include_platform=true` to identify tokenised products and their Solana mint addresses. CoinGecko onchain token pools establish the candidate markets. [Enrichment](scripts/enrich.mjs) adds pool reserves and token prices for the reference comparison. For a pool, [GeckoTerminal](https://www.geckoterminal.com/) trade records define the observed buys, including their time, amounts and signature. Those records supply the denominator, not a claim of complete coverage. Jupiter supplies the separate issuer quotes.
+
+## How Solana is used
+
+[The classifier](web-src/assets/trace.js) compares a buy with finalized Solana instructions. It checks exact pool transfers and a later instruction in the same transaction. A match describes movement of the token, not the buyer's intent. [Mint facts](evidence/mint-facts.json) include authorities and Token 2022 extensions for the 24 panel mints. Nonpanel mints do not have the same control checks. No wallet or signature is required.
+
+## Reproduce the headline
+
+On the [recorded checker](https://access.dolepee.com/flow/check/?pool=tslax&window=B), compare the Monday windows. Divide USDC input in matches by input in **all** recorded buys. The opening hour is 3.015145 of 375,801.271481 USDC. Another 14,207.680112 USDC is unresolved. The matched share fell, but unresolved volume alone could outweigh the difference. This cannot establish a fall in actual routing or investor demand.
+
+Use the classified rows rather than the old summary’s rounded percentage. The [feed extract](evidence/flow/raw/index.jsonl) and [classified rows](evidence/flow/classification.json) support independent arithmetic. A [separate RPC count](evidence/flow/raw-rpc/index.jsonl) found nine additional TSLAx buys. The headline is for the feed only. The Sunday command replays 125 saved transfer projections. Monday totals are recalculated from recorded labels, **not** an offline verification of every Monday instruction. [Route definitions](FLOW.md) and [recorded issuer comparisons](evidence/comparison.json) are separate.
+
+## Screenshots
+
+Current Access build, with the recorded TSLAx study on desktop and the issuer comparison on a 375 px screen. Neither image shows a live transaction or a simulated result.
+
+![Desktop Access homepage showing the observed TSLAx buy volume and unresolved coverage](docs/img/access-current-desktop.jpg)
+
+![Phone view showing Saturday and Monday values and status together](docs/img/access-current-mobile.jpg)
 
 ## How the quotes changed over the weekend
 

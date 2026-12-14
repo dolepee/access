@@ -62,7 +62,7 @@ document.addEventListener("click", async (e) => {
     const j = await res.json();
     if (note) {
       note.textContent = j.state === "TWO_WAY"
-        ? `live: ${j.back_usdc.toFixed(2)} USDC back (${j.return_pct.toFixed(2)}%) at ${new Date(j.quoted_at).toLocaleTimeString()}`
+        ? `live: ${j.back_usdc.toFixed(2)} USDC back (${j.return_pct.toFixed(2)}%) at ${new Date(j.quoted_at).toISOString().slice(0,19).replace("T"," ")} UTC.${j.supply_checked === true ? "" : " Supply not verified for this quote."}`
         : `live: ${j.state.toLowerCase().replace(/_/g, " ")}`;
     }
   } catch {

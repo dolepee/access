@@ -12,7 +12,7 @@
 <meta name="description" content="Follow tokenised stocks across Solana pools. Explore observed trades and compare issuer quotes. Access executes nothing."/>
 
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"/>
-<link rel="stylesheet" href="../../assets/style.css?v=1797267384925"/>
+<link rel="stylesheet" href="../../assets/style.css?v=access-checks-20261214"/>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
@@ -22,7 +22,7 @@
 <main id="main">
   <p class="kicker"><a href="../../board/">Board</a> · company</p>
   <h1 class="page-title">AMD</h1>
-  <p class="standfirst">2 representations on Solana · 1.26 percentage points between the best and worst quoted exit at 1,000 USDC.</p>
+  <p class="standfirst">2 representations on Solana · 12 Dec 2026 UTC<span id="size-gap"> · 1.26 percentage points between the best and worst quoted exit at 1,000 USDC</span>.</p>
   <div class="segmented" role="group" aria-label="Ticket size" data-company>
     <button type="button" data-size="100" aria-pressed="false">100 USDC</button>
     <button type="button" data-size="1000" class="on" aria-pressed="true">1,000 USDC</button>
@@ -49,7 +49,7 @@
     <p class="meta"><a href="../../a/XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF/">evidence for amdx</a> · <code class="mint">XsXcJ6GZ…Z1rF</code></p>
   </article>
   </div>
-  <div class="callout"><div><div class="tiny">Difference between the two quoted exits</div><strong>1.26 pp</strong></div><p class="tiny">Same company, same minute, same ticket. This is quoted friction, not a realised return, and nothing was executed.</p></div>
+  <div class="callout"><div><div class="tiny">Difference between the two quoted exits</div><strong id="size-difference" aria-live="polite">1.26 pp</strong></div><p class="tiny">Same company, same minute, same ticket. This is quoted friction, not a realised return, and nothing was executed.</p></div>
   <p class="legend">Quotes only. Nothing executed. Each card links to the evidence for that mint.</p>
 </main>
 <script>
@@ -62,13 +62,21 @@
       x.setAttribute("aria-pressed", on ? "true" : "false");
     });
     box.innerHTML = cards.map((x) => size === 100 ? x.c100 : x.c1000).join("");
+    const output = document.getElementById("size-difference");
+    if (output) {
+      const field = size === 100 ? "at100" : "at1000";
+      const returns = ["xstock", "ondo"].map(i => cards.find(x => x.a.issuer === i)?.a[field]?.ret);
+      const spread = returns.every(Number.isFinite) ? Math.abs(returns[0] - returns[1]).toFixed(2) : null;
+      document.getElementById("size-gap").textContent = spread == null ? "" : " · " + spread + " percentage points between the two quoted exits at " + size.toLocaleString("en-US") + " USDC";
+      output.textContent = spread == null ? "Not comparable" : spread + " pp";
+    }
     const p = new URLSearchParams(location.search);
     p.set("size", String(size));
     if (push) history.replaceState(null, "", "?" + p.toString());
   };
   document.querySelectorAll("[data-company] button").forEach((b) => b.addEventListener("click", () => setSize(Number(b.dataset.size), true)));
   const q = new URLSearchParams(location.search);
-  if (q.get("size")) setSize(Number(q.get("size")), false);
+  if (["100", "1000"].includes(q.get("size"))) setSize(Number(q.get("size")), false);
 </script>
 <footer>
   <div class="foot-cols">
@@ -89,5 +97,5 @@
       <a href="https://github.com/dolepee/access">Repository</a>
     </div>
   </div>
-  <p class="small foot-fine">Data by CoinGecko API · method 0.2.0 · observation 2026-12-12 11:40 UTC</p>
+  <p class="small foot-fine">Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> · method 0.2.0 · Saturday issuer panel 2026-12-12 11:40 UTC</p>
 </footer></body></html>

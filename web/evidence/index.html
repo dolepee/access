@@ -12,7 +12,7 @@
 <meta name="description" content="Follow tokenised stocks across Solana pools. Explore observed trades and compare issuer quotes. Access executes nothing."/>
 
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"/>
-<link rel="stylesheet" href="../assets/style.css?v=1797267384925"/>
+<link rel="stylesheet" href="../assets/style.css?v=access-checks-20261214"/>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
@@ -53,7 +53,7 @@
     </table>
   </div>
   <h2 class="sub-title">How issuer identity was checked</h2>
-  <p>Mints were taken from CoinGecko's RWA mappings, then grouped onchain by mint authority. The panel's 24 mints fall into two clusters of twelve, matching the two issuers — evidence that the mapping and the chain agree. Pause status and scale multipliers were read from each mint's Token-2022 extensions at  UTC.</p>
+  <p>Mints were taken from CoinGecko's RWA mappings, then grouped onchain by mint authority. The panel's 24 mints fall into two clusters of twelve, matching the two issuers — evidence that the mapping and the chain agree. Pause status and scale multipliers were read from each mint's Token-2022 extensions. Each panel mint shows its own check time.</p>
   <ul class="states"><li><code class="mint">7pt9tkct…taCj</code> — 12 mints</li><li><code class="mint">9foMHsSD…cUxD</code> — 12 mints</li></ul>
 
   <h2 class="sub-title">What the router exclusion actually said</h2>
@@ -152,8 +152,8 @@
     <li><a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/census-saturday.json">evidence/census-saturday.json</a> — per-mint buy quotes, pools, supply</li>
     <li><a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/methodology.json">evidence/methodology.json</a> — thresholds and rules</li>
     <li><a href="https://github.com/dolepee/access/blob/release/route-evidence/pipeline/panel.mjs">pipeline/panel.mjs</a> — regenerates the panel</li>
-    <li><a href="../duplicates/">One company, several contracts</a> — 193 companies with more than one mint, 72 priced on two or more contracts</li>
-    <li><a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/duplicate-gaps.json">evidence/duplicate-gaps.json</a> — spot prices per contract of the same company, with CoinGecko ids</li>
+    <li><a href="../duplicates/">Company names, multiple mints</a> — 193 company name groups mapped to more than one mint, 72 priced on two or more contracts</li>
+    <li><a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/duplicate-gaps.json">evidence/duplicate-gaps.json</a> — spot prices per contract within the same name group, with CoinGecko ids</li>
   </ul>
   <h2 class="sub-title">Rebuild</h2>
   <pre class="code">git clone https://github.com/dolepee/access
@@ -180,5 +180,5 @@ node scripts/build-pages.mjs</pre>
       <a href="https://github.com/dolepee/access">Repository</a>
     </div>
   </div>
-  <p class="small foot-fine">Data by CoinGecko API · method 0.2.0 · observation 2026-12-12 11:40 UTC</p>
+  <p class="small foot-fine">Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> · method 0.2.0 · Saturday issuer panel 2026-12-12 11:40 UTC</p>
 </footer></body></html>

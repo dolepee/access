@@ -2,9 +2,19 @@
  const {USDC,project,classify}=globalThis.accessTrace;
  const $=id=>document.getElementById(id);
  const form=$('any'),status=$('livestatus'),out=$('live'),button=form.querySelector('button');
- const fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:n>0&&n<0.01?6:2});
  button.disabled=false;button.textContent='Check this pool';
  status.setAttribute('role','status');
+ const poolName=value=>Array.from($('pool').options).find(o=>o.dataset.address===value)?.textContent || 'Custom USDC pool';
+ const hint=status.textContent;
+ function reset(){
+  $('live-title').textContent='Check a USDC pool live · '+poolName($('pooladdr').value.trim());
+  status.textContent=hint;
+  out.replaceChildren();
+ }
+ $('pooladdr').addEventListener('input',reset);
+ $('hours').addEventListener('change',reset);
+ reset();
  const rpc=['https://solana-rpc.publicnode.com','https://api.mainnet-beta.solana.com'];
  let endpoint=0;
  async function read(row){
@@ -20,17 +30,22 @@
   }
   return null;
  }
- async function run(pool,hours){
+ const utc = ms => new Date(ms).toISOString().slice(0,19).replace('T',' ');
+ async function run(pool,hours,through){
+  const cutoff=through-hours*3600000;
+  const scope=poolName(pool)+' · '+pool+' · last '+hours+' hours · '+utc(cutoff)+' to '+utc(through)+' UTC. ';
   out.replaceChildren();
   if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(pool)){status.textContent='Enter a Solana pool address.';return}
   status.textContent='Fetching trades…';
   const res=await fetch('https://api.geckoterminal.com/api/v2/networks/solana/pools/'+pool+'/trades?trade_volume_in_usd_greater_than=0',{signal:AbortSignal.timeout(12000)});
   if(!res.ok)throw Error();
   const feed=(await res.json()).data.map(t=>t.attributes);
-  const cutoff=Date.now()-hours*3600000;
-  const trades=feed.filter(t=>t.kind==='buy'&&Date.parse(t.block_timestamp)>=cutoff);
-  if(!trades.length){status.textContent='No buys returned in this window. Try a longer window.';return}
-  if(trades.some(t=>t.from_token_address!==USDC||t.to_token_address===USDC)){status.textContent='Unsupported pair. Choose a pool where buys spend Solana USDC.';return}
+  const trades=feed.filter(t=>{
+   const time=Date.parse(t.block_timestamp);
+   return t.kind==='buy'&&time>=cutoff&&time<=through;
+  });
+  if(!trades.length){status.textContent=scope+'No buys returned in this window. Try a longer window.';return}
+  if(trades.some(t=>t.from_token_address!==USDC||t.to_token_address===USDC)){status.textContent=scope+'Unsupported pair. Choose a pool where buys spend Solana USDC.';return}
   const sample=trades.slice(0,20),rows=[];
   const counts=new Map();
   for(const t of trades)counts.set(t.tx_hash,(counts.get(t.tx_hash)||0)+1);
@@ -47,18 +62,22 @@
   const sum=list=>list.reduce((a,r)=>a+r.amount,0);
   const total=sum(rows),routed=rows.filter(r=>r.traced),value=sum(routed);
   const missing=rows.filter(r=>!r.read).length;
-  status.textContent='Sample of '+rows.length+' out of '+trades.length+' returned buys · '+missing+' unread or ambiguous · feed coverage may be partial.';
+  const unresolved=rows.filter(r=>!r.traced&&r.state!=='RETAINED');
+  status.textContent=scope+'Sample of '+rows.length+' out of '+trades.length+' returned buys · '+unresolved.length+' unresolved ('+missing+' unread or ambiguous) · feed coverage may be partial.';
   out.innerHTML='<div class="verdict"><p class="big">'+(value&&total?fmt(100*value/total)+'%'+(rows.length<10?' <small>(small)</small>':''):'No route confirmed')+'</p>'+
-   '<p>'+fmt(value/1e6)+' of '+fmt(total/1e6)+' USDC in sampled buys went straight back out to a second swap. '+rows.filter(r=>r.state==='RETAINED').length+' retained in the transaction; '+fmt(rows.filter(r=>!r.traced&&r.state!=='RETAINED').reduce((a,r)=>a+r.amount,0)/1e6)+' USDC unresolved.</p>'+
+   '<p>'+fmt(value/1e6)+' of '+fmt(total/1e6)+' USDC in sampled buys went straight back out to a second swap. '+rows.filter(r=>r.state==='RETAINED').length+' retained in the transaction; '+fmt(sum(unresolved)/1e6)+' USDC unresolved.</p>'+
    '<p class="note">Only matched transfers count. Unresolved buys stay in the total and may include other routes. See the method below.</p></div>'+
    '<div class="table-wrap"><table><thead><tr><th>USDC</th><th>Result</th><th>Transaction</th></tr></thead><tbody>'+
    rows.map(r=>'<tr><td>'+fmt(r.amount/1e6)+'</td><td>'+(r.traced?'Routed':r.state==='RETAINED'?'Retained in transaction':r.read?'Unresolved':'Unread / ambiguous')+'</td><td><a target="_blank" rel="noopener" href="https://explorer.solana.com/tx/'+r.sig+'">'+r.sig.slice(0,10)+'…</a></td></tr>').join('')+'</tbody></table></div>';
  }
  form.addEventListener('submit',async e=>{
   e.preventDefault();if(button.disabled)return;
-  const controls=[...form.elements];controls.forEach(c=>c.disabled=true);
-  try{await run($('pooladdr').value.trim(),Number($('hours').value))}
-  catch{status.textContent='Trade data unavailable. Retry or use the recorded example below.'}
+  const controls=[...form.elements,$('pool'),$('win')];controls.forEach(c=>c.disabled=true);
+  const pool=$('pooladdr').value.trim(),hours=Number($('hours').value),through=Date.now();
+  try{await run(pool,hours,through)}
+  catch{
+   status.textContent=poolName(pool)+' · '+pool+' · last '+hours+' hours · '+utc(through-hours*3600000)+' to '+utc(through)+' UTC. Trade data unavailable. Retry or use the recorded example below.';
+  }
   finally{controls.forEach(c=>c.disabled=false)}
  });
 })();

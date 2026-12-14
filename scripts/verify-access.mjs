@@ -1,0 +1,101 @@
+import assert from "node:assert/strict";
+import { readFileSync as read, existsSync } from "node:fs";
+import { runInNewContext as run } from "node:vm";
+
+const txt = file => read(file, "utf8");
+const md = txt("README.md");
+for (const header of ["How Coingecko API is used","How Solana is used","Run it without a key"]) assert(md.includes("## "+header));
+const n = [...md.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].length;
+assert(n >= 2 && n <= 4);
+assert(md.includes(".env.example"));
+for (const [,path] of md.matchAll(/\]\((?!http)([^)]+)\)/g)) assert(existsSync(path), path);
+const b = JSON.parse(txt("web/assets/board.json")), facts = JSON.parse(txt("evidence/mint-facts.json"));
+assert.equal(b.length,1338);
+assert.equal(b.filter(x => x.k==="unchecked").length,1314);
+for (const {m,k} of b) {
+  assert.equal(k==="unchecked", !facts[m]?.checked_at);
+  if(facts[m]?.checked_at) assert(txt("web/a/"+m+"/index.html").includes(facts[m].checked_at.slice(0,16).replace("T"," ")));
+}
+assert(txt("web/board/index.html").includes("Not checked"));
+const code = file => txt(file).match(/<script>\s*(const (?:cards\s|D=)[\s\S]*?)<\/script>/)[1];
+class Field {
+  value=""; textContent=""; dataset={}; events={}; options=[]; disabled=false;
+  set innerHTML(html) { this.html=html; if(!html)this.options=[]; }
+  get innerHTML() {return this.html;}
+  append(a){this.options.push(a);}
+  set selectedIndex(i){this.value=this.options[i].value;}
+  addEventListener(event,cb){this.events[event]=cb;}
+  dispatchEvent(e){this.events[e.type]?.(e);}
+  setAttribute(){}
+  replaceChildren(){this.innerHTML="";}
+  querySelector(){return field("button");}
+}
+let els={};
+const field=id=>els[id]??=new Field();
+const ctx=search=>({location:{search,hash:""},document:{getElementById:field,createElement:()=>new Field(),querySelectorAll:()=>[]},history:{replaceState(a,b,v){this.url=v}},URLSearchParams, Event});
+for(const [ticket,gap] of [[100,"0.18 pp"],[1000,"10.37 pp"]]){
+  const env=ctx("?size="+ticket);
+  run(code("web/c/oracle/index.html"),env);
+  assert.equal(field("size-difference").textContent,gap);
+}
+const check=code("web/flow/check/index.html");
+let env=ctx("?pool=tslax&window=B");
+run(check,env);
+assert.match(field("lead").textContent,/0\.0008%/);
+const rows=JSON.parse(txt("evidence/flow/classification.json")).rows;
+for(const [w,count,matches,amt,total,unknown,unread] of [["A",85,4,389669407,12352943728,15,1597044733],["B",1112,2,3015145,375801271481,56,14207680112]]){
+  const items=rows.filter(r=>r.side==="buy"&&r.ticker==="tslax"&&r.window===w);
+  const sum=list=>list.reduce((a,r)=>a+Math.round(+r.fromAmount*1e6),0);
+  const routed=items.filter(r=>r.state==="PASS_THROUGH"), un=items.filter(r=>r.state.startsWith("UNRESOLVED"));
+  assert.deepEqual([items.length,routed.length,sum(routed),sum(items),un.length,sum(un)],[count,matches,amt,total,unknown,unread]);
+}
+field("win").value="full";field("win").events.change();
+assert(field("rows").innerHTML.includes("0.001853"));
+field("pool").value="nvdax";field("pool").events.change();
+field("win").value="A";field("win").events.change();
+assert.equal(env.history.url,"?pool=nvdax&window=A");
+els={};env=ctx(env.history.url);run(check,env);
+const target=rows.find(r=>r.ticker==="nvdax");
+assert.equal(field("pooladdr").value,target.pool);
+assert.match(field("kicker").textContent,/NVDAx · Monday 10:30/);
+field("any").elements=[field("button"),field("pooladdr"),field("hours")];field("hours").value="2";
+let requested;
+Object.assign(env,{
+  AbortSignal, setTimeout:cb=>cb(), accessTrace:{USDC:target.from,project:t=>t,classify:()=>({state:"UNRESOLVED"})},
+  fetch:async (url,opts)=>{
+    if(opts.method==="POST")return {ok:true,json:async()=>({result:{}})};
+    requested=url;return {ok:true,json:async()=>({data:[{attributes:{kind:"buy",block_timestamp:new Date(Date.now()-1000).toISOString(),tx_hash:target.sig,from_token_address:target.from,to_token_address:target.to,from_token_amount:"0.001853"}}]})};
+  }
+});
+run(txt("web/assets/check.js"),env);
+await field("any").events.submit({preventDefault(){}});
+assert(requested.includes(target.pool));
+assert(field("livestatus").textContent.includes(target.pool));
+assert.match(field("livestatus").textContent,/NVDAx.*1 unresolved \(0 unread or ambiguous\)/);
+assert(field("live").innerHTML.includes("0.001853 USDC unresolved"));
+field("pool").value="tslax";field("pool").events.change();
+assert.equal(field("live").innerHTML,"");
+console.log("Access checks passed: README, 1,338 status rows, 24 timestamps, Oracle sizes, both Monday sums, NVDAx link replay, live checker (mock feed and RPC).");
+
+const home=txt("web/index.html"), story=txt("web/flow/index.html"), compare=txt("web/compare/index.html");
+assert.match(home,/14,207\.68 USDC \(3\.78%\)/);
+assert.match(home,/companies tested across ticket sizes/);
+assert.match(story,/Copy Monday finding and link/);
+assert.match(story,/check\/\?pool=tslax&amp;window=B/);
+assert.match(story,/complete instruction projections for the Monday feed are not included/);
+assert.match(compare,/data-field="Monday"/);
+assert.match(compare,/data-field="Status"/);
+assert.match(txt("web/assets/app.js"),/Supply not verified for this quote/);
+console.log("Access evidence text, Monday sharing, quote caveats and mobile comparison labels verified.");
+
+assert.match(home,/company name groups mapped to more than one Solana mint/);
+assert.match(txt("web/duplicates/index.html"),/matching name is not proof/);
+field("pool").value="nvdax";field("pool").events.change();
+for(const [body,re] of [[{data:[]},/No buys returned/],[null,/Trade data unavailable/]]){
+ env.fetch=async()=>body?{ok:true,json:async()=>body}:{ok:false};
+ await field("any").events.submit({preventDefault(){}});
+ const note=field("livestatus").textContent;
+ assert(note.includes(target.pool));
+ assert.match(note,/last 2 hours.*to.*UTC/);
+ assert.match(note,re);
+}

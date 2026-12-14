@@ -9,17 +9,19 @@
 <div class="toggle"><button disabled aria-pressed="true" id="hour">One hour</button><button disabled aria-pressed="false" id="wide">8½ hours</button></div>
 <div id="numbers" aria-live="polite"></div>
 <div id="plot" aria-hidden="true"></div>
-<div class="legend"><span>HP match</span><span>Other buys</span><small>Each bar is one buy, ordered by time. Height uses a log scale.</small></div>
+<div class="legend"><span>HP match</span><span>Other buys</span><small>The wide window is 03:00 to 11:30 UTC; observed buys began at 03:12:21 and ended at 11:05:28. Each bar is one buy, ordered by time. Height uses a log scale.</small></div>
 </section>
 <p id="context"></p><p><small>Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/">GeckoTerminal</a> · Solana mainnet · <a href="#method">Method and downloads</a></small></p>
 <section id="monday" class="intro">
 <p class="eyebrow">Monday follow-up　/　14 Dec 2026　/　same pools, two hours</p>
 <h2>More volume, fewer matched routes</h2>
-<p>On Monday, the TSLAx / USDC pool recorded 85 buys worth 12,352.94 USDC from 10:30 to 11:30 UTC. Four matched a second swap. From 14:30 to 15:30 UTC, the first hour of US trading, volume rose to 375,801.27 USDC across 1,112 buys. Just two matched, worth 3.02 USDC. NVDAx showed a similar decline in the routed share as volume rose 8.6 times.</p>
+<p>On Monday, the TSLAx / USDC pool recorded 85 buys worth 12,352.94 USDC from 10:30 to 11:30 UTC. Four matched a second swap. From 14:30 to 15:30 UTC, the first hour of US trading, volume rose to 375,801.27 USDC across 1,112 buys. Just two matched, worth 3.02 USDC. NVDAx showed a similar decline in the confirmed share as volume rose 8.6 times.</p>
 <div class="facts"><div><dt>TSLAx, pre-open hour</dt><dd>3.15%</dd></div><div><dt>TSLAx, post-open hour</dt><dd>0.0008%</dd></div><div><dt>NVDAx, pre-open to post-open</dt><dd>1.79% → 0.16%</dd></div><div><dt>Buys behind the post-open hour</dt><dd>1,112</dd></div></div>
-<p>These shares use every buy observed in the GeckoTerminal feed. In the later TSLAx sample, 1,054 buys showed no onward transfer from the receiving account and 56 remained unresolved, worth 14,207.68 USDC. A second swap in a later transaction falls outside this test.</p>
-<p>Across four pools, a separate Solana count found 275 buys in the earlier hour and 2,291 in the later hour. The feed contained 275 and 2,282. We checked all nine extra TSLAx buys on chain. None showed an onward transfer from the receiving account. Including them leaves the displayed routed share unchanged at four decimal places.</p>
-<p class="flow-check-link"><a href="check/">Inspect the Monday buys →</a> · <a href="/compare/">Compare Saturday and Monday quotes →</a></p>
+<p>These shares use every buy observed in the GeckoTerminal feed. In the later TSLAx sample, 1,054 buys showed no onward transfer from the receiving account and 56 remained unresolved, worth 14,207.68 USDC. That unresolved volume (3.78%) could outweigh the observed drop in confirmed share. A second swap in a later transaction falls outside this test.</p>
+<p>Across four pools, a separate Solana count found 275 buys in the earlier hour and 2,291 in the later hour. The feed contained 275 and 2,282. We checked all nine extra TSLAx buys on chain. None showed an onward transfer from the receiving account. Including them leaves the displayed matched share unchanged at four decimal places.</p>
+<p class="flow-check-link"><a href="check/?pool=tslax&amp;window=B">Inspect the Monday buys →</a> · <a href="/compare/">Compare Saturday and Monday quotes →</a></p>
+<p class="note">Monday totals can be recalculated from the feed and recorded classifications; complete instruction projections for the Monday feed are not included. The downloadable instruction replay below is Sunday only. The planned multi-hop sensitivity result is not reported.</p>
+<div class="actions"><button id="share-monday">Copy Monday finding and link</button><span role="status" id="status-monday"></span></div>
 </section>
 <section id="trace">
 <p class="eyebrow">Transaction explorer　/　Finalized on Solana</p>
@@ -27,7 +29,7 @@
 <p>Choose any of the nine buys from 10:30–11:30 UTC. Amounts are in USDC.</p>
 <div id="tickets"></div>
 <div id="receipt" aria-live="polite"></div>
-<div class="actions"><button id="share">Copy finding & link</button><button id="image">Save chart ↓</button><span role="status" id="status"></span></div>
+<div class="actions"><button id="share">Copy Sunday finding and link</button><button id="image">Save Sunday chart ↓</button><span role="status" id="status"></span></div>
 </section>
 <details id="method"><summary>How we checked the trades</summary>
 <p>Access · HP study v1 · Sunday, 13 December 2026. We took the first pool returned for each of four xStock mints by CoinGecko’s GeckoTerminal Solana pools endpoint and used each pool’s latest trades feed. Four feeds covered the hour. An Abbott request was rate limited. These are selected snapshots, with no guarantee of complete coverage.</p>

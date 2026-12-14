@@ -28,7 +28,7 @@ function cell(r) {
     <td><a href="../c/${r.c.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}/">${r.c}</a></td>
     <td>${r.pg ? `<a href="../a/${r.m}/">${r.s}</a>` : `<a href="https://explorer.solana.com/address/${r.m}" aria-label="${r.s} on Solana Explorer">${r.s} ↗</a>`}</td>
     <td>${({xstock:"xStocks",ondo:"Ondo",securitize:"Securitize",dinari:"Dinari",backed:"Backed",other:"Other"}[r.i] || r.i)}</td>
-    <td class="small">${String(r.k || "none").replace(/,/g, " · ")}</td>
+    <td class="small">${String(r.k === "unchecked" || !r.k ? "Not checked" : r.k).replace(/,/g, " · ")}</td>
     <td class="num">${r.p ?? "—"}</td>
     <td>${one}</td>
     <td>${detail}</td>
@@ -47,7 +47,7 @@ function apply() {
     if (iss && r.i !== iss) return false;
     if (ty && r.t !== ty) return false;
     if (ct) {
-      const controls = String(r.k || "none").split(",");
+      const controls = String(r.k || "unchecked").split(",");
       if (ct === "none" ? controls[0] !== "none" : !controls.includes(ct)) return false;
     }
     if (st === "UNKNOWN" && !String(r.s2).startsWith("UNKNOWN")) return false;
@@ -79,5 +79,5 @@ $("#prev")?.addEventListener("click", () => { page = Math.max(0, page - 1); draw
 $("#next")?.addEventListener("click", () => { page++; draw(); });
 
 if ($("#f")) $("#f").value = new URLSearchParams(location.search).get("q") || "";
-fetch("../assets/board.json").then((r) => r.json()).then((rows) => { ROWS = rows; apply(); })
+fetch(document.currentScript.dataset.rows).then((r) => r.json()).then((rows) => { ROWS = rows; apply(); })
   .catch(() => { document.querySelector("#census tbody").innerHTML = '<tr><td colspan="7">Board data failed to load.</td></tr>'; });
