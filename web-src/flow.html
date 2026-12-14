@@ -12,6 +12,15 @@
 <div class="legend"><span>HP match</span><span>Other buys</span><small>Each bar is one buy, ordered by time. Height uses a log scale.</small></div>
 </section>
 <p id="context"></p><p><small>Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/">GeckoTerminal</a> · Solana mainnet · <a href="#method">Method and downloads</a></small></p>
+<section id="monday" class="intro">
+<p class="eyebrow">Monday follow-up　/　14 Dec 2026　/　same pools, two hours</p>
+<h2>The routing went away when the volume arrived</h2>
+<p>The hour before the US open looked like Saturday: 3.15% of TSLAx buy volume matched a second swap in the same transaction. The hour after it did not. Volume rose thirtyfold to 375,801 USDC across 1,112 buys, and two buys routed — 3.02 USDC, 0.0008%. NVDAx moved the same way, 1.79% to 0.16%, on 8.6 times the volume.</p>
+<div class="facts"><div><dt>TSLAx, pre-open hour</dt><dd>3.15%</dd></div><div><dt>TSLAx, post-open hour</dt><dd>0.0008%</dd></div><div><dt>NVDAx, pre-open to post-open</dt><dd>1.79% → 0.16%</dd></div><div><dt>Buys behind the post-open hour</dt><dd>1,112</dd></div></div>
+<p>Both hours were re-enumerated from pool signatures, so the counts do not depend on the trades feed: 275 buys before the open, matching the feed exactly, and 2,291 after it against 2,282 in the feed. The nine missing buys sit inside one 16-second feed gap and all nine are retained, so the share does not move.</p>
+<p><small>Read this as a statement about packaging, not about holding. Retained means the stock did not leave inside that transaction; a bot that routes in a second transaction reads as retained here. The post-open flow is bot-shaped, with a median buy near 200 USDC and 219 buys in its busiest minute, so the honest sentence is that routing stopped being packaged inside the buy — not that it stopped.</small></p>
+<p class="flow-check-link"><a href="check/">Open either hour in the pool checker →</a></p>
+</section>
 <section id="trace">
 <p class="eyebrow">Transaction explorer　/　Finalized on Solana</p>
 <h2>Follow the tokens</h2>

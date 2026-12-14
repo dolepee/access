@@ -52,6 +52,24 @@ check(share === "15.94" && hpShare === "5.39", `classification gives 15.94% (got
 check(hour.length === 9 && hourPass.length === 8 && hourShare === "99.95", `hour gives 8 of 9 and 99.95% (got ${hourPass.length}/${hour.length}, ${hourShare}%)`);
 check(home.includes(share + "%") && home.includes(hpShare + "%") && home.includes(hourShare + "%"), "home numbers match the classification");
 
+// The Monday follow-up is published on the volume story and must be reproducible from the same file.
+const flowStory = read("web/flow/index.html");
+const monday = (id, ticker) => JSON.parse(read("evidence/flow/classification.json")).rows.filter((r) => r.side === "buy" && r.window === id && r.ticker === ticker);
+const shareOf = (rows) => {
+  const total = rows.reduce((a, r) => a + usdOf(r), 0);
+  const pass = rows.filter((r) => r.state === "PASS_THROUGH").reduce((a, r) => a + usdOf(r), 0);
+  return { buys: rows.length, total, pass, share: (100 * pass / total).toFixed(2) };
+};
+const monA = shareOf(monday("A", "tslax"));
+const monB = shareOf(monday("B", "tslax"));
+const nvA = shareOf(monday("A", "nvdax"));
+const nvB = shareOf(monday("B", "nvdax"));
+check(monA.buys === 85 && monA.share === "3.15" && monB.buys === 1112 && monB.share === "0.00", `Monday TSLAx gives 85 at 3.15% and 1,112 at 0.00% (got ${monA.buys} at ${monA.share}%, ${monB.buys} at ${monB.share}%)`);
+check(nvA.share === "1.79" && nvB.share === "0.16", `Monday NVDAx gives 1.79% and 0.16% (got ${nvA.share}%, ${nvB.share}%)`);
+check(monB.pass.toFixed(2) === "3.02", `post-open routed USDC is 3.02 (got ${monB.pass.toFixed(2)})`);
+check(flowStory.includes(monA.share + "%") && flowStory.includes("0.0008%") && flowStory.includes(nvA.share + "%") && flowStory.includes(nvB.share + "%") && flowStory.includes(monB.buys.toLocaleString("en-US")), "volume story states the Monday numbers that the classification gives");
+check(flowStory.includes("2,291") && flowStory.includes("275"), "volume story states the on-chain buy counts behind the two hours");
+
 
 const evidencePage = read("web/evidence/index.html");
 check(evidencePage.includes("1,338"), "evidence page states 1,338 mints");
