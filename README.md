@@ -2,7 +2,7 @@
 
 **Where did the buys go?** Access follows Solana token transfers after a USDC pool buy. The recorded TSLAx example links 8 of 9 buys to a second swap over an hour and 27 of 125 over 8½ hours. Those buys account for 99.95% and 15.94% of sampled USDC input. The HP subset alone represents 5.39% across the wider window. Unresolved trades stay in the denominator.
 
-[Check a pool](https://access.dolepee.com/flow/check/) · [Inspect the eight HP matches](https://access.dolepee.com/flow/) · [Method](FLOW.md)
+[Check a pool](https://access.dolepee.com/flow/check/) · [Inspect the eight HP matches](https://access.dolepee.com/flow/) · [Method](FLOW.md) · [Pre-registered definitions](docs/PREREGISTRATION-AMENDMENT-2.md)
 
 Access also compares round-trip quotes by issuer. We observe public transactions and request quotes. Access signs and executes nothing.
 
