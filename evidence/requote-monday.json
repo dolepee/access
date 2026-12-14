@@ -1,0 +1,200 @@
+{
+ "at": "2026-12-14T14:47:00.455Z",
+ "size_usdc": 1000,
+ "label": "monday",
+ "rows": [
+  {
+   "company": "Tesla",
+   "issuer": "xstock",
+   "recorded": 99.827,
+   "now": 99.79,
+   "delta": -0.04,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "Tesla",
+   "issuer": "ondo",
+   "recorded": 99.548,
+   "now": 99.64,
+   "delta": 0.09,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "NVIDIA",
+   "issuer": "xstock",
+   "recorded": 99.754,
+   "now": 99.8,
+   "delta": 0.05,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "NVIDIA",
+   "issuer": "ondo",
+   "recorded": 99.65,
+   "now": 99.77,
+   "delta": 0.12,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "Apple",
+   "issuer": "xstock",
+   "recorded": 99.747,
+   "now": 99.69,
+   "delta": -0.06,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "Apple",
+   "issuer": "ondo",
+   "recorded": 99.548,
+   "now": 99.73,
+   "delta": 0.18,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "Microsoft",
+   "issuer": "xstock",
+   "recorded": 99.746,
+   "now": 99.69,
+   "delta": -0.06,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "Microsoft",
+   "issuer": "ondo",
+   "recorded": 99.549,
+   "now": 99.64,
+   "delta": 0.09,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "Amazon",
+   "issuer": "xstock",
+   "recorded": 99.716,
+   "now": 99.68,
+   "delta": -0.04,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "Amazon",
+   "issuer": "ondo",
+   "recorded": 99.549,
+   "now": 99.7,
+   "delta": 0.15,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "Netflix",
+   "issuer": "xstock",
+   "recorded": 93.94,
+   "now": 99.61,
+   "delta": 5.67,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "Netflix",
+   "issuer": "ondo",
+   "recorded": null,
+   "baseline": "UNKNOWN_MARKET_HOURS",
+   "now": 99.64,
+   "delta": null,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "AMD",
+   "issuer": "xstock",
+   "recorded": 98.293,
+   "now": 99.72,
+   "delta": 1.43,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "AMD",
+   "issuer": "ondo",
+   "recorded": 99.549,
+   "now": 99.66,
+   "delta": 0.11,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "Coinbase",
+   "issuer": "xstock",
+   "recorded": 99.728,
+   "now": 99.71,
+   "delta": -0.02,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "Coinbase",
+   "issuer": "ondo",
+   "recorded": 99.57,
+   "now": 99.64,
+   "delta": 0.07,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "Intel",
+   "issuer": "xstock",
+   "recorded": 99.747,
+   "now": 99.57,
+   "delta": -0.18,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "Intel",
+   "issuer": "ondo",
+   "recorded": 99.549,
+   "now": 99.64,
+   "delta": 0.09,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "Oracle",
+   "issuer": "xstock",
+   "recorded": 89.182,
+   "now": 99.57,
+   "delta": 10.39,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "Oracle",
+   "issuer": "ondo",
+   "recorded": 99.549,
+   "now": 99.64,
+   "delta": 0.09,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "Abbott",
+   "issuer": "xstock",
+   "recorded": 1.254,
+   "now": 99.4,
+   "delta": 98.15,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "Abbott",
+   "issuer": "ondo",
+   "recorded": 98.269,
+   "now": 99.75,
+   "delta": 1.48,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "Accenture",
+   "issuer": "xstock",
+   "recorded": 7.497,
+   "now": 7.41,
+   "delta": -0.09,
+   "state": "TWO_WAY"
+  },
+  {
+   "company": "Accenture",
+   "issuer": "ondo",
+   "recorded": 95.764,
+   "now": 99.64,
+   "delta": 3.88,
+   "state": "TWO_WAY"
+  }
+ ]
+}
