@@ -8,3 +8,6 @@ dist/
 
 # private working documents stay out of the repository
 docs/SUBMISSION.md
+
+# per-poll feed responses (75 MB of HTTP bodies); the extract in index.jsonl is committed
+evidence/flow/raw/*/*.json

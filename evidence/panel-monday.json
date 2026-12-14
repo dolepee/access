@@ -1,0 +1,1191 @@
+{
+ "run": "monday",
+ "methodology": "0.2.0",
+ "quoted_at": "2026-12-14T16:06:19.899Z",
+ "ticket_sizes_usd": [
+  100,
+  1000
+ ],
+ "note": "Jupiter V2 order, no taker. The exact raw buy output is passed to the reverse quote. Quotes only; nothing executed.",
+ "rows": [
+  {
+   "company": "Abbott",
+   "symbol": "abtx",
+   "issuer": "xstock",
+   "mint": "XsHtf5RpxsQ7jeJ9ivNewouZKJHbPxhPoEy6yYvULr7",
+   "size_usdc": 100,
+   "buy": {
+    "out_raw": "92758281",
+    "route": "JupiterZ",
+    "impact_pp": -0.1445983769270759
+   },
+   "reverse": {
+    "out_raw": "99346722",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 99.35,
+   "return_pct": 99.35,
+   "state": "TWO_WAY",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:04:55.536Z"
+  },
+  {
+   "company": "Abbott",
+   "symbol": "abtx",
+   "issuer": "xstock",
+   "mint": "XsHtf5RpxsQ7jeJ9ivNewouZKJHbPxhPoEy6yYvULr7",
+   "size_usdc": 1000,
+   "buy": {
+    "out_raw": "927582811",
+    "route": "JupiterZ",
+    "impact_pp": -0.14459826927588199
+   },
+   "reverse": {
+    "out_raw": "993467228",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 993.47,
+   "return_pct": 99.347,
+   "state": "TWO_WAY",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:04:56.883Z"
+  },
+  {
+   "company": "Abbott",
+   "symbol": "abton",
+   "issuer": "ondo",
+   "mint": "129gRoHKhVg7CvPMrqVsEB4uYZo6zV4yDZX6NBg9ondo",
+   "size_usdc": 100,
+   "buy": {
+    "out_raw": "930654250",
+    "route": "JupiterZ",
+    "impact_pp": 0.040766474662577754
+   },
+   "reverse": {
+    "out_raw": "99674571",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 99.67,
+   "return_pct": 99.67,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754c-d0f2-7328-847b-0bf141508a6d\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:04:58.329Z"
+  },
+  {
+   "company": "Abbott",
+   "symbol": "abton",
+   "issuer": "ondo",
+   "mint": "129gRoHKhVg7CvPMrqVsEB4uYZo6zV4yDZX6NBg9ondo",
+   "size_usdc": 1000,
+   "buy": {
+    "out_raw": "9306542496",
+    "route": "JupiterZ",
+    "impact_pp": 0.04076643166454529
+   },
+   "reverse": {
+    "out_raw": "996698321",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 996.7,
+   "return_pct": 99.67,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754c-d701-77ba-b4e0-f114ff54faf3\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:04:59.875Z"
+  },
+  {
+   "company": "AbbVie",
+   "symbol": "abbvx",
+   "issuer": "xstock",
+   "mint": "XswbinNKyPmzTa5CskMbCPvMW6G5CMnZXZEeQSSQoie",
+   "size_usdc": 100,
+   "buy": {
+    "out_raw": "33420915",
+    "route": "JupiterZ",
+    "impact_pp": -0.7139235995038511
+   },
+   "reverse": {
+    "out_raw": "98622676",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 98.62,
+   "return_pct": 98.62,
+   "state": "TWO_WAY",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:05:02.048Z"
+  },
+  {
+   "company": "AbbVie",
+   "symbol": "abbvx",
+   "issuer": "xstock",
+   "mint": "XswbinNKyPmzTa5CskMbCPvMW6G5CMnZXZEeQSSQoie",
+   "size_usdc": 1000,
+   "buy": {
+    "state": "UNKNOWN_NO_QUOTE_RETURNED",
+    "status": 400,
+    "body": "{\"requestId\":\"01a2754c-e4b2-758c-bf7c-fb816a2e5a1d\",\"error\":\"Failed to get quotes\"}"
+   },
+   "reverse": null,
+   "back_usdc": null,
+   "return_pct": null,
+   "state": "UNKNOWN_NO_QUOTE_RETURNED",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:05:03.722Z"
+  },
+  {
+   "company": "AbbVie",
+   "symbol": "abbvon",
+   "issuer": "ondo",
+   "mint": "MFerpBVGKZh2jXN7cbJdXRXQTp6j6pbSnSZrfWrondo",
+   "size_usdc": 100,
+   "buy": {
+    "out_raw": "337624972",
+    "route": "JupiterZ",
+    "impact_pp": -0.21005319880803835
+   },
+   "reverse": {
+    "out_raw": "99661098",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 99.66,
+   "return_pct": 99.66,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754c-ecf2-748c-9b76-bde88cefb941\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:05:05.524Z"
+  },
+  {
+   "company": "AbbVie",
+   "symbol": "abbvon",
+   "issuer": "ondo",
+   "mint": "MFerpBVGKZh2jXN7cbJdXRXQTp6j6pbSnSZrfWrondo",
+   "size_usdc": 1000,
+   "buy": {
+    "out_raw": "3376249711",
+    "route": "JupiterZ",
+    "impact_pp": -0.2100534648160584
+   },
+   "reverse": {
+    "out_raw": "996838043",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 996.84,
+   "return_pct": 99.684,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754c-f30f-7024-95d3-5a97027dfaa7\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:05:07.053Z"
+  },
+  {
+   "company": "Accenture",
+   "symbol": "acnx",
+   "issuer": "xstock",
+   "mint": "Xs5UJzmCRQ8DWZjskExdSQDnbE6iLkRu2jjrRAB1JSU",
+   "size_usdc": 100,
+   "buy": {
+    "out_raw": "40724045",
+    "route": "JupiterZ",
+    "impact_pp": -0.3195959385461662
+   },
+   "reverse": {
+    "out_raw": "99199131",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 99.2,
+   "return_pct": 99.2,
+   "state": "TWO_WAY",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:05:08.399Z"
+  },
+  {
+   "company": "Accenture",
+   "symbol": "acnx",
+   "issuer": "xstock",
+   "mint": "Xs5UJzmCRQ8DWZjskExdSQDnbE6iLkRu2jjrRAB1JSU",
+   "size_usdc": 1000,
+   "buy": {
+    "out_raw": "407240442",
+    "route": "JupiterZ",
+    "impact_pp": -0.31959789670928584
+   },
+   "reverse": {
+    "out_raw": "991991287",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 991.99,
+   "return_pct": 99.199,
+   "state": "TWO_WAY",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:05:09.697Z"
+  },
+  {
+   "company": "Accenture",
+   "symbol": "acnon",
+   "issuer": "ondo",
+   "mint": "12LxMMJYVSf4LoeqjFE47BQQNRciaH9E3nbDfjH4ondo",
+   "size_usdc": 100,
+   "buy": {
+    "out_raw": "406282896",
+    "route": "JupiterZ",
+    "impact_pp": -0.0971777277935941
+   },
+   "reverse": {
+    "out_raw": "99677157",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 99.68,
+   "return_pct": 99.68,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754d-0386-743c-b024-d181d18c1698\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:05:11.325Z"
+  },
+  {
+   "company": "Accenture",
+   "symbol": "acnon",
+   "issuer": "ondo",
+   "mint": "12LxMMJYVSf4LoeqjFE47BQQNRciaH9E3nbDfjH4ondo",
+   "size_usdc": 1000,
+   "buy": {
+    "out_raw": "4062828955",
+    "route": "JupiterZ",
+    "impact_pp": -0.09717785074097608
+   },
+   "reverse": {
+    "out_raw": "996771567",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 996.77,
+   "return_pct": 99.677,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754d-0980-7416-8ecb-aa1a1145da21\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:05:15.853Z"
+  },
+  {
+   "company": "Adobe",
+   "symbol": "adbex",
+   "issuer": "xstock",
+   "mint": "XsDZMGEU8zadWFCkTtPBoPWYcUX3JHVmghnwf2Mve2q",
+   "size_usdc": 100,
+   "buy": {
+    "out_raw": "47755987",
+    "route": "JupiterZ",
+    "impact_pp": 0.5633506153651787
+   },
+   "reverse": {
+    "out_raw": "99391098",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 99.39,
+   "return_pct": 99.39,
+   "state": "TWO_WAY",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:05:17.380Z"
+  },
+  {
+   "company": "Adobe",
+   "symbol": "adbex",
+   "issuer": "xstock",
+   "mint": "XsDZMGEU8zadWFCkTtPBoPWYcUX3JHVmghnwf2Mve2q",
+   "size_usdc": 1000,
+   "buy": {
+    "out_raw": "477559865",
+    "route": "JupiterZ",
+    "impact_pp": 0.5633495624777846
+   },
+   "reverse": {
+    "out_raw": "993910964",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 993.91,
+   "return_pct": 99.391,
+   "state": "TWO_WAY",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:05:18.728Z"
+  },
+  {
+   "company": "Adobe",
+   "symbol": "adbeon",
+   "issuer": "ondo",
+   "mint": "12Rh6JhfW4X5fKP16bbUdb4pcVCKDHFB48x8GG33ondo",
+   "size_usdc": 100,
+   "buy": {
+    "out_raw": "477901978",
+    "route": "JupiterZ",
+    "impact_pp": 0.63539085348719
+   },
+   "reverse": {
+    "out_raw": "99644561",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 99.64,
+   "return_pct": 99.64,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754d-2673-76a2-97b5-898f1c162b2e\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:05:20.230Z"
+  },
+  {
+   "company": "Adobe",
+   "symbol": "adbeon",
+   "issuer": "ondo",
+   "mint": "12Rh6JhfW4X5fKP16bbUdb4pcVCKDHFB48x8GG33ondo",
+   "size_usdc": 1000,
+   "buy": {
+    "out_raw": "4780728683",
+    "route": "JupiterZ",
+    "impact_pp": 0.6713765010158593
+   },
+   "reverse": {
+    "out_raw": "996405475",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 996.41,
+   "return_pct": 99.641,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754d-2c50-7453-aa9b-1618b3b8b04b\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:05:21.704Z"
+  },
+  {
+   "company": "Airbnb",
+   "symbol": "abnbx",
+   "issuer": "xstock",
+   "mint": "XscSc1zjbVizEnhCzzehJ9fzztm3WRKdn9pjmriKDuN",
+   "size_usdc": 100,
+   "buy": {
+    "out_raw": "6037",
+    "route": "Manifest",
+    "impact_pp": -99.98865546119924
+   },
+   "reverse": {
+    "out_raw": "1",
+    "route": "Manifest"
+   },
+   "back_usdc": 0,
+   "return_pct": 0,
+   "state": "TWO_WAY",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:05:23.434Z"
+  },
+  {
+   "company": "Airbnb",
+   "symbol": "abnbx",
+   "issuer": "xstock",
+   "mint": "XscSc1zjbVizEnhCzzehJ9fzztm3WRKdn9pjmriKDuN",
+   "size_usdc": 1000,
+   "buy": {
+    "out_raw": "60374",
+    "route": "Manifest",
+    "impact_pp": -99.98865470953193
+   },
+   "reverse": {
+    "out_raw": "13",
+    "route": "Manifest"
+   },
+   "back_usdc": 0,
+   "return_pct": 0,
+   "state": "TWO_WAY",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:05:25.190Z"
+  },
+  {
+   "company": "Airbnb",
+   "symbol": "abnbon",
+   "issuer": "ondo",
+   "mint": "128qNYovdGv2YqayErcJgU7gDwbNVX1VuoxbtWz8ondo",
+   "size_usdc": 100,
+   "buy": {
+    "out_raw": "529901228",
+    "route": "JupiterZ",
+    "impact_pp": -0.42264300787623343
+   },
+   "reverse": {
+    "out_raw": "99640547",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 99.64,
+   "return_pct": 99.64,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754d-3fe9-74fb-9221-03a594d51af1\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:05:26.759Z"
+  },
+  {
+   "company": "Airbnb",
+   "symbol": "abnbon",
+   "issuer": "ondo",
+   "mint": "128qNYovdGv2YqayErcJgU7gDwbNVX1VuoxbtWz8ondo",
+   "size_usdc": 1000,
+   "buy": {
+    "out_raw": "5299012283",
+    "route": "JupiterZ",
+    "impact_pp": -0.4226429515011995
+   },
+   "reverse": {
+    "out_raw": "996405475",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 996.41,
+   "return_pct": 99.641,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754d-46b4-732f-af62-bd856254ce4b\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:05:28.496Z"
+  },
+  {
+   "company": "Albemarle",
+   "symbol": "albx",
+   "issuer": "xstock",
+   "mint": "XsGea4488p7ydWQTQMYxtvCXDJiAJwgt4HsoKiKrGa3",
+   "size_usdc": 100,
+   "buy": {
+    "state": "UNKNOWN_NO_QUOTE_RETURNED",
+    "status": 400,
+    "body": "{\"requestId\":\"01a2754d-4bf2-73f3-991f-e1677053832d\",\"error\":\"Failed to get quotes\"}"
+   },
+   "reverse": null,
+   "back_usdc": null,
+   "return_pct": null,
+   "state": "UNKNOWN_NO_QUOTE_RETURNED",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:05:30.143Z"
+  },
+  {
+   "company": "Albemarle",
+   "symbol": "albx",
+   "issuer": "xstock",
+   "mint": "XsGea4488p7ydWQTQMYxtvCXDJiAJwgt4HsoKiKrGa3",
+   "size_usdc": 1000,
+   "buy": {
+    "state": "UNKNOWN_NO_QUOTE_RETURNED",
+    "status": 400,
+    "body": "{\"requestId\":\"01a2754d-5272-747e-80e2-518a83cbae47\",\"error\":\"Failed to get quotes\"}"
+   },
+   "reverse": null,
+   "back_usdc": null,
+   "return_pct": null,
+   "state": "UNKNOWN_NO_QUOTE_RETURNED",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:05:31.755Z"
+  },
+  {
+   "company": "Albemarle",
+   "symbol": "albon",
+   "issuer": "ondo",
+   "mint": "B5KufqHkskgGYwMXtL8FSHgREAkMQvE3ykhH5Kmondo",
+   "size_usdc": 100,
+   "buy": {
+    "out_raw": "1232557037",
+    "route": "JupiterZ",
+    "impact_pp": -0.09504057735546952
+   },
+   "reverse": {
+    "out_raw": "99640547",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 99.64,
+   "return_pct": 99.64,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754d-5979-7356-8ead-c424e807862e\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:05:33.283Z"
+  },
+  {
+   "company": "Albemarle",
+   "symbol": "albon",
+   "issuer": "ondo",
+   "mint": "B5KufqHkskgGYwMXtL8FSHgREAkMQvE3ykhH5Kmondo",
+   "size_usdc": 1000,
+   "buy": {
+    "out_raw": "12325570368",
+    "route": "JupiterZ",
+    "impact_pp": -0.09504059356650002
+   },
+   "reverse": {
+    "out_raw": "996405475",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 996.41,
+   "return_pct": 99.641,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754d-5f4f-727b-9360-01e83d60281b\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:05:34.771Z"
+  },
+  {
+   "company": "Amazon",
+   "symbol": "amznx",
+   "issuer": "xstock",
+   "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg",
+   "size_usdc": 100,
+   "buy": {
+    "out_raw": "39189392",
+    "route": "Whirlpool",
+    "impact_pp": -0.2538177601404607
+   },
+   "reverse": {
+    "out_raw": "99708058",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 99.71,
+   "return_pct": 99.71,
+   "state": "TWO_WAY",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:05:36.116Z"
+  },
+  {
+   "company": "Amazon",
+   "symbol": "amznx",
+   "issuer": "xstock",
+   "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg",
+   "size_usdc": 1000,
+   "buy": {
+    "out_raw": "391697749",
+    "route": "Whirlpool+Denali+Whirlpool",
+    "impact_pp": -0.30374787468822556
+   },
+   "reverse": {
+    "out_raw": "996581455",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 996.58,
+   "return_pct": 99.658,
+   "state": "TWO_WAY",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:05:37.476Z"
+  },
+  {
+   "company": "Amazon",
+   "symbol": "amznon",
+   "issuer": "ondo",
+   "mint": "14Tqdo8V1FhzKsE3W2pFsZCzYPQxxupXRcqw9jv6ondo",
+   "size_usdc": 100,
+   "buy": {
+    "out_raw": "391801008",
+    "route": "JupiterZ",
+    "impact_pp": -0.27746604048189555
+   },
+   "reverse": {
+    "out_raw": "99653237",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 99.65,
+   "return_pct": 99.65,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754d-6fdd-76b2-bb52-1ba3ee9b2294\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:05:39.020Z"
+  },
+  {
+   "company": "Amazon",
+   "symbol": "amznon",
+   "issuer": "ondo",
+   "mint": "14Tqdo8V1FhzKsE3W2pFsZCzYPQxxupXRcqw9jv6ondo",
+   "size_usdc": 1000,
+   "buy": {
+    "out_raw": "3917976981",
+    "route": "JupiterZ",
+    "impact_pp": -0.27830848756197496
+   },
+   "reverse": {
+    "out_raw": "996523947",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 996.52,
+   "return_pct": 99.652,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754d-7595-737a-88f3-90424f5bd22d\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:05:43.484Z"
+  },
+  {
+   "company": "AMD",
+   "symbol": "amdx",
+   "issuer": "xstock",
+   "mint": "XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF",
+   "size_usdc": 100,
+   "buy": {
+    "out_raw": "23239786",
+    "route": "JupiterZ",
+    "impact_pp": 0.6591661860182593
+   },
+   "reverse": {
+    "out_raw": "99395921",
+    "route": "Raydium CLMM+Whirlpool+Whirlpool+Denali"
+   },
+   "back_usdc": 99.4,
+   "return_pct": 99.4,
+   "state": "TWO_WAY",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:05:45.310Z"
+  },
+  {
+   "company": "AMD",
+   "symbol": "amdx",
+   "issuer": "xstock",
+   "mint": "XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF",
+   "size_usdc": 1000,
+   "buy": {
+    "out_raw": "232397861",
+    "route": "JupiterZ",
+    "impact_pp": 0.6591666191511777
+   },
+   "reverse": {
+    "out_raw": "995467577",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 995.47,
+   "return_pct": 99.547,
+   "state": "TWO_WAY",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:05:47.248Z"
+  },
+  {
+   "company": "AMD",
+   "symbol": "amdon",
+   "issuer": "ondo",
+   "mint": "14diAn5z8kjrKwSC8WLqvBqqe5YmihJhjxRxd8Z6ondo",
+   "size_usdc": 100,
+   "buy": {
+    "out_raw": "232596703",
+    "route": "JupiterZ",
+    "impact_pp": 0.7452916373538572
+   },
+   "reverse": {
+    "out_raw": "99648295",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 99.65,
+   "return_pct": 99.65,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754d-95c1-7148-92c4-f4208f2fb4ac\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:05:48.713Z"
+  },
+  {
+   "company": "AMD",
+   "symbol": "amdon",
+   "issuer": "ondo",
+   "mint": "14diAn5z8kjrKwSC8WLqvBqqe5YmihJhjxRxd8Z6ondo",
+   "size_usdc": 1000,
+   "buy": {
+    "out_raw": "2325786188",
+    "route": "JupiterZ",
+    "impact_pp": 0.7374587748088022
+   },
+   "reverse": {
+    "out_raw": "996405475",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 996.41,
+   "return_pct": 99.641,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754d-9bc4-775d-8424-4f89284a85ec\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:05:50.239Z"
+  },
+  {
+   "company": "American Express",
+   "symbol": "axpx",
+   "issuer": "xstock",
+   "mint": "XstYR6KGqZFchAuhHoEe4mL8W2kL9aqGW1EDBKRrmGB",
+   "size_usdc": 100,
+   "buy": {
+    "state": "UNKNOWN_NO_QUOTE_RETURNED",
+    "status": 400,
+    "body": "{\"requestId\":\"01a2754d-a0f0-74da-8c3d-22ddce8fa1bd\",\"error\":\"Failed to get quotes\"}"
+   },
+   "reverse": null,
+   "back_usdc": null,
+   "return_pct": null,
+   "state": "UNKNOWN_NO_QUOTE_RETURNED",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:05:51.625Z"
+  },
+  {
+   "company": "American Express",
+   "symbol": "axpx",
+   "issuer": "xstock",
+   "mint": "XstYR6KGqZFchAuhHoEe4mL8W2kL9aqGW1EDBKRrmGB",
+   "size_usdc": 1000,
+   "buy": {
+    "state": "UNKNOWN_NO_QUOTE_RETURNED",
+    "status": 400,
+    "body": "{\"requestId\":\"01a2754d-a65a-74fc-a6ef-2add2677bb26\",\"error\":\"Failed to get quotes\"}"
+   },
+   "reverse": null,
+   "back_usdc": null,
+   "return_pct": null,
+   "state": "UNKNOWN_NO_QUOTE_RETURNED",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:05:52.934Z"
+  },
+  {
+   "company": "American Express",
+   "symbol": "axpon",
+   "issuer": "ondo",
+   "mint": "1WxT6NdK7uqpfXuKpALxL2n3f7Rq61XXeHA8UM4ondo",
+   "size_usdc": 100,
+   "buy": {
+    "out_raw": "325693845",
+    "route": "JupiterZ",
+    "impact_pp": -0.20742967711466975
+   },
+   "reverse": {
+    "out_raw": "99644822",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 99.64,
+   "return_pct": 99.64,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754d-acf6-745e-9093-03ec4413ea54\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:05:54.649Z"
+  },
+  {
+   "company": "American Express",
+   "symbol": "axpon",
+   "issuer": "ondo",
+   "mint": "1WxT6NdK7uqpfXuKpALxL2n3f7Rq61XXeHA8UM4ondo",
+   "size_usdc": 1000,
+   "buy": {
+    "out_raw": "3257136706",
+    "route": "JupiterZ",
+    "impact_pp": -0.2013551147225334
+   },
+   "reverse": {
+    "out_raw": "996405475",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 996.41,
+   "return_pct": 99.641,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754d-b2bb-729b-9e98-b4ba23db7b02\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:05:56.137Z"
+  },
+  {
+   "company": "AMETEK",
+   "symbol": "amex",
+   "issuer": "xstock",
+   "mint": "XsVNxwvuQghf6TYBmCck75ddYD3KiWozujR8C67bPXC",
+   "size_usdc": 100,
+   "buy": {
+    "out_raw": "43016628",
+    "route": "JupiterZ",
+    "impact_pp": -0.16242107330556801
+   },
+   "reverse": {
+    "out_raw": "98927530",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 98.93,
+   "return_pct": 98.93,
+   "state": "TWO_WAY",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:05:58.071Z"
+  },
+  {
+   "company": "AMETEK",
+   "symbol": "amex",
+   "issuer": "xstock",
+   "mint": "XsVNxwvuQghf6TYBmCck75ddYD3KiWozujR8C67bPXC",
+   "size_usdc": 1000,
+   "buy": {
+    "out_raw": "430166274",
+    "route": "JupiterZ",
+    "impact_pp": -0.16242246584959133
+   },
+   "reverse": {
+    "out_raw": "993053909",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 993.05,
+   "return_pct": 99.305,
+   "state": "TWO_WAY",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:05:59.501Z"
+  },
+  {
+   "company": "AMETEK",
+   "symbol": "ameon",
+   "issuer": "ondo",
+   "mint": "ko48myqhBuXyL9WAp6pTzHWsdKsGKSditJVoGTSondo",
+   "size_usdc": 100,
+   "buy": {
+    "out_raw": "430555729",
+    "route": "JupiterZ",
+    "impact_pp": 0.030770161799150837
+   },
+   "reverse": {
+    "out_raw": "99640547",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 99.64,
+   "return_pct": 99.64,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754d-c5cf-764c-8983-aa4d0639de90\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:06:01.026Z"
+  },
+  {
+   "company": "AMETEK",
+   "symbol": "ameon",
+   "issuer": "ondo",
+   "mint": "ko48myqhBuXyL9WAp6pTzHWsdKsGKSditJVoGTSondo",
+   "size_usdc": 1000,
+   "buy": {
+    "out_raw": "4305557283",
+    "route": "JupiterZ",
+    "impact_pp": 0.03076999916852772
+   },
+   "reverse": {
+    "out_raw": "996405475",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 996.41,
+   "return_pct": 99.641,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754d-cbc8-702f-9b0e-712c5bc40661\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:06:02.536Z"
+  },
+  {
+   "company": "Amgen",
+   "symbol": "amgnx",
+   "issuer": "xstock",
+   "mint": "XsgKwBMbv8LDzEYRgbKtyqsub6QB56PQVzgTGbiGaNe",
+   "size_usdc": 100,
+   "buy": {
+    "out_raw": "20781056",
+    "route": "JupiterZ",
+    "impact_pp": -0.756577690195955
+   },
+   "reverse": {
+    "out_raw": "99007807",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 99.01,
+   "return_pct": 99.01,
+   "state": "TWO_WAY",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:06:07.287Z"
+  },
+  {
+   "company": "Amgen",
+   "symbol": "amgnx",
+   "issuer": "xstock",
+   "mint": "XsgKwBMbv8LDzEYRgbKtyqsub6QB56PQVzgTGbiGaNe",
+   "size_usdc": 1000,
+   "buy": {
+    "out_raw": "409859",
+    "route": "Manifest",
+    "impact_pp": -99.8042649525391
+   },
+   "reverse": {
+    "out_raw": "1952704",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 1.95,
+   "return_pct": 0.195,
+   "state": "TWO_WAY",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:06:09.039Z"
+  },
+  {
+   "company": "Amgen",
+   "symbol": "amgnon",
+   "issuer": "ondo",
+   "mint": "SS6AEWhzRrxhL2cXzKKjhFt3rCzmHHGKmFyugDTondo",
+   "size_usdc": 100,
+   "buy": {
+    "out_raw": "206793398",
+    "route": "JupiterZ",
+    "impact_pp": -0.24205452571746533
+   },
+   "reverse": {
+    "out_raw": "99640547",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 99.64,
+   "return_pct": 99.64,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754d-eaea-748d-a237-b5e87870d6e4\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:06:10.535Z"
+  },
+  {
+   "company": "Amgen",
+   "symbol": "amgnon",
+   "issuer": "ondo",
+   "mint": "SS6AEWhzRrxhL2cXzKKjhFt3rCzmHHGKmFyugDTondo",
+   "size_usdc": 1000,
+   "buy": {
+    "out_raw": "2067781303",
+    "route": "JupiterZ",
+    "impact_pp": -0.24941972402092324
+   },
+   "reverse": {
+    "out_raw": "996405475",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 996.41,
+   "return_pct": 99.641,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754d-f124-7632-bdf4-58f3b0913beb\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:06:12.093Z"
+  },
+  {
+   "company": "Amkor Technology",
+   "symbol": "amkrx",
+   "issuer": "xstock",
+   "mint": "Xsqbg1tmAvNT5332hhX4hMSznqf2NJ1tz2cNWmAkRD3",
+   "size_usdc": 100,
+   "buy": {
+    "state": "UNKNOWN_NO_QUOTE_RETURNED",
+    "status": 400,
+    "body": "{\"requestId\":\"01a2754d-f64c-7689-913a-d46c735fc31c\",\"error\":\"Failed to get quotes\"}"
+   },
+   "reverse": null,
+   "back_usdc": null,
+   "return_pct": null,
+   "state": "UNKNOWN_NO_QUOTE_RETURNED",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:06:13.751Z"
+  },
+  {
+   "company": "Amkor Technology",
+   "symbol": "amkrx",
+   "issuer": "xstock",
+   "mint": "Xsqbg1tmAvNT5332hhX4hMSznqf2NJ1tz2cNWmAkRD3",
+   "size_usdc": 1000,
+   "buy": {
+    "state": "UNKNOWN_NO_QUOTE_RETURNED",
+    "status": 400,
+    "body": "{\"requestId\":\"01a2754d-fcc9-71df-a737-166008c88f36\",\"error\":\"Failed to get quotes\"}"
+   },
+   "reverse": null,
+   "back_usdc": null,
+   "return_pct": null,
+   "state": "UNKNOWN_NO_QUOTE_RETURNED",
+   "routing_test": null,
+   "quoted_at": "2026-12-14T16:06:15.413Z"
+  },
+  {
+   "company": "Amkor Technology",
+   "symbol": "amkron",
+   "issuer": "ondo",
+   "mint": "nvvoP8gFyY2aZp6Cxu9Qq4MQqGrMebjtCxWrYfbondo",
+   "size_usdc": 100,
+   "buy": {
+    "out_raw": "3251789982",
+    "route": "JupiterZ",
+    "impact_pp": 0.7579131092963143
+   },
+   "reverse": {
+    "out_raw": "99640547",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 99.64,
+   "return_pct": 99.64,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754e-050a-7569-b5cf-c65a6889918c\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:06:17.215Z"
+  },
+  {
+   "company": "Amkor Technology",
+   "symbol": "amkron",
+   "issuer": "ondo",
+   "mint": "nvvoP8gFyY2aZp6Cxu9Qq4MQqGrMebjtCxWrYfbondo",
+   "size_usdc": 1000,
+   "buy": {
+    "out_raw": "32517899820",
+    "route": "JupiterZ",
+    "impact_pp": 0.7579131092963086
+   },
+   "reverse": {
+    "out_raw": "996405475",
+    "route": "JupiterZ"
+   },
+   "back_usdc": 996.41,
+   "return_pct": 99.641,
+   "state": "TWO_WAY",
+   "routing_test": {
+    "restricted": {
+     "state": "UNKNOWN_NO_MAKER",
+     "body": "{\"requestId\":\"01a2754e-0ae9-719a-96a4-5ba8a172d86f\",\"error\":\"No market maker quoted this Ondo swap\"}"
+    },
+    "default_retry": {
+     "quoted": true
+    }
+   },
+   "quoted_at": "2026-12-14T16:06:18.696Z"
+  }
+ ]
+}

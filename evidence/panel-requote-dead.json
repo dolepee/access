@@ -1,0 +1,510 @@
+{
+ "at": "2026-12-14T16:10:16.274Z",
+ "rounds": 3,
+ "cases": [
+  {
+   "round": 1,
+   "company": "Airbnb",
+   "issuer": "xstock",
+   "mint": "XscSc1zjbVizEnhCzzehJ9fzztm3WRKdn9pjmriKDuN",
+   "size": 100,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "52766504",
+    "route": "JupiterZ",
+    "impact": -0.9378407186508071
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "11397",
+    "route": "Manifest"
+   },
+   "backUsdc": 0.01,
+   "returnPct": 0.01
+  },
+  {
+   "round": 1,
+   "company": "Airbnb",
+   "issuer": "xstock",
+   "mint": "XscSc1zjbVizEnhCzzehJ9fzztm3WRKdn9pjmriKDuN",
+   "size": 1000,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "60374",
+    "route": "Manifest",
+    "impact": -99.98866557692652
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "13",
+    "route": "Manifest"
+   },
+   "backUsdc": 0,
+   "returnPct": 0
+  },
+  {
+   "round": 1,
+   "company": "Amgen",
+   "issuer": "xstock",
+   "mint": "XsgKwBMbv8LDzEYRgbKtyqsub6QB56PQVzgTGbiGaNe",
+   "size": 100,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "20798646",
+    "route": "JupiterZ",
+    "impact": -0.4890419866975666
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "99020933",
+    "route": "JupiterZ"
+   },
+   "backUsdc": 99.02,
+   "returnPct": 99.02
+  },
+  {
+   "round": 1,
+   "company": "Amgen",
+   "issuer": "xstock",
+   "mint": "XsgKwBMbv8LDzEYRgbKtyqsub6QB56PQVzgTGbiGaNe",
+   "size": 1000,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "409859",
+    "route": "Manifest",
+    "impact": -99.80390448601813
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "1951310",
+    "route": "JupiterZ"
+   },
+   "backUsdc": 1.95,
+   "returnPct": 0.195
+  },
+  {
+   "round": 1,
+   "company": "Airbnb",
+   "issuer": "ondo",
+   "mint": "128qNYovdGv2YqayErcJgU7gDwbNVX1VuoxbtWz8ondo",
+   "size": 100,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "530351693",
+    "route": "JupiterZ",
+    "impact": -0.4340672366363954
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "99640547",
+    "route": "JupiterZ"
+   },
+   "backUsdc": 99.64,
+   "returnPct": 99.64
+  },
+  {
+   "round": 1,
+   "company": "Airbnb",
+   "issuer": "ondo",
+   "mint": "128qNYovdGv2YqayErcJgU7gDwbNVX1VuoxbtWz8ondo",
+   "size": 1000,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "5303516930",
+    "route": "JupiterZ",
+    "impact": -0.4340672366363812
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "996405475",
+    "route": "JupiterZ"
+   },
+   "backUsdc": 996.41,
+   "returnPct": 99.641
+  },
+  {
+   "round": 1,
+   "company": "Amgen",
+   "issuer": "ondo",
+   "mint": "SS6AEWhzRrxhL2cXzKKjhFt3rCzmHHGKmFyugDTondo",
+   "size": 100,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "206908342",
+    "route": "JupiterZ",
+    "impact": -0.0020684207533908077
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "99640547",
+    "route": "JupiterZ"
+   },
+   "backUsdc": 99.64,
+   "returnPct": 99.64
+  },
+  {
+   "round": 1,
+   "company": "Amgen",
+   "issuer": "ondo",
+   "mint": "SS6AEWhzRrxhL2cXzKKjhFt3rCzmHHGKmFyugDTondo",
+   "size": 1000,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "2069025193",
+    "route": "JupiterZ",
+    "impact": -0.00488250717726326
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "996405475",
+    "route": "JupiterZ"
+   },
+   "backUsdc": 996.41,
+   "returnPct": 99.641
+  },
+  {
+   "round": 2,
+   "company": "Airbnb",
+   "issuer": "xstock",
+   "mint": "XscSc1zjbVizEnhCzzehJ9fzztm3WRKdn9pjmriKDuN",
+   "size": 100,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "52771640",
+    "route": "JupiterZ",
+    "impact": -0.8126798848898357
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "98610626",
+    "route": "JupiterZ"
+   },
+   "backUsdc": 98.61,
+   "returnPct": 98.61
+  },
+  {
+   "round": 2,
+   "company": "Airbnb",
+   "issuer": "xstock",
+   "mint": "XscSc1zjbVizEnhCzzehJ9fzztm3WRKdn9pjmriKDuN",
+   "size": 1000,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "60374",
+    "route": "Manifest",
+    "impact": -99.98865236088051
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "13",
+    "route": "Manifest"
+   },
+   "backUsdc": 0,
+   "returnPct": 0
+  },
+  {
+   "round": 2,
+   "company": "Amgen",
+   "issuer": "xstock",
+   "mint": "XsgKwBMbv8LDzEYRgbKtyqsub6QB56PQVzgTGbiGaNe",
+   "size": 100,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "20871131",
+    "route": "JupiterZ",
+    "impact": -0.1838885641210756
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "9998953",
+    "route": "Manifest"
+   },
+   "backUsdc": 10,
+   "returnPct": 10
+  },
+  {
+   "round": 2,
+   "company": "Amgen",
+   "issuer": "xstock",
+   "mint": "XsgKwBMbv8LDzEYRgbKtyqsub6QB56PQVzgTGbiGaNe",
+   "size": 1000,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "208711310",
+    "route": "JupiterZ",
+    "impact": -0.18388856412105856
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "10088638",
+    "route": "Manifest"
+   },
+   "backUsdc": 10.09,
+   "returnPct": 1.009
+  },
+  {
+   "round": 2,
+   "company": "Airbnb",
+   "issuer": "ondo",
+   "mint": "128qNYovdGv2YqayErcJgU7gDwbNVX1VuoxbtWz8ondo",
+   "size": 100,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "530633623",
+    "route": "JupiterZ",
+    "impact": -0.2643711123215424
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "99640547",
+    "route": "JupiterZ"
+   },
+   "backUsdc": 99.64,
+   "returnPct": 99.64
+  },
+  {
+   "round": 2,
+   "company": "Airbnb",
+   "issuer": "ondo",
+   "mint": "128qNYovdGv2YqayErcJgU7gDwbNVX1VuoxbtWz8ondo",
+   "size": 1000,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "5307794044",
+    "route": "JupiterZ",
+    "impact": -0.23697066316240586
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "996522804",
+    "route": "JupiterZ"
+   },
+   "backUsdc": 996.52,
+   "returnPct": 99.652
+  },
+  {
+   "round": 2,
+   "company": "Amgen",
+   "issuer": "ondo",
+   "mint": "SS6AEWhzRrxhL2cXzKKjhFt3rCzmHHGKmFyugDTondo",
+   "size": 100,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "206870610",
+    "route": "JupiterZ",
+    "impact": -0.061392982833975415
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "99651465",
+    "route": "JupiterZ"
+   },
+   "backUsdc": 99.65,
+   "returnPct": 99.65
+  },
+  {
+   "round": 2,
+   "company": "Amgen",
+   "issuer": "ondo",
+   "mint": "SS6AEWhzRrxhL2cXzKKjhFt3rCzmHHGKmFyugDTondo",
+   "size": 1000,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "2068706094",
+    "route": "JupiterZ",
+    "impact": -0.06139327269228166
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "996514654",
+    "route": "JupiterZ"
+   },
+   "backUsdc": 996.51,
+   "returnPct": 99.651
+  },
+  {
+   "round": 3,
+   "company": "Airbnb",
+   "issuer": "xstock",
+   "mint": "XscSc1zjbVizEnhCzzehJ9fzztm3WRKdn9pjmriKDuN",
+   "size": 100,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "53022923",
+    "route": "JupiterZ",
+    "impact": -0.339940212991155
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "98959800",
+    "route": "JupiterZ"
+   },
+   "backUsdc": 98.96,
+   "returnPct": 98.96
+  },
+  {
+   "round": 3,
+   "company": "Airbnb",
+   "issuer": "xstock",
+   "mint": "XscSc1zjbVizEnhCzzehJ9fzztm3WRKdn9pjmriKDuN",
+   "size": 1000,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "530229221",
+    "route": "JupiterZ",
+    "impact": -0.3399419046001636
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "993755422",
+    "route": "JupiterZ"
+   },
+   "backUsdc": 993.76,
+   "returnPct": 99.376
+  },
+  {
+   "round": 3,
+   "company": "Amgen",
+   "issuer": "xstock",
+   "mint": "XsgKwBMbv8LDzEYRgbKtyqsub6QB56PQVzgTGbiGaNe",
+   "size": 100,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "20871131",
+    "route": "JupiterZ",
+    "impact": -0.13504441814346496
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "99486475",
+    "route": "JupiterZ"
+   },
+   "backUsdc": 99.49,
+   "returnPct": 99.49
+  },
+  {
+   "round": 3,
+   "company": "Amgen",
+   "issuer": "xstock",
+   "mint": "XsgKwBMbv8LDzEYRgbKtyqsub6QB56PQVzgTGbiGaNe",
+   "size": 1000,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "208711310",
+    "route": "JupiterZ",
+    "impact": -0.13504441814346496
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "994864750",
+    "route": "JupiterZ"
+   },
+   "backUsdc": 994.86,
+   "returnPct": 99.486
+  },
+  {
+   "round": 3,
+   "company": "Airbnb",
+   "issuer": "ondo",
+   "mint": "128qNYovdGv2YqayErcJgU7gDwbNVX1VuoxbtWz8ondo",
+   "size": 100,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "530944091",
+    "route": "JupiterZ",
+    "impact": -0.26665109968809125
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "99683200",
+    "route": "JupiterZ"
+   },
+   "backUsdc": 99.68,
+   "returnPct": 99.68
+  },
+  {
+   "round": 3,
+   "company": "Airbnb",
+   "issuer": "ondo",
+   "mint": "128qNYovdGv2YqayErcJgU7gDwbNVX1VuoxbtWz8ondo",
+   "size": 1000,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "5309582121",
+    "route": "JupiterZ",
+    "impact": -0.26399857069863136
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "996858510",
+    "route": "JupiterZ"
+   },
+   "backUsdc": 996.86,
+   "returnPct": 99.686
+  },
+  {
+   "round": 3,
+   "company": "Amgen",
+   "issuer": "ondo",
+   "mint": "SS6AEWhzRrxhL2cXzKKjhFt3rCzmHHGKmFyugDTondo",
+   "size": 100,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "206552285",
+    "route": "JupiterZ",
+    "impact": -0.1663460543732375
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "99643147",
+    "route": "JupiterZ"
+   },
+   "backUsdc": 99.64,
+   "returnPct": 99.64
+  },
+  {
+   "round": 3,
+   "company": "Amgen",
+   "issuer": "ondo",
+   "mint": "SS6AEWhzRrxhL2cXzKKjhFt3rCzmHHGKmFyugDTondo",
+   "size": 1000,
+   "state": "TWO_WAY",
+   "buy": {
+    "ok": true,
+    "outAmount": "2065468969",
+    "route": "JupiterZ",
+    "impact": -0.1689503039985787
+   },
+   "reverse": {
+    "ok": true,
+    "outAmount": "996405475",
+    "route": "JupiterZ"
+   },
+   "backUsdc": 996.41,
+   "returnPct": 99.641
+  }
+ ]
+}
