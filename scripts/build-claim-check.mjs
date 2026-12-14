@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { navigationCSS, primaryNavigation, researchNavigation } from "./site-navigation.cjs";
 import {createHash} from "node:crypto";
 import {scopeComparison,summarize,TICKERS,SCOPES,WINDOWS,toMicro} from "../web-src/assets/claim.mjs";
 const sha="f7d645b86785cb84a8fd38a8510360fb8e7b087f";
@@ -183,8 +184,10 @@ const shell=read(ui?visual:"web-src/claim-shell-fallback.html");
 for(const key of ["claim-scope","claim-window","claim-identity","claim-caption","claim-metrics","claim-bounds","claim-control","claim-scope-note","claim-receipts","claim-receipt","claim-source","claim-copy","claim-export","claim-status","claim-data"])if(!shell.includes('id="'+key+'"'))throw Error("Claim shell missing #"+key);
 const version=process.env.ACCESS_BUILD||"claim-"+sourceHash.slice(0,10);
 const html=shell.replaceAll("{{CLAIM_TITLE}}",title).replaceAll("{{CLAIM_CSS}}",ui?"/assets/claim.css?v="+version:"/assets/style.css").replaceAll("{{CLAIM_JS}}","/assets/claim.mjs?v="+version)
+ .replace("{{SITE_NAV_CSS}}",navigationCSS).replace("{{SITE_NAV}}",primaryNavigation("/claim/"))
+ .replace("{{SITE_RESEARCH}}",researchNavigation({existing:["/method/","/evidence/"]}))
  .replace("{{CLAIM_DATA}}",()=>JSON.stringify(inputs).replace(/</g,"\\u003c"));
-if(/\{\{CLAIM_[A-Z]+\}\}/.test(html))throw Error("Unresolved claim template token");
+if(/\{\{(?:CLAIM|SITE)_[A-Z_]+\}\}/.test(html))throw Error("Unresolved claim template token");
 fs.mkdirSync("web/claim",{recursive:true});
 fs.mkdirSync("web/assets",{recursive:true});
 fs.copyFileSync("web-src/assets/claim.mjs","web/assets/claim.mjs");

@@ -1,3 +1,4 @@
+const { navigationCSS, primaryNavigation } = require('../../scripts/site-navigation.cjs');
 // Render the Access homepage from the already generated, pinned claim packet.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -45,7 +46,8 @@ const fields = {
   RECEIPT_TIME:strongest.ts, RECEIPT_CLOCK:strongest.ts.slice(11,19),
   ROUTE_DETAIL:route, RECEIPT:link(p.apple.strongest),
   SHEET:claim.match(/<link rel="stylesheet" href="([^"]+)"/)[1],
-  MAST:claim.match(/<header[\s\S]*?<\/header>/)[0].replace(' aria-current="page"',''),
+  SITE_NAV_CSS:navigationCSS,
+  SITE_NAV:primaryNavigation(),
   CASE:link(p.apple.strongest),
   ROUTES:'<svg aria-hidden="true" viewBox="0 0 300 370" preserveAspectRatio="none">'+routes+'</svg>',
   MINTS:mints,
