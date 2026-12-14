@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync } from "nod
 import { join } from "node:path";
 import { oracleCard } from "./oracle-card-data.mjs";
 import { buildOracleResearch } from "./build-oracle-research.mjs";
+import { navigationCSS, primaryNavigation, researchNavigation } from "./site-navigation.cjs";
 import {activeMultiplier,displayedAmount,rawVsLaterSupply,readScaleProof,scaleConfigured,SOLANA_SCALE_GUIDE} from "./scaled-display.mjs";
 const oracleShare=oracleCard();
 const scaleProof=readScaleProof();
@@ -197,7 +198,7 @@ const stateText = (s) => ({
   NO_BUY_QUOTE: "no buy quote",
 }[s] || "unknown");
 
-const head = (title, rel = "") => `<!doctype html>
+const head = (title, rel = "", active = "") => `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>${esc(title)} · Access</title>
@@ -214,11 +215,12 @@ ${title==='Size a position'?'<link rel="stylesheet" href="../assets/position.css
 <link rel="stylesheet" href="${rel}assets/style.css?v=${BUILD}"/>
 <link rel="stylesheet" href="/assets/journey.css?v=${BUILD}">
 <script defer src="/assets/journey.js?v=${BUILD}"></script>
+${navigationCSS}
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="masthead">
+<header class="masthead access-nav-shell">
   <a class="wordmark" href="${rel}./">Access</a>
-  <nav aria-label="Research"><a href="/claim/">Check a claim</a><a href="/board/">Find a token</a><a href="/compare/">Compare quotes</a><a href="/flow/">Transaction study</a><a href="/flow/check/">Check a pool</a><a href="/method/">Methodology</a></nav>
+  ${primaryNavigation(active)}
 </header>`;
 
 const foot = (rel = "") => `<footer>
@@ -242,6 +244,7 @@ const foot = (rel = "") => `<footer>
     </div>
   </div>
   <p class="small foot-fine">Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> · method ${esc(panel.methodology)} · Saturday issuer panel ${esc(panel.quoted_at.slice(0, 16).replace("T", " "))} UTC</p>
+  ${researchNavigation({existing:["/method/","/evidence/"]})}
 </footer></body></html>`;
 
 // ---------- data payloads ----------
@@ -668,7 +671,7 @@ ${foot("../../")}`);
 
 // ---------- board ----------
 mkdirSync(join(OUT, "board"), { recursive: true });
-writeFileSync(join(OUT, "board/index.html"), `${head("Full board", "../")}
+writeFileSync(join(OUT, "board/index.html"), `${head("Full board", "../", "/board/")}
 <main id="main">
   <p class="kicker">Full census · ${assets.length.toLocaleString()} mints</p>
   <h1 class="page-title">Every mint we checked</h1>
@@ -694,7 +697,10 @@ ${foot("../")}`);
 
 // ---------- method ----------
 mkdirSync(join(OUT, "method"), { recursive: true });
-try { writeFileSync(join(OUT, "method/index.html"), readFileSync("docs/method.html", "utf8")); } catch {}
+try { writeFileSync(join(OUT, "method/index.html"), readFileSync("docs/method.html", "utf8")
+  .replace("<!-- ACCESS_NAV_CSS -->", navigationCSS)
+  .replace("<!-- ACCESS_NAV_SLOT -->", primaryNavigation())
+  .replace("<!-- ACCESS_RESEARCH_SLOT -->", researchNavigation({current:"/method/"}))); } catch {}
 
 // ---------- evidence ----------
 const states = {}, states100 = {}, reasons = {};
@@ -863,7 +869,7 @@ const cmpBody = comparison
       Until then this page says nothing rather than guessing.</p>
      <p class="legend">Rebuild an existing comparison without a key: <code>node scripts/build-pages.mjs</code>. Only an explicitly requested fresh quote capture uses the quote APIs.</p>`;
 
-writeFileSync(join(OUT, "compare/index.html"), `${head("Saturday vs Monday", "../")}
+writeFileSync(join(OUT, "compare/index.html"), `${head("Saturday vs Monday", "../", "/compare/")}
 <main id="main">
   <p class="kicker">Comparison${comparison ? ` · ${esc(comparison.from.label)} → ${esc(comparison.to.label)}` : " · pending"}</p>
   <h1 class="page-title">${comparison ? "What changed between Saturday and Monday" : "Same panel, market open"}</h1>

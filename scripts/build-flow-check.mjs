@@ -1,5 +1,6 @@
 // Builds /flow/check/ from the classified feed. Run after build-pages (which wipes web/).
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { navigationCSS, primaryNavigation, researchNavigation } from "./site-navigation.cjs";
 
 const BUILD = process.env.ACCESS_BUILD || (process.env.SOURCE_DATE_EPOCH ? Number(process.env.SOURCE_DATE_EPOCH)*1000 : Date.now());
 
@@ -76,9 +77,10 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"/>
 @media(max-width:540px){#recorded-trades table{min-width:0;table-layout:fixed;font-size:.75rem}#recorded-trades th,#recorded-trades td{padding:6px 3px;overflow-wrap:anywhere}#recorded-trades a{display:inline-block;min-width:0}#any label{flex:1}#any select{width:100%;min-width:0}#any button{font-size:14px}}
 </style><link rel="stylesheet" href="/assets/journey.css?v=journey-1">
 <script defer src="/assets/journey.js?v=journey-1"></script>
+${navigationCSS}
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="masthead"><a class="wordmark" href="/">Access</a><nav><a href="/claim/">Check a claim</a><a href="/board/">Find a token</a><a href="/compare/">Compare quotes</a><a href="../">Transaction study</a><a href="./" aria-current="page">Check a pool</a><a href="/method/">Methodology</a></nav></header>
+<header class="masthead access-nav-shell"><a class="wordmark" href="/">Access</a>${primaryNavigation()}</header>
 <main id="main">
   <p class="kicker">Access · Volume integrity</p>
   <h1 class="page-title">Where did the buys go?</h1>
@@ -141,6 +143,6 @@ winSel.addEventListener("change",draw);
 fillWindows();
 if(Object.hasOwn(D.pools[poolSel.value].windows,state.get("window")))winSel.value=state.get("window");
 alignLive();draw();
-</script><script src="../../assets/trace.js?v=r3-${BUILD}"></script><script src="../../assets/check.js?v=${BUILD}"></script></body></html>`;
+</script><script src="../../assets/trace.js?v=r3-${BUILD}"></script><script src="../../assets/check.js?v=${BUILD}"></script><footer>${researchNavigation({current:"/flow/check/"})}</footer></body></html>`;
 writeFileSync("web/flow/check/index.html", html);
 console.log("built", JSON.stringify(Object.fromEntries(Object.entries(data.pools).map(([k,v]) => [k, Object.fromEntries(Object.entries(v.windows).map(([w,s]) => [w, s.passShare]))]))));

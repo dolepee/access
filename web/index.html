@@ -14,22 +14,17 @@
   <script defer src="/assets/claim-replay.js?v=access-private-combined"></script>
   <script>{const q=new URLSearchParams(location.search);if(q.has("size")||q.has("th"))location.replace("/explore/"+location.search+location.hash);}</script>
   <link rel="stylesheet" href="/assets/journey.css?v=journey-1">
+  <link rel="stylesheet" href="/assets/access-nav.css?v=1">
 <link rel="stylesheet" href="/assets/desktop-controls.css?v=access-private-combined">
 </head>
 <body class="signal">
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
-    <div class="frame topbar">
-      <a class="site-brand" href="/" aria-label="Access home">
+    <div class="frame topbar access-nav-shell">
+      <a class="site-brand" href="/" aria-label="Access home" aria-current="page">
         <svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true"><path d="M13 2H22L9 26H0Z" fill="#bf94ff"/><path d="M25 2H32L19 26H10Z" fill="#7857fe"/></svg>access.
       </a>
-      <nav aria-label="Research">
-        <a href="/claim/">Check a claim</a>
-        <a href="/board/">Find a token</a>
-        <a href="/compare/">Compare quotes</a>
-        <a href="#route">Transaction study</a>
-      </nav>
-      <a href="/evidence/" class="top-source">Evidence <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10H18m-6-6 6 6-6 6"/></svg></a>
+      <nav class="access-task-nav" aria-label="Main navigation"><a href="/claim/">Check a claim</a><a href="/board/">Find a token</a><a href="/compare/">Compare quotes</a></nav>
     </div>
   </header>
   <main id="main">
@@ -147,6 +142,7 @@
         <a href="https://github.com/dolepee/access">Repository</a>
       </nav>
     </div>
+    <nav class="access-research-footer" aria-label="Additional research"><strong>Research and sources</strong><a href="/flow/">Transaction study</a><a href="/flow/check/">Check a pool</a></nav>
   </footer>
 </body>
 </html>

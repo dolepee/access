@@ -1,0 +1,59 @@
+/* Responsive Access navigation. Keep primary tools together on every page. */
+:root{--access-nav-max:1250px}
+.access-nav-shell:is(.masthead,.mast,.topbar){
+  box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;
+  flex-direction:row;flex-wrap:nowrap;min-height:60px;height:auto;gap:12px 24px;
+  width:min(100% - 2*clamp(16px,3vw,36px),var(--access-nav-max));max-width:none;
+  padding:0;margin-inline:auto;font-size:14px
+}
+.access-nav-shell.masthead{width:100%;padding-inline:max(clamp(16px,3vw,36px),calc((100% - var(--access-nav-max))/2))}
+.signal .topbar.access-nav-shell,.signal-claim .claim-band .mast.access-nav-shell{
+  width:min(100% - 2*clamp(16px,3vw,36px),var(--access-nav-max));min-height:60px;
+  gap:12px 24px;align-items:center;flex-wrap:nowrap;padding:0
+}
+.access-nav-shell :is(.site-brand,.brand,.wordmark){
+  flex:none;display:inline-flex;align-items:center;width:max-content;
+  font-size:27px;line-height:1;min-height:44px;
+}
+.access-nav-shell:is(.masthead,.mast,.topbar) .access-task-nav,
+.signal .topbar.access-nav-shell .access-task-nav,
+.signal-claim .mast.access-nav-shell .access-task-nav{
+  display:flex;align-items:center;justify-content:flex-end;gap:clamp(16px,2.15vw,30px);
+  margin-inline-start:auto;width:auto;height:auto;min-width:0;order:0;flex-wrap:nowrap;overflow:visible;
+}
+.access-nav-shell:is(.masthead,.mast,.topbar) .access-task-nav a:not(.claim-receipt-choice),
+.signal .topbar.access-nav-shell .access-task-nav a:not(.claim-receipt-choice),
+.signal-claim .mast.access-nav-shell .access-task-nav a:not(.claim-receipt-choice){
+  position:relative;white-space:nowrap;display:inline-flex;align-items:center;
+  min-height:44px;height:auto;margin:0;padding:0;font-size:14px;line-height:1.25;
+  font-weight:550;letter-spacing:0;text-decoration:none;box-shadow:none;border:0;
+}
+.access-nav-shell .access-task-nav a[aria-current="page"]{
+  text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:7px
+}
+.access-nav-shell .access-task-nav a:is(:hover,:focus-visible){
+  text-decoration:underline!important;text-underline-offset:5px
+}
+.access-research-footer{
+  width:min(100% - 2*clamp(16px,3vw,36px),var(--access-nav-max));margin-inline:auto;
+  border-top:1px solid #d5cede;padding-block:12px 18px;display:flex;
+  align-items:baseline;flex-wrap:wrap;column-gap:22px;row-gap:2px
+}
+.access-research-footer strong{font-size:13px;font-weight:650;letter-spacing:.01em}
+.access-research-footer a,.signal .access-research-footer a,.signal-claim .access-research-footer a{
+  font-size:14px;min-height:44px;display:inline-flex;align-items:center;
+  text-underline-offset:3px;text-decoration:underline
+}
+@media(max-width:515px){
+  .access-nav-shell:is(.masthead,.mast,.topbar),.signal .topbar.access-nav-shell,
+  .signal-claim .claim-band .mast.access-nav-shell{align-items:center;flex-wrap:wrap;gap:0;padding-block:1px 3px}
+  .access-nav-shell:is(.masthead,.mast,.topbar) .access-task-nav,
+  .signal .topbar.access-nav-shell .access-task-nav,.signal-claim .mast.access-nav-shell .access-task-nav{
+    width:100%;flex:0 0 100%;justify-content:flex-end;gap:clamp(12px,4.2vw,22px);margin:0;
+  }
+  .access-nav-shell:is(.masthead,.mast,.topbar) .access-task-nav a:not(.claim-receipt-choice),
+  .signal .topbar.access-nav-shell .access-task-nav a:not(.claim-receipt-choice),
+  .signal-claim .mast.access-nav-shell .access-task-nav a:not(.claim-receipt-choice){font-size:13px}
+  .access-research-footer strong{width:100%}
+}
+@media print{.access-nav-shell .access-task-nav,.access-research-footer{display:none!important}}
