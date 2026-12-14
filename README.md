@@ -1,6 +1,8 @@
 # Access
 
-**Where did the buys go?** Access follows Solana token transfers after a USDC pool buy. The recorded TSLAx example links 8 of 9 buys to a second swap over an hour and 27 of 125 over 8½ hours. Those buys account for 99.95% and 15.94% of sampled USDC input. The HP subset alone represents 5.39% across the wider window. Unresolved trades stay in the denominator.
+**Where did the buys go?** In a Solana TSLAx pool, observed buy volume rose 30× between two hours on 14 December. The share matching a second swap in the same transaction fell from 3.15% to 0.0008%. [Inspect the two hours](https://access.dolepee.com/flow/#monday) or [compare the issuer quotes](https://access.dolepee.com/compare/).
+
+ Access follows Solana token transfers after a USDC pool buy. The recorded TSLAx example links 8 of 9 buys to a second swap over an hour and 27 of 125 over 8½ hours. Those buys account for 99.95% and 15.94% of sampled USDC input. The HP subset alone represents 5.39% across the wider window. Unresolved trades stay in the denominator.
 
 [Check a pool](https://access.dolepee.com/flow/check/) · [Inspect the eight HP matches](https://access.dolepee.com/flow/) · [Method](FLOW.md) · [Pre-registered definitions](docs/PREREGISTRATION-AMENDMENT-2.md)
 
@@ -143,7 +145,7 @@ Defaults: census label `saturday`, panel 12 companies. Override with `RUN_LABEL`
 
 ## Caveats
 
-- Saturday, outside US market hours: Ondo instruments run a 24/5 schedule, so weekday availability differs. The identical panel re-runs Monday at 14:45 UTC and is published beside this one.
+- The Saturday panel was repeated at 16:55 UTC on Monday. The 14:47 re-quote is a separate observation.
 - Two sequential quotes cannot measure how a real first leg would move the market, network fees, or eligibility.
 - A quote is not an execution.
 - Distinct issuers may share a router, so an "issuer" difference can be a routing difference.
@@ -155,7 +157,7 @@ Generated, not hand-written. `node scripts/build-pages.mjs` emits the whole thin
 
 - `/` headline for a reader-chosen size and threshold, return distribution, issuer-gap table
 - `/study/` the dated finding, permalinkable
-- `/compare/` Saturday against Monday — empty until the US open, and says so
+- `/compare/` shows all 48 Saturday and Monday comparisons.
 - `/board/` all 1,338 mints, filters for issuer, type and state, 50 rows a page
 - `/c/<company>/` every representation of one company, both ticket sizes, `?size=` in the URL
 - `/a/<mint>/` for the 24 panel mints only: supply, decimals, program, multiplier, pause, both routes, premium, live refresh

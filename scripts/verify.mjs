@@ -58,15 +58,16 @@ const monday = (id, ticker) => JSON.parse(read("evidence/flow/classification.jso
 const shareOf = (rows) => {
   const total = rows.reduce((a, r) => a + usdOf(r), 0);
   const pass = rows.filter((r) => r.state === "PASS_THROUGH").reduce((a, r) => a + usdOf(r), 0);
-  return { buys: rows.length, total, pass, share: (100 * pass / total).toFixed(2) };
+  return { buys: rows.length, total, pass, share: (100 * pass / total).toFixed(pass && 100 * pass / total < 0.01 ? 4 : 2) };
 };
 const monA = shareOf(monday("A", "tslax"));
 const monB = shareOf(monday("B", "tslax"));
 const nvA = shareOf(monday("A", "nvdax"));
 const nvB = shareOf(monday("B", "nvdax"));
-check(monA.buys === 85 && monA.share === "3.15" && monB.buys === 1112 && monB.share === "0.00", `Monday TSLAx gives 85 at 3.15% and 1,112 at 0.00% (got ${monA.buys} at ${monA.share}%, ${monB.buys} at ${monB.share}%)`);
+check(monA.buys === 85 && monA.share === "3.15" && monB.buys === 1112 && monB.share === "0.0008", `Monday TSLAx gives 85 at 3.15% and 1,112 at 0.0008% (got ${monA.buys} at ${monA.share}%, ${monB.buys} at ${monB.share}%)`);
 check(nvA.share === "1.79" && nvB.share === "0.16", `Monday NVDAx gives 1.79% and 0.16% (got ${nvA.share}%, ${nvB.share}%)`);
 check(monB.pass.toFixed(2) === "3.02", `post-open routed USDC is 3.02 (got ${monB.pass.toFixed(2)})`);
+check(home.includes(monA.share+"%") && home.includes(monB.share+"%") && home.includes("1,112"), "Monday homepage matches classified volume");
 check(flowStory.includes(monA.share + "%") && flowStory.includes("0.0008%") && flowStory.includes(nvA.share + "%") && flowStory.includes(nvB.share + "%") && flowStory.includes(monB.buys.toLocaleString("en-US")), "volume story states the Monday numbers that the classification gives");
 check(flowStory.includes("2,291") && flowStory.includes("275"), "volume story states the on-chain buy counts behind the two hours");
 

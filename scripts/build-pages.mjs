@@ -449,7 +449,7 @@ const capBlockHtml = (prefix = "") => capRows.length ? `
     </div>
     <p class="legend">"Untested" means the provider gave no usable quote at that size — it is not a failure.
       ${capOndo} of ${capRows.length} Ondo books absorbed 10,000 USDC at 95%+; ${capX} of ${capRows.length} xStocks books did.
-      ${capCollapsed.length ? `${capCollapsed.join(", ")} collapsed above 100 USDC on xStocks while the Ondo twin still absorbed 10,000.` : ""}</p>
+      ${capCollapsed.length ? `${capCollapsed.join(", ")} had a highest qualifying xStocks size below 1,000 USDC.` : ""}</p>
   </section>` : "";
 
 const boardHtml = panelCompanies.map((r) => `<tr>
@@ -462,11 +462,12 @@ const boardHtml = panelCompanies.map((r) => `<tr>
 writeFileSync(join(OUT, "index.html"), `${head("Market intelligence")}
 <main id="main">
   <section class="lede">
-    <p class="kicker">Solana · TSLAx / USDC · 13 Dec 2026</p>
-    <h1>One hour says 99.95%.<br><em>Zoom out. It’s 15.94%.</em></h1>
-    <p class="standfirst">Eight of nine TSLAx buys led to another swap. Across 125 buys, we could trace 15.94% of USDC volume to a second swap, including 5.39% linked to HP. The rest remains unresolved.</p>
-    <p class="lede-cta"><a class="pos-go" href="/flow/">Read the volume story →</a><a class="pos-alt" href="/flow/check/">Check a USDC pool</a></p>
-    <p class="disclaimer">1 hour vs 8½ hours ending 11:30 UTC · CoinGecko GeckoTerminal and finalized Solana records.</p>
+    <p class="kicker">Solana · TSLAx / USDC · 14 Dec 2026</p>
+    <h1>Buy volume rose 30×.<br><em>What went onward?</em></h1>
+    <p class="standfirst">In the first hour of US trading, just 2 of 1,112 observed TSLAx buys matched a second swap in the same transaction. Their share of buy volume fell from 3.15% in an earlier hour to 0.0008%.</p>
+    <p class="lede-cta"><a class="pos-go" href="/flow/#monday">Read the findings →</a><a class="pos-alt" href="/flow/check/">Check a USDC pool</a></p>
+    <p class="disclaimer">10:30–11:30 and 14:30–15:30 UTC · GeckoTerminal and Solana · 56 opening-hour buys remain unresolved.</p>
+    <p class="disclaimer">Sunday’s small sample of nine buys showed 99.95% routed by volume. <a href="/flow/">Across 125 buys, 15.94% matched a second swap, including 5.39% linked to HP.</a></p>
     <p class="lede-stats"><span><strong>${[...byCompany.values()].filter((v) => new Set(v.items.map((i) => i.mint)).size > 1).length}</strong> <a href="/duplicates/">companies trade as more than one contract</a></span><span><strong>${assets.length.toLocaleString()}</strong> mints checked</span><span><strong>${new Set(panel.rows.map((r) => r.company)).size}</strong> companies quoted at four sizes on both issuers</span></p>
     <form class="searchbar" id="search" role="search" action="../../board/" method="get">
       <input id="q" name="q" type="search" aria-label="Search a company, ticker or token" placeholder="Search a company, ticker or token" list="companies" autocomplete="off"/><div id="ac" class="autocomplete" hidden></div>
@@ -777,11 +778,11 @@ writeFileSync(join(OUT, "study/index.html"), `${head("Saturday: what came back",
   <h2 class="sub-title">What the numbers show</h2>
   <ul class="files">
     <li><strong>The gap is capacity, not issuer quality.</strong> At 10 USDC no company's two issuers differ by more than five points. At 1,000 they diverge sharply. The difference appears as size grows, which is a statement about depth.</li>
-    <li><strong>Eleven of twelve Ondo books absorbed 10,000 USDC and still returned 95%; seven xStocks books did.</strong> Abbott, Accenture and Oracle collapsed above 100 USDC on xStocks while their Ondo twins still took 10,000.</li>
+    <li><strong>Eleven of twelve Ondo books absorbed 10,000 USDC and still returned 95%; seven xStocks books did.</strong> The table shows the highest tested size meeting the threshold on Saturday.</li>
     <li>At 1,000 the raw figures: Abbott <strong>12.54</strong> against 982.69; Accenture <strong>74.97</strong> against 957.64; Oracle 891.82 against 995.49.</li>
-    <li><strong>Thin books do not just cost more, they stop quoting.</strong> Re-quoting the panel three hours later returned 22 of 23 rows within one point; Oracle xStocks had gone from 89.18% to 0.17% and Abbott's book has swung by an order of magnitude across checks.</li>    <li><strong>Thin books do not just cost more, they stop quoting.</strong> Re-quoting the panel three hours later returned 22 of 23 rows within one point; Oracle xStocks had gone from 89.18% to 0.17% and Abbott's book has swung by an order of magnitude across checks.</li>
-    <li><strong>And they come back.</strong> Monday's re-quote, 14:47 UTC, put Oracle xStocks at <strong>99.57%</strong> and Abbott at <strong>99.40%</strong> at the same 1,000 USDC size. Three more rounds on the two worst rows showed the same thing: one mint returned 0.00% and 99.38% a minute apart. The difference was the route — every bad round trip had Manifest on a leg, and none of the clean ones did. A quote that cannot be exited is a routing outcome, not a property of the company, which is why every number here carries the time it was taken.
-    <li>Beyond the megacaps the issuer decides the mark: Apple to NVIDIA return within 0.2 points of each other at 1,000 USDC on both issuers, while Abbott, Accenture and Oracle diverge by tens or hundreds of USDC. If you hold tokenised equities past the top names, your mark depends on which issuer's mint you bought.</li>
+    <li>At 14:32 UTC on Saturday, 22 of 23 comparable 1,000 USDC round-trip quotes were within one percentage point of the earlier observation.</li>
+    <li>At 14:47 UTC on Monday, the 1,000 USDC round-trip quotes for Oracle and Abbott xStocks returned <strong>99.57%</strong> and <strong>99.40%</strong> respectively. The <a href="/compare/">full matched comparison</a> uses a separate panel from 16:55 UTC.</li>
+    <li>In three further tests, the reverse quote for a 1,000 USDC Airbnb xStock purchase ranged from 0.000013 to 993.76 USDC. Quotes can change sharply even for the same mint and size. Nothing was executed.</li>
     <li>A third issuer exists but cannot be priced: eleven Securitize tokenised stocks cover Alphabet, Amazon, Apple, Circle, Meta, Microsoft, NVIDIA, Netflix, Palantir, SpaceX and Tesla. None has an indexed pool, and a live re-check of Alphabet returned no Jupiter route at 100 USDC on either V1 or V2.</li>
     <li>Most of the tail cannot be traded at all: of ${assets.length.toLocaleString()} mints, ${assets.filter((a) => (a.pools || 0) > 0).length} have any pool and ${assets.filter((a) => (a.reserve || 0) >= 5000).length} hold $5,000 or more in reserves. That is why the panel is small and why "listed" is not the same as "buyable".</li>
     <li>Supply is concentrated: across the 24 panel mints the median top-10 holder share is <strong>95.3%</strong>. These are custodied instruments, not distributed floats — the capacity measured here is the issuer's book, which is why it can vanish between quotes.</li>
@@ -939,7 +940,7 @@ writeFileSync(join(OUT, "runs/index.html"), `${head("Runs", "../")}
   <p class="kicker">Series · starts 12 December 2026</p>
   <h1 class="page-title">Every run we kept</h1>
   <p class="standfirst">This is the first day of a series, not a one-off study. Each run is committed as evidence and every published
-    figure comes from one of them. Monday's market-hours census is the next entry.</p>
+    figure comes from one of them. The Monday panel is available in the weekday comparison.</p>
   <div class="table-wrap">
     <table>
       <thead><tr><th scope="col">Run</th><th scope="col">When</th><th scope="col">What</th><th scope="col">File</th></tr></thead>

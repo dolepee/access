@@ -34,12 +34,12 @@
 <p id="context"></p><p><small>Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/">GeckoTerminal</a> · Solana mainnet · <a href="#method">Method and downloads</a></small></p>
 <section id="monday" class="intro">
 <p class="eyebrow">Monday follow-up　/　14 Dec 2026　/　same pools, two hours</p>
-<h2>The routing went away when the volume arrived</h2>
-<p>The hour before the US open looked like Saturday: 3.15% of TSLAx buy volume matched a second swap in the same transaction. The hour after it did not. Volume rose thirtyfold to 375,801 USDC across 1,112 buys, and two buys routed — 3.02 USDC, 0.0008%. NVDAx moved the same way, 1.79% to 0.16%, on 8.6 times the volume.</p>
+<h2>More volume, fewer matched routes</h2>
+<p>On Monday, the TSLAx / USDC pool recorded 85 buys worth 12,352.94 USDC from 10:30 to 11:30 UTC. Four matched a second swap. From 14:30 to 15:30 UTC, the first hour of US trading, volume rose to 375,801.27 USDC across 1,112 buys. Just two matched, worth 3.02 USDC. NVDAx showed a similar decline in the routed share as volume rose 8.6 times.</p>
 <div class="facts"><div><dt>TSLAx, pre-open hour</dt><dd>3.15%</dd></div><div><dt>TSLAx, post-open hour</dt><dd>0.0008%</dd></div><div><dt>NVDAx, pre-open to post-open</dt><dd>1.79% → 0.16%</dd></div><div><dt>Buys behind the post-open hour</dt><dd>1,112</dd></div></div>
-<p>Both hours were re-enumerated from pool signatures, so the counts do not depend on the trades feed: 275 buys before the open, matching the feed exactly, and 2,291 after it against 2,282 in the feed. The nine missing buys sit inside one 16-second feed gap and all nine are retained, so the share does not move.</p>
-<p><small>Read this as a statement about packaging, not about holding. Retained means the stock did not leave inside that transaction; a bot that routes in a second transaction reads as retained here. The post-open flow is bot-shaped, with a median buy near 200 USDC and 219 buys in its busiest minute, so the honest sentence is that routing stopped being packaged inside the buy — not that it stopped.</small></p>
-<p class="flow-check-link"><a href="check/">Open either hour in the pool checker →</a></p>
+<p>These shares use every buy observed in the GeckoTerminal feed. In the later TSLAx sample, 1,054 buys showed no onward transfer from the receiving account and 56 remained unresolved, worth 14,207.68 USDC. A second swap in a later transaction falls outside this test.</p>
+<p>Across four pools, a separate Solana count found 275 buys in the earlier hour and 2,291 in the later hour. The feed contained 275 and 2,282. We checked all nine extra TSLAx buys on chain. None showed an onward transfer from the receiving account. Including them leaves the displayed routed share unchanged at four decimal places.</p>
+<p class="flow-check-link"><a href="check/">Inspect the Monday buys →</a> · <a href="/compare/">Compare Saturday and Monday quotes →</a></p>
 </section>
 <section id="trace">
 <p class="eyebrow">Transaction explorer　/　Finalized on Solana</p>
