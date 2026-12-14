@@ -49,10 +49,10 @@
   const missing=rows.filter(r=>!r.read).length;
   status.textContent='Sample of '+rows.length+' out of '+trades.length+' returned buys · '+missing+' unread or ambiguous · feed coverage may be partial.';
   out.innerHTML='<div class="verdict"><p class="big">'+(value&&total?fmt(100*value/total)+'%':'No route confirmed')+'</p>'+
-   '<p>'+fmt(value/1e6)+' of '+fmt(total/1e6)+' USDC in sampled buys linked to a second swap. '+fmt((total-value)/1e6)+' USDC unresolved.</p>'+
+   '<p>'+fmt(value/1e6)+' of '+fmt(total/1e6)+' USDC in sampled buys went straight back out to a second swap. '+rows.filter(r=>r.state==='RETAINED').length+' retained in the transaction; '+fmt(rows.filter(r=>!r.traced&&r.state!=='DIRECT').reduce((a,r)=>a+r.amount,0)/1e6)+' USDC unresolved.</p>'+
    '<p class="note">Only matched transfers count. Unresolved buys stay in the total and may include other routes. See the method below.</p></div>'+
    '<div class="table-wrap"><table><thead><tr><th>USDC</th><th>Result</th><th>Transaction</th></tr></thead><tbody>'+
-   rows.map(r=>'<tr><td>'+fmt(r.amount/1e6)+'</td><td>'+(r.traced?'Routed':r.read?'Unresolved':'Unread / ambiguous')+'</td><td><a target="_blank" rel="noopener" href="https://explorer.solana.com/tx/'+r.sig+'">'+r.sig.slice(0,10)+'…</a></td></tr>').join('')+'</tbody></table></div>';
+   rows.map(r=>'<tr><td>'+fmt(r.amount/1e6)+'</td><td>'+(r.traced?'Routed':r.state==='RETAINED'?'Retained in transaction':r.read?'Unresolved':'Unread / ambiguous')+'</td><td><a target="_blank" rel="noopener" href="https://explorer.solana.com/tx/'+r.sig+'">'+r.sig.slice(0,10)+'…</a></td></tr>').join('')+'</tbody></table></div>';
  }
  form.addEventListener('submit',async e=>{
   e.preventDefault();if(button.disabled)return;
