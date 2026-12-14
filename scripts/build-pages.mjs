@@ -628,7 +628,7 @@ for (const a of assets.filter((x) => panelMints.has(x.mint))) {
   <p class="legend">Quotes only. Nothing executed. A missing quote is unknown, never zero. Quotes decay: the refresh button above asks again and may return a different number.</p>
   <p class="small"><a href="https://solscan.io/token/${a.mint}" rel="noopener">Mint on Solscan</a> ·
      <a href="https://jup.ag/swap/USDC-${a.mint}" rel="noopener">Quote on Jupiter</a> ·
-     <a href="https://github.com/dolepee/access/blob/main/evidence/panel-saturday.json" rel="noopener">Evidence file</a></p>
+     <a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/panel-saturday.json" rel="noopener">Evidence file</a></p>
 </main>
 <script src="../../assets/app.js?v=${BUILD}"></script>
 ${foot("../../")}`);
@@ -726,10 +726,10 @@ writeFileSync(join(OUT, "evidence/index.html"), `${head("Evidence", "../")}
   <ul class="states">${Object.entries(reasons).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<li>${esc(stateText(k))} — ${v}</li>`).join("") || "<li>None in this run.</li>"}</ul>
   <h2 class="sub-title">Files</h2>
   <ul class="files">
-    <li><a href="https://github.com/dolepee/access/blob/main/evidence/panel-saturday.json">evidence/panel-saturday.json</a> — every panel row, both legs, timestamps, provider errors</li>
-    <li><a href="https://github.com/dolepee/access/blob/main/evidence/census-saturday.json">evidence/census-saturday.json</a> — per-mint buy quotes, pools, supply</li>
-    <li><a href="https://github.com/dolepee/access/blob/main/evidence/methodology.json">evidence/methodology.json</a> — thresholds and rules</li>
-    <li><a href="https://github.com/dolepee/access/blob/main/pipeline/panel.mjs">pipeline/panel.mjs</a> — regenerates the panel</li>
+    <li><a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/panel-saturday.json">evidence/panel-saturday.json</a> — every panel row, both legs, timestamps, provider errors</li>
+    <li><a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/census-saturday.json">evidence/census-saturday.json</a> — per-mint buy quotes, pools, supply</li>
+    <li><a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/methodology.json">evidence/methodology.json</a> — thresholds and rules</li>
+    <li><a href="https://github.com/dolepee/access/blob/release/route-evidence/pipeline/panel.mjs">pipeline/panel.mjs</a> — regenerates the panel</li>
     <li><a href="../duplicates/">One company, several contracts</a> — ${multi.length} companies with more than one mint${dupGaps ? `, ${dupGaps.companies_priced} priced on two or more contracts` : ""}</li>
     ${dupGaps ? `<li><a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/duplicate-gaps.json">evidence/duplicate-gaps.json</a> — spot prices per contract of the same company, with CoinGecko ids</li>` : ""}
   </ul>
@@ -943,7 +943,7 @@ writeFileSync(join(OUT, "runs/index.html"), `${head("Runs", "../")}
     <table>
       <thead><tr><th scope="col">Run</th><th scope="col">When</th><th scope="col">What</th><th scope="col">File</th></tr></thead>
       <tbody>${runs.map((r) => `<tr><td>${esc(r.label)}</td><td class="small">${esc((r.at || "").slice(0, 16).replace("T", " ")) || "—"}</td>
-        <td class="small">${esc(r.note)}</td><td class="small"><a href="https://github.com/dolepee/access/blob/main/${esc(r.file)}">${esc(r.file.split("/")[1])}</a></td></tr>`).join("")}</tbody>
+        <td class="small">${esc(r.note)}</td><td class="small"><a href="https://github.com/dolepee/access/blob/release/route-evidence/${esc(r.file)}">${esc(r.file.split("/")[1])}</a></td></tr>`).join("")}</tbody>
     </table>
   </div>
 </main>
