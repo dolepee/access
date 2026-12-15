@@ -50,6 +50,10 @@
     {
       "name": "claim.mjs",
       "sha256": "421229fbd3f0d3b6ad09c72205732031ce5ec6fafca681334d270febfae108bc"
+    },
+    {
+      "name": "claim.mjs",
+      "sha256": "43a3fc9c270aa91301a902c4ecb8bac4f184114a1ba12877f4328b43e7bde1e8"
     }
   ]
 }

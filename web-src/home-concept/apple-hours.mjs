@@ -5,8 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { appleLateClaim } from '../../scripts/apple-late-claim-record.mjs';
 import { bounds, percent } from '../assets/claim.mjs';
-
-const id = 'apple-v1-9703618e7cd1349ca891c8b9';
+import { APPLE_STUDY as id, verifyAppleEarlyBytes, verifyAppleOwners } from '../../claim-evidence/apple-walkthrough.mjs';
 const folder = '/claim/snapshots/' + id + '/';
 const usdc = raw => {
   const n = BigInt(raw);
@@ -64,6 +63,7 @@ export function appleHours(claimDir, claim, monday) {
   const earlyBytes = read('apple-one-hour-denominator.json');
   assert.equal(createHash('sha256').update(earlyBytes).digest('hex'), packet.coverageEvidence.appleEarly.sha256);
   const earlyScan = JSON.parse(earlyBytes);
+  const owners = verifyAppleOwners(verifyAppleEarlyBytes(read('apple-proof.json')), packet, earlyScan.scope);
   const earlyBuys = earlyScan.rows.filter(r => r.classification === 'BUY');
   assert.equal(earlyScan.scope.pool, packet.pools.aaplx.address);
   assert.equal(earlyScan.verified.decodablePairSwaps, 38);
@@ -86,7 +86,8 @@ export function appleHours(claimDir, claim, monday) {
       time + '</time><span>' + amount + '</span><code>' + short + '</code></a></li>';
   }).join('');
   return {
-    APPLE_EARLY: pin('A'), APPLE_LATER: pin('B'), APPLE_TEST: pin('B', {threshold:'10'}),
+    APPLE_SNAPSHOT: id, APPLE_OWNER_COUNT: String(owners.count),
+    APPLE_EARLY: pin('A'), APPLE_LATER: pin('B'), APPLE_TEST: pin('B', {receipt:merged.id,threshold:'2'}),
     APPLE_UNKNOWN: receiptLink(merged), APPLE_RECEIPTS: rows, APPLE_FOLDER: folder,
     APPLE_EARLY_OBSERVED: earlyEvents.range, APPLE_LATER_OBSERVED: laterEvents.range,
     APPLE_LATER_MINUTES: laterEvents.minutes,

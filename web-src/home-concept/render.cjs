@@ -5,14 +5,17 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const claim = fs.readFileSync(path.resolve(process.argv[2]),'utf8');
 const p = JSON.parse(claim.match(/<script type="application\/json" id="claim-data">([\s\S]+?)<\/script>/)[1]);
+async function render() {
+const {appleHours} = await import('./apple-hours.mjs');
+const apple = appleHours(path.dirname(path.resolve(process.argv[2])), claim, p);
 const f = p.scopes.aaplx.windows.A;
 const h = p.scopes.tslax.windows;
 assert(f.buyCount === 12 && f.matchedCount === 12 && f.receiptIds.length === 12);
 assert(p.apple.destinations.length === 5 && new Set(p.apple.destinations.map(x=>x.mint)).size === 5);
 assert(p.apple.destinations.every(x=>x.name==='Hotd0g' && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(x.mint)));
 assert(p.windows.A.start.startsWith('2026-12-14T10:30') && p.windows.A.end.startsWith('2026-12-14T11:30'));
-const pin=(scope,window,receipt)=>'/claim/?'+new URLSearchParams({snapshot:p.snapshot,scope,window,...(receipt?{receipt}:{})}).toString().replaceAll('&','&amp;');
-const link=(receipt)=>pin('aaplx','A',receipt)+'#transactions';
+const pin=(scope,window,receipt,snapshot=p.snapshot)=>'/claim/?'+new URLSearchParams({snapshot,scope,window,...(receipt?{receipt}:{})}).toString().replaceAll('&','&amp;');
+const link=(receipt)=>pin('aaplx','A',receipt,apple.APPLE_SNAPSHOT)+'#transactions';
 let i=0, routes='', mints='';
 for(const [j,d] of p.apple.destinations.entries()) {
  const ids=f.receiptIds.filter(id=>p.receipts[id].trace?.destinationMint===d.mint);
@@ -48,6 +51,7 @@ const rawLabel=value=>new Intl.NumberFormat('en-US').format(value);
 const inDecimal=(BigInt(strongest.inputMicroUsdc)/1000000n).toString()+'.'+(BigInt(strongest.inputMicroUsdc)%1000000n).toString().padStart(6,'0');
 const route='<ol><li><span>Buy input</span><strong>'+inDecimal+' USDC</strong></li><li><span>Stock credited</span><strong>'+strongest.stockAmount+' AAPLx</strong></li><li><span>Next swap</span><strong>Hotd0g<code>'+short+'</code></strong></li></ol>';
 const fields = {
+  ...apple,
   RECEIPT_TIME:strongest.ts, RECEIPT_CLOCK:strongest.ts.slice(11,19),
   ROUTE_DETAIL:route, RECEIPT:link(p.apple.strongest), RECEIPT_INPUT:inDecimal,
   RECEIPT_CREDIT:rawLabel(appleReceived), RECEIPT_VAULT:rawLabel(appleVault), RECEIPT_OTHER:rawLabel(appleOther), RECEIPT_DESTINATION:short,
@@ -64,12 +68,9 @@ const fields = {
 const version=process.env.ACCESS_BUILD||"claim-"+p.snapshot;
 assert.match(version,/^[a-zA-Z0-9-]+$/);
 fields.BUILD=version;
-async function render() {
-  const {appleHours} = await import('./apple-hours.mjs');
-  Object.assign(fields, appleHours(path.dirname(path.resolve(process.argv[2])), claim, p));
   const output=fs.readFileSync(path.join(__dirname,'source.html'),'utf8').replace(/\{\{([A-Z_]+)\}\}/g,(_,key)=>{assert(fields[key]);return fields[key]});
   if(/\{\{[A-Z_]+\}\}/.test(output))throw Error('Unresolved Signal template field');
   fs.writeFileSync(path.resolve(process.argv[3]||'web/index.html'),output);
-  console.log('Home concept pinned to',p.snapshot,'|',i,'verified buy links in 5 groups');
+  console.log('Home Apple receipts pinned to',apple.APPLE_SNAPSHOT,'|',i,'verified buy links in 5 groups');
 }
 render().catch(error => { console.error(error); process.exitCode = 1; });
