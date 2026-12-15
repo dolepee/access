@@ -27,6 +27,10 @@ a.deepEqual(packet,second);
 const summary=packet.scopes.tslax.windows.S;
 a.equal(ruleResult(summary,'10').status,'SUPPORTED');
 a.equal(ruleResult(summary,'20').status,'INSUFFICIENT_EVIDENCE');
+a.equal(ruleResult(summary,'20').verdict,'UNCERTAIN');
+a.equal(ruleResult(summary,'50').status,'INSUFFICIENT_EVIDENCE');
+a.equal(ruleResult(summary,'50').verdict,'ABOVE_RECORDED_RANGE');
+a.notEqual(ruleResult(summary,'20').state,ruleResult(summary,'50').state);
 a.match(ruleResult(summary,'20').detail,/unresolved volume could raise/i);
 a.match(ruleResult(summary,'50').detail,/even treating every unresolved/i);
 a.equal(ruleResult(old.scopes.orclx.windows.A,'5').status,'NO_OBSERVATIONS');
@@ -44,6 +48,15 @@ a.deepEqual(stored,appleLateClaim(embedded,read(folder+"apple-late-evidence.json
 a.equal(apple.scopes.aaplx.windows.B.unresolvedCount,1);
 a.equal(apple.appleLate.validation.successfulSignatures,169);
 a.equal(apple.appleLate.source,folder+"apple-late-evidence.json");
+for(const [threshold,verdict] of [["2","UNCERTAIN"],["5","ABOVE_RECORDED_RANGE"]]){
+ const selection=scopeState(apple,{scope:"aaplx",window:"B",threshold});
+ const exported=caseExport(apple,selection,link.origin);
+ a.equal(exported.format,"Access claim receipt v1");
+ a.equal(exported.checkedClaim.thresholdPct,threshold);
+ a.equal(exported.checkedClaim.status,"INSUFFICIENT_EVIDENCE");
+ a.equal(exported.checkedClaim.verdict,verdict);
+ a.equal(new URL(exported.selection).searchParams.get("threshold"),threshold);
+}
 a.equal(ruleResult(apple.scopes.aaplx.windows.A,"10").status,"SUPPORTED");
 a.match(ruleResult(apple.scopes.aaplx.windows.B,"10").detail,/even treating every unresolved/i);
 a.match(ruleResult(apple.scopes.aaplx.windows.B,"1").detail,/unresolved volume could rise|unresolved volume could raise/i);

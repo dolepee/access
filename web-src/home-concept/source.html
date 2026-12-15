@@ -11,6 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="{{SHEET}}">
   <link rel="stylesheet" href="/assets/claim-home.css?v={{BUILD}}">
+  <link rel="stylesheet" href="/assets/apple-hours.css?v={{BUILD}}">
   <script defer src="/assets/claim-replay.js?v={{BUILD}}"></script>
   <script>{const q=new URLSearchParams(location.search);if(q.has("size")||q.has("th"))location.replace("/explore/"+location.search+location.hash);}</script>
   <link rel="stylesheet" href="/assets/journey.css?v=journey-1">
@@ -42,10 +43,10 @@
       </div>
       <div class="frame hero-inner">
         <h1 id="hero-title">Read past<br><span>the buy.</span></h1>
-        <p>Trace tokenised stock buys on Solana, then check what moved next and what the evidence cannot tell you.</p>
+        <p>A tokenised stock buy can be one step in a longer trade. Follow the Solana receipts before calling it investor demand.</p>
         <div class="hero-actions">
           <a class="action filled" href="#route" data-trigger-replay>Replay the Apple case {{ARROW}}</a>
-          <a class="action quiet" href="/claim/">Open the claim checker {{ARROW}}</a>
+          <a class="action quiet" href="#apple-hours">Compare both Apple hours {{ARROW}}</a>
         </div>
         <p class="hero-source">Trade data provided by <a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/">GeckoTerminal</a></p>
       </div>
@@ -82,9 +83,62 @@
           {{ROUTE_DETAIL}}
           <p>Stock received and stock sent to the next vault differ. This stock amount is raw units divided by 10 to the eighth power, before any display multiplier. The receipt shows both raw amounts.</p>
           <a class="inline-action" href="{{RECEIPT}}">Open exact receipt {{ARROW}}</a>
-          <a class="inline-action" href="{{CASE}}">Inspect the Apple case {{ARROW}}</a>
+          <a class="inline-action" href="#apple-hours">Compare both Apple hours {{ARROW}}</a>
         </aside>
       </div>
+    </section>
+
+    <section class="frame" id="apple-hours" aria-labelledby="apple-comparison">
+      <header>
+        <h2 id="apple-comparison">Apple across two hours</h2>
+        <p>Exploratory case · AAPLx / USDC · 14 Dec 2026 · One Solana pool</p>
+      </header>
+      <div class="apple-pair">
+        <div>
+          <table aria-label="Observed Apple buys by hour, 14 December 2026">
+            <thead>
+              <tr><th scope="col">Hour · UTC</th>
+                <th scope="col"><a href="{{APPLE_EARLY}}" aria-label="Inspect the Apple hour from 10:30 to 11:30 UTC">10:30 to 11:30</a></th>
+                <th scope="col"><a href="{{APPLE_LATER}}" aria-label="Inspect the Apple hour from 14:30 to 15:30 UTC">14:30 to 15:30</a></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="apple-count"><th scope="row">Strict matches</th><td>12 of 12</td><td>0 of 47</td></tr>
+              <tr><th scope="row">Buy input (USDC)</th><td>{{APPLE_EARLY_INPUT}}</td><td>{{APPLE_LATER_INPUT}}</td></tr>
+              <tr><th scope="row">Unresolved (USDC)</th><td>0</td><td>{{APPLE_UNRESOLVED}}</td></tr>
+              <tr class="apple-share"><th scope="row">Possible matched share of input</th>
+                <td>100%<span aria-hidden="true"><i style="width:100%"></i></span></td>
+                <td>0% to {{APPLE_UPPER}}<span aria-hidden="true"><i style="width:{{APPLE_UPPER}}"></i></span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="apple-rule">A strict match links a buy to a second swap for a third mint in the same transaction. Returns to USDC do not count.</p>
+        </div>
+        <div class="apple-read">
+          <h3>Why is there a range?</h3>
+          <p>In 46 later buys we saw no onward transfer of AAPLx. In <a href="{{APPLE_UNKNOWN}}">one unresolved buy</a>, three inflows merged. We cannot tie the single outflow to that buy alone.</p>
+          <p>Counting that buy as a match raises the share to <strong>{{APPLE_UPPER}}</strong>. Neither hour tells us who kept the tokens or why they traded.</p>
+          <a class="inline-action" href="{{APPLE_TEST}}">Test a 10% claim for the later hour {{ARROW}}</a>
+        </div>
+      </div>
+      <details class="apple-receipts">
+        <summary>12 early receipts · 5 mints named Hotd0g</summary>
+        <p>Open any receipt in the checker. All five destination mints displayed the name Hotd0g. Their addresses distinguish them.</p>
+        <div class="apple-columns" aria-hidden="true"><span>Time · UTC</span><span>Input · USDC</span><span>Next mint</span></div>
+        <ol>{{APPLE_RECEIPTS}}</ol>
+      </details>
+      <details class="apple-sources">
+        <summary>Sources and limits</summary>
+        <p><a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/solana/pools/{{APPLE_POOL}}">GeckoTerminal</a> supplies the recorded buys. Each share divides matched USDC input by all observed buy input in that hour. The upper value includes unresolved input. It does not account for missed trades or instructions.</p>
+        <p>This is an exploratory comparison. We checked the later hour retrospectively against finalized Solana transactions. Its saved results support arithmetic checks, but the raw inputs needed to repeat that scan are not included.</p>
+        <div>
+          <a href="{{APPLE_FOLDER}}packet.json" download>Both hours</a>
+          <a href="{{APPLE_FOLDER}}apple-proof.json" download>Early routes</a>
+          <a href="{{APPLE_FOLDER}}apple-one-hour-denominator.json" download>Early trade count</a>
+          <a href="{{APPLE_FOLDER}}apple-late-snapshot.json" download>Later summary</a>
+          <a href="{{APPLE_FOLDER}}apple-late-evidence.json" download>Later evidence</a>
+        </div>
+      </details>
     </section>
 
     <section class="analysis" id="uncertainty">
@@ -92,7 +146,7 @@
         <div>
           <h2>Could unresolved volume<br>change the TSLAx story?</h2>
           <p class="sample-context"><strong>TSLAx / USDC · 14 Dec 2026.</strong> In the later captured hour, GeckoTerminal recorded 1,112 buys, 56 unresolved. A separate saved Solana index counted 1,121. The strict match requires a second swap to a distinct third mint in the same transaction; USDC returns are excluded. Historical pool sample, not the full market.</p>
-          <p>The share of input matching the strict onward rule fell in the later TSLAx hour. But when you include unresolved volume, the ranges overlap. The observed buys do not establish a fall in onward share.</p>
+          <p>The confirmed share was lower in the later recorded hour. When we account for unresolved buys, the possible ranges overlap, so these windows do not establish a drop in onward routing.</p>
           <div class="analysis-actions">
             <a class="action filled" href="{{TESLA}}">Test the finding {{ARROW}}</a>
             <a class="inline-action" href="/flow/#monday">Read the study {{ARROW}}</a>

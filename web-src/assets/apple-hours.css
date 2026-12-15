@@ -1,0 +1,93 @@
+/* Only the static two-hour comparison. Keep homepage and workbench assets independent. */
+#apple-hours {
+  border-top: 2px solid var(--ink);
+  padding-block: clamp(26px, 3.4vw, 44px) clamp(40px, 5vw, 76px);
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width:821px) {
+  #apple-hours, .signal #route {scroll-margin-top:60px}
+}
+#apple-hours header {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:8px 22px;
+  flex-wrap:wrap;
+  margin-bottom:24px;
+}
+#apple-hours h2 {font-size:clamp(30px,3.4vw,48px);text-wrap:balance}
+#apple-hours header p, #apple-hours .apple-rule, #apple-hours details p {
+  font-size:14px;
+  color:var(--quiet);
+  line-height:1.5;
+}
+.apple-pair {
+  display:grid;
+  grid-template-columns:minmax(0,1.24fr) minmax(0,.76fr);
+  align-items:start;
+  gap:24px 5%;
+  margin-bottom:20px;
+}
+.apple-pair table {width:100%;border-collapse:collapse;table-layout:fixed}
+.apple-pair th, .apple-pair td {
+  border-bottom:1px solid var(--line);
+  padding:12px 4px;
+  font-size:16px;
+  text-align:right;
+  line-height:1.3;
+}
+.apple-pair th:first-child {width:34%;text-align:left;padding-left:0}
+.apple-pair th:last-child,.apple-pair td:last-child {padding-right:0}
+.apple-pair thead th {border-bottom-color:var(--ink);padding-block:0}
+.apple-pair thead a {display:inline-flex;align-items:center;min-height:44px}
+.apple-pair tbody th {color:var(--quiet);font-size:15px;font-weight:500}
+.apple-pair .apple-count td {font-size:clamp(21px,2.2vw,32px);font-weight:700}
+.apple-pair .apple-share td {font-weight:700}
+.apple-share span {display:block;height:7px;margin:8px 0 0 10%;background:var(--line)}
+.apple-share i {display:block;height:100%;background:var(--accent)}
+.apple-share td:last-child i {background:none;border:2px solid var(--accent)}
+.apple-rule {margin-top:12px}
+.apple-read {border-top:2px solid var(--accent);padding-top:16px}
+.apple-read p {margin-top:10px;line-height:1.52}
+.apple-read .inline-action {display:flex;width:fit-content;margin:8px 0 0 auto}
+#apple-hours details {border-top:1px solid var(--line)}
+#apple-hours summary {font-weight:650;min-height:46px;color:var(--accent)}
+#apple-hours details p {max-width:85ch;margin-block:0 10px}
+.apple-receipts ol {padding:0;list-style:none;margin-bottom:15px}
+.apple-receipts li a,.apple-columns {
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  align-items:center;
+  min-height:44px;
+  gap:8px;
+  text-align:right;
+  border-bottom:1px solid var(--line);
+}
+.apple-receipts time,.apple-columns span:first-child {text-align:left}
+.apple-columns {font-size:14px;font-weight:650;border-color:var(--ink)}
+.apple-receipts li a:hover {background:#eee8f5}
+.apple-receipts code {font:14px var(--mono)}
+.apple-sources div {display:flex;flex-wrap:wrap;gap:0 24px}
+.apple-sources div a {display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600}
+@media (max-width:960px) {
+  .apple-pair {grid-template-columns:minmax(0,1fr)}
+  .apple-read {border:0;padding:0}
+  .apple-read .inline-action {margin-left:0}
+}
+@media (max-width:560px) {
+  #apple-hours header {margin-bottom:12px}
+  .apple-pair {gap:18px;margin-bottom:10px}
+  .apple-pair tbody :is(th,td) {padding-block:9px}
+  .apple-pair th,.apple-pair td,.apple-pair tbody th {font-size:clamp(13px,3.6vw,15px);padding-inline:2px}
+  .apple-pair th:first-child {width:31%}
+  .apple-pair .apple-count td {font-size:clamp(18px,5vw,22px)}
+  .apple-receipts li a,.apple-columns {font-size:13px;grid-template-columns:.8fr 1fr 1fr}
+  .apple-receipts code {font-size:12px}
+  #apple-hours summary {font-size:15px}
+  .signal .hero-actions {display:grid;justify-items:stretch}
+  .signal .hero-actions .action {justify-content:space-between}
+}
+@media (forced-colors:active) {
+  .apple-share span {outline:1px solid CanvasText}
+  .apple-share i {background:CanvasText}
+}

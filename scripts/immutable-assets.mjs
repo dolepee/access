@@ -3,7 +3,7 @@ import path from "node:path";
 import {createHash} from "node:crypto";
 
 const root="web-src/asset-history";
-const allowed=new Set(["claim.mjs","claim.css","position.js"]);
+const allowed=new Set(["claim.mjs","claim.css","position.js","flow.js"]);
 const validHash=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
 export const shaAsset=bytes=>createHash("sha256").update(bytes).digest("hex");
 export function assetName(name,hash){
