@@ -22,6 +22,7 @@ const checks = [
   ["scripts/verify-oracle-research.mjs"],
   ["scripts/verify-position.mjs"],
   ["scripts/verify-live-quote-gate.mjs"],
+  ["scripts/verify-private-production-quote.mjs"],
   ["scripts/verify-provider-safety.mjs"],
   ["claim-evidence/verify-scale-config.mjs", "."],
   ["scripts/verify-scaled-display.mjs"],

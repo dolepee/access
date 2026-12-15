@@ -3,7 +3,7 @@ const bounded=/^[A-Za-z0-9_-]{1,8192}$/;
 function bytes(s){return Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));}
 function json(s){return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes(s)));}
 const alg={name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'};
-export async function verifyPreviewAccess(request,env,at=Date.now(),fetcher=fetch){
+export async function verifyPreviewAccess(request,env,at=Date.now(),fetcher=fetch,ownerEmail){
  const issuer=env.ACCESS_PREVIEW_ISSUER,aud=env.ACCESS_PREVIEW_AUD,token=request.headers.get('Cf-Access-Jwt-Assertion');
  if(typeof issuer!=='string'||!/^https:\/\/[a-z0-9][a-z0-9-]{0,62}\.cloudflareaccess\.com$/.test(issuer)||
     typeof aud!=='string'||!/^[a-f0-9]{64}$/.test(aud)||!token||token.length>12288||!Number.isFinite(at))return false;
@@ -13,6 +13,7 @@ export async function verifyPreviewAccess(request,env,at=Date.now(),fetcher=fetc
   const [h,p,s]=part, header=json(h), claims=json(p), now=Math.floor(at/1000);
   if(header.alg!=='RS256'||typeof header.kid!=='string'||!/^[A-Za-z0-9_-]{16,128}$/.test(header.kid)||
      claims.iss!==issuer||!Array.isArray(claims.aud)||!claims.aud.includes(aud)||!Number.isSafeInteger(claims.exp)||claims.exp<=now||
+     (ownerEmail!==undefined&&(typeof claims.email!=="string"||claims.email.toLowerCase()!==ownerEmail))||
      (claims.nbf!==undefined&&(!Number.isSafeInteger(claims.nbf)||claims.nbf>now+30))||
      (claims.iat!==undefined&&(!Number.isSafeInteger(claims.iat)||claims.iat>now+30)))return false;
   // Workers versions before fetch_redirect_error reject that option before any request.
