@@ -15,6 +15,7 @@
   <script defer src="/assets/claim-replay.js?v={{BUILD}}"></script>
   <script>{const q=new URLSearchParams(location.search);if(q.has("size")||q.has("th"))location.replace("/explore/"+location.search+location.hash);}</script>
   <link rel="stylesheet" href="/assets/journey.css?v=journey-1">
+  <link rel="stylesheet" href="/assets/access-investigation-v1.css">
   {{SITE_NAV_CSS}}
 </head>
 <body class="signal">
@@ -42,14 +43,115 @@
         </svg>
       </div>
       <div class="frame hero-inner">
+        <div class="hero-message">
         <h1 id="hero-title">Read past<br><span>the buy.</span></h1>
-        <p>A tokenised stock buy can be one step in a longer trade. Follow the Solana receipts before calling it investor demand.</p>
+        <p>A tokenised stock buy can be one leg of a longer trade. Access follows what moved next, then tests what that evidence can support.</p>
+        </div>
+        <figure class="hero-receipt investigation" aria-labelledby="hero-receipt-title">
+          <div class="hero-receipt-meta"><span>AAPLx / USDC · 14 Dec 2026</span><time datetime="{{RECEIPT_TIME}}">{{RECEIPT_CLOCK}} UTC</time></div>
+          <h2 id="hero-receipt-title">Trace one Solana transaction</h2>
+          <div class="trace-trunk">
+            <div class="trace-node">
+              <span>Buy input</span><strong>{{RECEIPT_INPUT}} <small>USDC</small></strong>
+            </div>
+            <div class="trace-node">
+              <span>AAPLx credited</span><strong>{{RECEIPT_CREDIT}} <small>raw units</small></strong>
+            </div>
+          </div>
+          <div class="trace-fork" aria-label="Where the credited AAPLx went">
+            <div class="trace-branch trace-main">
+              <span>Into the next swap vault</span>
+              <strong>{{RECEIPT_VAULT}} <small>raw units</small></strong>
+              <p>Swapped for <b>Hotd0g</b> <code>{{RECEIPT_DESTINATION}}</code></p>
+            </div>
+            <div class="trace-branch trace-other">
+              <span>To another recipient</span>
+              <strong>{{RECEIPT_OTHER}} <small>raw units</small></strong>
+              <p>No purpose inferred.</p>
+            </div>
+          </div>
+          <figcaption>
+            <a href="{{RECEIPT}}">Open the exact receipt {{ARROW}}</a>
+          </figcaption>
+        </figure>
         <div class="hero-actions">
           <a class="action filled" href="#route" data-trigger-replay>Replay the Apple case {{ARROW}}</a>
           <a class="action quiet" href="#apple-hours">Compare both Apple hours {{ARROW}}</a>
         </div>
         <p class="hero-source">Trade data provided by <a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/">GeckoTerminal</a></p>
       </div>
+    </section>
+
+    <section class="frame" id="apple-hours" aria-labelledby="apple-comparison">
+      <header>
+        <h2 id="apple-comparison">Apple across two hours</h2>
+        <p>Exploratory case · AAPLx / USDC · 14 Dec 2026 · One Solana pool</p>
+      </header>
+      <div class="apple-pair">
+        <figure class="apple-window-plot" aria-labelledby="apple-plot-title">
+          <figcaption id="apple-plot-title">
+            <strong>Share of observed buy input</strong>
+            <span class="apple-key"><span class="key-confirmed">Confirmed match</span><span class="key-unresolved">Unresolved input</span></span>
+          </figcaption>
+          <div class="apple-plot-rows">
+            <div class="apple-plot-row">
+              <span class="plot-hour">10:30 to 11:30 UTC</span><strong class="plot-value">100% confirmed</strong>
+              <div class="apple-plot-track" aria-hidden="true"><span class="fill-confirmed"></span></div>
+            </div>
+            <div class="apple-plot-row">
+              <span class="plot-hour">14:30 to 15:30 UTC</span><strong class="plot-value">0% confirmed · up to {{APPLE_UPPER}}</strong>
+              <div class="apple-plot-track" aria-hidden="true"><span class="fill-unresolved" style="width:{{APPLE_UPPER}}"></span></div>
+            </div>
+          </div>
+          <div class="apple-plot-axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+        </figure>
+        <div class="apple-window-data">
+          <table aria-label="Observed Apple buys by hour, 14 December 2026">
+            <thead>
+              <tr><th scope="col">Fixed hour · UTC</th>
+                <th scope="col"><a href="{{APPLE_EARLY}}" aria-label="Inspect the Apple hour from 10:30 to 11:30 UTC">10:30 to 11:30</a></th>
+                <th scope="col"><a href="{{APPLE_LATER}}" aria-label="Inspect the Apple hour from 14:30 to 15:30 UTC">14:30 to 15:30</a></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">First to last recorded buy · UTC</th><td>{{APPLE_EARLY_OBSERVED}}</td><td>{{APPLE_LATER_OBSERVED}}</td></tr>
+              <tr class="apple-count"><th scope="row">Strict matches</th><td>12 of 12</td><td>0 of 47</td></tr>
+              <tr><th scope="row">Buy input (USDC)</th><td>{{APPLE_EARLY_INPUT}}</td><td>{{APPLE_LATER_INPUT}}</td></tr>
+              <tr><th scope="row">Unresolved (USDC)</th><td>0</td><td>{{APPLE_UNRESOLVED}}</td></tr>
+              <tr class="apple-share"><th scope="row">Possible matched share of input</th>
+                <td>100%</td>
+                <td>0% to {{APPLE_UPPER}}</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="apple-rule">The 47 later buys span about {{APPLE_LATER_MINUTES}} minutes within the fixed hour. The first and last timestamps don’t establish what traded outside that span or whether any records are missing.</p>
+          <p class="apple-rule">A strict match links a buy to a second swap for a third mint in the same transaction. Returns to USDC do not count.</p>
+        </div>
+        <div class="apple-read">
+          <h3>Why is there a range?</h3>
+          <p>In 46 later buys we saw no onward transfer of AAPLx. In <a href="{{APPLE_UNKNOWN}}">one unresolved buy</a>, three inflows merged. We cannot tie the single outflow to that buy alone.</p>
+          <p>Counting that buy as a match raises the share to <strong>{{APPLE_UPPER}}</strong>. These counts describe routes in this pool. They do not measure investor demand.</p>
+          <a class="inline-action" href="{{APPLE_TEST}}">Test a 10% claim for the later hour {{ARROW}}</a>
+        </div>
+      </div>
+      <details class="apple-receipts">
+        <summary>12 early receipts · 5 mints named Hotd0g</summary>
+        <p>Open any receipt in the checker. All five destination mints displayed the name Hotd0g. Their addresses distinguish them.</p>
+        <div class="apple-columns" aria-hidden="true"><span>Time · UTC</span><span>Input · USDC</span><span>Next mint</span></div>
+        <ol>{{APPLE_RECEIPTS}}</ol>
+      </details>
+      <details class="apple-sources">
+        <summary>Sources and limits</summary>
+        <p><a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/solana/pools/{{APPLE_POOL}}">GeckoTerminal</a> supplies the recorded buys. Each share divides matched USDC input by all observed buy input in that hour. The upper value includes unresolved input. It does not account for missed trades or instructions.</p>
+        <p>An independent scan reconciled all 38 saved early trades against the selected vault pair, including 12 buys. The later hour uses a saved extract and derived results from a retrospective check of finalized transactions. You can verify the arithmetic from the saved files, but they omit the raw inputs needed to repeat that scan.</p>
+        <div>
+          <a href="{{APPLE_FOLDER}}packet.json" download>Both hours</a>
+          <a href="{{APPLE_FOLDER}}apple-proof.json" download>Early routes</a>
+          <a href="{{APPLE_FOLDER}}apple-one-hour-denominator.json" download>Early trade count</a>
+          <a href="{{APPLE_FOLDER}}apple-late-snapshot.json" download>Later summary</a>
+          <a href="{{APPLE_FOLDER}}apple-late-evidence.json" download>Later evidence</a>
+        </div>
+      </details>
     </section>
 
     <section class="frame routes" id="route" aria-labelledby="apple-title">
@@ -86,61 +188,6 @@
           <a class="inline-action" href="#apple-hours">Compare both Apple hours {{ARROW}}</a>
         </aside>
       </div>
-    </section>
-
-    <section class="frame" id="apple-hours" aria-labelledby="apple-comparison">
-      <header>
-        <h2 id="apple-comparison">Apple across two hours</h2>
-        <p>Exploratory case · AAPLx / USDC · 14 Dec 2026 · One Solana pool</p>
-      </header>
-      <div class="apple-pair">
-        <div>
-          <table aria-label="Observed Apple buys by hour, 14 December 2026">
-            <thead>
-              <tr><th scope="col">Fixed hour · UTC</th>
-                <th scope="col"><a href="{{APPLE_EARLY}}" aria-label="Inspect the Apple hour from 10:30 to 11:30 UTC">10:30 to 11:30</a></th>
-                <th scope="col"><a href="{{APPLE_LATER}}" aria-label="Inspect the Apple hour from 14:30 to 15:30 UTC">14:30 to 15:30</a></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">First to last recorded buy · UTC</th><td>{{APPLE_EARLY_OBSERVED}}</td><td>{{APPLE_LATER_OBSERVED}}</td></tr>
-              <tr class="apple-count"><th scope="row">Strict matches</th><td>12 of 12</td><td>0 of 47</td></tr>
-              <tr><th scope="row">Buy input (USDC)</th><td>{{APPLE_EARLY_INPUT}}</td><td>{{APPLE_LATER_INPUT}}</td></tr>
-              <tr><th scope="row">Unresolved (USDC)</th><td>0</td><td>{{APPLE_UNRESOLVED}}</td></tr>
-              <tr class="apple-share"><th scope="row">Possible matched share of input</th>
-                <td>100%<span aria-hidden="true"><i style="width:100%"></i></span></td>
-                <td>0% to {{APPLE_UPPER}}<span aria-hidden="true"><i style="width:{{APPLE_UPPER}}"></i></span></td>
-              </tr>
-            </tbody>
-          </table>
-          <p class="apple-rule">The 47 later buys span about {{APPLE_LATER_MINUTES}} minutes within the fixed hour. The first and last timestamps don’t establish what traded outside that span or whether any records are missing.</p>
-          <p class="apple-rule">A strict match links a buy to a second swap for a third mint in the same transaction. Returns to USDC do not count.</p>
-        </div>
-        <div class="apple-read">
-          <h3>Why is there a range?</h3>
-          <p>In 46 later buys we saw no onward transfer of AAPLx. In <a href="{{APPLE_UNKNOWN}}">one unresolved buy</a>, three inflows merged. We cannot tie the single outflow to that buy alone.</p>
-          <p>Counting that buy as a match raises the share to <strong>{{APPLE_UPPER}}</strong>. These counts describe routes in this pool. They do not measure investor demand.</p>
-          <a class="inline-action" href="{{APPLE_TEST}}">Test a 10% claim for the later hour {{ARROW}}</a>
-        </div>
-      </div>
-      <details class="apple-receipts">
-        <summary>12 early receipts · 5 mints named Hotd0g</summary>
-        <p>Open any receipt in the checker. All five destination mints displayed the name Hotd0g. Their addresses distinguish them.</p>
-        <div class="apple-columns" aria-hidden="true"><span>Time · UTC</span><span>Input · USDC</span><span>Next mint</span></div>
-        <ol>{{APPLE_RECEIPTS}}</ol>
-      </details>
-      <details class="apple-sources">
-        <summary>Sources and limits</summary>
-        <p><a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/solana/pools/{{APPLE_POOL}}">GeckoTerminal</a> supplies the recorded buys. Each share divides matched USDC input by all observed buy input in that hour. The upper value includes unresolved input. It does not account for missed trades or instructions.</p>
-        <p>An independent scan reconciled all 38 saved early trades against the selected vault pair, including 12 buys. The later hour uses a saved extract and derived results from a retrospective check of finalized transactions. You can verify the arithmetic from the saved files, but they omit the raw inputs needed to repeat that scan.</p>
-        <div>
-          <a href="{{APPLE_FOLDER}}packet.json" download>Both hours</a>
-          <a href="{{APPLE_FOLDER}}apple-proof.json" download>Early routes</a>
-          <a href="{{APPLE_FOLDER}}apple-one-hour-denominator.json" download>Early trade count</a>
-          <a href="{{APPLE_FOLDER}}apple-late-snapshot.json" download>Later summary</a>
-          <a href="{{APPLE_FOLDER}}apple-late-evidence.json" download>Later evidence</a>
-        </div>
-      </details>
     </section>
 
     <section class="analysis" id="uncertainty">

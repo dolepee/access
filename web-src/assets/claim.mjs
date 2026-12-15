@@ -197,8 +197,27 @@ async function boot(){
  let thresholdDraft=false;
  const hasDraft=()=>thresholdDraft||ruleInput.value!==(state.threshold??"");
  const currentSummary=()=>packet.scopes[state.scope].windows[state.window];
+ function drawDecisionRange(summary,checked){
+  const el=$("decision-range");
+  if(!el)return;
+  const b=bounds(summary);
+  if(!b){el.innerHTML='<h3>Recorded onward share</h3><p>No observed buy input to calculate a share.</p>';return;}
+  const low=percent(b.low,b.d),high=percent(b.high,b.d);
+  // The axis is labelled. It contains the whole possible range and the checked target.
+  const end=[10,25,50,100].find(x=>x>=Number(high.slice(0,-1))&&x>=Number(checked??0));
+  const left=Number(low.slice(0,-1)),right=Number(high.slice(0,-1));
+  const span=n=>Math.max(0,Math.min(100,n*100/end)).toFixed(5);
+  const marker=checked===null?"":'<i class="decision-target" style="left:'+span(Number(checked))+'%"> </i>';
+  const hatch=b.high===b.low?"":'<i class="decision-unresolved" style="left:'+span(left)+'%;width:'+span(right-left)+'%"> </i>';
+  const tick=end/2;
+  el.innerHTML='<div class="decision-heading"><h3>Recorded onward share</h3><strong>'+esc(low)+' to '+esc(high)+'</strong></div>'+
+    '<div class="decision-scale" aria-hidden="true"><div class="decision-track"><i class="decision-confirmed" style="width:'+span(left)+'%"> </i>'+hatch+marker+'</div><div class="decision-axis"><span>0%</span><span>'+tick+'%</span><span>'+end+'%</span></div></div>'+
+    '<div class="decision-key"><span>Solid: confirmed · Hatch: unresolved</span><span class="'+(checked===null?'decision-scratch':'decision-checked')+'">'+ (checked===null?'No checked threshold':'<b>Checked threshold:</b> '+esc(checked)+'%')+'</span></div>'+
+    '<p>Uses observed USDC buy input only. Missing trades and instructions are not counted.</p>';
+ }
  function renderVerdict(){
   const draft=hasDraft(), verdict=draft?null:ruleResult(currentSummary(),state.threshold);
+  drawDecisionRange(currentSummary(),draft?null:state.threshold??null);
   copyButton.disabled=exportButton.disabled=draft;
   $("verdict").textContent=draft
    ? ruleInput.getAttribute("aria-invalid")==="true"
@@ -347,7 +366,10 @@ async function boot(){
    e.preventDefault();
    const receipt=a.dataset.claimReceipt??null;
    update({scope:a.dataset.claimScope??state.scope,window:a.dataset.claimWindow??state.window,receipt,premise:a.dataset.claimPremise,anchor:receipt?"#transactions":null});
-   if(receipt)$("receipt").focus({preventScroll:true});
+   if(receipt){
+    $("receipt").focus({preventScroll:true});
+    $("receipt").scrollIntoView({block:"nearest",inline:"nearest"});
+   }
   });
  }
  ruleInput.addEventListener("input",()=>{
