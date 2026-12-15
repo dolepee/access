@@ -136,6 +136,13 @@ export function scopeText(code){
  "not-enough-observations":"At least one window has no observed buys. There is no comparison to make."
  })[code];
 }
+export function receiptFilename(snapshot,state){
+ const safePart=(value,limit)=>String(value??"").replace(/[^a-z0-9_-]+/gi,"-").replace(/^-+|-+$/g,"").slice(0,limit);
+ const threshold=readThreshold(state.threshold);
+ const parts=["access",safePart(snapshot,100)||"study",safePart(state.scope,25)||"scope",safePart(state.window,4)||"window",
+  safePart(state.receipt,24),state.premise==="original"?"":safePart(state.premise,18),threshold?"threshold-"+threshold+"pct":"unchecked"];
+ return parts.filter(Boolean).join("-")+".json";
+}
 export function caseExport(packet,state,origin){
  const s=packet.scopes[state.scope], cur=s.windows[state.window], b=bounds(cur);
  const w=packet.windows[state.window];
@@ -397,7 +404,7 @@ async function boot(){
   if(!readyToShare())return;
   const receipt=caseExport(packet,state,origins);
   const url=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)+"\n"],{type:"application/json"}));
-  const a=document.createElement("a");a.href=url;a.download="access-"+packet.snapshot+"-"+state.scope+"-"+state.window+".json";a.click();
+  const a=document.createElement("a");a.href=url;a.download=receiptFilename(packet.snapshot,state);a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
   $("status").textContent="Downloaded a cited JSON replay receipt.";
  });

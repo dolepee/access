@@ -1,7 +1,7 @@
 import a from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash,webcrypto} from 'node:crypto';
-import {scopeState,ruleResult,caseExport,loadArchivedClaim,pinnedURL} from '../web-src/assets/claim.mjs';
+import {scopeState,ruleResult,caseExport,loadArchivedClaim,pinnedURL,receiptFilename} from '../web-src/assets/claim.mjs';
 import {appleLateClaim} from '../scripts/apple-late-claim-record.mjs';
 import {sundayClaim} from './sunday-claim-record.mjs';
 const sha=x=>createHash('sha256').update(x).digest('hex');
@@ -57,6 +57,20 @@ for(const [threshold,verdict] of [["2","UNCERTAIN"],["5","ABOVE_RECORDED_RANGE"]
  a.equal(exported.checkedClaim.verdict,verdict);
  a.equal(new URL(exported.selection).searchParams.get("threshold"),threshold);
 }
+const bSelection=scopeState(apple,{scope:"aaplx",window:"B",receipt:"aaplx-B-1509",threshold:"2"});
+const stem="access-"+apple.snapshot+"-aaplx-B-aaplx-B-1509";
+for(const [input,expected] of [["2","2"],["5","5"],["2.50","2.5"],["10","10"],["100","100"],["0.01","0.01"]]){
+ const selection=scopeState(apple,{...bSelection,threshold:input});
+ a.equal(receiptFilename(apple.snapshot,selection),stem+"-threshold-"+expected+"pct.json");
+ a.equal(caseExport(apple,selection,link.origin).checkedClaim.thresholdPct,expected);
+}
+a.equal(receiptFilename(apple.snapshot,{...bSelection,threshold:undefined}),stem+"-unchecked.json");
+a.notEqual(receiptFilename(old.snapshot,{...bSelection}),receiptFilename(apple.snapshot,bSelection));
+a.notEqual(receiptFilename(apple.snapshot,{...bSelection,receipt:"aaplx-B-1"}),receiptFilename(apple.snapshot,bSelection));
+a.notEqual(receiptFilename(old.snapshot,{...state,premise:"original"}),receiptFilename(old.snapshot,{...state,premise:"any_destination"}));
+const safeName=receiptFilename("00/A:B?".repeat(25),{scope:" /aa…".repeat(30),window:"A/B",receipt:"../".repeat(60)+"ok",premise:" /A".repeat(30),threshold:"2.50"});
+a.match(safeName,/^[a-z0-9_-]+-threshold-2\.5pct\.json$/i);
+a.ok(safeName.length<=200);
 a.equal(ruleResult(apple.scopes.aaplx.windows.A,"10").status,"SUPPORTED");
 a.match(ruleResult(apple.scopes.aaplx.windows.B,"10").detail,/even treating every unresolved/i);
 a.match(ruleResult(apple.scopes.aaplx.windows.B,"1").detail,/unresolved volume could rise|unresolved volume could raise/i);
