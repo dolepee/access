@@ -14,7 +14,7 @@ Data provided by [CoinGecko](https://www.coingecko.com/). Pool trades: [GeckoTer
 
 ## Run it without a key
 
-Use Git, Node.js 22 or newer and a shell with `grep` (macOS, Linux or WSL). Python 3.9 or newer serves the site. No package install, wallet, account or `.env` is needed.
+Use Git, Node.js 22.13 or newer and a shell with `grep` (macOS, Linux or WSL). Python 3.9 or newer serves the site. No package install, wallet, account or `.env` is needed.
 
 ```bash
 git clone --branch release/route-evidence https://github.com/dolepee/access

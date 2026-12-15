@@ -82,6 +82,10 @@ export async function measure(token,units,fetcher=fetch,bindings={},timing={}){
   return r;
  };
  if(!r.full.out)return stopped("first full quote",r.full);
+ if(timing.singleQuote){
+  r.repeatStatus={attempted:false,reason:'SINGLE_QUOTE',step:'limited pilot'};
+  return r;
+ }
  if(quantity!==unit){
   await wait(2100);r.unit=await quote(unit);
   if(["RATE_LIMIT","PROVIDER_ACCESS_DENIED"].includes(r.unit.reason))return stopped("one-token quote",r.unit);

@@ -4,8 +4,9 @@ import { existsSync } from "node:fs";
 import { join, delimiter, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-if (process.argv.length !== 2 || Number(process.versions.node.split(".")[0]) < 22) {
-  console.error("Usage: node scripts/verify-offline.mjs (Node.js 22 or newer)");
+const [major, minor] = process.versions.node.split(".").map(Number);
+if (process.argv.length !== 2 || major < 22 || (major === 22 && minor < 13)) {
+  console.error("Usage: node scripts/verify-offline.mjs (Node.js 22.13 or newer)");
   process.exit(1);
 }
 
@@ -20,6 +21,7 @@ const checks = [
   ["scripts/verify-access.mjs"],
   ["scripts/verify-oracle-research.mjs"],
   ["scripts/verify-position.mjs"],
+  ["scripts/verify-live-quote-gate.mjs"],
   ["scripts/verify-provider-safety.mjs"],
   ["claim-evidence/verify-scale-config.mjs", "."],
   ["scripts/verify-scaled-display.mjs"],

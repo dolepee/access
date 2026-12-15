@@ -62,6 +62,10 @@
     {
       "name": "claim.mjs",
       "sha256": "501345a79a048141af39bfcff869fe54becac3a98c9dd5ebf0315f4b10e3e8c5"
+    },
+    {
+      "name": "position.js",
+      "sha256": "73f5e56c4ef01b977825a459ed83b571d74daf1fda655c4e571233ff064e35d9"
     }
   ]
 }

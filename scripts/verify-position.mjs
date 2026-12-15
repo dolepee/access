@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {raw,USDC,decode,metadata,measure} from '../functions/lib/position.mjs';
 import {onRequestGet} from '../functions/api/position.js';
-import {onRequestGet as asset} from '../functions/api/asset.js';
+import {quoteAsset} from '../functions/api/asset.js';
 import {readSolana} from '../functions/lib/providers.mjs';
 const read=p=>JSON.parse(readFileSync(p));
 const data=read('evidence/positions-20261213.json'), tokens=read('functions/lib/position-tokens.json');
@@ -57,7 +57,7 @@ try{
  globalThis.fetch=async (input,init={})=>{
   const u=new URL(input);
   calls.push({origin:u.origin,endpoint:u.pathname,headers:init.headers});
-  assert.equal(init.redirect,'error');
+  assert.equal(init.redirect,'manual');
   if(u.origin===new URL(primary).origin||u.origin===new URL(fallback).origin){
    assert.equal(init.method,'POST');
    assert.equal(init.headers['x-api-key'],undefined);
@@ -85,8 +85,8 @@ try{
   const [i,o,n]=['inputMint','outputMint','amount'].map(k=>u.searchParams.get(k));
   return Response.json({inputMint:i,outputMint:o,inAmount:n,outAmount:i===USDC?'12345678':'100000000',swapMode:'ExactIn',routePlan:[{swapInfo:{label:'fixture'}}]});
  };
- const mintCheck=()=>onRequestGet({request:request('position',{mint:selected.mint,units:'1'}),env});
- const quote=await (await mintCheck()).json();
+ const mintCheck=()=>measure(selected,'1',fetch,env,{wait:async()=>{}});
+ const quote=await mintCheck();
  assert.equal(quote.slot,42);assert.equal(quote.full.out,'100000000');assert.equal(quote.second.out,'100000000');
  assert.deepEqual(calls.map(c=>c.origin),[new URL(primary).origin,new URL(fallback).origin,'https://api.jup.ag','https://api.jup.ag']);
  assert.equal(JSON.stringify(quote).includes(env.JUPITER_API_KEY),false);
@@ -96,36 +96,35 @@ try{
  assert.equal(calls.length,2);
  for(const [name,[code]] of Object.entries(expectedRefusals)){
   calls.length=0;mode=name;
-  assert.deepEqual(await (await mintCheck()).json(),{reason:code});
+  await assert.rejects(mintCheck(),new RegExp(code));
   assert.deepEqual(calls.map(c=>c.origin),[new URL(primary).origin]);
  }
  calls.length=0;
- const invalid=await (await onRequestGet({request:request('position',{mint:selected.mint,units:'1'}),env:{SOLANA_RPC:'http://localhost'}})).json();
- assert.deepEqual(invalid,{reason:'RPC_CONFIGURATION'});assert.equal(calls.length,0);
+ await assert.rejects(measure(selected,'1',fetch,{SOLANA_RPC:'http://localhost'}),/RPC_CONFIGURATION/);assert.equal(calls.length,0);
  calls.length=0;mode='orderDenied';
- const denied=await (await mintCheck()).json();
+ const denied=await mintCheck();
  assert.equal(denied.full.reason,'PROVIDER_ACCESS_DENIED');assert(!denied.second);
  assert.equal(calls.length,2);
  calls.length=0;mode='orderRate';
- const limited=await (await mintCheck()).json();
+ const limited=await mintCheck();
  assert.equal(limited.full.reason,'RATE_LIMIT');assert(!limited.second);
  assert.equal(calls.length,2);
  const assetQuery=request('asset',{mint:selected.mint,size:'100'});
  calls.length=0;mode='fallback';
- const a=await (await asset({request:assetQuery,env})).json();
+ const a=await (await quoteAsset(assetQuery,env)).json();
  assert.deepEqual([a.state,a.supply_checked,a.supply_status],['TWO_WAY',true,'VERIFIED']);
  assert.deepEqual(calls.map(c=>c.origin),[new URL(primary).origin,new URL(fallback).origin,'https://api.jup.ag','https://api.jup.ag']);
  calls.length=0;mode='zeroSupply';
- assert.deepEqual([ (await (await asset({request:assetQuery,env})).json()).state,calls.length],['ZERO_SUPPLY',1]);
+ assert.deepEqual([ (await (await quoteAsset(assetQuery,env)).json()).state,calls.length],['ZERO_SUPPLY',1]);
  calls.length=0;mode='badPayload';
- const b=await (await asset({request:assetQuery,env})).json();
+ const b=await (await quoteAsset(assetQuery,env)).json();
  assert.deepEqual([b.state,b.supply_checked,b.supply_status],['TWO_WAY',false,'UNAVAILABLE']);
  calls.length=0;mode='keylessAsset';
- const c=await (await asset({request:assetQuery,env:{SOLANA_RPC:primary}})).json();
+ const c=await (await quoteAsset(assetQuery,{SOLANA_RPC:primary})).json();
  assert.equal(c.supply_checked,true);
  assert.deepEqual(calls.map(c=>c.origin),[new URL(primary).origin,'https://lite-api.jup.ag','https://lite-api.jup.ag']);
  calls.length=0;mode='orderDenied';
- const e=await (await asset({request:assetQuery,env})).json();
+ const e=await (await quoteAsset(assetQuery,env)).json();
  assert.equal(e.state,'UNKNOWN_PROVIDER_ACCESS');
  assert.equal(calls.length,2);
  assert(!JSON.stringify(e).includes('suppressed upstream body'));

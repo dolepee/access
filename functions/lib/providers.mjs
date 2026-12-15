@@ -20,7 +20,8 @@ export async function readSolana(method,params,env={},fetcher=fetch){
  const redundant=rpcEndpoint(env.SOLANA_RPC_FALLBACK);
  // Do not silently use a different provider unless the operator configured it.
  const candidates=[...new Set([configured??SOLANA_PUBLIC,redundant].filter(Boolean))];
- const init={method:"POST",headers:{"Content-Type":"application/json"},redirect:"error",
+ // Compatible with Pages runtimes without fetch_redirect_error. Never follow a provider Location.
+ const init={method:"POST",headers:{"Content-Type":"application/json"},redirect:"manual",
   body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})};
  for(const endpoint of candidates){
   let response;
@@ -46,5 +47,5 @@ export function requestQuote(params,env={},fetcher=fetch,{legacyKeyless=false}={
  const headers={Accept:"application/json"};
  if(key)headers["x-api-key"]=key;
  const endpoint=legacyKeyless&&!key?JUPITER_LITE:JUPITER_ORDER;
- return fetcher(endpoint+"?"+new URLSearchParams(params),{headers,redirect:"error",signal:AbortSignal.timeout(8000)});
+ return fetcher(endpoint+"?"+new URLSearchParams(params),{headers,redirect:"manual",signal:AbortSignal.timeout(8000)});
 }
