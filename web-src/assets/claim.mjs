@@ -275,6 +275,10 @@ async function boot(){
   const observation=s.buyCount?commas.format(s.matchedCount)+" of "+commas.format(s.buyCount)+" observed buys matched the onward rule.":"No buys observed in this feed window.";
   $("caption").innerHTML='<strong class="claim-observation">'+esc(observation)+'</strong> <span>'+esc((isSunday?"Replayed Sunday sample":scope.primary?"Primary study":"Exploratory scope")+" · "+dateLabel(w)+" · "+tlabel(w)+(s.buyCount?" · observed "+s.first.slice(11,19)+" to "+s.last.slice(11,19)+" UTC.":"."))+'</span>';
   renderVerdict();
+  const ruleHelp=$("rule-help");
+  if(ruleHelp)ruleHelp.textContent=packet.appleLate&&state.scope==="aaplx"&&state.window==="B"
+    ?"Try 2% and 5% and check each claim. The saved sample and selected receipt stay the same."
+    :"Enter more than 0% and up to 100%. The check uses this sample’s recorded rule, not the separate Tesla stress test.";
   if(s.buyCount && state.scope==="tslax"&&!isSunday){
     const context=document.createElement("p");
     context.className="claim-scope-context";
@@ -325,7 +329,7 @@ async function boot(){
   const appleCase=$("case");
   if(appleCase){
    const apple=state.scope==="aaplx"?packet.apple:null;
-   appleCase.innerHTML=apple?'<h2>Apple: one displayed name, five mint addresses</h2><p>Exploratory case, not headline evidence. In the earlier recorded hour (10:30 to 11:30 UTC), all 12 observed AAPLx buys matched the rule. Four of these destination mints were created inside a sampled transaction.</p><ol class="claim-mints">'+apple.destinations.map(d=>'<li><div><strong>'+esc(d.name)+'</strong> <a href="https://explorer.solana.com/address/'+esc(d.mint)+'" title="'+esc(d.mint)+'">'+esc(short(d.mint))+'</a></div><span>'+buys(d.matchedBuyCount)+' · '+esc(coin(d.matchedMicroUsdc))+' USDC</span></li>').join("")+'</ol><p>Mint address identifies the asset; the shared display name does not. '+esc(apple.threshold)+'</p><p><a href="'+esc(pinnedURL(origins,packet.snapshot,{scope:"aaplx",window:"A",receipt:apple.strongest,anchor:"#transactions"}))+'">Inspect the largest Apple receipt</a> · <a href="'+esc(apple.source)+'" download>Download the independently checked proofs</a>.</p><details><summary>Later control transactions</summary><ul>'+apple.controls.map(x=>'<li><a href="'+esc(x.sourceExplorer)+'">'+esc(short(x.sig))+'</a>: '+esc(x.notes)+'</li>').join("")+'</ul></details>':"";
+   appleCase.innerHTML=apple?'<h2>Apple: one displayed name, five mint addresses</h2><p>Exploratory case, not a market estimate. In the earlier recorded hour (10:30 to 11:30 UTC), all 12 observed AAPLx buys matched the rule. Four of these destination mints were created inside a sampled transaction.</p><ol class="claim-mints">'+apple.destinations.map(d=>'<li><div><strong>'+esc(d.name)+'</strong> <a href="https://explorer.solana.com/address/'+esc(d.mint)+'" title="'+esc(d.mint)+'">'+esc(short(d.mint))+'</a></div><span>'+buys(d.matchedBuyCount)+' · '+esc(coin(d.matchedMicroUsdc))+' USDC</span></li>').join("")+'</ol><p>Mint address identifies the asset; the shared display name does not. '+esc(apple.threshold)+'</p><p><a href="'+esc(pinnedURL(origins,packet.snapshot,{scope:"aaplx",window:"A",receipt:apple.strongest,anchor:"#transactions"}))+'">Inspect the largest Apple receipt</a> · <a href="'+esc(apple.source)+'" download>Download the independently checked proofs</a>.</p><details><summary>Later control transactions</summary><ul>'+apple.controls.map(x=>'<li><a href="'+esc(x.sourceExplorer)+'">'+esc(short(x.sig))+'</a>: '+esc(x.notes)+'</li>').join("")+'</ul></details>':"";
   }
   const r=packet.receipts[state.receipt];
   if(!r)$("receipt").innerHTML="";
@@ -351,6 +355,11 @@ async function boot(){
    const negative=group.receiptIds.find(id=>packet.receipts[id].lateCheck==="noOnward");
    const unresolved=group.receiptIds.find(id=>packet.receipts[id].lateCheck==="unresolvedMergedPath");
    const link=id=>pinnedURL(origins,packet.snapshot,{scope:"aaplx",window:"B",receipt:id,threshold:state.threshold,anchor:"#transactions"}).href;
+   if(state.window==="A"&&r?.verifiedApple){
+    const laterCheck=pinnedURL(origins,packet.snapshot,{scope:"aaplx",window:"B",receipt:unresolved,threshold:"2"}).href;
+    $("receipt").innerHTML+='<p>In each of the 12 saved early transactions, the USDC payer and Hotd0g recipient token accounts had the same recorded owner address. This does not show why anyone traded or what was held afterward.</p>'+
+     '<p><a href="'+esc(laterCheck)+'">Continue to the later Apple hour and check 2%</a></p>';
+   }
    $("control").innerHTML+='<p><strong>Later-hour check, 14:30 to 15:30 UTC.</strong> '+late.validation.swapsExactlyReconciled+' recorded trades, '+late.totalBuyCount+' buys. For '+late.noOnwardMoveDetectedCount+' buys, the receiving account showed no onward stock transfer in the inspected transaction. One merged path remains unresolved. Zero buys matched the strict onward rule.</p>';
    $("control").innerHTML+='<p><a href="'+esc(link(negative))+'">Inspect no onward detected</a> · <a href="'+esc(link(unresolved))+'">Inspect unresolved merged path</a></p>';
    $("source").innerHTML+='<p><strong>Independent recheck of the later Apple pool-hour.</strong> '+late.validation.successfulSignatures+' successful finalized transactions read; '+late.validation.swapsExactlyReconciled+' trades exactly matched the archived amounts, times and slots. Three separate verified pool operations were not swaps. '+late.validation.checkedTopLevelInstructions+' top-level and '+late.validation.checkedInnerInstructions+' inner instructions were checked. No relevant transfer was top-level in this hour. You can inspect the derived receipts and verify their published digest and arithmetic. The raw scan inputs needed to rebuild this later Apple result are not included in the public packet. These checks apply only to this pool and hour, not the legacy analyzer, later holding or the market. <a href="'+esc(late.source)+'" download>Download the later Apple evidence</a> · <a href="'+esc(late.summarySource)+'" download>Download the concise receipt</a>.</p>';

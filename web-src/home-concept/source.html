@@ -131,7 +131,7 @@
           <h3>Why is there a range?</h3>
           <p>In 46 later buys we saw no onward transfer of AAPLx. In <a href="{{APPLE_UNKNOWN}}">one unresolved buy</a>, three inflows merged. We cannot tie the single outflow to that buy alone.</p>
           <p>Counting that buy as a match raises the share to <strong>{{APPLE_UPPER}}</strong>. These counts describe routes in this pool. They do not measure investor demand.</p>
-          <a class="inline-action" href="{{APPLE_TEST}}">Test a 10% claim for the later hour {{ARROW}}</a>
+          <a class="inline-action" href="{{APPLE_TEST}}">Check a 2% claim for the later hour {{ARROW}}</a>
         </div>
       </div>
       <details class="apple-receipts">
@@ -143,6 +143,7 @@
       <details class="apple-sources">
         <summary>Sources and limits</summary>
         <p><a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/solana/pools/{{APPLE_POOL}}">GeckoTerminal</a> supplies the recorded buys. Each share divides matched USDC input by all observed buy input in that hour. The upper value includes unresolved input. It does not account for missed trades or instructions.</p>
+        <p><a href="https://github.com/dolepee/access/blob/3139628c812bc56179522d40f15e57eb93773b8b/evidence/flow/prereg-pools.json">See the saved pool selection</a>. This AAPLx mint’s chosen pool ranked first of five by recorded USDC-side reserve on 13 December, before these trades. That reserve does not measure liquidity at the time of a trade.</p>
         <p>An independent scan reconciled all 38 saved early trades against the selected vault pair, including 12 buys. The later hour uses a saved extract and derived results from a retrospective check of finalized transactions. You can verify the arithmetic from the saved files, but they omit the raw inputs needed to repeat that scan.</p>
         <div>
           <a href="{{APPLE_FOLDER}}packet.json" download>Both hours</a>
@@ -159,6 +160,7 @@
         <div>
           <h2 id="apple-title">12 buys. 5 mints.<br>One displayed name.</h2>
           <p>Each of the 12 observed buys in this Apple stock token pool matched a second swap to a third mint in the same transaction. Five distinct destination tokens all displayed the name <strong>Hotd0g</strong>. Match by mint address, not by name.</p>
+          <p>In each of those {{APPLE_OWNER_COUNT}} saved transactions, the USDC payer and Hotd0g recipient token accounts had the same recorded owner address. This does not identify a person, explain the trade or show what was held afterward.</p>
         </div>
         <div class="sample">
           <strong>Exploratory case</strong>

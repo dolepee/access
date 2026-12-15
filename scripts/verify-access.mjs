@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync as read, existsSync } from "node:fs";
 import { runInNewContext as run } from "node:vm";
+import { APPLE_STUDY, verifyAppleEarlyBytes, verifyAppleOwners, verifyAppleLater } from "../claim-evidence/apple-walkthrough.mjs";
 
 const txt = file => read(file, "utf8");
 const md = txt("README.md");
@@ -135,12 +136,54 @@ const findLink=(html,text)=>{
 };
 const exactReceipt=findLink(actions[1],"Open exact receipt");
 assert.equal(exactReceipt.pathname,"/claim/");
-assert(exactReceipt.searchParams.get("snapshot").startsWith("monday-v1-"));
+assert.equal(exactReceipt.searchParams.get("snapshot"),APPLE_STUDY);
 assert.equal(exactReceipt.searchParams.get("receipt"),"aaplx-A-372");
 assert.equal(exactReceipt.hash,"#transactions");
 assert.equal(findLink(actions[1],"Compare both Apple hours").hash,"#apple-hours");
-const threshold=findLink(appleHours,"Test a 10% claim");
+const threshold=findLink(appleHours,"Check a 2% claim");
 assert.equal(threshold.pathname,"/claim/");
-assert(threshold.searchParams.get("snapshot").startsWith("apple-v1-"));
-for(const [k,v] of Object.entries({scope:"aaplx",window:"B",threshold:"10"}))assert.equal(threshold.searchParams.get(k),v);
-console.log("Homepage Apple comparison and specimen wrappers are independently balanced and retain exact citation targets.");
+assert.equal(threshold.searchParams.get("snapshot"),APPLE_STUDY);
+for(const [k,v] of Object.entries({scope:"aaplx",window:"B",receipt:"aaplx-B-1509",threshold:"2"}))assert.equal(threshold.searchParams.get(k),v);
+const heroBlock=signalHome.match(/<figure class="hero-receipt[^"]*"[^>]*>[\s\S]*?<\/figure>/)?.[0];
+assert(heroBlock,"Missing homepage receipt figure");
+assert.equal(findLink(heroBlock,"Open the exact receipt").href,exactReceipt.href);
+for(const m of appleRoutes.matchAll(/href="(\/claim\/\?[^"]+)" aria-label="Open a recorded buy/g)){
+  const link=new URL(m[1].replaceAll("&amp;","&"),exactReceipt.origin);
+  assert.equal(link.searchParams.get("snapshot"),APPLE_STUDY);
+  assert.equal(link.searchParams.get("window"),"A");
+}
+assert.equal([...appleRoutes.matchAll(/aria-label="Open a recorded buy/g)].length,5);
+assert.match(appleRoutes,/In each of those 12 saved transactions/);
+assert.match(appleHours,/they omit the raw inputs needed to repeat that scan/);
+
+const appleArchive="web/claim/snapshots/"+APPLE_STUDY+"/";
+const packet=JSON.parse(txt(appleArchive+"packet.json"));
+const rawEarly=read(appleArchive+"apple-proof.json");
+const early=verifyAppleEarlyBytes(rawEarly);
+const earlyScope=JSON.parse(txt(appleArchive+"apple-one-hour-denominator.json")).scope;
+assert.deepEqual(verifyAppleOwners(early,packet,earlyScope),{count:12,namedMints:5});
+const changed=new Uint8Array(rawEarly);changed[0]=0;
+assert.throws(()=>verifyAppleEarlyBytes(changed),/digest/);
+for(const mutate of [
+  t=>{t[0].proof.destinationPayout.destinationOwner=t[1].proof.deposit.sourceOwner;},
+  t=>{t[0].proof.destinationRecipientPostRaw="1";},
+  t=>{t[0].proof.receivingStockPostRaw="1";},
+  t=>{t[0].proof.stockTransfersOut[1].amountRaw="1";},
+  t=>{t.pop();}
+]){
+  const e=structuredClone(early);mutate(e.apple.transactions);
+  assert.throws(()=>verifyAppleOwners(e,packet,earlyScope));
+}
+const late=JSON.parse(txt(appleArchive+"apple-late-evidence.json"));
+const pinnedFeed=read("evidence/flow/raw/index.jsonl");
+assert.deepEqual(verifyAppleLater(late,pinnedFeed,packet),{trades:101,buys:47});
+for(const mutate of [
+  l=>{l.buyControls.shift();},
+  l=>{l.rows.find(x=>x.legs?.length).slot++;},
+  l=>{l.rows.find(x=>x.legs?.length).legs[0].outputRaw="1";},
+  l=>{l.buyControls[0].receivingPrePost[0][1][1]="1";}
+]){
+  const e=structuredClone(late);mutate(e);
+  assert.throws(()=>verifyAppleLater(e,pinnedFeed,packet));
+}
+console.log("Apple walkthrough: balanced sections, flagship and five receipts use the same saved study, later 2% link exact, 12 owner and balance checks, 101 later trades and all 47 buy controls reconciled from public saved evidence.");
