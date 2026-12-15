@@ -15,6 +15,20 @@ const usdc = raw => {
 const pin = (window, params) => '/claim/?' +
   new URLSearchParams({snapshot:id, scope:'aaplx', window, ...params}).toString().replaceAll('&', '&amp;');
 const receiptLink = r => pin(r.window, {receipt:r.id}) + '#transactions';
+const clock = iso => '<time datetime="' + iso + '">' + iso.slice(11, 19) + '</time>';
+function observedSpan(summary, window, times) {
+  const sorted = times.slice().sort();
+  assert.equal(sorted.length, summary.buyCount);
+  assert.deepEqual([sorted[0], sorted.at(-1)], [summary.first, summary.last]);
+  for (const iso of sorted) {
+    assert.equal(new Date(iso).toISOString(), iso);
+    assert(Date.parse(iso) >= Date.parse(window.start) && Date.parse(iso) < Date.parse(window.end));
+  }
+  return {
+    range: clock(sorted[0]) + ' to ' + clock(sorted.at(-1)),
+    minutes: String(Math.round((Date.parse(sorted.at(-1)) - Date.parse(sorted[0])) / 60000))
+  };
+}
 
 export function appleHours(claimDir, claim, monday) {
   const entries = JSON.parse(claim.match(/id="claim-archives">([\s\S]*?)<\/script>/)[1]);
@@ -26,7 +40,8 @@ export function appleHours(claimDir, claim, monday) {
   const bytes = read('packet.json');
   assert.equal(createHash('sha256').update(bytes).digest('hex'), entry.sha256);
   const packet = JSON.parse(bytes);
-  assert.deepEqual(packet, appleLateClaim(monday, read('apple-late-evidence.json'), read('apple-late-snapshot.json')));
+  const lateBytes = read('apple-late-evidence.json');
+  assert.deepEqual(packet, appleLateClaim(monday, lateBytes, read('apple-late-snapshot.json')));
   const {A, B} = packet.scopes.aaplx.windows;
   const late = packet.appleLate;
   const receipts = A.receiptIds.map(key => packet.receipts[key]).sort((a,b) => a.ts.localeCompare(b.ts));
@@ -46,6 +61,19 @@ export function appleHours(claimDir, claim, monday) {
   assert.equal(receipts.reduce((n,r) => n + BigInt(r.inputMicroUsdc), 0n), BigInt(A.totalMicroUsdc));
   assert.equal(packet.windows.B.start, '2026-12-14T14:30:00Z');
   assert.equal(packet.windows.B.end, '2026-12-14T15:30:00Z');
+  const earlyBytes = read('apple-one-hour-denominator.json');
+  assert.equal(createHash('sha256').update(earlyBytes).digest('hex'), packet.coverageEvidence.appleEarly.sha256);
+  const earlyScan = JSON.parse(earlyBytes);
+  const earlyBuys = earlyScan.rows.filter(r => r.classification === 'BUY');
+  assert.equal(earlyScan.scope.pool, packet.pools.aaplx.address);
+  assert.equal(earlyScan.verified.decodablePairSwaps, 38);
+  const earlyEvents = observedSpan(A, packet.windows.A, earlyBuys.map(r => r.timeUtc));
+  const laterTimes = JSON.parse(lateBytes).rows.flatMap(r =>
+    (r.legs ?? []).filter(leg => leg.side === 'buy').map(leg => {
+      assert.equal(leg.feedExact, true);
+      return r.timeUtc;
+    }));
+  const laterEvents = observedSpan(B, packet.windows.B, laterTimes);
   const rows = receipts.map(r => {
     const mint = r.trace.destinationMint;
     assert(packet.apple.destinations.some(d => d.mint === mint && d.name === 'Hotd0g'));
@@ -60,6 +88,8 @@ export function appleHours(claimDir, claim, monday) {
   return {
     APPLE_EARLY: pin('A'), APPLE_LATER: pin('B'), APPLE_TEST: pin('B', {threshold:'10'}),
     APPLE_UNKNOWN: receiptLink(merged), APPLE_RECEIPTS: rows, APPLE_FOLDER: folder,
+    APPLE_EARLY_OBSERVED: earlyEvents.range, APPLE_LATER_OBSERVED: laterEvents.range,
+    APPLE_LATER_MINUTES: laterEvents.minutes,
     APPLE_EARLY_INPUT: usdc(A.totalMicroUsdc), APPLE_LATER_INPUT: usdc(B.totalMicroUsdc),
     APPLE_UNRESOLVED: usdc(B.unresolvedMicroUsdc), APPLE_UPPER: upper,
     APPLE_POOL: packet.pools.aaplx.address
