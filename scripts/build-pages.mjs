@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync } from "nod
 import { join } from "node:path";
 import { oracleCard } from "./oracle-card-data.mjs";
 import { buildOracleResearch } from "./build-oracle-research.mjs";
+import { retainImmutableHistory, currentAssetURL } from "./immutable-assets.mjs";
 import { navigationCSS, primaryNavigation, researchNavigation } from "./site-navigation.cjs";
 import {activeMultiplier,displayedAmount,rawVsLaterSupply,readScaleProof,scaleConfigured,SOLANA_SCALE_GUIDE} from "./scaled-display.mjs";
 const oracleShare=oracleCard();
@@ -403,6 +404,8 @@ const copyTree = (from, to) => {
   }
 };
 copyTree("web-src/assets", join(OUT, "assets"));
+retainImmutableHistory(join(OUT,"assets"));
+const POSITION_JS=currentAssetURL("position.js","web-src/assets/position.js",join(OUT,"assets"));
 
 const panelCompanies = [...byCompany.entries()]
   .filter(([, v]) => v.items.some((i) => i.at1000.state === "TWO_WAY"))
@@ -941,7 +944,7 @@ writeFileSync(join(OUT, "size/index.html"), `${head("Size a position", "../")}
 
   ${readFileSync("web-src/position.html","utf8")}
   <script type="application/json" id="pos-data">${JSON.stringify({tokens:JSON.parse(readFileSync("functions/lib/position-tokens.json")),records:JSON.parse(readFileSync("evidence/positions-20261213.json"))}).replaceAll("<","&lt;")}</script>
-  <script src="../assets/position.js?v=${BUILD}" defer></script>
+  <script src="${POSITION_JS}" defer></script>
   <section id="archived-quotes" aria-labelledby="archive-title">
   <p class="kicker quote-kicker">Recorded buy and sell quotes · 12 Dec 2026</p>
   <h2 class="sub-title" id="archive-title">Compare archived round trips</h2>

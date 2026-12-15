@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "legacy": [
+    {
+      "name": "claim.css",
+      "sha256": "4d4bd385186d6d6c190e7d1138662ecedeac6e2d7b3fd7e3969049c179c8af27"
+    },
+    {
+      "name": "claim.mjs",
+      "sha256": "a5ee5c3d66537e0fc155cbf1800dfbae03b910806d2f923e241ee2e8893d8002"
+    },
+    {
+      "name": "position.js",
+      "sha256": "8bb49ee3b13949b057f6413e9ac6e4bd6675b6238fb80ad90ef597f636e04bf5"
+    }
+  ],
+  "content": [
+    {
+      "name": "claim.css",
+      "sha256": "20c712ca977521008914638b71606d54e9f1386960b372fbc09d23de08c6401a"
+    },
+    {
+      "name": "claim.mjs",
+      "sha256": "cd7bb0d4f9bc85ea2b165430225153d99f5877e63400af2ffa13e9835662244c"
+    },
+    {
+      "name": "position.js",
+      "sha256": "ff8cbde276648fe19f3065290a81d5806c0e4fbab93bf4c26c1231d0ee1de887"
+    }
+  ]
+}

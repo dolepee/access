@@ -433,3 +433,13 @@ body {--display:"Georgia","Iowan Old Style",serif;--sans:"Helvetica Neue",Helvet
   .signal-claim .lead h1 {font-size:clamp(40px,10.4vw,57px)}
   .signal-claim .brand svg {width:27px}
 }
+
+.claim-rule{margin:18px 0 22px;padding:14px 16px;border:1px solid #d1c8df;border-radius:4px}
+.claim-rule label{display:block;font-weight:650;margin-bottom:7px}
+.claim-rule input{width:90px;min-height:44px;border:1px solid #6a5680;padding:6px 10px;border-radius:4px;font:inherit}
+.claim-rule button{min-height:44px;margin-left:8px;padding:6px 12px;border:1px solid #42316a;background:#42316a;color:#fff;border-radius:4px;font:inherit}
+.claim-rule p{margin:8px 0 0}
+.claim-rule [aria-invalid=true]{outline:2px solid #953047}
+.claim-rule button:focus-visible,.claim-rule input:focus-visible{outline:3px solid #6a3cbb;outline-offset:2px}
+.claim-rule #claim-verdict:not(:empty){font-weight:650}
+@media(max-width:515px){.signal-claim .pickers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.signal-claim .pickers label:first-child{grid-column:1 / -1}.signal-claim .pickers select{width:100%;min-width:0}}

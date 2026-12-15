@@ -13,13 +13,13 @@
  @media(max-width:420px){.claim-metrics,.claim-receipts{grid-template-columns:1fr 1fr}.claim-controls label{width:100%}.claim dl{display:block}.claim dd{margin-bottom:.5rem}}
 </style></head><body><main id="main" class="claim"><nav aria-label="Access tools"><a href="/">Access home</a> · <a href="/flow/">Volume story</a> · <a href="/flow/check/">Recorded and live pool checker</a></nav>
 <h1>Claim checker</h1><p>Test a market headline against the recorded buys. Change the pool, hour or scope, inspect a real receipt and share what the evidence supports.</p>
-<div class="claim-controls"><label>Scope <select id="claim-scope"></select></label><label>Window <select id="claim-window"></select></label></div>
+<div class="claim-controls"><label>Saved study <select id="claim-study"></select></label><label>Scope <select id="claim-scope"></select></label><label>Window <select id="claim-window"></select></label></div>
 <div id="claim-identity"></div><p class="claim-caption" id="claim-caption"></p>
-<section><h2>Observed input</h2><div id="claim-metrics" class="claim-metrics"></div><h2>How far uncertainty can move the share</h2><div id="claim-bounds"></div></section>
+<section><h2>Observed input</h2><form id="claim-rule"><label>Check a minimum matched share (%) <input id="claim-threshold" inputmode="decimal"></label><button type="submit">Check claim</button><p id="claim-verdict" role="status"></p></form><div id="claim-metrics" class="claim-metrics"></div><h2>How far uncertainty can move the share</h2><div id="claim-bounds"></div></section>
 <section><h2>Compare against the other hour</h2><div id="claim-control"></div><h2>How the conclusion changes without Apple</h2><div id="claim-scope-note"></div></section>
 <div id="claim-case"></div>
 <section><h2>Inspect an example receipt</h2><div id="claim-receipts" class="claim-receipts"></div><div id="claim-receipt" tabindex="-1"></div></section>
 <section><h2>Share a cited finding</h2><button id="claim-copy" type="button">Copy finding and replay link</button> <button id="claim-export" type="button">Download receipt JSON</button><p id="claim-status" role="status"></p></section>
 <details><summary>Sources and limits</summary><div id="claim-source"></div></details>
 <noscript>Enable JavaScript to compare a scope and open a receipt. The recorded study remains available in the Volume story.</noscript>
-</main><script type="application/json" id="claim-data">{{CLAIM_DATA}}</script><script type="module" src="{{CLAIM_JS}}"></script></body></html>
+</main><script type="application/json" id="claim-data">{{CLAIM_DATA}}</script><script type="application/json" id="claim-archives">{{CLAIM_ARCHIVES}}</script><script type="module" src="{{CLAIM_JS}}"></script></body></html>

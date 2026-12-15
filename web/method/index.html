@@ -15,9 +15,28 @@
   <nav class="access-task-nav" aria-label="Main navigation"><a href="/claim/">Check a claim</a><a href="/board/">Find a token</a><a href="/compare/">Compare quotes</a></nav>
 </header>
 <main id="main">
-  <p class="kicker">Method 0.2.0 · observation 12 December 2026, 11:40 UTC</p>
+  <p class="kicker">Saved quote panels and transaction studies</p>
   <h1 class="page-title">Method and limits</h1>
   <p class="standfirst">What we measured, how we measured it, and the places where the measurement stops being trustworthy.</p>
+
+  <h2 class="sub-title">Replay the saved evidence without a key</h2>
+  <p>These commands read the saved evidence, rebuild the site and verify the published records. For later Apple, the public package provides derived receipts and their digest and arithmetic checks; the raw scan inputs needed to rebuild the full review are not included. These commands do not contact a data provider or rewrite the evidence.</p>
+  <pre class="code">git clone -b release/route-evidence https://github.com/dolepee/access
+cd access
+node scripts/build-pages.mjs
+node scripts/verify-routes.mjs
+node scripts/verify-claim-check.mjs
+node scripts/verify-oracle-research.mjs
+node claim-evidence/verify-monday-coverage.mjs .
+node claim-evidence/verify-apple-one-hour.mjs .
+node scripts/audit.mjs</pre>
+  <details>
+    <summary>Optional new capture: your own provider key and a fresh label</summary>
+    <p>This is a fresh provider query, not a replay. Set up a local <code>.env</code> from the credential-free example; never commit it.
+       Give <code>RUN_LABEL</code> a new name. The script refuses existing labels before requesting data and publishes the completed file without replacing any existing path.
+       Use a separate checkout and review the provider’s limits. Nothing is signed or executed.</p>
+    <pre class="code">RUN_LABEL=your-new-capture node --env-file=.env pipeline/panel.mjs</pre>
+  </details>
 
   <h2 class="sub-title">The question</h2>
   <p>If two issuers list the same company on Solana, how much can a holder of either representation still exit at?
@@ -25,17 +44,17 @@
 
   <h2 class="sub-title">What we do</h2>
   <ul class="files">
-    <li>Group mints by underlying company using CoinGecko's RWA identity data, so a comparison is like with like.</li>
+    <li>Group CoinGecko RWA mappings by reported company name, then pin the exact issuer mints. A matching name does not establish equal rights or interchangeability.</li>
     <li>Quote a buy on Jupiter V2 <code>order</code> with no taker, at 100 and 1,000 USDC.</li>
     <li>Feed the exact <code>outAmount</code> from that quote into a reverse quote back to USDC.</li>
-    <li>Repeat every Ondo buy with <code>excludeRouters=jupiterz</code>, then repeat the default request, so the reader sees the quote stop and return.</li>
+    <li>Repeat every Ondo buy with <code>excludeRouters=jupiterz</code>, then repeat the default request, distinguishing returned and unavailable quotes without attributing a cause.</li>
     <li>Read supply, decimals, token program and scaled-amount configuration over Solana RPC.</li>
-    <li>Flag a quoted buy whose output exceeds observed supply, and exclude it from the headline count.</li>
+    <li>Flag an output against a separately observed supply where available. Without an exact quote-time supply record this is a screening signal, not historical verification.</li>
   </ul>
 
   <h2 class="sub-title">What we record but do not use</h2>
   <ul class="files">
-    <li><strong>Scaled-amount multipliers.</strong> Every one of the 24 panel mints is Token-2022 and every one carries a scaled-UI config; 13 have a multiplier other than 1. The multiplier is read from the mint, shown per asset, and applied when converting a raw buy output into displayed units. The reference premium therefore uses the multiplier-corrected unit price; the USDC return does not need it, because both legs are quoted in USDC.</li>
+    <li><strong>Scaled-amount multipliers.</strong> All 24 archived panel mints are Token-2022 and have scaled-UI settings. For the two recorded quote panels, a separately reconstructed activation schedule matches the archived settings. It yields 14 active non-unit multipliers and changes 28 displayed quantities, not raw outputs or USDC returns. Quote-time supply is unavailable. The later CoinGecko price snapshot has unverified unit comparability and is not used to quote a reference premium.</li>
     <li><strong>Issuer identity.</strong> Mints come from CoinGecko's RWA mappings, then the mint authority is read onchain. The 24 panel mints fall into exactly two authority clusters of twelve, one per issuer, which is recorded on every asset page and on the evidence page.</li>
     <li><strong>Pause state.</strong> Read live from each mint's pausable extension and shown as yes or no. None of the panel mints was paused on 12 December.</li>
     <li><strong>Issuer eligibility rules.</strong> Not verified against issuer catalogues for this run. We therefore say "issuer-only representation" at most, never "requires KYC", unless the issuer's own catalogue was checked.</li>
@@ -55,25 +74,15 @@
     <li>Not an execution. Nothing is signed or settled and no wallet is connected anywhere on this site.</li>
     <li>Not a simulation of proceeds. Two sequential quotes cannot measure how a real first leg would move the market, nor network fees, nor eligibility.</li>
     <li>Not a verdict on a security. The return measures quoted friction on Solana, not the value of the underlying share.</li>
-    <li>Not a market-wide estimate. The matched panel is a frozen list of twelve companies; <code>pipeline/panel.mjs</code> defaults to the first twelve alphabetically unless <code>PANEL_LIST</code> overrides it. The census is a separate, larger list and is labelled as such wherever it appears.</li>
+    <li>Not a market-wide estimate. The Monday panel matches twelve companies from the released Saturday panel. The roster was pinned afterward and does not establish a pre-quote lock. The census is a separate, larger list and is labelled as such wherever it appears.</li>
     <li>Not unexamined. An adversarial pass runs inside the audit — duplicate mints, zero-supply mints, above-supply buys, scale multipliers, books routable at 100 but not 1,000, and any KYC claim — and fails the build if one stops holding.</li>
   </ul>
 
   <h2 class="sub-title">The Saturday caveat</h2>
-  <p>This run happened on a Saturday. Ondo instruments operate a 24/5 schedule, so some absences are market hours rather than
-     permanent. The identical panel re-runs during US market hours on Monday and is published beside this one. The comparison is the
-     finding; neither snapshot is.</p>
+  <p>The paired panels were collected on Saturday and Monday. Hours, liquidity and routing may all affect availability; the two sessions cannot isolate cause. The later repeat was matched to the released Saturday issuer roster, not to the two earlier exploratory Saturday rosters.</p>
 
   <h2 class="sub-title">Extreme returns</h2>
-  <p>A return of a few percent usually means a thin or mispriced pool rather than a market refusing to buy back. Route and pool depth
-     appear on every row so the reader can judge. We do not describe these as losses, because nothing was executed.</p>
-
-  <h2 class="sub-title">Reproduce</h2>
-  <pre class="code">git clone https://github.com/dolepee/access
-cd access
-node pipeline/panel.mjs        # quotes the panel, writes evidence/panel-*.json
-node scripts/build-pages.mjs   # regenerates every page
-node scripts/verify.mjs        # audits published numbers against the evidence</pre>
+  <p>A low quoted return is an observation, not a loss or an explanation. Saved issuer quotes and the separately timed chain trades describe different events. No eligible quote and execution pair was found in the saved comparison.</p>
 
   <h2 class="sub-title">Data and attribution</h2>
   <p>Identity, grouping, pool observations and reference prices from <a href="https://www.coingecko.com" rel="noopener">CoinGecko</a>.

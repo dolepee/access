@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "archives": [
+    {
+      "label": "Monday · four pools",
+      "id": "monday-v1-175db1fb63ea-5434a2-5be6744c-f332315b",
+      "files": {
+        "packet.json": "eac62024989845b821ce2f3ddc71f6495dec6198de8cf67e18de3c884121a127",
+        "apple-proof.json": "5be6744cb51f7f6aac087e76e299a11dd6f3a825a033627abfdd24f3ce56f0c6",
+        "monday-coverage.json": "01d415f6233db37a1633d3e4fe09c4ec4ab3af421f9499aa2dd075482a6fbd46",
+        "apple-one-hour-denominator.json": "ea95119f9ee10cfc93f74d9111082fe857fcde16806bd71cec4e2342c5062b61",
+        "tsla-definition-proof.json": "f332315b76aee7056817c5ce45e612f82b63aacc6e5ef478fcc9c56a7e7903ed"
+      }
+    },
+    {
+      "label": "Sunday · Tesla",
+      "id": "sunday-v1-631b897b3e28f7967a3a4e05",
+      "files": {
+        "packet.json": "f5209c5a29bb3396c54e8bcfe7502036d7143cbec04ed9ee38b2b8d059c21aab"
+      }
+    },
+    {
+      "label": "Apple · two checked hours",
+      "id": "apple-v1-9703618e7cd1349ca891c8b9",
+      "files": {
+        "apple-proof.json": "5be6744cb51f7f6aac087e76e299a11dd6f3a825a033627abfdd24f3ce56f0c6",
+        "apple-one-hour-denominator.json": "ea95119f9ee10cfc93f74d9111082fe857fcde16806bd71cec4e2342c5062b61",
+        "monday-coverage.json": "01d415f6233db37a1633d3e4fe09c4ec4ab3af421f9499aa2dd075482a6fbd46",
+        "apple-late-evidence.json": "9703618e7cd1349ca891c8b9808c744055335fdfb1f79a4a3b490dfc64362d77",
+        "apple-late-snapshot.json": "0991f891000c8de24f2e6654987445481ec659c6203ab201746f484de7d210ce",
+        "packet.json": "8133cb3a4a2af1044b540ea34f6d818a8250cb247b0f23216bcb10562654e07b"
+      }
+    }
+  ]
+}

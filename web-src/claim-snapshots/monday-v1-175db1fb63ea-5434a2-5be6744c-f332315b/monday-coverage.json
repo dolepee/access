@@ -1,0 +1,905 @@
+{
+  "schemaVersion": "access-fixed-study-coverage/1",
+  "baselineCommit": "f7d645b86785cb84a8fd38a8510360fb8e7b087f",
+  "sources": {
+    "docs/PREREGISTRATION.md": {
+      "gitBlob": "7c85cdb996415496ffe2a70ee99febd90faa162a",
+      "url": "https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/docs/PREREGISTRATION.md"
+    },
+    "docs/PREREGISTRATION-AMENDMENT-1.md": {
+      "gitBlob": "4979aa8e5988d1e03425335f267c30c1a76001a6",
+      "url": "https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/docs/PREREGISTRATION-AMENDMENT-1.md"
+    },
+    "docs/PREREGISTRATION-AMENDMENT-2.md": {
+      "gitBlob": "63e685ae46362281ed115cd31cb6f0dda6943f85",
+      "url": "https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/docs/PREREGISTRATION-AMENDMENT-2.md"
+    },
+    "evidence/flow/prereg-pools.json": {
+      "gitBlob": "b162f143ba3c2878d0a3145fac38c59c9bd587c4",
+      "url": "https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/evidence/flow/prereg-pools.json"
+    },
+    "evidence/flow/raw/index.jsonl": {
+      "gitBlob": "af66b03271d48369c0121f58ab32089227911060",
+      "url": "https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/evidence/flow/raw/index.jsonl"
+    },
+    "evidence/flow/raw-rpc/index.jsonl": {
+      "gitBlob": "8da1efc9a9a8dc9a4a2ac919b22ff7fa6d99ee1e",
+      "url": "https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/evidence/flow/raw-rpc/index.jsonl"
+    },
+    "evidence/flow/raw-rpc/seen.txt": {
+      "gitBlob": "54a3448525d2a1ff6c74540dd7a75af9da548c17",
+      "url": "https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/evidence/flow/raw-rpc/seen.txt"
+    },
+    "evidence/flow/classification.json": {
+      "gitBlob": "89c19a3e5d4bfe5de67482be8a008c08ca43570d",
+      "url": "https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/evidence/flow/classification.json"
+    },
+    "evidence/flow/routes.json": {
+      "gitBlob": "e6ce90f9d126bb592518ccfbe8c502b1e9b7cb09",
+      "url": "https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/evidence/flow/routes.json"
+    },
+    "evidence/panel-list.json": {
+      "gitBlob": "8801730a7dfa327b9474a81289f25755e5d94487",
+      "url": "https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/evidence/panel-list.json"
+    },
+    "evidence/panel-saturday.json": {
+      "gitBlob": "eccf2f13c8988a9ee7ca3f8c4902038b47b38dc1",
+      "url": "https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/evidence/panel-saturday.json"
+    },
+    "evidence/panel-monday.json": {
+      "gitBlob": "326593ff91970998d1bf9bc43dcde7bae451aaa8",
+      "url": "https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/evidence/panel-monday.json"
+    },
+    "evidence/comparison.json": {
+      "gitBlob": "8317353f7e4a42b7a1d492c82df75e6acd4ceb03",
+      "url": "https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/evidence/comparison.json"
+    },
+    "scripts/flow-capture.mjs": {
+      "gitBlob": "c77eaff6d0a73b76f74acddabc5c19b296b011b7",
+      "url": "https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/scripts/flow-capture.mjs"
+    },
+    "scripts/flow-capture-rpc.mjs": {
+      "gitBlob": "313ae9bdf91d7b8e0f0554a04f91b14e9f47762f",
+      "url": "https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/scripts/flow-capture-rpc.mjs"
+    },
+    "web-src/assets/trace.js": {
+      "gitBlob": "c33a541e85d6318a56f95c937fdf553b83038af2",
+      "url": "https://github.com/dolepee/access/blob/f7d645b86785cb84a8fd38a8510360fb8e7b087f/web-src/assets/trace.js"
+    }
+  },
+  "scope": {
+    "windowA": {
+      "startUtc": "2026-12-14T10:30:00.000Z",
+      "endExclusiveUtc": "2026-12-14T11:30:00.000Z"
+    },
+    "windowB": {
+      "startUtc": "2026-12-14T14:30:00.000Z",
+      "endExclusiveUtc": "2026-12-14T15:30:00.000Z"
+    },
+    "primary": [
+      "tslax",
+      "nvdax"
+    ],
+    "exploratory": [
+      "aaplx",
+      "orclx"
+    ],
+    "poolRoster": {
+      "tslax": {
+        "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+        "chosen": {
+          "address": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+          "name": "TSLAx / USDC",
+          "reserve": 1905740.3183
+        },
+        "considered": [
+          {
+            "address": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+            "name": "TSLAx / USDC",
+            "reserve": 1905740.3183
+          },
+          {
+            "address": "HHQUnUbmWLrYzkscDY1C3deEFbGtiGBGoHjpANogmvum",
+            "name": "TSLAx / USDC",
+            "reserve": 304340.9704
+          },
+          {
+            "address": "6FQQyf7UcyU86TZC1cmAcfC4a18SJyDggEKtQfTJWmfs",
+            "name": "TSLAx / USDC",
+            "reserve": 133549.3233
+          },
+          {
+            "address": "9p7abUFv31ycgu9kckvnoqMMvBy67dqTDM2m6HP9xokN",
+            "name": "TSLAx / USDC",
+            "reserve": 47585.7393
+          }
+        ]
+      },
+      "nvdax": {
+        "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+        "chosen": {
+          "address": "49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6",
+          "name": "NVDAx / USDC",
+          "reserve": 2361962.4546
+        },
+        "considered": [
+          {
+            "address": "49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6",
+            "name": "NVDAx / USDC",
+            "reserve": 2361962.4546
+          },
+          {
+            "address": "GjLusGo2z3mnXPmebhhNt9ocMDJgfdxrDFctVF8Ev3Kg",
+            "name": "NVDAx / USDC",
+            "reserve": 195913.268
+          },
+          {
+            "address": "6R4r93V5fcMzc13CL2enEepDSYcr4Qx3ptZBDwudTXCo",
+            "name": "NVDAx / USDC",
+            "reserve": 127774.6939
+          },
+          {
+            "address": "8Xx3VeN92DsZksHs2nXMiJUcR5JBofqmbXqacoeUTj2g",
+            "name": "NVDAx / USDC",
+            "reserve": 66790.8671
+          },
+          {
+            "address": "4KqQN6u1pFKroFE2jVEhoepAMRKPcuAzWVDCgm9zRBYN",
+            "name": "NVDAx / USDC",
+            "reserve": 54036.0265
+          }
+        ]
+      },
+      "aaplx": {
+        "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+        "chosen": {
+          "address": "CKwJZwm7oj3nu4653N1EpDrqXbXAYXoPFiPeEnLouF8y",
+          "name": "AAPLx / USDC",
+          "reserve": 283643.6425
+        },
+        "considered": [
+          {
+            "address": "CKwJZwm7oj3nu4653N1EpDrqXbXAYXoPFiPeEnLouF8y",
+            "name": "AAPLx / USDC",
+            "reserve": 283643.6425
+          },
+          {
+            "address": "ApniVWuZbZoruTAJdyJcLBA4AVw4DKGdV5fHxo6qrAZT",
+            "name": "AAPLx / USDC",
+            "reserve": 258258.1985
+          },
+          {
+            "address": "EHdow7Yhmr1ac8Qff9Co1LhSosr38puA6zLd4cbJLdpV",
+            "name": "AAPLx / USDC",
+            "reserve": 34228.3007
+          },
+          {
+            "address": "9ZzFS5poUyyd1BMogv9LmcihFvC7KTBC1mioTDtnCuGB",
+            "name": "AAPLx / USDC",
+            "reserve": 17207.7893
+          },
+          {
+            "address": "Djdm88bGU5NLHvMEWCZqsbLGd28vL8KeS2mxejTnPzoW",
+            "name": "AAPLx / USDC",
+            "reserve": 12382.439
+          }
+        ]
+      },
+      "orclx": {
+        "mint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL",
+        "chosen": {
+          "address": "GWjPMHYsmdosbMCPx14N627qf5WhpaxAwNBRCfqP9CM9",
+          "name": "ORCLx / USDC",
+          "reserve": 10352.3272
+        },
+        "considered": [
+          {
+            "address": "GWjPMHYsmdosbMCPx14N627qf5WhpaxAwNBRCfqP9CM9",
+            "name": "ORCLx / USDC",
+            "reserve": 10352.3272
+          },
+          {
+            "address": "GKkhPDvEgCxdD28SWL5vmaESL375pquwevTkp17kWTLt",
+            "name": "ORCLx / USDC",
+            "reserve": 567.3113
+          },
+          {
+            "address": "Gv1aca3AFiGatT1KCRdsdgon41Q4RgmKBPUoF4Wrui2b",
+            "name": "ORCLx / USDC",
+            "reserve": 494.5524
+          },
+          {
+            "address": "JDZute66JX6JxnB3oUAKXDVL3PiHeBjFiuRic5AxXBgu",
+            "name": "ORCLx / USDC",
+            "reserve": 462.6952
+          },
+          {
+            "address": "Gfz5mufn8gDUucKHNMFmNYRHfGnG1ES3xitHMwtFqEo1",
+            "name": "ORCLx / USDC",
+            "reserve": 3.9356
+          }
+        ]
+      }
+    },
+    "rule": "Highest recorded reserve among enumerated same-pair candidates in saved roster. Do not generalize to every venue."
+  },
+  "provenance": {
+    "fixedRoster": {
+      "commit": "92ff49eeac926f82cfbe608979b66b0094e626e9",
+      "committedAtUtc": "2026-12-13T13:08:22Z",
+      "url": "https://github.com/dolepee/access/commit/92ff49eeac926f82cfbe608979b66b0094e626e9",
+      "description": "Original fixed windows and pool selection recorded; public push time not independently established by unsigned Git metadata.",
+      "githubSignatureVerified": false
+    },
+    "primaryAmendment": {
+      "commit": "54bd73dac4a2327d7c7b73c20ed41c37e49da0e3",
+      "committedAtUtc": "2026-12-13T13:13:28Z",
+      "url": "https://github.com/dolepee/access/commit/54bd73dac4a2327d7c7b73c20ed41c37e49da0e3",
+      "description": "Primary TSLAx/NVDAx versus exploratory AAPLx/ORCLx; signed publisher time not established.",
+      "githubSignatureVerified": false
+    },
+    "classifierSourceMatch": {
+      "commit": "0f9225f8287b678d78ebe16c4abc582e997d7f62",
+      "authoredAtUtc": "2026-12-13T20:43:25Z",
+      "identicalTraceBlob": "c33a541e85d6318a56f95c937fdf553b83038af2",
+      "githubPr": "https://github.com/dolepee/access/pull/1",
+      "mergedAtUtc": "2026-12-14T11:14:48Z",
+      "note": "Final trace.js bytes match a PR head's Sunday-dated commit. The verifier cannot independently establish when those exact bytes were publicly pushed. It merged during A."
+    },
+    "finalDefinitions": {
+      "commit": "ef15223a81b1ee467d7ee7f5bfcf49275f9483b3",
+      "committedAtUtc": "2026-12-14T11:28:00Z",
+      "url": "https://github.com/dolepee/access/commit/ef15223a81b1ee467d7ee7f5bfcf49275f9483b3",
+      "description": "Final three-state document committed during A; it must not be described as publicly preregistered before both windows.",
+      "githubSignatureVerified": true
+    },
+    "earlierExploratoryQuoteRuns": [
+      {
+        "commit": "83e444bd7602194890cdff0962e66d756ee25abb",
+        "quotedAtUtc": "2026-12-12T11:30Z"
+      },
+      {
+        "commit": "c5c16816efaa4f88e18c9c52989e45f29438139d",
+        "quotedAtUtc": "2026-12-12T11:37:43.874Z"
+      }
+    ],
+    "releasedSaturdayQuoteRun": {
+      "commit": "0be8903e7b1e61ec3bfa52697f8b30ee847d5197",
+      "quotePanelAtUtc": "2026-12-12T11:40:17.320Z"
+    },
+    "quoteRosterFile": {
+      "commit": "d06a10155f327fcc748cf782085c2baa3adf82d6",
+      "committedAtUtc": "2026-12-14T16:57:33Z",
+      "url": "https://github.com/dolepee/access/commit/d06a10155f327fcc748cf782085c2baa3adf82d6",
+      "description": "Explicit pinned roster file committed after Monday quotes; not proof of selection before all prior observations.",
+      "githubSignatureVerified": false
+    },
+    "matchedQuoteKeys": 48,
+    "matchedQuoteCompanies": 12,
+    "comparisonBuckets": {
+      "changed": 37,
+      "unchanged": 9,
+      "gained": 2
+    },
+    "retrospectiveCase": "Apple flagged exploratory before capture; chain controls and observation-specific outcome were verified later. No shared original rows, definitions, or time labels changed."
+  },
+  "coverage": {
+    "rowKey": [
+      "ticker",
+      "window",
+      "pool",
+      "signature",
+      "slot",
+      "UTC",
+      "inputMint",
+      "outputMint",
+      "inputRaw6",
+      "outputRaw8"
+    ],
+    "denominator": "Saved Solana RPC buy index only. Separate index lacks an independent inventory of all completed and failed reads. Not total market coverage.",
+    "feedMatchesByCount": {
+      "A": {
+        "numerator": 275,
+        "denominator": 275
+      },
+      "B": {
+        "numerator": 2282,
+        "denominator": 2291
+      },
+      "both": {
+        "numerator": 2557,
+        "denominator": 2566
+      }
+    },
+    "feedMatchesByMicroUsdc": {
+      "A": {
+        "numerator": "43104528014",
+        "denominator": "43104528014"
+      },
+      "B": {
+        "numerator": "634575980433",
+        "denominator": "637598393680"
+      },
+      "both": {
+        "numerator": "677680508447",
+        "denominator": "680702921694"
+      }
+    },
+    "sourceTotalRows": {
+      "feedAllTrades": 5019,
+      "strictClassifiedFeedBuyRows": 2557,
+      "availableRpcBuyRows": 2566,
+      "seenSignatureFileLines": 8223,
+      "seenSignatureFileUnique": 7672
+    },
+    "byPoolWindow": [
+      {
+        "ticker": "tslax",
+        "window": "A",
+        "feedTradeCountAllSides": 105,
+        "feedBuyCount": 85,
+        "chainBuyCount": 85,
+        "matchedBuyCount": 85,
+        "feedMicroUsdc": "12352943728",
+        "chainMicroUsdc": "12352943728",
+        "matchedMicroUsdc": "12352943728",
+        "firstSavedFeedTradeUtc": "2026-12-14T10:30:13.000Z",
+        "lastSavedFeedTradeUtc": "2026-12-14T11:27:59.000Z",
+        "firstSavedPositiveWriteUtc": "2026-12-14T10:33:15.774Z",
+        "lastSavedPositiveWriteUtc": "2026-12-14T11:30:16.648Z"
+      },
+      {
+        "ticker": "tslax",
+        "window": "B",
+        "feedTradeCountAllSides": 2278,
+        "feedBuyCount": 1112,
+        "chainBuyCount": 1121,
+        "matchedBuyCount": 1112,
+        "feedMicroUsdc": "375801271481",
+        "chainMicroUsdc": "378823684728",
+        "matchedMicroUsdc": "375801271481",
+        "firstSavedFeedTradeUtc": "2026-12-14T14:30:00.000Z",
+        "lastSavedFeedTradeUtc": "2026-12-14T15:28:08.000Z",
+        "firstSavedPositiveWriteUtc": "2026-12-14T14:30:12.540Z",
+        "lastSavedPositiveWriteUtc": "2026-12-14T15:28:22.689Z"
+      },
+      {
+        "ticker": "nvdax",
+        "window": "A",
+        "feedTradeCountAllSides": 262,
+        "feedBuyCount": 178,
+        "chainBuyCount": 178,
+        "matchedBuyCount": 178,
+        "feedMicroUsdc": "29219201666",
+        "chainMicroUsdc": "29219201666",
+        "matchedMicroUsdc": "29219201666",
+        "firstSavedFeedTradeUtc": "2026-12-14T10:30:10.000Z",
+        "lastSavedFeedTradeUtc": "2026-12-14T11:28:24.000Z",
+        "firstSavedPositiveWriteUtc": "2026-12-14T10:33:17.896Z",
+        "lastSavedPositiveWriteUtc": "2026-12-14T11:30:19.766Z"
+      },
+      {
+        "ticker": "nvdax",
+        "window": "B",
+        "feedTradeCountAllSides": 2229,
+        "feedBuyCount": 1121,
+        "chainBuyCount": 1121,
+        "matchedBuyCount": 1121,
+        "feedMicroUsdc": "251854951430",
+        "chainMicroUsdc": "251854951430",
+        "matchedMicroUsdc": "251854951430",
+        "firstSavedFeedTradeUtc": "2026-12-14T14:30:00.000Z",
+        "lastSavedFeedTradeUtc": "2026-12-14T15:29:37.000Z",
+        "firstSavedPositiveWriteUtc": "2026-12-14T14:30:14.701Z",
+        "lastSavedPositiveWriteUtc": "2026-12-14T15:30:25.018Z"
+      },
+      {
+        "ticker": "aaplx",
+        "window": "A",
+        "feedTradeCountAllSides": 38,
+        "feedBuyCount": 12,
+        "chainBuyCount": 12,
+        "matchedBuyCount": 12,
+        "feedMicroUsdc": "1532382620",
+        "chainMicroUsdc": "1532382620",
+        "matchedMicroUsdc": "1532382620",
+        "firstSavedFeedTradeUtc": "2026-12-14T10:57:38.000Z",
+        "lastSavedFeedTradeUtc": "2026-12-14T11:18:27.000Z",
+        "firstSavedPositiveWriteUtc": "2026-12-14T11:00:25.577Z",
+        "lastSavedPositiveWriteUtc": "2026-12-14T11:21:20.148Z"
+      },
+      {
+        "ticker": "aaplx",
+        "window": "B",
+        "feedTradeCountAllSides": 101,
+        "feedBuyCount": 47,
+        "chainBuyCount": 47,
+        "matchedBuyCount": 47,
+        "feedMicroUsdc": "6793459768",
+        "chainMicroUsdc": "6793459768",
+        "matchedMicroUsdc": "6793459768",
+        "firstSavedFeedTradeUtc": "2026-12-14T14:30:47.000Z",
+        "lastSavedFeedTradeUtc": "2026-12-14T15:24:02.000Z",
+        "firstSavedPositiveWriteUtc": "2026-12-14T14:31:16.565Z",
+        "lastSavedPositiveWriteUtc": "2026-12-14T15:24:27.086Z"
+      },
+      {
+        "ticker": "orclx",
+        "window": "A",
+        "feedTradeCountAllSides": 2,
+        "feedBuyCount": 0,
+        "chainBuyCount": 0,
+        "matchedBuyCount": 0,
+        "feedMicroUsdc": "0",
+        "chainMicroUsdc": "0",
+        "matchedMicroUsdc": "0",
+        "firstSavedFeedTradeUtc": "2026-12-14T10:32:21.000Z",
+        "lastSavedFeedTradeUtc": "2026-12-14T10:37:43.000Z",
+        "firstSavedPositiveWriteUtc": "2026-12-14T10:33:21.996Z",
+        "lastSavedPositiveWriteUtc": "2026-12-14T10:42:27.018Z"
+      },
+      {
+        "ticker": "orclx",
+        "window": "B",
+        "feedTradeCountAllSides": 4,
+        "feedBuyCount": 2,
+        "chainBuyCount": 2,
+        "matchedBuyCount": 2,
+        "feedMicroUsdc": "126297754",
+        "chainMicroUsdc": "126297754",
+        "matchedMicroUsdc": "126297754",
+        "firstSavedFeedTradeUtc": "2026-12-14T14:30:44.000Z",
+        "lastSavedFeedTradeUtc": "2026-12-14T14:45:08.000Z",
+        "firstSavedPositiveWriteUtc": "2026-12-14T14:31:18.388Z",
+        "lastSavedPositiveWriteUtc": "2026-12-14T14:45:18.196Z"
+      }
+    ],
+    "lateTeslaRpcOnly": [
+      {
+        "sig": "2wSjD1buAZauCx38KAo8Mnt1WyfcanYWXDAecpzoHe4uasUE4SvyesWZW6HuMR51R5ihfcCZ5F8hhkt9tqospxaN",
+        "slot": 481444721,
+        "timeUtc": "2026-12-14T14:35:31.000Z",
+        "inputMicroUsdc": "131587202",
+        "stockRaw": "35924813",
+        "sourcePool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+        "source": "SOLANA_FINALIZED_RPC",
+        "classification": "NO_ONWARD_FROM_RECEIVING_ACCOUNT",
+        "explorerUrl": "https://explorer.solana.com/tx/2wSjD1buAZauCx38KAo8Mnt1WyfcanYWXDAecpzoHe4uasUE4SvyesWZW6HuMR51R5ihfcCZ5F8hhkt9tqospxaN",
+        "proof": {
+          "deposit": {
+            "frame": "3:0",
+            "h": 2,
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "source": "ArwpdfBciGYoxVFbJKKqEmhLbtCjZk9sy9Be3VLvrUtL",
+            "destination": "8JyAULXLSRjxAmzE2MfrgeHhTg8J1DRMqas1gaRn85ot",
+            "sourceOwner": "Hasda78TSaT9bjiPxDBvP4GpohFpP3TDTaJEcCYK5kyN",
+            "destinationOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+            "amountRaw": "131587202"
+          },
+          "stockReceipt": {
+            "frame": "3:1",
+            "h": 2,
+            "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+            "source": "CYfaMvz6ft1YahGnetsGP3E8GWkURdJcDSzfihGrH8Qo",
+            "destination": "7mNPKBRXbt3mgUvxHvGmD27K5HVcyQ1AYens6TM53BsN",
+            "sourceOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+            "destinationOwner": "Hasda78TSaT9bjiPxDBvP4GpohFpP3TDTaJEcCYK5kyN",
+            "amountRaw": "35924813"
+          },
+          "receivingStockIncoming": [
+            {
+              "frame": "3:1",
+              "h": 2,
+              "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+              "source": "CYfaMvz6ft1YahGnetsGP3E8GWkURdJcDSzfihGrH8Qo",
+              "destination": "7mNPKBRXbt3mgUvxHvGmD27K5HVcyQ1AYens6TM53BsN",
+              "sourceOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+              "destinationOwner": "Hasda78TSaT9bjiPxDBvP4GpohFpP3TDTaJEcCYK5kyN",
+              "amountRaw": "35924813"
+            }
+          ],
+          "receivingStockOutgoing": [],
+          "receivingStockPreRaw": "16246511501",
+          "receivingStockPostRaw": "16282436314"
+        }
+      },
+      {
+        "sig": "3AAHKG4FYwQjHnVSAi6YGQ66hvb1MzcNQYFkP8K6HDJh139oKChTN4AtPHpQza3GnNgcXRo2Q5ZMKPjtX4mebVYt",
+        "slot": 481444720,
+        "timeUtc": "2026-12-14T14:35:31.000Z",
+        "inputMicroUsdc": "131650795",
+        "stockRaw": "35944027",
+        "sourcePool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+        "source": "SOLANA_FINALIZED_RPC",
+        "classification": "NO_ONWARD_FROM_RECEIVING_ACCOUNT",
+        "explorerUrl": "https://explorer.solana.com/tx/3AAHKG4FYwQjHnVSAi6YGQ66hvb1MzcNQYFkP8K6HDJh139oKChTN4AtPHpQza3GnNgcXRo2Q5ZMKPjtX4mebVYt",
+        "proof": {
+          "deposit": {
+            "frame": "3:0",
+            "h": 2,
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "source": "ArwpdfBciGYoxVFbJKKqEmhLbtCjZk9sy9Be3VLvrUtL",
+            "destination": "8JyAULXLSRjxAmzE2MfrgeHhTg8J1DRMqas1gaRn85ot",
+            "sourceOwner": "Hasda78TSaT9bjiPxDBvP4GpohFpP3TDTaJEcCYK5kyN",
+            "destinationOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+            "amountRaw": "131650795"
+          },
+          "stockReceipt": {
+            "frame": "3:1",
+            "h": 2,
+            "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+            "source": "CYfaMvz6ft1YahGnetsGP3E8GWkURdJcDSzfihGrH8Qo",
+            "destination": "7mNPKBRXbt3mgUvxHvGmD27K5HVcyQ1AYens6TM53BsN",
+            "sourceOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+            "destinationOwner": "Hasda78TSaT9bjiPxDBvP4GpohFpP3TDTaJEcCYK5kyN",
+            "amountRaw": "35944027"
+          },
+          "receivingStockIncoming": [
+            {
+              "frame": "3:1",
+              "h": 2,
+              "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+              "source": "CYfaMvz6ft1YahGnetsGP3E8GWkURdJcDSzfihGrH8Qo",
+              "destination": "7mNPKBRXbt3mgUvxHvGmD27K5HVcyQ1AYens6TM53BsN",
+              "sourceOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+              "destinationOwner": "Hasda78TSaT9bjiPxDBvP4GpohFpP3TDTaJEcCYK5kyN",
+              "amountRaw": "35944027"
+            }
+          ],
+          "receivingStockOutgoing": [],
+          "receivingStockPreRaw": "16210567474",
+          "receivingStockPostRaw": "16246511501"
+        }
+      },
+      {
+        "sig": "2XKdAxiWMKyiTDWGSWJbWXm8UrnLkaWwqqspxq37SFHun1gRuu1zsnL2dRhhp2B7LpWVdEeE8G9Z6uZWdJnNR8xb",
+        "slot": 481444720,
+        "timeUtc": "2026-12-14T14:35:31.000Z",
+        "inputMicroUsdc": "692321371",
+        "stockRaw": "189051918",
+        "sourcePool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+        "source": "SOLANA_FINALIZED_RPC",
+        "classification": "NO_ONWARD_FROM_RECEIVING_ACCOUNT",
+        "explorerUrl": "https://explorer.solana.com/tx/2XKdAxiWMKyiTDWGSWJbWXm8UrnLkaWwqqspxq37SFHun1gRuu1zsnL2dRhhp2B7LpWVdEeE8G9Z6uZWdJnNR8xb",
+        "proof": {
+          "deposit": {
+            "frame": "4:1",
+            "h": 3,
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "source": "5zC6iDXcyQJLbXFENPbRBsvPi8iAbKSnWfwvXjocqGt6",
+            "destination": "8JyAULXLSRjxAmzE2MfrgeHhTg8J1DRMqas1gaRn85ot",
+            "sourceOwner": "A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk",
+            "destinationOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+            "amountRaw": "692321371"
+          },
+          "stockReceipt": {
+            "frame": "4:2",
+            "h": 3,
+            "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+            "source": "CYfaMvz6ft1YahGnetsGP3E8GWkURdJcDSzfihGrH8Qo",
+            "destination": "4jjdUBbBbQzjQqFjpckKG67J6Z5ujuJW4Ktdqq2dLxPm",
+            "sourceOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+            "destinationOwner": "A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk",
+            "amountRaw": "189051918"
+          },
+          "receivingStockIncoming": [
+            {
+              "frame": "4:2",
+              "h": 3,
+              "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+              "source": "CYfaMvz6ft1YahGnetsGP3E8GWkURdJcDSzfihGrH8Qo",
+              "destination": "4jjdUBbBbQzjQqFjpckKG67J6Z5ujuJW4Ktdqq2dLxPm",
+              "sourceOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+              "destinationOwner": "A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk",
+              "amountRaw": "189051918"
+            }
+          ],
+          "receivingStockOutgoing": [],
+          "receivingStockPreRaw": "10598297997",
+          "receivingStockPostRaw": "10787349915"
+        }
+      },
+      {
+        "sig": "3QwZkZgMpNZ4ArKt8d7KLZCnvAxjmoVQjoeByNPciCU3k8i8ECxhvy48dufQJ5p95rKjAcsKKYhtuhbY3tqTZu2a",
+        "slot": 481444720,
+        "timeUtc": "2026-12-14T14:35:31.000Z",
+        "inputMicroUsdc": "268611344",
+        "stockRaw": "73363431",
+        "sourcePool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+        "source": "SOLANA_FINALIZED_RPC",
+        "classification": "NO_ONWARD_FROM_RECEIVING_ACCOUNT",
+        "explorerUrl": "https://explorer.solana.com/tx/3QwZkZgMpNZ4ArKt8d7KLZCnvAxjmoVQjoeByNPciCU3k8i8ECxhvy48dufQJ5p95rKjAcsKKYhtuhbY3tqTZu2a",
+        "proof": {
+          "deposit": {
+            "frame": "4:1",
+            "h": 3,
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "source": "5zC6iDXcyQJLbXFENPbRBsvPi8iAbKSnWfwvXjocqGt6",
+            "destination": "8JyAULXLSRjxAmzE2MfrgeHhTg8J1DRMqas1gaRn85ot",
+            "sourceOwner": "A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk",
+            "destinationOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+            "amountRaw": "268611344"
+          },
+          "stockReceipt": {
+            "frame": "4:2",
+            "h": 3,
+            "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+            "source": "CYfaMvz6ft1YahGnetsGP3E8GWkURdJcDSzfihGrH8Qo",
+            "destination": "4jjdUBbBbQzjQqFjpckKG67J6Z5ujuJW4Ktdqq2dLxPm",
+            "sourceOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+            "destinationOwner": "A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk",
+            "amountRaw": "73363431"
+          },
+          "receivingStockIncoming": [
+            {
+              "frame": "4:2",
+              "h": 3,
+              "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+              "source": "CYfaMvz6ft1YahGnetsGP3E8GWkURdJcDSzfihGrH8Qo",
+              "destination": "4jjdUBbBbQzjQqFjpckKG67J6Z5ujuJW4Ktdqq2dLxPm",
+              "sourceOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+              "destinationOwner": "A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk",
+              "amountRaw": "73363431"
+            }
+          ],
+          "receivingStockOutgoing": [],
+          "receivingStockPreRaw": "10524934566",
+          "receivingStockPostRaw": "10598297997"
+        }
+      },
+      {
+        "sig": "3faW5V9KgPVuVf795hEdp3r4xmCMpXQPt1wQwCynCtwaheGbEhWYh5ji4aZzY7tjxQXq3vNKhWgdTQKkwHvs8r4S",
+        "slot": 481444719,
+        "timeUtc": "2026-12-14T14:35:31.000Z",
+        "inputMicroUsdc": "692059878",
+        "stockRaw": "189051918",
+        "sourcePool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+        "source": "SOLANA_FINALIZED_RPC",
+        "classification": "NO_ONWARD_FROM_RECEIVING_ACCOUNT",
+        "explorerUrl": "https://explorer.solana.com/tx/3faW5V9KgPVuVf795hEdp3r4xmCMpXQPt1wQwCynCtwaheGbEhWYh5ji4aZzY7tjxQXq3vNKhWgdTQKkwHvs8r4S",
+        "proof": {
+          "deposit": {
+            "frame": "4:1",
+            "h": 3,
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "source": "5zC6iDXcyQJLbXFENPbRBsvPi8iAbKSnWfwvXjocqGt6",
+            "destination": "8JyAULXLSRjxAmzE2MfrgeHhTg8J1DRMqas1gaRn85ot",
+            "sourceOwner": "A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk",
+            "destinationOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+            "amountRaw": "692059878"
+          },
+          "stockReceipt": {
+            "frame": "4:2",
+            "h": 3,
+            "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+            "source": "CYfaMvz6ft1YahGnetsGP3E8GWkURdJcDSzfihGrH8Qo",
+            "destination": "4jjdUBbBbQzjQqFjpckKG67J6Z5ujuJW4Ktdqq2dLxPm",
+            "sourceOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+            "destinationOwner": "A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk",
+            "amountRaw": "189051918"
+          },
+          "receivingStockIncoming": [
+            {
+              "frame": "4:2",
+              "h": 3,
+              "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+              "source": "CYfaMvz6ft1YahGnetsGP3E8GWkURdJcDSzfihGrH8Qo",
+              "destination": "4jjdUBbBbQzjQqFjpckKG67J6Z5ujuJW4Ktdqq2dLxPm",
+              "sourceOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+              "destinationOwner": "A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk",
+              "amountRaw": "189051918"
+            }
+          ],
+          "receivingStockOutgoing": [],
+          "receivingStockPreRaw": "10335882648",
+          "receivingStockPostRaw": "10524934566"
+        }
+      },
+      {
+        "sig": "2qqAE39xBBJi6gUhEqmiEDami3DMD48Vgzadz3FgUp6vQyiCSKUqeCFwu6c2kBxdLqcjTHsfMaA9en7sbzCdLMq4",
+        "slot": 481444719,
+        "timeUtc": "2026-12-14T14:35:31.000Z",
+        "inputMicroUsdc": "268509771",
+        "stockRaw": "73363431",
+        "sourcePool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+        "source": "SOLANA_FINALIZED_RPC",
+        "classification": "NO_ONWARD_FROM_RECEIVING_ACCOUNT",
+        "explorerUrl": "https://explorer.solana.com/tx/2qqAE39xBBJi6gUhEqmiEDami3DMD48Vgzadz3FgUp6vQyiCSKUqeCFwu6c2kBxdLqcjTHsfMaA9en7sbzCdLMq4",
+        "proof": {
+          "deposit": {
+            "frame": "4:1",
+            "h": 3,
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "source": "5zC6iDXcyQJLbXFENPbRBsvPi8iAbKSnWfwvXjocqGt6",
+            "destination": "8JyAULXLSRjxAmzE2MfrgeHhTg8J1DRMqas1gaRn85ot",
+            "sourceOwner": "A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk",
+            "destinationOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+            "amountRaw": "268509771"
+          },
+          "stockReceipt": {
+            "frame": "4:2",
+            "h": 3,
+            "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+            "source": "CYfaMvz6ft1YahGnetsGP3E8GWkURdJcDSzfihGrH8Qo",
+            "destination": "4jjdUBbBbQzjQqFjpckKG67J6Z5ujuJW4Ktdqq2dLxPm",
+            "sourceOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+            "destinationOwner": "A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk",
+            "amountRaw": "73363431"
+          },
+          "receivingStockIncoming": [
+            {
+              "frame": "4:2",
+              "h": 3,
+              "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+              "source": "CYfaMvz6ft1YahGnetsGP3E8GWkURdJcDSzfihGrH8Qo",
+              "destination": "4jjdUBbBbQzjQqFjpckKG67J6Z5ujuJW4Ktdqq2dLxPm",
+              "sourceOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+              "destinationOwner": "A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk",
+              "amountRaw": "73363431"
+            }
+          ],
+          "receivingStockOutgoing": [],
+          "receivingStockPreRaw": "10262519217",
+          "receivingStockPostRaw": "10335882648"
+        }
+      },
+      {
+        "sig": "4rqNwS3e7MUZobCtUBDwVnKUr7m7J1fGfdz34eGjRYeAXv7ohp8ezAjZQe7aWWSFdAwB9gRpzKUgt5j7kCMJ5EyU",
+        "slot": 481444705,
+        "timeUtc": "2026-12-14T14:35:27.000Z",
+        "inputMicroUsdc": "268481384",
+        "stockRaw": "73363431",
+        "sourcePool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+        "source": "SOLANA_FINALIZED_RPC",
+        "classification": "NO_ONWARD_FROM_RECEIVING_ACCOUNT",
+        "explorerUrl": "https://explorer.solana.com/tx/4rqNwS3e7MUZobCtUBDwVnKUr7m7J1fGfdz34eGjRYeAXv7ohp8ezAjZQe7aWWSFdAwB9gRpzKUgt5j7kCMJ5EyU",
+        "proof": {
+          "deposit": {
+            "frame": "4:1",
+            "h": 3,
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "source": "5zC6iDXcyQJLbXFENPbRBsvPi8iAbKSnWfwvXjocqGt6",
+            "destination": "8JyAULXLSRjxAmzE2MfrgeHhTg8J1DRMqas1gaRn85ot",
+            "sourceOwner": "A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk",
+            "destinationOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+            "amountRaw": "268481384"
+          },
+          "stockReceipt": {
+            "frame": "4:2",
+            "h": 3,
+            "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+            "source": "CYfaMvz6ft1YahGnetsGP3E8GWkURdJcDSzfihGrH8Qo",
+            "destination": "4jjdUBbBbQzjQqFjpckKG67J6Z5ujuJW4Ktdqq2dLxPm",
+            "sourceOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+            "destinationOwner": "A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk",
+            "amountRaw": "73363431"
+          },
+          "receivingStockIncoming": [
+            {
+              "frame": "4:2",
+              "h": 3,
+              "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+              "source": "CYfaMvz6ft1YahGnetsGP3E8GWkURdJcDSzfihGrH8Qo",
+              "destination": "4jjdUBbBbQzjQqFjpckKG67J6Z5ujuJW4Ktdqq2dLxPm",
+              "sourceOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+              "destinationOwner": "A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk",
+              "amountRaw": "73363431"
+            }
+          ],
+          "receivingStockOutgoing": [],
+          "receivingStockPreRaw": "10189155786",
+          "receivingStockPostRaw": "10262519217"
+        }
+      },
+      {
+        "sig": "5PCM7Wu3EiozjPAD5pMt2xXg32NfjBLhprtyxce3jYPL2Ly7sBLWjeyoxFWpn7DoT6xNBPbgj3HUqXuPvJmeq9NJ",
+        "slot": 481444705,
+        "timeUtc": "2026-12-14T14:35:27.000Z",
+        "inputMicroUsdc": "330399663",
+        "stockRaw": "90293453",
+        "sourcePool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+        "source": "SOLANA_FINALIZED_RPC",
+        "classification": "NO_ONWARD_FROM_RECEIVING_ACCOUNT",
+        "explorerUrl": "https://explorer.solana.com/tx/5PCM7Wu3EiozjPAD5pMt2xXg32NfjBLhprtyxce3jYPL2Ly7sBLWjeyoxFWpn7DoT6xNBPbgj3HUqXuPvJmeq9NJ",
+        "proof": {
+          "deposit": {
+            "frame": "4:1",
+            "h": 3,
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "source": "5zC6iDXcyQJLbXFENPbRBsvPi8iAbKSnWfwvXjocqGt6",
+            "destination": "8JyAULXLSRjxAmzE2MfrgeHhTg8J1DRMqas1gaRn85ot",
+            "sourceOwner": "A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk",
+            "destinationOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+            "amountRaw": "330399663"
+          },
+          "stockReceipt": {
+            "frame": "4:2",
+            "h": 3,
+            "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+            "source": "CYfaMvz6ft1YahGnetsGP3E8GWkURdJcDSzfihGrH8Qo",
+            "destination": "4jjdUBbBbQzjQqFjpckKG67J6Z5ujuJW4Ktdqq2dLxPm",
+            "sourceOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+            "destinationOwner": "A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk",
+            "amountRaw": "90293453"
+          },
+          "receivingStockIncoming": [
+            {
+              "frame": "4:2",
+              "h": 3,
+              "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+              "source": "CYfaMvz6ft1YahGnetsGP3E8GWkURdJcDSzfihGrH8Qo",
+              "destination": "4jjdUBbBbQzjQqFjpckKG67J6Z5ujuJW4Ktdqq2dLxPm",
+              "sourceOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+              "destinationOwner": "A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk",
+              "amountRaw": "90293453"
+            }
+          ],
+          "receivingStockOutgoing": [],
+          "receivingStockPreRaw": "10098862333",
+          "receivingStockPostRaw": "10189155786"
+        }
+      },
+      {
+        "sig": "37XjR6zKsZFFaLPZJEe3BGfDgxqRroXYqndoYsEHbEEGCWbrT68Z39nEuadkecTYpyRfsy93MnEjf3FELdzU4Gai",
+        "slot": 481444700,
+        "timeUtc": "2026-12-14T14:35:26.000Z",
+        "inputMicroUsdc": "238791839",
+        "stockRaw": "65265673",
+        "sourcePool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+        "source": "SOLANA_FINALIZED_RPC",
+        "classification": "NO_ONWARD_FROM_RECEIVING_ACCOUNT",
+        "explorerUrl": "https://explorer.solana.com/tx/37XjR6zKsZFFaLPZJEe3BGfDgxqRroXYqndoYsEHbEEGCWbrT68Z39nEuadkecTYpyRfsy93MnEjf3FELdzU4Gai",
+        "proof": {
+          "deposit": {
+            "frame": "4:1",
+            "h": 3,
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "source": "5zC6iDXcyQJLbXFENPbRBsvPi8iAbKSnWfwvXjocqGt6",
+            "destination": "8JyAULXLSRjxAmzE2MfrgeHhTg8J1DRMqas1gaRn85ot",
+            "sourceOwner": "A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk",
+            "destinationOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+            "amountRaw": "238791839"
+          },
+          "stockReceipt": {
+            "frame": "4:2",
+            "h": 3,
+            "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+            "source": "CYfaMvz6ft1YahGnetsGP3E8GWkURdJcDSzfihGrH8Qo",
+            "destination": "4jjdUBbBbQzjQqFjpckKG67J6Z5ujuJW4Ktdqq2dLxPm",
+            "sourceOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+            "destinationOwner": "A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk",
+            "amountRaw": "65265673"
+          },
+          "receivingStockIncoming": [
+            {
+              "frame": "4:2",
+              "h": 3,
+              "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+              "source": "CYfaMvz6ft1YahGnetsGP3E8GWkURdJcDSzfihGrH8Qo",
+              "destination": "4jjdUBbBbQzjQqFjpckKG67J6Z5ujuJW4Ktdqq2dLxPm",
+              "sourceOwner": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+              "destinationOwner": "A9PzVmoBvTMLSh8VcaPQfYc3qwH63pmLuMxRmWraqGYk",
+              "amountRaw": "65265673"
+            }
+          ],
+          "receivingStockOutgoing": [],
+          "receivingStockPreRaw": "10033596660",
+          "receivingStockPostRaw": "10098862333"
+        }
+      }
+    ]
+  },
+  "limits": [
+    "Provider raw successful and failed poll responses, their cursor/size/anomaly state, headers and requests are not available in the inspected Monday artifacts. Saved first and last trade time is sample span, not feed coverage or proof of poll cadence.",
+    "Keyless recent trade endpoint uses a rolling, bounded recent feed. Historical pro date range does exist; its run now would be newly collected evidence, not a reconstruction of the original requests and responses.",
+    "No full set of finalized Monday instruction projections was located. Sunday 125-projection packet is byte-identical to committed Sunday routes, not Monday evidence. The eight TSLAx unresolved, 14 Apple controls, and nine saved-RPC-only rows have separate checked receipts.",
+    "Saved RPC collector records seen signatures (8,223 entries, 7,672 unique) but can drop unread transactions and doesn't persist all failure details. Zero observed early Oracle buys is not proof of no trading.",
+    "The original rules include stopping and coverage rules that require unretained per-poll data. Do not claim the original rule was independently passed."
+  ],
+  "documentation": {
+    "poolLatest": "https://docs.coingecko.com/reference/pool-trades-contract-address",
+    "poolHistory": "https://docs.coingecko.com/reference/pool-trades-contract-address-range",
+    "solanaSignatures": "https://solana.com/developers/docs/rpc/http/getsignaturesforaddress",
+    "solanaTransaction": "https://solana.com/developers/docs/rpc/http/gettransaction"
+  }
+}
