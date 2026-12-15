@@ -19,17 +19,20 @@
   <h1 class="page-title">Method and limits</h1>
   <p class="standfirst">What we measured, how we measured it, and the places where the measurement stops being trustworthy.</p>
 
-  <h2 class="sub-title">Replay the saved evidence without a key</h2>
-  <p>These commands read the saved evidence, rebuild the site and verify the published records. For later Apple, the public package provides derived receipts and their digest and arithmetic checks; the raw scan inputs needed to rebuild the full review are not included. These commands do not contact a data provider or rewrite the evidence.</p>
-  <pre class="code">git clone -b release/route-evidence https://github.com/dolepee/access
+  <h2 class="sub-title">Verify and open the saved evidence without a key</h2>
+  <p>Verify the committed site before serving it. Use Git, Node.js 22+, a shell with <code>grep</code> and Python 3.9+. No install or provider key is required.</p>
+  <pre class="code">git clone --branch release/route-evidence https://github.com/dolepee/access
 cd access
-node scripts/build-pages.mjs
-node scripts/verify-routes.mjs
-node scripts/verify-claim-check.mjs
-node scripts/verify-oracle-research.mjs
-node claim-evidence/verify-monday-coverage.mjs .
-node claim-evidence/verify-apple-one-hour.mjs .
-node scripts/audit.mjs</pre>
+node scripts/verify-offline.mjs
+python3 -m http.server 8080 --bind 127.0.0.1 --directory web</pre>
+  <p>Open <code>http://127.0.0.1:8080/</code>. The static server serves the saved results, not live quotes. To regenerate the site from source, use a disposable checkout. <code>node scripts/build-pages.mjs</code> replaces the entire <code>web/</code> directory; rerun <code>node scripts/verify-offline.mjs</code> afterward.</p>
+  <h2 class="sub-title">What the public files let you check</h2>
+  <ul class="files">
+    <li><strong>Sunday recorded rule: independently replayable.</strong> The 125 saved TSLAx transfer projections can rerun the classifier; they are not complete node responses or proof of feed coverage.</li>
+    <li><strong>Monday labels: arithmetic replay.</strong> Totals and bounds can be computed from all 2,557 saved buy rows. The public extract does not contain enough instruction projections to reclassify every row, or the raw poll logs to check full capture.</li>
+    <li><strong>Apple later hour: derived evidence.</strong> The public package contains derived receipts and their digest and arithmetic checks; the raw scan inputs needed to rebuild the full review are not included.</li>
+  </ul>
+  <p>For a saved window, the lower share is confirmed matched input divided by all observed buy input. The upper share also counts unresolved input in the numerator. Missing trades are outside both figures. “No onward transfer detected” describes the instructions checked, not who held a token or for how long. <a href="/#apple-hours">Compare the two Apple windows</a>.</p>
   <details>
     <summary>Optional new capture: your own provider key and a fresh label</summary>
     <p>This is a fresh provider query, not a replay. Set up a local <code>.env</code> from the credential-free example; never commit it.
@@ -85,8 +88,7 @@ node scripts/audit.mjs</pre>
   <p>A low quoted return is an observation, not a loss or an explanation. Saved issuer quotes and the separately timed chain trades describe different events. No eligible quote and execution pair was found in the saved comparison.</p>
 
   <h2 class="sub-title">Data and attribution</h2>
-  <p>Identity, grouping, pool observations and reference prices from <a href="https://www.coingecko.com" rel="noopener">CoinGecko</a>.
-     Routes and quotes from Jupiter. Supply, decimals and token program from Solana RPC. Data by CoinGecko API.</p>
+  <p>Identity, grouping, indexed pool reserves and recorded price snapshots from <a href="https://www.coingecko.com" rel="noopener">CoinGecko</a>. Saved pool trade observations from <a href="https://www.geckoterminal.com/">GeckoTerminal</a>. Unsigned quotes from Jupiter. Instruction checks, supply, decimals and token program are based on Solana reads.</p>
 </main>
 <footer>
   <p>Quotes only. Nothing executed.</p>

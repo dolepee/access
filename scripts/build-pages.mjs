@@ -216,7 +216,7 @@ ${title==='Size a position'?'<link rel="stylesheet" href="../assets/position.css
 <link rel="stylesheet" href="${rel}assets/style.css?v=${BUILD}"/>
 <link rel="stylesheet" href="/assets/journey.css?v=${BUILD}">
 <script defer src="/assets/journey.js?v=${BUILD}"></script>
-${navigationCSS}
+${navigationCSS}${["Evidence","Oracle Quote Audit","Saturday vs Monday","Company names, multiple mints"].includes(title)?'\n<link rel="stylesheet" href="/assets/access-workflow-v1.css">':""}
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead access-nav-shell">
@@ -715,12 +715,15 @@ for (const a of assets) {
 for (const r of panel.rows) {
   if (r.state && r.state !== "TWO_WAY") reasons[r.state] = (reasons[r.state] || 0) + 1;
 }
+const savedRouterChecks = panel.rows.filter((r) => r.issuer === "ondo" && r.routing_test);
+const savedRouterUnavailable = savedRouterChecks.filter((r) => String(r.routing_test.restricted?.state ?? "").startsWith("UNKNOWN_")).length;
+const savedRouterDefaultQuotes = savedRouterChecks.filter((r) => r.routing_test.default_retry?.quoted === true).length;
 mkdirSync(join(OUT, "evidence"), { recursive: true });
 writeFileSync(join(OUT, "evidence/index.html"), `${head("Evidence", "../")}
 <main id="main">
   <p class="kicker">Provenance</p>
   <h1 class="page-title">Evidence</h1>
-  <p class="standfirst">Every number on this site comes from files in the repository. This page lists what exists, what it contains and how to rebuild it.</p>
+  <p class="standfirst">Start with the recorded evidence. See what can be independently replayed, what checks use saved labels, and where the original inputs are unavailable.</p>
   <dl class="facts">
     <div><dt>Method version</dt><dd>${esc(panel.methodology)}</dd></div>
     <div><dt>Observation</dt><dd>${esc(panel.quoted_at)}</dd></div>
@@ -743,20 +746,23 @@ writeFileSync(join(OUT, "evidence/index.html"), `${head("Evidence", "../")}
   <ul class="states">${Object.entries(authorityClusters).map(([auth, mints]) => `<li><code class="mint">${esc(auth.slice(0, 8))}…${esc(auth.slice(-4))}</code> — ${mints.length} mints</li>`).join("")}</ul>
 
   <h2 class="sub-title">What the router exclusion actually said</h2>
-  <p>Every Ondo buy was repeated with <code>excludeRouters=jupiterz</code>. These are the provider's own words, verbatim, for all Ondo rows.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th scope="col">Company</th><th scope="col">Size</th><th scope="col">Restricted result</th><th scope="col">Default retry</th></tr></thead>
-      <tbody>${panel.rows.filter((r) => r.issuer === "ondo" && r.routing_test).map((r) => `<tr>
-        <td>${esc(r.company)}</td><td>${r.size_usdc.toLocaleString()}</td>
-        <td class="small">${esc(r.routing_test.restricted?.state || "quoted")}<br><code class="mint">${esc((r.routing_test.restricted?.body || "").slice(0, 90))}</code></td>
-        <td class="small">${r.routing_test.default_retry?.quoted ? "quoted" : esc(r.routing_test.default_retry?.state || "unknown")}</td></tr>`).join("")}</tbody>
-    </table>
-  </div>
+  <p>In the saved Saturday panel, ${savedRouterUnavailable} of ${savedRouterChecks.length} restricted Ondo quote requests returned an unknown state after <code>excludeRouters=jupiterz</code>. On the separate default retry, ${savedRouterDefaultQuotes} returned a quote. These outcomes do not prove a router was the only option or explain why a quote was unavailable.</p>
+  <details>
+    <summary>Inspect all ${savedRouterChecks.length} saved router checks</summary>
+    <p class="note">Each row shows its saved states. Error text is shortened for display. See the complete saved rows in the <a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/panel-saturday.json">Saturday panel</a>.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Company</th><th scope="col">Size</th><th scope="col">Restricted result</th><th scope="col">Default retry</th></tr></thead>
+        <tbody>${savedRouterChecks.map((r) => `<tr>
+          <td>${esc(r.company)}</td><td>${r.size_usdc.toLocaleString()}</td>
+          <td class="small">${esc(r.routing_test.restricted?.state || "quoted")}<br><code class="mint">${esc((r.routing_test.restricted?.body || "").slice(0, 90))}</code></td>
+          <td class="small">${r.routing_test.default_retry?.quoted ? "quoted" : esc(r.routing_test.default_retry?.state || "unknown")}</td></tr>`).join("")}</tbody>
+      </table>
+    </div>
+  </details>
 
   <h2 class="sub-title">Share one finding</h2>
-  <p>Three cards, one number each, sized for a post. The underlying rows are in the panel evidence and can be re-run with
-    <code>node pipeline/check.mjs &lt;company&gt; 1000</code>.</p>
+  <p>Three cards sourced from the archived panel. Use the saved files to verify what was quoted. <code>node pipeline/check.mjs &lt;company&gt; 1000</code> requests a new quote; it does not reproduce the original response.</p>
   <div class="cards">
     ${[["abbott", "Abbott on xStocks returns 12.54 USDC from a 1,000 USDC round trip; Ondo returns 982.69."],
        ["accenture", "Accenture on xStocks returns 74.97 USDC; Ondo returns 957.64."],
@@ -774,13 +780,22 @@ writeFileSync(join(OUT, "evidence/index.html"), `${head("Evidence", "../")}
     <li><a href="../duplicates/">Company names, multiple mints</a> — ${multi.length} company name groups mapped to more than one mint${dupGaps ? `, ${dupGaps.companies_priced} priced on two or more contracts` : ""}</li>
     ${dupGaps ? `<li><a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/duplicate-gaps.json">evidence/duplicate-gaps.json</a> — spot prices per contract within the same name group, with CoinGecko ids</li>` : ""}
   </ul>
+  <h2 class="sub-title">What you can verify</h2>
+  <ul class="files">
+    <li><strong>Replay the rule.</strong> Sunday’s 125 saved TSLAx transfer projections are sufficient to rerun the recorded classifier offline. The projections are not full node responses.</li>
+    <li><strong>Recompute the saved result.</strong> Monday’s 2,557 buy rows can be counted and summed from their saved labels. The public evidence does not contain the full instruction projections needed to independently classify every row or the raw poll logs needed to verify coverage.</li>
+    <li><strong>Check the selected Apple receipts.</strong> The early Apple check reconciled 38 saved swap rows within the selected pool and hour. The later check reconciled 101 swap rows, including 47 buys; none had a confirmed onward swap and one remained unresolved. The later public packet contains derived receipts, digest and arithmetic checks, not the raw scan needed to repeat the full review.</li>
+  </ul>
+  <p class="note">The confirmed share divides matched USDC by all observed buy input. The upper bound adds unresolved buy input to the numerator. These bounds do not account for missing records or establish intent, holding or market demand.</p>
+  <p><a href="/#apple-hours">Compare the saved Apple hours</a> · <a href="../method/">Method and limits</a></p>
+
   <h2 class="sub-title">Rebuild</h2>
-  <pre class="code">git clone https://github.com/dolepee/access
+  <p>Verify the published files first, then serve the saved site. Git, Node.js 22+, a shell with <code>grep</code> and Python 3.9+ are enough. There is no install or provider key.</p>
+  <pre class="code">git clone --branch release/route-evidence https://github.com/dolepee/access
 cd access
-node scripts/build-pages.mjs
-node scripts/audit.mjs
-node scripts/verify-routes.mjs</pre>
-  <p class="note">Rebuild uses recorded evidence without a provider key. A fresh quote capture is separate and must use a new <code>RUN_LABEL</code> to avoid overwriting the archived panel.</p>
+node scripts/verify-offline.mjs
+python3 -m http.server 8080 --bind 127.0.0.1 --directory web</pre>
+  <p class="note">Open <code>http://127.0.0.1:8080/</code>. The static preview does not run live quote functions. Only to regenerate the site, use a disposable checkout: <code>node scripts/build-pages.mjs</code> replaces its <code>web/</code> directory. Then run the verifier again. Fresh capture is separate and requires a new <code>RUN_LABEL</code>.</p>
 </main>
 ${foot("../")}`);
 
@@ -880,7 +895,12 @@ writeFileSync(join(OUT, "compare/index.html"), `${head("Saturday vs Monday", "..
   <p class="standfirst">${comparison
     ? `The same quote requests ran again at ${esc(new Date(comparison.to.at).toISOString().slice(0,16).replace("T"," "))} UTC, the same twelve companies and the same two sizes as Saturday. A change is only claimed where both runs returned a number; anything else is listed as unresolved with its reason.`
     : "On Saturday, one Ondo representation returned nothing at either size because these instruments trade 24/5. Monday re-runs the identical panel during US hours and this page shows what moved, what did not, and what stayed unknown."}</p>
-  <p class="note"><a href="/research/">Investigate Oracle: what the quote and actual receipt support</a>.</p>
+  <p class="note">These are archived unsigned quotes, not executed swaps. For the transaction evidence, <a href="/#apple-hours">inspect the Apple study</a>.</p>
+  <nav class="workflow-links" aria-label="Related tools and evidence">
+    <a href="/size/?view=archive#archived-quotes">Compare recorded quotes by size</a>
+    <a href="/duplicates/">Verify company names and mints</a>
+    <a href="/research/">Audit the Oracle quote against trades</a>
+  </nav>
   ${cmpBody}
 </main>
 ${foot("../")}`);
@@ -892,6 +912,10 @@ writeFileSync(join(OUT, "duplicates/index.html"), `${head("Company names, multip
   <p class="kicker">Identity check</p>
   <h1 class="page-title">Company names, multiple mints</h1>
   <p class="standfirst">The census maps ${multi.length} company name groups to multiple Solana mints. A matching name is not proof of equivalent rights, an active market or a comparable exit.</p>
+  <nav class="workflow-links" aria-label="Continue from contract identity">
+    <a href="/board/">Look up a company, ticker or mint</a>
+    <a href="/compare/">Compare the issuer quote panel</a>
+  </nav>
   ${dupGaps ? (() => {
     const rows = dupGaps.rows || [];
     const over1 = rows.filter((r) => r.gap_pct > 1).length;
@@ -905,7 +929,7 @@ writeFileSync(join(OUT, "duplicates/index.html"), `${head("Company names, multip
       <td><a href="../c/${slug(r.company)}/">${esc(r.company)}</a></td>
       <td class="small">${r.contracts.map((c) => `${esc(ISSUER_LABEL[c.issuer] || c.issuer)} <code>${esc(c.symbol)}</code> ${c.price >= 0.01 ? "$" + usd(c.price) : "$" + c.price.toPrecision(4)}${c.vol24 ? "" : " (no 24h volume)"}`).join(" · ")}</td>
       <td class="num">${r.gap_pct.toFixed(2)}%</td></tr>`).join("")}</tbody></table></div>
-    <p class="legend">All ${rows.length} priced groups, with CoinGecko ids and mints, are in <a href="../evidence/">evidence/duplicate-gaps.json</a>.</p></section>`;
+    <p class="legend">All ${rows.length} priced groups, with CoinGecko ids and mints, are in <a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/duplicate-gaps.json">the saved price data</a>. The table shows the first 25 priced groups.</p></section>`;
   })() : ""}
   <div class="table-wrap">
     <table>
@@ -919,6 +943,7 @@ writeFileSync(join(OUT, "duplicates/index.html"), `${head("Company names, multip
       </tbody>
     </table>
   </div>
+  <p class="legend">The mint table shows the first 120 company name groups. Use <a href="/board/">Find a token</a> for the full census.</p>
   <p class="legend">Matching tickers are not evidence of matching instruments. Two contracts can carry the same exposure with different
     eligibility, redemption routes and exit liquidity — which is the whole point of the study.</p>
 </main>
@@ -943,13 +968,10 @@ mkdirSync(join(OUT, "size"), { recursive: true });
 writeFileSync(join(OUT, "size/index.html"), `${head("Size a position", "../")}
 <main id="main">
 
-  ${readFileSync("web-src/position.html","utf8")}
-  <script type="application/json" id="pos-data">${JSON.stringify({tokens:JSON.parse(readFileSync("functions/lib/position-tokens.json")),records:JSON.parse(readFileSync("evidence/positions-20261213.json"))}).replaceAll("<","&lt;")}</script>
-  <script src="${POSITION_JS}" defer></script>
   <section id="archived-quotes" aria-labelledby="archive-title">
   <p class="kicker quote-kicker">Recorded buy and sell quotes · 12 Dec 2026</p>
-  <h2 class="sub-title" id="archive-title">Compare archived round trips</h2>
-  <p class="standfirst">Start with the stated USDC ticket. The archive quotes a purchase, then a sale of its exact output on the same mint. These are not the sell-only balance checks above.</p>
+  <h1 class="page-title" id="archive-title">Compare archived round trips</h1>
+  <p class="standfirst">Start with the stated USDC ticket. We saved a quote to buy, then a quote to sell its exact output on the same mint. No live provider is needed to compare these records.</p>
   <p id="sz-origin" role="status"></p>
   <form class="size-form" id="size-form">
     <label>Company
@@ -962,12 +984,14 @@ writeFileSync(join(OUT, "size/index.html"), `${head("Size a position", "../")}
   <div class="table-wrap"><table id="sz-out"><thead><tr><th scope="col">Representation</th><th scope="col" class="num">USDC returned</th><th scope="col" class="num">% of starting ticket</th><th scope="col">State</th></tr></thead><tbody></tbody></table></div>
   <p class="legend" id="sz-verdict" role="status"></p>
   <p class="note">Recorded quotes, not live prices and not fills. Sizes are the rungs we tested; if a rung is missing for a
-    representation, it says so rather than guessing. To check any company at any size right now:
-    <code>node pipeline/check.mjs &lt;company&gt; &lt;size&gt;</code>.</p>
+    representation, it says so rather than guessing.</p>
   <p class="note">Issuer catalogue rules were not consulted, so these quotes cannot determine eligibility. Nothing on this page is
     financial advice and nothing is executed.</p>
-  <a href="#sell-balance">Go to the separate sell-balance tool</a>
+  <a href="#sell-balance">Open the separate sell-balance tool</a>
   </section>
+  ${readFileSync("web-src/position.html","utf8")}
+  <script type="application/json" id="pos-data">${JSON.stringify({tokens:JSON.parse(readFileSync("functions/lib/position-tokens.json")),records:JSON.parse(readFileSync("evidence/positions-20261213.json"))}).replaceAll("<","&lt;")}</script>
+  <script src="${POSITION_JS}" defer></script>
 </main>
 <script>const SZ = ${JSON.stringify(sizeMap)};${readFileSync("web-src/assets/size.js", "utf8")}</script>
 ${foot("../")}`);
@@ -1077,7 +1101,8 @@ try {
   if (readFileSync("web/claim/index.html", "utf8").includes('"apple"')) {
     const explore=priorHome
       .replace(/(href|src)="([^"#]+)"/g,(m,attr,value)=>/^(?:[a-z]+:|\/)/i.test(value)?m:attr+'="/'+value.replace(/^(?:\.\.?\/)+/,"")+'"')
-      .replace('<link rel="canonical" href="https://access.dolepee.com/">', '<link rel="canonical" href="https://access.dolepee.com/explore/">');
+      .replace('<link rel="canonical" href="https://access.dolepee.com/">', '<link rel="canonical" href="https://access.dolepee.com/explore/">')
+      .replace("</head>",'<meta name="robots" content="noindex"></head>');
     mkdirSync("web/explore", { recursive: true });
     writeFileSync("web/explore/index.html", explore);
     writeFileSync("web/assets/claim-home.css", readFileSync("web-src/home-concept/home.css"));

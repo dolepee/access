@@ -1,8 +1,10 @@
 # Access
 
+**Long Tail: Analytics, Data & Media** · [Open Access](https://access.dolepee.com/)
+
 **Does a buy in a tokenised stock pool mean someone kept the token?** Access helps a market writer check that claim on Solana, inspect the transaction and share a finding a reader can reproduce.
 
-In one AAPLx / USDC pool on 14 December 2026, **all 12 recorded buys** from 10:30 to 11:30 UTC matched a second swap in the same transaction. The next swaps paid out five distinct mints, all named *Hotd0g*. The feed recorded 1,532.382620 USDC of buy input. Reporting that figure as new demand for Apple would confuse a trading route with a buyer’s intent. This was an exploratory case, not a market estimate.
+In one AAPLx / USDC pool on 14 December 2026, **all 12 buys recorded in the 10:30 to 11:30 UTC study window** matched a second swap in the same transaction. The next swaps paid out five distinct mints, all named *Hotd0g*. The feed recorded 1,532.382620 USDC of buy input. Reporting that figure as new demand for Apple would confuse a trading route with a buyer’s intent. This was an exploratory case, not a market estimate.
 
 [Inspect the largest buy](https://access.dolepee.com/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&scope=aaplx&window=A&receipt=aaplx-A-372#transactions) · [Test the later hour](https://access.dolepee.com/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&scope=aaplx&window=B&receipt=aaplx-B-1509&threshold=2) · [Compare issuer quotes](https://access.dolepee.com/compare/)
 
@@ -23,8 +25,8 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory web
 
 The verifier checks the committed site and saved evidence. It prints each command and stops on failure. It does not regenerate `web/`, request new data or write to the archive. Only serve the site after the checks pass.
 
-1. Open [Access locally](http://127.0.0.1:8080/) and [follow the 514.524615 USDC buy](http://127.0.0.1:8080/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&scope=aaplx&window=A&receipt=aaplx-A-372#transactions). Of 150,470,708 raw AAPLx units received, 149,764,796 entered the next vault and 705,912 went elsewhere.
-2. [Check the later Apple hour at 2%](http://127.0.0.1:8080/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&scope=aaplx&window=B&receipt=aaplx-B-1509&threshold=2). From 14:30 to 15:30 UTC, none of 47 buys matched. One unresolved buy accounts for 269.053411 of 6,793.459768 USDC. The evidence leaves 2% open. Change the threshold to 5% and check again. Even counting the unresolved buy as a match gives only **3.9605%**.
+1. Open [Access locally](http://127.0.0.1:8080/) and choose **Open the exact receipt** on [the 514.524615 USDC buy](http://127.0.0.1:8080/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&scope=aaplx&window=A&receipt=aaplx-A-372#transactions). Of 150,470,708 raw AAPLx units received, 149,764,796 entered the next vault and 705,912 went elsewhere.
+2. From the receipt, choose **Continue to the later Apple hour and check 2%** to open [the same saved study](http://127.0.0.1:8080/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&scope=aaplx&window=B&receipt=aaplx-B-1509&threshold=2). None of the 47 recorded later buys had a confirmed onward swap; one remained unresolved. It accounts for 269.053411 of 6,793.459768 USDC. The evidence leaves 2% open. Change the threshold to 5% and check again. Even counting the unresolved buy as a match gives only **3.9605%**.
 3. Copy the finding or download the JSON. Reopen the link to restore the study, pool selection, window, threshold and receipt. A local link works on your machine. Use the [hosted checker](https://access.dolepee.com/claim/) to share outside it.
 
 The three saved studies work offline after cloning. External explorers and live pool checks need internet access. The static server does not run the hosted quote functions. [The environment template](.env.example) is for new captures only. Keep credentials outside the site and never commit a populated file.
@@ -91,9 +93,15 @@ Divide matched USDC input by **all** observed buy input, including unresolved bu
 * **Apple checks.** The [early hour review](claim-evidence/apple-one-hour-denominator.json) matched all 38 recorded swaps, including all 12 recorded buys, against the two selected vaults in 94 successfully read finalized transactions. The [later review](web/claim/snapshots/apple-v1-9703618e7cd1349ca891c8b9/apple-late-snapshot.json) reconciled 101 swaps to the saved feed, including 47 buys. These checks cover the selected pool and hours. The later Apple packet supports digest and arithmetic checks but does not include the raw scan inputs needed to rebuild the full review.
 * **Sunday replay.** The [125 saved TSLAx projections](evidence/flow/routes.json) from 13 December support a full replay of the recorded rule. From 03:00 to 11:30 UTC, 27 buys matched, representing 15.94% of input. The [HP subset](https://access.dolepee.com/flow/) alone represented 5.39%. The smaller 10:30 to 11:30 sample had eight matches in nine buys, or 99.95% by input.
 
+## Two examples, not a market estimate
+
+Apple and Tesla each show that a recorded stock token buy can be one leg of another swap. In one Sunday TSLAx pool-hour, eight of nine recorded buys matched a subsequent swap into HP, representing 99.95% of the observed USDC input. That hour’s eight matches run from 10:57:54 to 11:05:28 UTC. In the earlier Monday AAPLx window, seven of 12 matched buys paid out the same Hotd0g mint from 11:18:13 to 11:18:21 UTC. These are examples from two pools and two dates. They do not establish a common actor, why a trade occurred, or market prevalence.
+
+The [saved Apple instructions](claim-evidence/apple-proof.json) record 12 distinct payer owner addresses across the 12 earlier transactions, including seven distinct addresses in the cluster. Within each transaction, the USDC payer and Hotd0g recipient token accounts had the same recorded owner address. These are token account owner addresses, not counts of signers or people, and do not establish automation, motive or continued holding. The first and last observed AAPLx buys are 10:57:38 and 11:18:21 UTC in the earlier window, and 14:38:32 and 14:55:54 UTC in the later window. Those endpoints do not describe polling coverage.
+
 ## Screenshots
 
-The desktop homepage and the AAPLx case in Claim Checker at 375 px. Data provided by [CoinGecko](https://www.coingecko.com/) via [GeckoTerminal](https://www.geckoterminal.com/).
+The desktop Apple comparison and the AAPLx case in Claim Checker at 375 px. Data provided by [CoinGecko](https://www.coingecko.com/) via [GeckoTerminal](https://www.geckoterminal.com/).
 
 ![Desktop Access homepage comparing the two fixed Apple study hours, observed time spans and matched buy input](docs/img/access-apple-windows-desktop-v2.png)
 

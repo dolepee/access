@@ -1,3 +1,4 @@
+import {readSolana,requestQuote} from "./providers.mjs";
 export const USDC='EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v';
 const fail=reason=>{throw new Error(reason)};
 export function raw(units,decimals,factor){
@@ -31,7 +32,7 @@ export function decode(d,status,mint,amount,at){
  const base={at,amount,status};
  if(status!==200||d.error||d.errorCode){
    const msg=String(d.error||'');
-   return {...base,reason:status===429?'RATE_LIMIT':/market hours/i.test(msg)?'HOURS':/no market maker/i.test(msg)?'NO_MAKER':'UNKNOWN'};
+   return {...base,reason:status===429?'RATE_LIMIT':status===401||status===403?'PROVIDER_ACCESS_DENIED':/market hours/i.test(msg)?'HOURS':/no market maker/i.test(msg)?'NO_MAKER':'UNKNOWN'};
  }
  if(d.inputMint!==mint||d.outputMint!==USDC||d.inAmount!==amount||d.swapMode!=='ExactIn'||!d.routePlan?.length||d.taker||d.transaction||!/^\d+$/.test(d.outAmount)||!BigInt(d.outAmount))return {...base,reason:'INVALID_PREVIEW'};
  return {...base,out:d.outAmount,router:d.router||'unspecified',path:d.routePlan.map(p=>p.swapInfo?.label).filter(Boolean)};
@@ -47,14 +48,13 @@ export function retryAfter(header, now) {
  const at=Date.parse(h);
  return Number.isFinite(at)?Math.max(now,at):null;
 }
-export async function measure(token,units,fetcher=fetch,rpcURL='https://api.mainnet-beta.solana.com',timing={}){
+export async function measure(token,units,fetcher=fetch,bindings={},timing={}){
  const now=timing.now??Date.now;
  const wait=timing.wait??(ms=>new Promise(resolve=>setTimeout(resolve,ms)));
  const time=()=>new Date(now()).toISOString();
- const rpc=await fetcher(rpcURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getAccountInfo',params:[token.mint,{encoding:'jsonParsed',commitment:'confirmed'}]}),signal:AbortSignal.timeout(8500)});
- if(!rpc.ok)fail('RPC_UNAVAILABLE');
- const {result}=await rpc.json();
- if(!result?.value)fail('RPC_UNAVAILABLE');
+ const env=typeof bindings==="string"?{SOLANA_RPC:bindings}:bindings;
+ const result=await readSolana('getAccountInfo',[token.mint,{encoding:'jsonParsed',commitment:'confirmed'}],env,fetcher);
+ if(!result.value)fail('MINT_UNKNOWN');
  const meta=metadata(result.value,now());
  const r={...token,...meta,slot:result.context.slot,units,observed:time()};
  const quantity=raw(units,meta.decimals,meta.multiplier);
@@ -64,7 +64,7 @@ export async function measure(token,units,fetcher=fetch,rpcURL='https://api.main
   if(BigInt(amount)>BigInt(meta.supply))return {amount,reason:'ABOVE_SUPPLY'};
   try{
    const qs=new URLSearchParams({inputMint:token.mint,outputMint:USDC,amount});
-   const res=await fetcher('https://api.jup.ag/swap/v2/order?'+qs,{signal:AbortSignal.timeout(8500)});
+   const res=await requestQuote(qs,env,fetcher);
    const answer=decode(await res.json().catch(()=>({})),res.status,token.mint,amount,time());
    if(answer.reason==="RATE_LIMIT"){
     const until=retryAfter(res.headers?.get('Retry-After'),now());
@@ -84,7 +84,7 @@ export async function measure(token,units,fetcher=fetch,rpcURL='https://api.main
  if(!r.full.out)return stopped("first full quote",r.full);
  if(quantity!==unit){
   await wait(2100);r.unit=await quote(unit);
-  if(r.unit.reason==="RATE_LIMIT")return stopped("one-token quote",r.unit);
+  if(["RATE_LIMIT","PROVIDER_ACCESS_DENIED"].includes(r.unit.reason))return stopped("one-token quote",r.unit);
  }
  await wait(2100);r.second=await quote(quantity);
  r.repeatStatus={attempted:true,reason:r.second.reason??null,step:"repeat full quote"};

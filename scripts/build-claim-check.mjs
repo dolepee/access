@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import {copyClaimArchives} from "./claim-archive.mjs";
+import {APPLE_STUDY} from "../claim-evidence/apple-walkthrough.mjs";
 import {retainImmutableHistory,currentAssetURL} from "./immutable-assets.mjs";
 import { navigationCSS, primaryNavigation, researchNavigation } from "./site-navigation.cjs";
 import {createHash} from "node:crypto";
@@ -192,6 +193,7 @@ const serialized=JSON.stringify(inputs).replace(/</g,"\\u003c");
 const current=archives.find(x=>x.id===snapshot);
 if(!current||createHash("sha256").update(serialized).digest("hex")!==current.sha256)throw Error("The generated default must match a sealed snapshot. If the evidence changes, register a new snapshot ID.");
 const html=shell.replaceAll("{{CLAIM_TITLE}}",title).replaceAll("{{CLAIM_CSS}}",claimCSS).replaceAll("{{CLAIM_JS}}",claimJS)
+ .replace("{{APPLE_START}}", "/claim/?snapshot="+APPLE_STUDY+"&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-372#transactions")
  .replace("{{SITE_NAV_CSS}}",navigationCSS).replace("{{SITE_NAV}}",primaryNavigation("/claim/"))
  .replace("{{SITE_RESEARCH}}",researchNavigation({existing:["/method/","/evidence/"]}))
  .replace("{{CLAIM_DATA}}",()=>serialized)

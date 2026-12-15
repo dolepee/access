@@ -28,6 +28,7 @@ class Field {
   addEventListener(event,cb){this.events[event]=cb;}
   dispatchEvent(e){this.events[e.type]?.(e);}
   setAttribute(){}
+  focus(){this.focused=true;}
   replaceChildren(){this.innerHTML="";}
   querySelector(){return field("button");}
 }
@@ -51,6 +52,21 @@ const check=code("web/flow/check/index.html");
 let env=ctx("?pool=tslax&window=B");
 run(check,env);
 assert.match(field("lead").textContent,/0\.0008%/);
+const countRecorded=()=>[...field("rows").innerHTML.matchAll(/https:\/\/explorer\.solana\.com\/tx\//g)].length;
+const originalSummary=field("stats").innerHTML;
+assert.equal(countRecorded(),25);
+assert.match(field("recorded-summary").textContent,/Showing 1 to 25 of 1,112/);
+field("recorded-next").events.click();
+assert.match(field("recorded-summary").textContent,/Showing 26 to 50 of 1,112/);
+field("recorded-prev").events.click();
+assert(field("recorded-next").focused);
+assert.match(field("recorded-summary").textContent,/Showing 1 to 25 of 1,112/);
+field("recorded-mode").events.click();
+assert.equal(countRecorded(),1112);
+assert.equal(field("stats").innerHTML,originalSummary);
+assert.equal(env.history.url,"?pool=tslax&window=B");
+field("recorded-mode").events.click();
+assert.equal(countRecorded(),25);
 const rows=JSON.parse(txt("evidence/flow/classification.json")).rows;
 for(const [w,count,matches,amt,total,unknown,unread] of [["A",85,4,389669407,12352943728,15,1597044733],["B",1112,2,3015145,375801271481,56,14207680112]]){
   const items=rows.filter(r=>r.side==="buy"&&r.ticker==="tslax"&&r.window===w);
@@ -59,6 +75,9 @@ for(const [w,count,matches,amt,total,unknown,unread] of [["A",85,4,389669407,123
   assert.deepEqual([items.length,routed.length,sum(routed),sum(items),un.length,sum(un)],[count,matches,amt,total,unknown,unread]);
 }
 field("win").value="full";field("win").events.change();
+assert.equal(countRecorded(),25);
+field("recorded-mode").events.click();
+assert.equal(countRecorded(),125);
 assert(field("rows").innerHTML.includes("0.001853"));
 field("pool").value="nvdax";field("pool").events.change();
 field("win").value="A";field("win").events.change();

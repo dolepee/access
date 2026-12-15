@@ -5,6 +5,6 @@ export async function onRequestGet({request,env={}}){
  const q=new URL(request.url).searchParams;
  const token=tokens.find(t=>t.mint===q.get('mint')),units=q.get('units')||'';
  if(!token||!/^\d{1,9}(?:\.\d{1,8})?$/.test(units)||Number(units)<=0)return reply({reason:'INVALID_QUANTITY'},400);
- try{return reply(await measure(token,units,fetch,env.SOLANA_RPC))}
- catch(err){return reply({reason:['BELOW_PRECISION','PAUSED','ZERO_SUPPLY','MINT_UNKNOWN','UNIT_UNKNOWN','SUPPLY_UNKNOWN'].includes(err.message)?err.message:'RPC_UNAVAILABLE'})}
+ try{return reply(await measure(token,units,fetch,env))}
+ catch(err){return reply({reason:['BELOW_PRECISION','PAUSED','ZERO_SUPPLY','MINT_UNKNOWN','UNIT_UNKNOWN','SUPPLY_UNKNOWN','RPC_ACCESS_DENIED','RPC_RATE_LIMIT','RPC_CONFIGURATION'].includes(err.message)?err.message:'RPC_UNAVAILABLE'})}
 }

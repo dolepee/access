@@ -28,6 +28,7 @@
    <tr><th scope="row"><a href="{{TX_LINK}}">Finalized Solana pool leg</a></th><td>{{TX_TIME}}</td><td>{{TX_IN}}</td><td>{{TX_OUT}} observed in that leg</td></tr></tbody>
   </table></div>
   <p>Both are sales of the same mint against the same USDC mint and <a href="{{POOL_LINK}}">the same Raydium pool</a>. The observed swap was 25 minutes 9.688 seconds <strong>before</strong> the quote and used a different raw amount. It is not a fill of that quote. This is a Sunday direct-sell example, separate from the Saturday and Monday round-trip observations above.</p>
+  <p class="note"><strong>Check the derived evidence.</strong> The normalized packet and offline verifier reproduce the comparison rule and saved totals. The public package does not include every original provider response, so it cannot rebuild the full collection or prove that no comparable trade occurred elsewhere.</p>
   <details><summary>What the comparison covered</summary>
    <ol>
     <li>{{ATTEMPTS}} saved Jupiter order attempts; {{QUOTE_COUNT}} verified unsigned exact-input quotes.</li>
