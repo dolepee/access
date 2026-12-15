@@ -8,10 +8,10 @@ const label=t=>t.issuer==='xstock'?'xStocks':'Ondo';
 const money=n=>n==null?'Unknown':n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const out=q=>q?.out?Number(q.out)/1e6:null;
 const time=q=>q?.at?q.at.slice(11,19)+' UTC':'';
-const reason=q=>({ABOVE_SUPPLY:'Quantity exceeds observed Solana supply',HOURS:'Market-hours response',NO_MAKER:'No market maker quoted',RATE_LIMIT:'Rate limited',PAUSED:'Mint paused',ZERO_SUPPLY:'Zero supply',BELOW_PRECISION:'Below one raw unit',RPC_UNAVAILABLE:'Solana mint check unavailable',RPC_RATE_LIMIT:'Solana RPC rate limited',RPC_ACCESS_DENIED:'Solana RPC access unavailable',RPC_CONFIGURATION:'Solana mint check not configured',PROVIDER_ACCESS_DENIED:'Live quote provider access unavailable',UNIT_UNKNOWN:'Active Solana display multiplier could not be verified',INVALID_QUANTITY:'Invalid quantity'}[q?.reason]||'No confirmed quote');
+const reason=q=>({ABOVE_SUPPLY:'Quantity exceeds observed Solana supply',HOURS:'Market-hours response',NO_MAKER:'No market maker quoted',RATE_LIMIT:'Rate limited',PAUSED:'Mint paused',ZERO_SUPPLY:'Zero supply',BELOW_PRECISION:'Below one raw unit',RPC_UNAVAILABLE:'Solana mint check unavailable',RPC_RATE_LIMIT:'Solana RPC rate limited',RPC_ACCESS_DENIED:'Solana RPC access unavailable',RPC_CONFIGURATION:'Solana mint check not configured',LIVE_DISABLED:'Live quotes are turned off',LIVE_NOT_READY:'Live quotes are not configured',LIVE_PILOT_SCOPE:'Live pilot covers one AAPLx only',LIVE_BUDGET_EXHAUSTED:'Live quote limit reached',SINGLE_QUOTE:'Single quote only',PROVIDER_ACCESS_DENIED:'Live quote provider access unavailable',UNIT_UNKNOWN:'Active Solana display multiplier could not be verified',INVALID_QUANTITY:'Invalid quantity'}[q?.reason]||'No confirmed quote');
 const make=(tag,value,parent)=>{const el=document.createElement(tag);el.textContent=value;parent.append(el);return el};
 const validGoal=()=>/^\d{1,9}(\.\d{1,2})?$/.test(goal.value)&&Number(goal.value)>0;
-const validQty=()=>/^\d{1,9}(\.\d{1,8})?$/.test(qty.value)&&Number(qty.value)>0;
+const pilotSymbol='aaplx';
 let current=null,live=false,seq=0,controller,quotePauseUntil=0;
 const arriving=new URL(location.href);
 const archiveContext=arriving.searchParams.get('view')==='archive'||arriving.hash==='#archived-quotes';
@@ -26,7 +26,7 @@ function invalidate(){
  seq++;controller?.abort();$('check').disabled=false;current=null;$('output').hidden=true;
  $('share-status').textContent='';setURL(base.href);
  for(const b of $('samples').querySelectorAll('button'))b.setAttribute('aria-pressed','false');
- $('progress').textContent='Check live quotes for this balance, or choose a recorded example.';
+ $('progress').textContent='Check one AAPLx live, or choose a recorded example.';
 }
 function load(s){
  invalidate();sym.value=s;qty.value='10';current=saved(s);live=false;
@@ -40,6 +40,7 @@ function render(){
  const r=current, d=r.check||r, a=out(d.full),b=out(d.second), u=d.unit?.out?d.unit:r.unit;
  const estimate=out(u)==null?null:out(u)*Number(r.units);
  const target=validGoal()?Number(goal.value):null;
+ const pilot=live&&d.repeatStatus?.reason==='SINGLE_QUOTE';
  const known=a!=null&&b!=null, gap=known?Math.abs(b-a):null;
  const lag=known?Math.abs(Date.parse(d.second.at)-Date.parse(d.full.at))/1000:null;
  $('output').hidden=false;
@@ -49,12 +50,15 @@ function render(){
  $('stamp').textContent=(live?'Live check':'Recorded')+' · '+d.observed.slice(0,10)+' · '+r.units+' '+r.symbol.toUpperCase();
  $('pos-total').textContent=known?money(Math.min(a,b))+' USDC':a!=null?money(a)+' USDC':'Unknown';
  $('context').textContent=known?'Lower of two quotes, '+lag.toFixed(1)+' seconds apart. Neither is guaranteed.':a!=null?'One full quote only. A second result is missing.':reason(d.full||d)+'. No zero assumed.';
- if(live && d.repeatStatus?.attempted===false){
+ if(pilot){
+   $('context').textContent='One unsigned quote in the live pilot. No repeat or trade was requested.';
+ }else if(live && d.repeatStatus?.attempted===false){
    $('context').textContent=(d.full?.out?'One full quote only. ':'')+'No repeat was requested after the '+d.repeatStatus.step+' returned '+reason(d.repeatStatus).toLowerCase()+'.';
  }
  let verdict='Enter a positive target with up to two decimal places.';
  if(target!==null){
-   if(!known)verdict='Coverage unconfirmed';
+   if(pilot)verdict='One live quote, not an execution';
+   else if(!known)verdict='Coverage unconfirmed';
    else {
     const k=[a,b].filter(x=>x>=target).length;
     verdict=['Neither quote met the target','Only one quote met the target','Both quotes met the target'][k];
@@ -65,12 +69,13 @@ function render(){
  $('outcome').textContent=verdict;
  const bars=$('bars');bars.replaceChildren();
  const peak=Math.max(estimate||0,a||0,b||0,0.000001);
- for(const [name,n] of [['One-token quote × '+r.units,estimate],['First · '+time(d.full),a],['Repeat · '+time(d.second),b]]){
+ const entries=pilot?[['Unsigned quote · '+time(d.full),a]]:[['One-token quote × '+r.units,estimate],['First · '+time(d.full),a],['Repeat · '+time(d.second),b]];
+ for(const [name,n] of entries){
   const row=make('div','',bars);row.className='pos-row';make('span',name,row);make('strong',money(n)+(n===null?'':' USDC'),row);
   const bar=make('div','',bars);bar.className='pos-meter';bar.setAttribute('aria-hidden','true');
   const fill=make('span','',bar);fill.style.width=(n||0)/peak*100+'%';if(name.startsWith('One'))fill.style.background='#939bb6';
  }
- $('difference').textContent=known?(gap===0?'The two quotes matched.':'The quotes differed by '+(gap<.01?'<0.01':money(gap))+' USDC.')+' Same mint and raw quantity.':(d.second?.reason?reason(d.second)+'. ':'')+'Unavailable quotes stay unknown.';
+ $('difference').textContent=pilot?'This is one price observation for the exact mint, not a fill.':known?(gap===0?'The two quotes matched.':'The quotes differed by '+(gap<.01?'<0.01':money(gap))+' USDC.')+' Same mint and raw quantity.':(d.second?.reason?reason(d.second)+'. ':'')+'Unavailable quotes stay unknown.';
  if(known){
   const path=q=>[...new Set(q.path)].join(' + ')||q.router;
   const first=path(d.full),next=path(d.second);
@@ -103,9 +108,14 @@ for(const s of ['orclx','orclon','abtx','tslax']){
 sym.onchange=()=>{if(saved(sym.value)&&qty.value==='10')load(sym.value);else invalidate()};
 qty.oninput=invalidate;goal.oninput=()=>{$('share-status').textContent='';render()};
 $('holding').onsubmit=async e=>{
- e.preventDefault();invalidate();
- if(!token(sym.value)){$('progress').textContent='Choose the exact token you hold first.';return}
- if(!validQty()||!validGoal()){$('progress').textContent='Use positive numbers with up to 8 token decimals and 2 USDC decimals.';return}
+ e.preventDefault();seq++;controller?.abort();$('check').disabled=false;
+ // Never leave an old live quote visible or exportable during a new attempt.
+ if(live){
+  live=false;current=saved(sym.value)||null;
+  $('share-status').textContent='';
+  if(current)render();else $('output').hidden=true;
+ }
+ if(!validGoal()){$('progress').textContent='Enter a positive USDC target with up to two decimal places.';return}
  if(Date.now()<quotePauseUntil){
   $('progress').textContent='This tab is waiting until '+new Date(quotePauseUntil).toISOString().slice(11,19)+' UTC before another live request. Recorded examples are available now.';
   return;
@@ -115,15 +125,17 @@ $('holding').onsubmit=async e=>{
   link.href='#archived-quotes';link.textContent='Use the recorded comparison';
   $('progress').replaceChildren(message+' No live result was substituted. ',link,' or choose a dated sell example.');
  };
- const n=seq,t=token(sym.value),units=qty.value;
+ const n=seq,t=token(pilotSymbol),units='1';
+ if(!t){showUnavailable('The supported pilot mint is not available.');return}
  controller=new AbortController();const own=controller;const timer=setTimeout(()=>own.abort(),42000);
- $('check').disabled=true;$('progress').textContent='Checking Solana supply, then the first quote. A repeat depends on the first result and provider limits.';
+ $('check').disabled=true;$('progress').textContent='Checking Solana supply, then a single unsigned quote if the live pilot is available.';
  try{
   const res=await fetch('/api/position?'+new URLSearchParams({mint:t.mint,units}),{signal:controller.signal});
   const data=await res.json();if(n!==seq)return;
   if(data.reason||data.mint!==t.mint||data.units!==units){showUnavailable(reason(data)+'.');return}
   const at=Date.parse(data.retryAt);
   if(Number.isFinite(at))quotePauseUntil=Math.max(quotePauseUntil,at);
+  if(!data.full?.out){showUnavailable(reason(data.full||data)+'.');return}
   current=data;live=true;
   $('progress').textContent=quotePauseUntil>Date.now()?'Provider rate limit. No further quote was requested. Try the recorded examples now or check again after '+new Date(quotePauseUntil).toISOString().slice(11,19)+' UTC.':'';
   render();
@@ -132,6 +144,7 @@ $('holding').onsubmit=async e=>{
 };
 $('link-pos').onclick=async()=>{const link=shareURL();try{await navigator.clipboard.writeText(link);$('share-status').textContent='Snapshot link copied. It includes your target.'}catch{$('share-status').textContent=link}};
 $('receipt').onclick=()=>{
+ if(!current)return;
  const blob=new Blob([JSON.stringify({version:'direct-sell/1',source:live?'live':'20261213',targetUSDC:validGoal()?goal.value:null,endpoint:'https://api.jup.ag/swap/v2/order',outputMint:'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',quotesOnly:true,observation:current},null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='access-'+current.symbol+'-'+current.observed.slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 };

@@ -3,14 +3,15 @@
 // Returns quotes and states; never a claim of execution.
 
 import {readSolana,requestQuote} from "../lib/providers.mjs";
+import {liveGate} from "../lib/live-quote-gate.mjs";
 
 const USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
 
 const json = (body, status = 200, cache = "public, max-age=300, stale-while-revalidate=600") =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": cache } });
 
-async function jup(params, env) {
-  const res = await requestQuote({ swapMode: "ExactIn", ...params }, env, fetch, {legacyKeyless:true});
+async function jup(params, env, legacyKeyless) {
+  const res = await requestQuote({ swapMode: "ExactIn", ...params }, env, fetch, {legacyKeyless});
   // A denied or throttled request is final; never alternate provider/hostname or retry it.
   if (res.status === 429 || res.status === 401 || res.status === 403) return {ok:false,status:res.status};
   const j = await res.json().catch(() => null);
@@ -46,11 +47,15 @@ async function supply(mint,env) {
 }
 
 export async function onRequestGet({ request,env={} }) {
-  try { return await lookup(request,env); }
+  try {
+    const gate=await liveGate(request,env,"asset");
+    if(!gate.provider)return json({state:gate.reason,supply_checked:false,quote:null},200,"no-store");
+    return await quoteAsset(request,gate.provider,{verifiedSupply:true,legacyKeyless:false});
+  }
   catch { return json({ state:"UNKNOWN_OTHER", quote:null },200,"no-store"); }
 }
 
-async function lookup(request,env) {
+export async function quoteAsset(request,env,{verifiedSupply=false,legacyKeyless=true}={}) {
   const url = new URL(request.url);
   const mint = url.searchParams.get("mint");
   const size = Number(url.searchParams.get("size") || 1000);
@@ -59,23 +64,24 @@ async function lookup(request,env) {
 
   // cache per mint+size for five minutes (Cache API is absent outside Cloudflare)
   const cache = typeof caches !== "undefined" ? caches.default : null;
-  const key = new Request(`${url.origin}/__quote/${mint}-${size}`, { method: "GET" });
+  const key = new Request(`${url.origin}/__quote/${verifiedSupply?"guarded-":""}${mint}-${size}`, { method: "GET" });
   const hit = cache ? await cache.match(key) : null;
   if (hit) return hit;
 
   const q = await supply(mint,env);
+  if (verifiedSupply && q.raw === null) return json({mint,size,state:"UNKNOWN_SUPPLY",supply_checked:false,supply_status:q.state,quote:null},200,"no-store");
   if (q.raw === 0n) {
     const body = json({ mint, size, state: "ZERO_SUPPLY", supply_checked:true, supply_status:q.state, quote:null });
     if (cache) await cache.put(key, body.clone()); return body;
   }
 
-  const buy = await jup({ inputMint: USDC, outputMint: mint, amount: String(size * 1e6) },env);
+  const buy = await jup({ inputMint: USDC, outputMint: mint, amount: String(size * 1e6) },env,legacyKeyless);
   if (!buy.ok) {
     const body = json({ mint, size, state: reason(buy), supply_checked:q.raw!==null, supply_status:q.state, quote:null });
     if (cache) await cache.put(key, body.clone()); return body;
   }
 
-  const reverse = await jup({ inputMint: mint, outputMint: USDC, amount: buy.outAmount },env);
+  const reverse = await jup({ inputMint: mint, outputMint: USDC, amount: buy.outAmount },env,legacyKeyless);
   if (!reverse.ok) {
     const body = json({ mint, size, state: reason(reverse), supply_checked:q.raw!==null, supply_status:q.state, buy });
     if (cache) await cache.put(key, body.clone()); return body;
