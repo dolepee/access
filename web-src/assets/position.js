@@ -8,7 +8,7 @@ const label=t=>t.issuer==='xstock'?'xStocks':'Ondo';
 const money=n=>n==null?'Unknown':n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const out=q=>q?.out?Number(q.out)/1e6:null;
 const time=q=>q?.at?q.at.slice(11,19)+' UTC':'';
-const reason=q=>({ABOVE_SUPPLY:'Quantity exceeds observed Solana supply',HOURS:'Market-hours response',NO_MAKER:'No market maker quoted',RATE_LIMIT:'Rate limited',PAUSED:'Mint paused',ZERO_SUPPLY:'Zero supply',BELOW_PRECISION:'Below one raw unit',RPC_UNAVAILABLE:'Solana mint check unavailable',UNIT_UNKNOWN:'Active Solana display multiplier could not be verified',INVALID_QUANTITY:'Invalid quantity'}[q?.reason]||'No confirmed quote');
+const reason=q=>({ABOVE_SUPPLY:'Quantity exceeds observed Solana supply',HOURS:'Market-hours response',NO_MAKER:'No market maker quoted',RATE_LIMIT:'Rate limited',PAUSED:'Mint paused',ZERO_SUPPLY:'Zero supply',BELOW_PRECISION:'Below one raw unit',RPC_UNAVAILABLE:'Solana mint check unavailable',RPC_RATE_LIMIT:'Solana RPC rate limited',RPC_ACCESS_DENIED:'Solana RPC access unavailable',RPC_CONFIGURATION:'Solana mint check not configured',PROVIDER_ACCESS_DENIED:'Live quote provider access unavailable',UNIT_UNKNOWN:'Active Solana display multiplier could not be verified',INVALID_QUANTITY:'Invalid quantity'}[q?.reason]||'No confirmed quote');
 const make=(tag,value,parent)=>{const el=document.createElement(tag);el.textContent=value;parent.append(el);return el};
 const validGoal=()=>/^\d{1,9}(\.\d{1,2})?$/.test(goal.value)&&Number(goal.value)>0;
 const validQty=()=>/^\d{1,9}(\.\d{1,8})?$/.test(qty.value)&&Number(qty.value)>0;
@@ -110,19 +110,24 @@ $('holding').onsubmit=async e=>{
   $('progress').textContent='This tab is waiting until '+new Date(quotePauseUntil).toISOString().slice(11,19)+' UTC before another live request. Recorded examples are available now.';
   return;
  }
+ const showUnavailable=message=>{
+  const link=document.createElement('a');
+  link.href='#archived-quotes';link.textContent='Use the recorded comparison';
+  $('progress').replaceChildren(message+' No live result was substituted. ',link,' or choose a dated sell example.');
+ };
  const n=seq,t=token(sym.value),units=qty.value;
  controller=new AbortController();const own=controller;const timer=setTimeout(()=>own.abort(),42000);
  $('check').disabled=true;$('progress').textContent='Checking Solana supply, then the first quote. A repeat depends on the first result and provider limits.';
  try{
   const res=await fetch('/api/position?'+new URLSearchParams({mint:t.mint,units}),{signal:controller.signal});
   const data=await res.json();if(n!==seq)return;
-  if(data.reason||data.mint!==t.mint||data.units!==units){$('progress').textContent=reason(data)+'. Check the quantity or try a recorded example.';return}
+  if(data.reason||data.mint!==t.mint||data.units!==units){showUnavailable(reason(data)+'.');return}
   const at=Date.parse(data.retryAt);
   if(Number.isFinite(at))quotePauseUntil=Math.max(quotePauseUntil,at);
   current=data;live=true;
   $('progress').textContent=quotePauseUntil>Date.now()?'Provider rate limit. No further quote was requested. Try the recorded examples now or check again after '+new Date(quotePauseUntil).toISOString().slice(11,19)+' UTC.':'';
   render();
- }catch{if(n===seq)$('progress').textContent='Live check unavailable. Try again or choose a recorded example.'}
+ }catch{if(n===seq)showUnavailable('Live check unavailable.')}
  finally{clearTimeout(timer);if(n===seq)$('check').disabled=false}
 };
 $('link-pos').onclick=async()=>{const link=shareURL();try{await navigator.clipboard.writeText(link);$('share-status').textContent='Snapshot link copied. It includes your target.'}catch{$('share-status').textContent=link}};

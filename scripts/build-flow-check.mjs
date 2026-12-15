@@ -76,6 +76,7 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"/>
 #live .verdict p{margin:6px 0}#main a[download]{text-decoration:underline}
 @media(max-width:540px){#recorded-trades table{min-width:0;table-layout:fixed;font-size:.75rem}#recorded-trades th,#recorded-trades td{padding:6px 3px;overflow-wrap:anywhere}#recorded-trades a{display:inline-block;min-width:0}#any label{flex:1}#any select{width:100%;min-width:0}#any button{font-size:14px}}
 </style><link rel="stylesheet" href="/assets/journey.css?v=journey-1">
+<link rel="stylesheet" href="/assets/access-workflow-v1.css">
 <script defer src="/assets/journey.js?v=journey-1"></script>
 ${navigationCSS}
 </head><body>
@@ -84,6 +85,7 @@ ${navigationCSS}
 <main id="main">
   <p class="kicker">Access · Volume integrity</p>
   <h1 class="page-title">Where did the buys go?</h1>
+  <a class="recorded-jump" href="#recorded">Skip to the recorded buys</a>
   <h2 class="sub-title" id="live-title">Check a USDC pool live</h2>
   <p class="note">Current sample, not a replay. Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/">GeckoTerminal</a> and Solana.</p>
   <form id="any" class="filters">
@@ -93,7 +95,7 @@ ${navigationCSS}
   </form>
   <p class="note" id="livestatus">Check up to 20 recent buys from a Solana pool where buyers spend USDC. This browser reads GeckoTerminal and Solana directly. Public feeds can omit trades.</p>
   <div id="live"></div>
-  <h2 class="sub-title">Recorded buys · 13–14 Dec</h2>
+  <h2 class="sub-title" id="recorded">Recorded buys · 13–14 Dec</h2>
   <div class="filters" id="ctl">
     <label>Pool <select id="pool"></select></label>
     <label>Window <select id="win"></select></label>
@@ -104,9 +106,19 @@ ${navigationCSS}
     <div class="facts" id="stats"></div>
     <p class="note" id="note"></p>
   </section>
-  <h2 class="sub-title">Buys behind the number</h2>
+  <h2 class="sub-title" id="recorded-buy-title">Buys behind the number</h2>
   <div id="matched-shortcuts" class="note"></div>
-  <div class="table-wrap" id="recorded-trades"><table><thead><tr><th>Time (UTC)</th><th class="num">USDC</th><th>Class</th><th>Signature</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <nav class="recorded-paging" aria-label="Recorded buy pages">
+    <p id="recorded-summary" role="status" aria-atomic="true"></p>
+    <div>
+      <button type="button" id="recorded-prev" aria-controls="recorded-trades">Previous</button>
+      <button type="button" id="recorded-next" aria-controls="recorded-trades">Next</button>
+      <button type="button" id="recorded-mode" aria-controls="recorded-trades">Show all buys</button>
+    </div>
+  </nav>
+  <div class="table-wrap" id="recorded-trades">
+    <table aria-labelledby="recorded-buy-title"><thead><tr><th scope="col">Time (UTC)</th><th scope="col" class="num">USDC</th><th scope="col">Class</th><th scope="col">Signature</th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
 
   <p class="note">A matched route requires exact raw amounts on the first swap, then a single receiving account forwarding its full incoming quantity in a separate instruction. More than half must enter one vault whose owner sends a different token in that instruction. This conservative screen misses mixed and split routes. Unresolved buys stay in the denominator. These transfers cannot establish investor intent.</p>
 <p class="note">The HP share uses the same total as the all-destination share. <a href="../">See the eight HP matches</a> · <a href="../routes.json" download>Sunday transfer evidence</a> · <a href="https://github.com/dolepee/access/tree/release/route-evidence/evidence/flow">Monday evidence</a> · <a href="https://www.coingecko.com/">Data provided by CoinGecko</a> via GeckoTerminal.</p>
@@ -123,6 +135,26 @@ function alignLive(){
   address.dispatchEvent(new Event("input"));
 }
 function fillWindows(){const p=D.pools[poolSel.value];const previous=winSel.value;winSel.innerHTML="";Object.entries(p.windows).forEach(([k,v])=>{const o=document.createElement("option");o.value=k;o.textContent=v.label;winSel.append(o);});if(Object.hasOwn(p.windows,previous))winSel.value=previous;else if(p.windows[${JSON.stringify(firstWindow)}])winSel.value=${JSON.stringify(firstWindow)};else winSel.selectedIndex=0;}
+const pageSize=25;
+const prev=document.getElementById("recorded-prev"), next=document.getElementById("recorded-next");
+const mode=document.getElementById("recorded-mode"), summary=document.getElementById("recorded-summary");
+let recorded=[], page=0, showAll=false;
+const rowHTML=r=>\`<tr><td>\${r.t.slice(11,19)}</td><td class="num">\${fmt(r.usdc)}</td><td><span class="chip \${r.state==="PASS_THROUGH"?"warn":r.state==="RETAINED"?"ok":"unknown"}">\${r.state==="RETAINED"?"no onward detected":r.state.toLowerCase().replace(/_/g," ")}</span></td><td><a href="https://explorer.solana.com/tx/\${r.sig}" target="_blank" rel="noopener">\${r.sig.slice(0,10)}…</a></td></tr>\`;
+function renderRows(active){
+  const total=recorded.length, start=showAll?0:page*pageSize;
+  const end=showAll?total:Math.min(start+pageSize,total);
+  prev.disabled=showAll||page===0;
+  next.disabled=showAll||end>=total;
+  mode.disabled=total<=pageSize;
+  mode.textContent=showAll?"Show 25 per page":"Show all "+total.toLocaleString("en-US")+" buys";
+  summary.textContent=total?"Showing "+(start+1).toLocaleString("en-US")+" to "+end.toLocaleString("en-US")+" of "+total.toLocaleString("en-US")+" recorded buys.":"No recorded buys in this window.";
+  document.getElementById("rows").innerHTML=recorded.slice(start,end).map(rowHTML).join("")||'<tr><td colspan="4" class="empty">No captures for this window yet.</td></tr>';
+  // If a keyboard action just disabled its control, keep focus inside the pager.
+  if(active?.disabled)(active===next?prev:next).focus();
+}
+prev.addEventListener("click",()=>{if(page>0){page--;renderRows(prev);}});
+next.addEventListener("click",()=>{if((page+1)*pageSize<recorded.length){page++;renderRows(next);}});
+mode.addEventListener("click",()=>{showAll=!showAll;page=0;renderRows(mode);});
 function draw(){
   const p=D.pools[poolSel.value]; const k=winSel.value; const s=p.windows[k]||Object.values(p.windows)[0]; const key=p.windows[k]?k:Object.keys(p.windows)[0];
   state.set("pool",poolSel.value);state.set("window",key);
@@ -136,7 +168,7 @@ function draw(){
   const matches=list.filter(r=>r.state==="PASS_THROUGH").sort((a,b)=>b.usdc-a.usdc).slice(0,4);
   const quick=matches.map(r=>'<a href="https://explorer.solana.com/tx/'+r.sig+'">'+fmt(r.usdc)+' USDC · '+r.t.slice(11,19)+' UTC</a>').join(" · ");
   document.getElementById("matched-shortcuts").innerHTML=(quick?"<strong>Largest matched receipts:</strong> "+quick+". ":"")+(key==="A"||key==="B"?'<a href="/claim/?scope='+poolSel.value+'&amp;window='+key+'">Test this claim and inspect receipts</a>':"");
-  document.getElementById("rows").innerHTML=list.map(r=>\`<tr><td>\${r.t.slice(11,19)}</td><td class="num">\${fmt(r.usdc)}</td><td><span class="chip \${r.state==="PASS_THROUGH"?"warn":r.state==="RETAINED"?"ok":"unknown"}">\${r.state==="RETAINED"?"no onward detected":r.state.toLowerCase().replace(/_/g," ")}</span></td><td><a href="https://explorer.solana.com/tx/\${r.sig}" target="_blank" rel="noopener">\${r.sig.slice(0,10)}…</a></td></tr>\`).join("")||'<tr><td colspan="4" class="empty">No captures for this window yet.</td></tr>';
+  recorded=list;page=0;showAll=false;renderRows();
 }
 poolSel.addEventListener("change",()=>{alignLive();fillWindows();draw();});
 winSel.addEventListener("change",draw);

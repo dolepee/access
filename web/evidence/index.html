@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="/assets/journey.css?v=access-private-combined">
 <script defer src="/assets/journey.js?v=access-private-combined"></script>
 <link rel="stylesheet" href="/assets/access-nav.css?v=1">
+<link rel="stylesheet" href="/assets/access-workflow-v1.css">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead access-nav-shell">
@@ -25,7 +26,7 @@
 <main id="main">
   <p class="kicker">Provenance</p>
   <h1 class="page-title">Evidence</h1>
-  <p class="standfirst">Every number on this site comes from files in the repository. This page lists what exists, what it contains and how to rebuild it.</p>
+  <p class="standfirst">Start with the recorded evidence. See what can be independently replayed, what checks use saved labels, and where the original inputs are unavailable.</p>
   <dl class="facts">
     <div><dt>Method version</dt><dd>0.2.0</dd></div>
     <div><dt>Observation</dt><dd>2026-12-12T11:40:17.320Z</dd></div>
@@ -60,89 +61,92 @@
   <ul class="states"><li><code class="mint">7pt9tkct…taCj</code> — 12 mints</li><li><code class="mint">9foMHsSD…cUxD</code> — 12 mints</li></ul>
 
   <h2 class="sub-title">What the router exclusion actually said</h2>
-  <p>Every Ondo buy was repeated with <code>excludeRouters=jupiterz</code>. These are the provider's own words, verbatim, for all Ondo rows.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th scope="col">Company</th><th scope="col">Size</th><th scope="col">Restricted result</th><th scope="col">Default retry</th></tr></thead>
-      <tbody><tr>
-        <td>Tesla</td><td>100</td>
-        <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0c-8646-746e-99a6-aa25ac2f435b&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
-        <td class="small">quoted</td></tr><tr>
-        <td>Tesla</td><td>1,000</td>
-        <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0c-8c3c-72ed-a3ee-872a3eaf2ab9&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
-        <td class="small">quoted</td></tr><tr>
-        <td>NVIDIA</td><td>100</td>
-        <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0c-9cf7-7509-95b8-ccc69eefb7e7&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
-        <td class="small">quoted</td></tr><tr>
-        <td>NVIDIA</td><td>1,000</td>
-        <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0c-ae9a-7658-9b4b-55cda1e8388e&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
-        <td class="small">quoted</td></tr><tr>
-        <td>Apple</td><td>100</td>
-        <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0c-bf0d-769a-ba54-67ac07578f33&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
-        <td class="small">quoted</td></tr><tr>
-        <td>Apple</td><td>1,000</td>
-        <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0c-c4d3-73ed-b347-bb7958be8ecc&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
-        <td class="small">quoted</td></tr><tr>
-        <td>Microsoft</td><td>100</td>
-        <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0c-d548-74e7-8a47-22ce90bdd8ae&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
-        <td class="small">quoted</td></tr><tr>
-        <td>Microsoft</td><td>1,000</td>
-        <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0c-e731-77df-9e49-172578cafdbe&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
-        <td class="small">quoted</td></tr><tr>
-        <td>Amazon</td><td>100</td>
-        <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0c-f7bf-7067-be4f-1b9594afa695&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
-        <td class="small">quoted</td></tr><tr>
-        <td>Amazon</td><td>1,000</td>
-        <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0c-fdcf-7159-a32c-1f79504ccdee&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
-        <td class="small">quoted</td></tr><tr>
-        <td>Netflix</td><td>100</td>
-        <td class="small">UNKNOWN_MARKET_HOURS<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-0ec8-74bc-b0ac-54e42bfe74a8&quot;,&quot;error&quot;:&quot;Trading is not available outs</code></td>
-        <td class="small">UNKNOWN_MARKET_HOURS</td></tr><tr>
-        <td>Netflix</td><td>1,000</td>
-        <td class="small">UNKNOWN_MARKET_HOURS<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-15ca-70aa-9956-9f674e203eff&quot;,&quot;error&quot;:&quot;Trading is not available outs</code></td>
-        <td class="small">UNKNOWN_MARKET_HOURS</td></tr><tr>
-        <td>AMD</td><td>100</td>
-        <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-26dd-7461-9839-3b9029d9247f&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
-        <td class="small">quoted</td></tr><tr>
-        <td>AMD</td><td>1,000</td>
-        <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-2ce0-775a-bf5c-4520d76ad812&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
-        <td class="small">quoted</td></tr><tr>
-        <td>Coinbase</td><td>100</td>
-        <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-3d7d-7561-999b-36b2f1a6e007&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
-        <td class="small">quoted</td></tr><tr>
-        <td>Coinbase</td><td>1,000</td>
-        <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-4f8d-7049-bb2b-86b5508ea867&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
-        <td class="small">quoted</td></tr><tr>
-        <td>Intel</td><td>100</td>
-        <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-6040-76bd-b2c3-e8b810b41ed2&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
-        <td class="small">quoted</td></tr><tr>
-        <td>Intel</td><td>1,000</td>
-        <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-6607-776c-9886-b93163217cbe&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
-        <td class="small">quoted</td></tr><tr>
-        <td>Oracle</td><td>100</td>
-        <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-787b-71b0-a079-bfb8e128cc2c&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
-        <td class="small">quoted</td></tr><tr>
-        <td>Oracle</td><td>1,000</td>
-        <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-7f5c-7631-b8b1-10e54a1c1407&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
-        <td class="small">quoted</td></tr><tr>
-        <td>Abbott</td><td>100</td>
-        <td class="small">UNKNOWN_MARKET_HOURS<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-9c90-756a-8367-d24809b53a40&quot;,&quot;error&quot;:&quot;Trading is not available outs</code></td>
-        <td class="small">UNKNOWN_MARKET_HOURS</td></tr><tr>
-        <td>Abbott</td><td>1,000</td>
-        <td class="small">UNKNOWN_MARKET_HOURS<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-a4e9-748e-b2cd-ca061d4053b5&quot;,&quot;error&quot;:&quot;Trading is not available outs</code></td>
-        <td class="small">quoted</td></tr><tr>
-        <td>Accenture</td><td>100</td>
-        <td class="small">UNKNOWN_MARKET_HOURS<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-b7d3-758c-b1aa-4549568c4f21&quot;,&quot;error&quot;:&quot;Trading is not available outs</code></td>
-        <td class="small">quoted</td></tr><tr>
-        <td>Accenture</td><td>1,000</td>
-        <td class="small">UNKNOWN_MARKET_HOURS<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-c024-75cb-81d0-a8b08a99d084&quot;,&quot;error&quot;:&quot;Trading is not available outs</code></td>
-        <td class="small">quoted</td></tr></tbody>
-    </table>
-  </div>
+  <p>In the saved Saturday panel, 24 of 24 restricted Ondo quote requests returned an unknown state after <code>excludeRouters=jupiterz</code>. On the separate default retry, 21 returned a quote. These outcomes do not prove a router was the only option or explain why a quote was unavailable.</p>
+  <details>
+    <summary>Inspect all 24 saved router checks</summary>
+    <p class="note">Each row shows its saved states. Error text is shortened for display. See the complete saved rows in the <a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/panel-saturday.json">Saturday panel</a>.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Company</th><th scope="col">Size</th><th scope="col">Restricted result</th><th scope="col">Default retry</th></tr></thead>
+        <tbody><tr>
+          <td>Tesla</td><td>100</td>
+          <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0c-8646-746e-99a6-aa25ac2f435b&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
+          <td class="small">quoted</td></tr><tr>
+          <td>Tesla</td><td>1,000</td>
+          <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0c-8c3c-72ed-a3ee-872a3eaf2ab9&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
+          <td class="small">quoted</td></tr><tr>
+          <td>NVIDIA</td><td>100</td>
+          <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0c-9cf7-7509-95b8-ccc69eefb7e7&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
+          <td class="small">quoted</td></tr><tr>
+          <td>NVIDIA</td><td>1,000</td>
+          <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0c-ae9a-7658-9b4b-55cda1e8388e&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
+          <td class="small">quoted</td></tr><tr>
+          <td>Apple</td><td>100</td>
+          <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0c-bf0d-769a-ba54-67ac07578f33&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
+          <td class="small">quoted</td></tr><tr>
+          <td>Apple</td><td>1,000</td>
+          <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0c-c4d3-73ed-b347-bb7958be8ecc&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
+          <td class="small">quoted</td></tr><tr>
+          <td>Microsoft</td><td>100</td>
+          <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0c-d548-74e7-8a47-22ce90bdd8ae&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
+          <td class="small">quoted</td></tr><tr>
+          <td>Microsoft</td><td>1,000</td>
+          <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0c-e731-77df-9e49-172578cafdbe&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
+          <td class="small">quoted</td></tr><tr>
+          <td>Amazon</td><td>100</td>
+          <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0c-f7bf-7067-be4f-1b9594afa695&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
+          <td class="small">quoted</td></tr><tr>
+          <td>Amazon</td><td>1,000</td>
+          <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0c-fdcf-7159-a32c-1f79504ccdee&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
+          <td class="small">quoted</td></tr><tr>
+          <td>Netflix</td><td>100</td>
+          <td class="small">UNKNOWN_MARKET_HOURS<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-0ec8-74bc-b0ac-54e42bfe74a8&quot;,&quot;error&quot;:&quot;Trading is not available outs</code></td>
+          <td class="small">UNKNOWN_MARKET_HOURS</td></tr><tr>
+          <td>Netflix</td><td>1,000</td>
+          <td class="small">UNKNOWN_MARKET_HOURS<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-15ca-70aa-9956-9f674e203eff&quot;,&quot;error&quot;:&quot;Trading is not available outs</code></td>
+          <td class="small">UNKNOWN_MARKET_HOURS</td></tr><tr>
+          <td>AMD</td><td>100</td>
+          <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-26dd-7461-9839-3b9029d9247f&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
+          <td class="small">quoted</td></tr><tr>
+          <td>AMD</td><td>1,000</td>
+          <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-2ce0-775a-bf5c-4520d76ad812&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
+          <td class="small">quoted</td></tr><tr>
+          <td>Coinbase</td><td>100</td>
+          <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-3d7d-7561-999b-36b2f1a6e007&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
+          <td class="small">quoted</td></tr><tr>
+          <td>Coinbase</td><td>1,000</td>
+          <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-4f8d-7049-bb2b-86b5508ea867&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
+          <td class="small">quoted</td></tr><tr>
+          <td>Intel</td><td>100</td>
+          <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-6040-76bd-b2c3-e8b810b41ed2&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
+          <td class="small">quoted</td></tr><tr>
+          <td>Intel</td><td>1,000</td>
+          <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-6607-776c-9886-b93163217cbe&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
+          <td class="small">quoted</td></tr><tr>
+          <td>Oracle</td><td>100</td>
+          <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-787b-71b0-a079-bfb8e128cc2c&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
+          <td class="small">quoted</td></tr><tr>
+          <td>Oracle</td><td>1,000</td>
+          <td class="small">UNKNOWN_NO_MAKER<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-7f5c-7631-b8b1-10e54a1c1407&quot;,&quot;error&quot;:&quot;No market maker quoted this O</code></td>
+          <td class="small">quoted</td></tr><tr>
+          <td>Abbott</td><td>100</td>
+          <td class="small">UNKNOWN_MARKET_HOURS<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-9c90-756a-8367-d24809b53a40&quot;,&quot;error&quot;:&quot;Trading is not available outs</code></td>
+          <td class="small">UNKNOWN_MARKET_HOURS</td></tr><tr>
+          <td>Abbott</td><td>1,000</td>
+          <td class="small">UNKNOWN_MARKET_HOURS<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-a4e9-748e-b2cd-ca061d4053b5&quot;,&quot;error&quot;:&quot;Trading is not available outs</code></td>
+          <td class="small">quoted</td></tr><tr>
+          <td>Accenture</td><td>100</td>
+          <td class="small">UNKNOWN_MARKET_HOURS<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-b7d3-758c-b1aa-4549568c4f21&quot;,&quot;error&quot;:&quot;Trading is not available outs</code></td>
+          <td class="small">quoted</td></tr><tr>
+          <td>Accenture</td><td>1,000</td>
+          <td class="small">UNKNOWN_MARKET_HOURS<br><code class="mint">{&quot;requestId&quot;:&quot;01a26a0d-c024-75cb-81d0-a8b08a99d084&quot;,&quot;error&quot;:&quot;Trading is not available outs</code></td>
+          <td class="small">quoted</td></tr></tbody>
+      </table>
+    </div>
+  </details>
 
   <h2 class="sub-title">Share one finding</h2>
-  <p>Three cards, one number each, sized for a post. The underlying rows are in the panel evidence and can be re-run with
-    <code>node pipeline/check.mjs &lt;company&gt; 1000</code>.</p>
+  <p>Three cards sourced from the archived panel. Use the saved files to verify what was quoted. <code>node pipeline/check.mjs &lt;company&gt; 1000</code> requests a new quote; it does not reproduce the original response.</p>
   <div class="cards">
     <a class="card" href="../assets/cards/abbott.png"><img src="../assets/cards/abbott.png" alt="Abbott on xStocks returns 12.54 USDC from a 1,000 USDC round trip; Ondo returns 982.69." loading="lazy" width="1200" height="630"><span>Abbott · open full size</span></a><a class="card" href="../assets/cards/accenture.png"><img src="../assets/cards/accenture.png" alt="Accenture on xStocks returns 74.97 USDC; Ondo returns 957.64." loading="lazy" width="1200" height="630"><span>Accenture · open full size</span></a><a class="card" href="../assets/cards/oracle.png"><img src="../assets/cards/oracle.png" alt="Oracle xStocks, 12 December 2026. Same 1,000 USDC ticket: 89.182% in the panel at 11:39 UTC and 0.17% in the repeat run at 14:32 UTC. Quotes only, not trades." loading="lazy" width="1200" height="630"><span>Oracle · open full size</span></a>
   </div>
@@ -158,13 +162,22 @@
     <li><a href="../duplicates/">Company names, multiple mints</a> — 193 company name groups mapped to more than one mint, 72 priced on two or more contracts</li>
     <li><a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/duplicate-gaps.json">evidence/duplicate-gaps.json</a> — spot prices per contract within the same name group, with CoinGecko ids</li>
   </ul>
+  <h2 class="sub-title">What you can verify</h2>
+  <ul class="files">
+    <li><strong>Replay the rule.</strong> Sunday’s 125 saved TSLAx transfer projections are sufficient to rerun the recorded classifier offline. The projections are not full node responses.</li>
+    <li><strong>Recompute the saved result.</strong> Monday’s 2,557 buy rows can be counted and summed from their saved labels. The public evidence does not contain the full instruction projections needed to independently classify every row or the raw poll logs needed to verify coverage.</li>
+    <li><strong>Check the selected Apple receipts.</strong> The early Apple check reconciled 38 saved swap rows within the selected pool and hour. The later check reconciled 101 swap rows, including 47 buys; none had a confirmed onward swap and one remained unresolved. The later public packet contains derived receipts, digest and arithmetic checks, not the raw scan needed to repeat the full review.</li>
+  </ul>
+  <p class="note">The confirmed share divides matched USDC by all observed buy input. The upper bound adds unresolved buy input to the numerator. These bounds do not account for missing records or establish intent, holding or market demand.</p>
+  <p><a href="/#apple-hours">Compare the saved Apple hours</a> · <a href="../method/">Method and limits</a></p>
+
   <h2 class="sub-title">Rebuild</h2>
-  <pre class="code">git clone https://github.com/dolepee/access
+  <p>Verify the published files first, then serve the saved site. Git, Node.js 22+, a shell with <code>grep</code> and Python 3.9+ are enough. There is no install or provider key.</p>
+  <pre class="code">git clone --branch release/route-evidence https://github.com/dolepee/access
 cd access
-node scripts/build-pages.mjs
-node scripts/audit.mjs
-node scripts/verify-routes.mjs</pre>
-  <p class="note">Rebuild uses recorded evidence without a provider key. A fresh quote capture is separate and must use a new <code>RUN_LABEL</code> to avoid overwriting the archived panel.</p>
+node scripts/verify-offline.mjs
+python3 -m http.server 8080 --bind 127.0.0.1 --directory web</pre>
+  <p class="note">Open <code>http://127.0.0.1:8080/</code>. The static preview does not run live quote functions. Only to regenerate the site, use a disposable checkout: <code>node scripts/build-pages.mjs</code> replaces its <code>web/</code> directory. Then run the verifier again. Fresh capture is separate and requires a new <code>RUN_LABEL</code>.</p>
 </main>
 <footer>
   <div class="foot-cols">

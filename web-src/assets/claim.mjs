@@ -272,6 +272,8 @@ async function boot(){
   const u=pinnedURL(origins,packet.snapshot,state);
   history.replaceState(null,"",u);
   $("identity").innerHTML=p.map(x=>'<p class="claim-identity-row"><strong>'+esc(x.label)+'</strong> <a href="https://www.geckoterminal.com/solana/pools/'+esc(x.address)+'" title="'+esc(x.address)+'">Pool '+esc(short(x.address))+'</a> <a href="https://explorer.solana.com/address/'+esc(x.mint)+'" title="'+esc(x.mint)+'">Mint '+esc(short(x.mint))+'</a></p>').join("");
+  const context=$("study-context");
+  if(context)context.hidden=state.scope!=="tslax"||isSunday;
   const observation=s.buyCount?commas.format(s.matchedCount)+" of "+commas.format(s.buyCount)+" observed buys matched the onward rule.":"No buys observed in this feed window.";
   $("caption").innerHTML='<strong class="claim-observation">'+esc(observation)+'</strong> <span>'+esc((isSunday?"Replayed Sunday sample":scope.primary?"Primary study":"Exploratory scope")+" · "+dateLabel(w)+" · "+tlabel(w)+(s.buyCount?" · observed "+s.first.slice(11,19)+" to "+s.last.slice(11,19)+" UTC.":"."))+'</span>';
   renderVerdict();

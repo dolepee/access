@@ -2,42 +2,31 @@
 // Read-only Jupiter previews and public Solana supply. No client credentials.
 // Returns quotes and states; never a claim of execution.
 
+import {readSolana,requestQuote} from "../lib/providers.mjs";
+
 const USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
-const RPC = "https://api.mainnet-beta.solana.com";
-const CJ = { "content-type": "application/json" };
 
 const json = (body, status = 200, cache = "public, max-age=300, stale-while-revalidate=600") =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": cache } });
 
-async function jup(params) {
-  const qs = new URLSearchParams({ swapMode: "ExactIn", ...params });
-  for (let i = 0; i < 3; i++) {
-    const res = await fetch(`https://lite-api.jup.ag/swap/v2/order?${qs}`, { signal: AbortSignal.timeout(8000) });
-    const text = await res.text();
-    if (res.status === 429) { await new Promise((r) => setTimeout(r, 2500)); continue; }
-    if (!res.ok) return { ok: false, status: res.status, body: text.slice(0, 160) };
-    try {
-      const j = JSON.parse(text);
-      if (j.inputMint !== params.inputMint || j.outputMint !== params.outputMint ||
-          j.inAmount !== params.amount || j.swapMode !== "ExactIn" || !j.routePlan?.length ||
-          !/^[1-9][0-9]*$/.test(j.outAmount) || j.transaction || j.errorCode)
-        return { ok: false, status: 200, body: "Invalid preview" };
-      if (j.error) return { ok: false, status: 200, body: String(j.error).slice(0, 160) };
-      return {
-        ok: true,
-        outAmount: j.outAmount,
-        impact: j.priceImpact ?? null,
-        route: (j.routePlan || []).map((r) => r.swapInfo?.label).filter(Boolean).join("+"),
-      };
-    } catch {
-      return { ok: false, status: res.status, body: "unparseable" };
-    }
-  }
-  return { ok: false, status: 429, body: "rate limited" };
+async function jup(params, env) {
+  const res = await requestQuote({ swapMode: "ExactIn", ...params }, env, fetch, {legacyKeyless:true});
+  // A denied or throttled request is final; never alternate provider/hostname or retry it.
+  if (res.status === 429 || res.status === 401 || res.status === 403) return {ok:false,status:res.status};
+  const j = await res.json().catch(() => null);
+  if (!res.ok || !j || j.errorCode || j.error)
+    return {ok:false,status:res.status,body:String(j?.error??j?.errorMessage??"").slice(0,160)};
+  if (j.inputMint !== params.inputMint || j.outputMint !== params.outputMint ||
+      j.inAmount !== params.amount || j.swapMode !== "ExactIn" || !j.routePlan?.length ||
+      !/^[1-9][0-9]*$/.test(j.outAmount) || j.taker || j.transaction)
+    return {ok:false,status:res.status};
+  return {ok:true,outAmount:j.outAmount,impact:j.priceImpact??null,
+    route:j.routePlan.map(r=>r.swapInfo?.label).filter(Boolean).join("+")};
 }
 
 function reason(res) {
   const t = String(res?.body || "").toLowerCase();
+  if (res?.status === 401 || res?.status === 403) return "UNKNOWN_PROVIDER_ACCESS";
   if (res?.status === 429 || t.includes("rate")) return "UNKNOWN_RATE_LIMIT";
   if (t.includes("market hours")) return "UNKNOWN_MARKET_HOURS";
   if (t.includes("no market maker")) return "UNKNOWN_NO_MAKER";
@@ -47,21 +36,21 @@ function reason(res) {
   return "UNKNOWN_OTHER";
 }
 
-async function supply(mint) {
-  const res = await fetch(RPC, {
-    method: "POST", headers: CJ, signal: AbortSignal.timeout(8000),
-    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getTokenSupply", params: [mint] }),
-  });
-  const j = await res.json().catch(() => null);
-  return j?.result?.value?.uiAmount ?? null;
+async function supply(mint,env) {
+  try {
+    const {value}=await readSolana("getTokenSupply",[mint,{commitment:"confirmed"}],env);
+    return /^\d+$/.test(value?.amount)?{raw:BigInt(value.amount),state:"VERIFIED"}:{raw:null,state:"UNAVAILABLE"};
+  } catch(error) {
+    return {raw:null,state:error.message==="RPC_RATE_LIMIT"?"RATE_LIMIT":error.message==="RPC_ACCESS_DENIED"?"ACCESS_DENIED":"UNAVAILABLE"};
+  }
 }
 
-export async function onRequestGet({ request }) {
-  try { return await lookup(request); }
-  catch { return json({ state: "UNKNOWN_OTHER", quote: null }, 200, "no-store"); }
+export async function onRequestGet({ request,env={} }) {
+  try { return await lookup(request,env); }
+  catch { return json({ state:"UNKNOWN_OTHER", quote:null },200,"no-store"); }
 }
 
-async function lookup(request) {
+async function lookup(request,env) {
   const url = new URL(request.url);
   const mint = url.searchParams.get("mint");
   const size = Number(url.searchParams.get("size") || 1000);
@@ -74,27 +63,27 @@ async function lookup(request) {
   const hit = cache ? await cache.match(key) : null;
   if (hit) return hit;
 
-  const q = await supply(mint).catch(() => null);
-  if (q === 0) {
-    const body = json({ mint, size, state: "ZERO_SUPPLY", quote: null });
+  const q = await supply(mint,env);
+  if (q.raw === 0n) {
+    const body = json({ mint, size, state: "ZERO_SUPPLY", supply_checked:true, supply_status:q.state, quote:null });
     if (cache) await cache.put(key, body.clone()); return body;
   }
 
-  const buy = await jup({ inputMint: USDC, outputMint: mint, amount: String(size * 1e6) });
+  const buy = await jup({ inputMint: USDC, outputMint: mint, amount: String(size * 1e6) },env);
   if (!buy.ok) {
-    const body = json({ mint, size, state: reason(buy), provider: buy.body || null, quote: null });
+    const body = json({ mint, size, state: reason(buy), supply_checked:q.raw!==null, supply_status:q.state, quote:null });
     if (cache) await cache.put(key, body.clone()); return body;
   }
 
-  const reverse = await jup({ inputMint: mint, outputMint: USDC, amount: buy.outAmount });
+  const reverse = await jup({ inputMint: mint, outputMint: USDC, amount: buy.outAmount },env);
   if (!reverse.ok) {
-    const body = json({ mint, size, state: reason(reverse), provider: reverse.body || null, buy });
+    const body = json({ mint, size, state: reason(reverse), supply_checked:q.raw!==null, supply_status:q.state, buy });
     if (cache) await cache.put(key, body.clone()); return body;
   }
 
   const back = +(Number(reverse.outAmount) / 1e6).toFixed(2);
   const body = json({
-    mint, size, state: "TWO_WAY", quoted_at: new Date().toISOString(), supply_checked: q != null,
+    mint, size, state: "TWO_WAY", quoted_at: new Date().toISOString(), supply_checked:q.raw!==null, supply_status:q.state,
     buy: { route: buy.route, impact_pp: buy.impact },
     reverse: { route: reverse.route },
     back_usdc: back,

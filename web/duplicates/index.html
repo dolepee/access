@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="/assets/journey.css?v=access-private-combined">
 <script defer src="/assets/journey.js?v=access-private-combined"></script>
 <link rel="stylesheet" href="/assets/access-nav.css?v=1">
+<link rel="stylesheet" href="/assets/access-workflow-v1.css">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead access-nav-shell">
@@ -26,6 +27,10 @@
   <p class="kicker">Identity check</p>
   <h1 class="page-title">Company names, multiple mints</h1>
   <p class="standfirst">The census maps 193 company name groups to multiple Solana mints. A matching name is not proof of equivalent rights, an active market or a comparable exit.</p>
+  <nav class="workflow-links" aria-label="Continue from contract identity">
+    <a href="/board/">Look up a company, ticker or mint</a>
+    <a href="/compare/">Compare the issuer quote panel</a>
+  </nav>
   <section class="board"><div class="board-head"><h2>Company groups with more than one observed price</h2>
     <p>Spot prices reported by CoinGecko for contracts in a company name group, read at the same moment
     (2026-12-14 11:15 UTC). 72 of 193 company name groups had a price
@@ -108,7 +113,7 @@
       <td><a href="../c/abbvie/">AbbVie</a></td>
       <td class="small">Ondo <code>abbvon</code> $297.49 · xStocks <code>abbvx</code> $290.81</td>
       <td class="num">2.25%</td></tr></tbody></table></div>
-    <p class="legend">All 72 priced groups, with CoinGecko ids and mints, are in <a href="../evidence/">evidence/duplicate-gaps.json</a>.</p></section>
+    <p class="legend">All 72 priced groups, with CoinGecko ids and mints, are in <a href="https://github.com/dolepee/access/blob/release/route-evidence/evidence/duplicate-gaps.json">the saved price data</a>. The table shows the first 25 priced groups.</p></section>
   <div class="table-wrap">
     <table>
       <thead><tr><th scope="col">Company</th><th scope="col">Issuer</th><th scope="col">Ticker</th><th scope="col">Mint</th><th scope="col">Type</th></tr></thead>
@@ -1361,6 +1366,7 @@
       </tbody>
     </table>
   </div>
+  <p class="legend">The mint table shows the first 120 company name groups. Use <a href="/board/">Find a token</a> for the full census.</p>
   <p class="legend">Matching tickers are not evidence of matching instruments. Two contracts can carry the same exposure with different
     eligibility, redemption routes and exit liquidity — which is the whole point of the study.</p>
 </main>

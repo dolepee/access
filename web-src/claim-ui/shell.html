@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="{{CLAIM_CSS}}">
   <link rel="stylesheet" href="/assets/journey.css?v=journey-1">
   <link rel="stylesheet" href="/assets/access-investigation-v1.css">
+  <link rel="stylesheet" href="/assets/access-workflow-v1.css">
   {{SITE_NAV_CSS}}
 </head>
 <body class="signal-claim">
@@ -42,6 +43,11 @@
         <div>
           <h1 id="question">Where did the buys <em>go?</em></h1>
           <p>Choose a saved study, a pool and a time window. Test whether the recorded buys support a claim about another swap to a third mint in the same transaction.</p>
+          <div id="claim-study-context" class="workflow-claim-context" hidden>
+            <strong>Archived Tesla example</strong>
+            <p>These are saved TSLAx buys, not the Apple sample or live trades.</p>
+            <a href="{{APPLE_START}}">Open the saved Apple study</a>
+          </div>
         </div>
         <div class="filters">
           <div class="dateline"><span>Captured trades</span><time id="claim-date" datetime="2026-12-14">14 Dec 2026</time></div>
