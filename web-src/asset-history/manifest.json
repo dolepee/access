@@ -42,6 +42,10 @@
     {
       "name": "flow.js",
       "sha256": "1522660d4d48b4936f6b5083686cc220f5a18df18dd42b3fdaeb4bc0251779c3"
+    },
+    {
+      "name": "claim.mjs",
+      "sha256": "af93d63203481048462ca758050bde385e1106cdbdd55c6f8aa86e88ae59646f"
     }
   ]
 }

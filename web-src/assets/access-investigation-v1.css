@@ -1,0 +1,213 @@
+/* Additive layout refinement. This immutable v1 filename must retain its bytes. */
+.signal .hero-inner {
+  width: min(100% - 2*clamp(16px,3vw,36px),var(--access-nav-max,1250px));
+  display: grid;
+  grid-template-columns: minmax(0,1.14fr) minmax(280px,.66fr);
+  grid-template-areas: "intro receipt" "source actions";
+  gap: 18px clamp(30px,7vw,112px);
+  align-items: end;
+  padding-block: clamp(42px,5.6vw,84px) clamp(45px,5.3vw,84px);
+  min-height: 0;
+}
+.signal .hero-inner > .hero-message { grid-area: intro; }
+.signal .hero-inner > .hero-source { grid-area: source; align-self: start; margin-top: 12px; }
+.signal .hero-inner > .hero-actions {
+  grid-area: actions; position: static; inset: auto; z-index: auto;
+  justify-self: end; align-self: start; width: 100%; max-width: 384px;
+}
+.signal .hero h1 { font-size: clamp(72px,9.1vw,129px); letter-spacing: -.04em }
+.hero-receipt {
+  grid-area: receipt; min-width: 0; max-width: 384px; width: 100%; justify-self: end;
+  padding: 18px 22px 14px; background: #221833;
+  color: #fcf8ff; border: 1px solid #694f86; border-radius: 9px;
+}
+.hero-receipt-meta {
+  display: flex; flex-wrap: wrap; justify-content: space-between;
+  gap: 0 8px; color: #e1cdf6; font-size: 13px; font-variant-numeric: tabular-nums;
+}
+.signal .hero-receipt h2 {
+  font-size: clamp(20px,2.1vw,28px); line-height: 1.12; margin-block: 9px 13px;
+}
+.hero-receipt ol { list-style: none; padding: 0; margin: 0; }
+.hero-receipt li {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 6px 14px; padding: 6px 0; border-top: 1px solid #58436e;
+}
+.hero-receipt li span { font-size: 14px; color: #e1cdf6 }
+.hero-receipt li strong { text-align: right; color: #fff; font-size: 15px; font-variant-numeric: tabular-nums }
+.signal .hero-receipt a { color: #f0d7ff; display: flex; align-items: center; justify-content: space-between; text-underline-offset: 3px; min-height: 44px; font-size: 14px }
+.signal .hero-receipt a:hover { color: #fff }
+.signal #apple-hours { scroll-margin-top: 78px }
+#apple-hours .apple-pair { grid-template-areas: "facts plot" "facts reading"; align-items: start; row-gap: 16px; }
+#apple-hours .apple-window-data { grid-area: facts; }
+#apple-hours .apple-read { grid-area: reading; border-top: 0; padding-top: 0; }
+#apple-hours .apple-window-plot { grid-area: plot; }
+#apple-hours .apple-window-plot {
+  background: #fff; border: 1px solid #d1c2de; border-radius: 9px;
+  padding: 16px 18px 13px;
+}
+.apple-window-plot figcaption { line-height: 1.3 }
+.apple-window-plot figcaption strong { display: block; font-size: 17px; font-weight: 720 }
+.apple-window-plot .apple-key { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-top: 8px; color: #50485d; font-size: 12px }
+.apple-key :is(.key-confirmed,.key-unresolved) { display: inline-flex; align-items: center; gap: 6px }
+.apple-key :is(.key-confirmed,.key-unresolved)::before { content: ""; display: inline-block; width: 12px; height: 8px; border-radius: 1px }
+.apple-window-plot .fill-confirmed, .apple-window-plot .key-confirmed::before { background: #5331a5 }
+.apple-window-plot .fill-unresolved, .apple-window-plot .key-unresolved::before { background: repeating-linear-gradient(135deg,#823d79 0 2px,#e6bce6 2px 4px) }
+#apple-hours .apple-plot-rows { margin-top: 14px; }
+.apple-window-plot .apple-plot-row { display: grid; grid-template-columns: 1fr 1.65fr; gap: 5px 8px; margin-top: 11px; align-items: baseline; }
+.apple-window-plot :is(.plot-hour,.plot-value) { font-size: 13px; line-height: 1.38; }
+.apple-window-plot .plot-hour { color: #50485d; }
+.apple-window-plot .plot-value { text-align: right; color: #302344; font-weight: 650; font-variant-numeric: tabular-nums; }
+.apple-window-plot .apple-plot-track { position: relative; height: 10px; background: #ede7f3; grid-column: 1/-1; border-radius: 1px }
+.apple-window-plot .apple-plot-track span { display: block; height: 100%; border-radius: 1px }
+.apple-window-plot .fill-confirmed { width: 100% }
+.apple-plot-axis { display: flex; justify-content: space-between; color: #50485d; font-size: 11px; padding-top: 4px; }
+.apple-read h3 { margin-top: 0 }
+.signal-claim .claim-station { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(245px,.8fr); gap: 16px 28px; align-items: center; border: 1px solid #d1c8df; border-radius: 9px; margin: 6px 0 23px; padding: 18px 20px; background: #f8f4fb; }
+.signal-claim .claim-station .claim-rule { margin: 0; padding: 0; border: 0; }
+.signal-claim .claim-station .claim-rule label { line-height: 1.36; }
+.signal-claim .claim-station #claim-rule-help { color: #50485d; font-size: 14px; max-width: 56ch; line-height: 1.45; }
+.signal-claim .claim-station #claim-verdict:not(:empty) {
+  margin-top: 12px; padding: 10px 12px; background: #eae1f3; color: #34224f;
+  border-radius: 4px; font-size: 15px; line-height: 1.45;
+}
+.signal-claim .claim-station .tools { justify-content: flex-end; align-content: center; }
+.signal-claim .claim-station .tools button { white-space: nowrap; }
+.signal-claim .claim-station .tools #claim-status { text-align: right; max-width: 42ch; }
+.signal-claim .result-foot { padding-top: 14px; }
+.signal-claim .transactions,
+.signal-claim #claim-receipt { scroll-margin-top: 78px; }
+.signal-claim .ledger { grid-template-columns: minmax(0,1.22fr) minmax(0,.78fr); gap: 20px 5%; }
+.signal-claim .ledger:has(#claim-receipt:empty) { display: block }
+.signal-claim .ledger #claim-receipt:empty { display: none }
+.signal-claim #claim-receipt:focus-visible { outline-offset: 4px; }
+.signal-claim .receipt-picker { min-width: 0 }
+.signal-claim .receipt-picker h3 { font: 650 16px/1.38 var(--display); padding-top: 11px; margin-bottom: 8px; }
+.signal-claim .claim-receipt-choice { min-height: 51px; }
+.signal-claim #claim-receipt p a { min-height: 44px; }
+@media (max-width: 970px) {
+  .signal .hero-inner { grid-template-columns: minmax(0,1fr) minmax(230px,.62fr); gap: 18px 5%; }
+  #apple-hours .apple-pair { grid-template-areas: "plot" "facts" "reading"; }
+  #apple-hours .apple-window-plot { margin: 0; }
+  .signal-claim .ledger { grid-template-columns: 1fr; }
+  .signal-claim #claim-receipt, .signal-claim .transactions, .signal #apple-hours { scroll-margin-top: 18px; }
+  .signal-claim .claim-station { grid-template-columns: minmax(0,1fr) minmax(200px,.6fr); }
+}
+@media (max-width: 720px) {
+  .signal .hero-inner { grid-template-columns: 1fr; grid-template-areas: "intro" "actions" "source" "receipt"; gap: 14px; padding-block: 34px 32px; }
+  .signal .hero-inner > .hero-source { margin: 4px 0 3px; }
+  .signal .hero-inner > .hero-actions { justify-self: start; max-width: none; }
+  .signal .hero-message p { margin-bottom: 0; }
+  .signal .hero h1 { font-size: clamp(54px,15.3vw,86px); }
+  .hero-receipt { justify-self: start; max-width: 100%; padding: 16px 15px 4px; }
+  .hero-receipt ol { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,.8fr) minmax(0,.8fr); column-gap: 8px; }
+  .hero-receipt li { display: block; }
+  .hero-receipt li :is(span,strong) { display: block; text-align: left; line-height: 1.45; }
+  .hero-receipt li span { font-size: 12px; }
+  .hero-receipt li strong { font-size: clamp(11px,3.55vw,15px); }
+  .hero-receipt-meta { font-size: 12px; }
+  .signal-claim .claim-station { grid-template-columns: 1fr; padding: 14px; gap: 12px; }
+  .signal-claim .claim-station .tools { justify-content: start; }
+  .signal-claim .claim-station .tools #claim-status { text-align: left; }
+}
+@media (max-width: 560px) {
+  #apple-hours .apple-window-plot { padding-inline: 13px; }
+}
+@media (forced-colors:active) {
+  .apple-window-plot .apple-plot-track { outline: 1px solid CanvasText; }
+  .apple-window-plot .fill-confirmed { background: CanvasText; }
+  .apple-window-plot .fill-unresolved { border: 1px dashed CanvasText; }
+}
+
+/* One investigation: follow the transaction, then check what the sample supports. */
+.signal .hero-inner {
+  grid-template-columns: minmax(0,1fr) minmax(380px,.94fr);
+  gap: 16px clamp(28px,5.5vw,82px);
+  align-items: center;
+  padding-block: clamp(39px,4.5vw,67px) clamp(41px,4.6vw,68px);
+}
+.signal .hero h1 { font-size: clamp(68px,8.6vw,123px); line-height: .98; }
+.signal .hero .hero-message p { font-size: clamp(17px,1.6vw,22px); max-width: 43ch; }
+.signal .hero-inner > .hero-source { align-self: start; margin-top: 9px; }
+.signal .hero-inner > .hero-actions, .signal .hero-receipt.investigation { max-width: 547px; }
+.signal .hero-receipt.investigation {
+  padding: 17px 21px 10px;
+  background: #251936;
+  border-color: #8266a1;
+  font-variant-numeric: tabular-nums;
+}
+.hero-receipt.investigation .hero-receipt-meta { padding-bottom: 9px; border-bottom: 1px dashed #725c89; }
+.signal .investigation h2 { font-size: clamp(23px,2.55vw,34px); margin-block: 13px 17px; }
+.trace-trunk { position: relative; padding-left: 21px; }
+.trace-trunk::before { content:""; position:absolute; left:5px; top:12px; bottom:0; border-left:1px solid #a883dd; }
+.trace-node { position: relative; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 12px; padding: 7px 0; border-bottom: 1px solid #624b7b; }
+.trace-node::before { content:""; position:absolute; left:-21px; top:16px; width:9px; height:9px; border:1px solid #e1c3ff; background:#bd96f3; border-radius:50%; }
+.trace-node span, .trace-branch span, .trace-branch p { color: #e2cdf4; font-size: 13px; line-height: 1.4; }
+.trace-node strong, .trace-branch strong { color: #fff; font-size: 19px; font-weight: 700; line-height: 1.22; }
+.trace-node small, .trace-branch small { color: #e2cdf4; font-size: 11px; font-weight: 500; }
+.trace-fork { position: relative; display: grid; grid-template-columns: minmax(0,1.14fr) minmax(0,.86fr); gap: 10px 14px; margin-top: 17px; }
+.trace-fork::before { content:""; position:absolute; left:5px; right:18%; bottom:100%; height:17px; border:1px solid #a883dd; border-bottom:0; border-radius:4px 4px 0 0; }
+.trace-branch { position: relative; padding: 8px 10px 9px; border-radius: 5px; border: 1px solid #8d6aac; background: #322043; min-width: 0; }
+.trace-branch>* { display: block; }
+.trace-branch span { margin-bottom: 4px; }
+.trace-branch strong small { display: block; margin-top: 2px; }
+.signal .trace-branch p { font-size: 12px; line-height: 1.35; margin: 5px 0 0; max-width: none; }
+.trace-branch code { font: 11px/1.3 var(--mono); color: #e2cdf4; overflow-wrap: anywhere; }
+.trace-other { background: #2a2038; border-style: dashed; }
+.signal .investigation figcaption { margin-top: 4px; }
+.signal .investigation figcaption a { font-weight: 650; }
+.signal #apple-hours { padding-top: clamp(25px,4vw,53px); border-top: 0; }
+#apple-hours .apple-window-plot { border-top: 2px solid #6541b2; }
+.signal .apple-plot-row .plot-hour { font-variant-numeric: tabular-nums; }
+.signal .routes { border-top: 1px solid var(--line); }
+.signal-claim .claim-station { align-items: stretch; grid-template-columns: minmax(0,.95fr) minmax(250px,1.05fr); gap: 20px clamp(18px,3vw,44px); padding: 20px 22px; }
+.signal-claim .claim-station .claim-rule { align-self: center; }
+.signal-claim .claim-evidence-rail { min-width: 0; display: grid; gap: 12px; align-content: center; }
+.signal-claim #claim-decision-range:empty { display: none; }
+.signal-claim #claim-decision-range { background: white; border: 1px solid #c9b9d8; border-radius: 6px; padding: 11px 13px 10px; }
+.signal-claim #claim-decision-range h3 { font: 650 15px/1.28 var(--display); margin: 0; }
+.decision-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 5px 11px; }
+.decision-heading strong { font-size: clamp(15px,1.38vw,19px); color: #42276e; font-variant-numeric: tabular-nums; }
+.decision-scale { padding-top: 9px; }
+.decision-track { position: relative; height: 10px; background: #eee7f4; border-radius: 1px; }
+.decision-track i { position: absolute; top: 0; height: 100%; }
+.decision-track .decision-confirmed { left: 0; background: #5331a5; }
+.decision-track .decision-unresolved { background: repeating-linear-gradient(135deg,#823d79 0 2px,#e6bce6 2px 4px); }
+.decision-track .decision-target { width: 2px; height: 16px; top: -3px; background: #181026; transform: translateX(-1px); }
+.decision-axis { display: flex; justify-content: space-between; margin-top: 5px; color: #564864; font-size: 12px; font-variant-numeric: tabular-nums; }
+.decision-key { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 13px; margin-top: 5px; font-size: 12px; color: #4d405e; }
+.signal-claim #claim-decision-range p { margin: 5px 0 0; color: #564864; font-size: 12px; line-height: 1.35; }
+@media (max-width: 970px) {
+  .signal .hero-inner { grid-template-columns: minmax(0,.9fr) minmax(310px,1fr); gap: 17px 5%; }
+  .signal .hero h1 { font-size: clamp(64px,8.3vw,107px); }
+}
+@media (max-width: 720px) {
+  .signal .hero-inner { grid-template-columns: 1fr; grid-template-areas: "intro" "receipt" "actions" "source"; gap: 14px; padding-block: 29px 28px; }
+  .signal .hero-inner > .hero-receipt, .signal .hero-inner > .hero-actions { max-width:none; }
+  .signal .hero h1 { font-size: clamp(51px,14vw,83px); line-height: 1; }
+  .signal .hero-message p { margin-top: 12px; }
+  .signal .hero-receipt.investigation { padding: 13px 13px 4px; }
+  .signal .investigation h2 { margin-block: 10px 8px; font-size: clamp(20px,6vw,26px); }
+  .trace-trunk { padding-left: 17px; }
+  .trace-node { padding-block: 5px; gap: 0 8px; }
+  .trace-node::before { top: 12px; left: -17px; }
+  .trace-node strong, .trace-branch strong { font-size: 16px; }
+  .trace-node small, .trace-branch small { font-size: 10px; }
+  .trace-fork { gap: 7px; }
+  .trace-branch { padding: 7px; }
+  .trace-branch span, .signal .trace-branch p { font-size: 11px; }
+  .trace-branch code { font-size: 10px; }
+  .signal-claim .claim-station { grid-template-columns: 1fr; gap: 12px; padding: 13px; }
+}
+@media (forced-colors:active) {
+  .decision-track { outline: 1px solid CanvasText; }
+  .decision-track .decision-confirmed, .decision-track .decision-target { background: CanvasText; }
+  .decision-track .decision-unresolved { border: 1px dashed CanvasText; }
+}
+
+.decision-checked::before { content:""; display:inline-block; height:10px; border-left:2px solid #181026; margin-right:5px; vertical-align:-1px; }
+@media (min-width:360px) and (max-width:720px) {
+  .signal-claim .claim-evidence-rail .tools { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; width:100%; }
+  .signal-claim .claim-evidence-rail .tools button { width:100%; white-space:normal; min-height:44px; line-height:1.3; gap:5px; padding:7px 5px; font-size:13px; }
+  .signal-claim .claim-evidence-rail #claim-status { grid-column:1/-1; }
+}

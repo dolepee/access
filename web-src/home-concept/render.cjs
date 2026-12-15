@@ -40,11 +40,17 @@ const dest=p.apple.destinations.find(x=>x.mint===strongest.trace.destinationMint
 assert.equal(strongest.inputMicroUsdc,'514524615');
 assert(dest && /^\d+(\.\d+)?$/.test(strongest.stockAmount) && strongest.ts.startsWith('2026-12-14'));
 const short=dest.mint.slice(0,6)+'…'+dest.mint.slice(-4);
+const appleReceived=BigInt(strongest.trace.receivedRaw);
+const appleVault=BigInt(strongest.trace.vaultRaw);
+const appleOther=BigInt(strongest.verifiedApple.otherRaw);
+assert(appleReceived>0n&&appleVault>0n&&appleOther>0n&&appleVault+appleOther===appleReceived);
+const rawLabel=value=>new Intl.NumberFormat('en-US').format(value);
 const inDecimal=(BigInt(strongest.inputMicroUsdc)/1000000n).toString()+'.'+(BigInt(strongest.inputMicroUsdc)%1000000n).toString().padStart(6,'0');
 const route='<ol><li><span>Buy input</span><strong>'+inDecimal+' USDC</strong></li><li><span>Stock credited</span><strong>'+strongest.stockAmount+' AAPLx</strong></li><li><span>Next swap</span><strong>Hotd0g<code>'+short+'</code></strong></li></ol>';
 const fields = {
   RECEIPT_TIME:strongest.ts, RECEIPT_CLOCK:strongest.ts.slice(11,19),
-  ROUTE_DETAIL:route, RECEIPT:link(p.apple.strongest),
+  ROUTE_DETAIL:route, RECEIPT:link(p.apple.strongest), RECEIPT_INPUT:inDecimal,
+  RECEIPT_CREDIT:rawLabel(appleReceived), RECEIPT_VAULT:rawLabel(appleVault), RECEIPT_OTHER:rawLabel(appleOther), RECEIPT_DESTINATION:short,
   SHEET:claim.match(/<link rel="stylesheet" href="([^"]+)"/)[1],
   SITE_NAV_CSS:navigationCSS,
   SITE_NAV:primaryNavigation(),

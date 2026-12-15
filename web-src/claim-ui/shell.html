@@ -25,6 +25,7 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="{{CLAIM_CSS}}">
   <link rel="stylesheet" href="/assets/journey.css?v=journey-1">
+  <link rel="stylesheet" href="/assets/access-investigation-v1.css">
   {{SITE_NAV_CSS}}
 </head>
 <body class="signal-claim">
@@ -69,19 +70,19 @@
             <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg>
           </a>
         </div>
+        <div class="claim-station" role="group" aria-label="Check and share a claim">
         <form id="claim-rule" class="claim-rule">
           <label for="claim-threshold">Was at least this share of observed buy input matched?</label>
           <div>
             <input id="claim-threshold" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="10" aria-describedby="claim-rule-help claim-verdict">
             <span aria-hidden="true">%</span> <button type="submit">Check claim</button>
           </div>
-          <p id="claim-rule-help">Choose a percentage above 0 and up to 100. The check uses the original recorded classification for this sample, not a broader market or the separate Tesla stress test.</p>
+          <p id="claim-rule-help">Enter more than 0% and up to 100%. The check uses this sample’s recorded rule, not the separate Tesla stress test.</p>
           <p id="claim-verdict" role="status" aria-atomic="true"></p>
         </form>
-        <div id="claim-metrics"></div>
-        <div class="result-foot">
-          <p>Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/">GeckoTerminal</a>. These are observed buys, not the full market.</p>
-          <div class="tools">
+          <div class="claim-evidence-rail">
+          <div id="claim-decision-range"></div>
+          <div class="tools" role="group" aria-label="Share or save this finding">
             <button type="button" id="claim-copy">
               <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.8.1l4-4a4.2 4.2 0 0 0-6-6l-2 2m2.2 4a4 4 0 0 0-5.8-.1l-4 4a4.2 4.2 0 0 0 6 6l2-2"/></svg>
               Copy finding + link
@@ -92,6 +93,11 @@
             </button>
             <p id="claim-status" role="status" aria-atomic="true"></p>
           </div>
+          </div>
+        </div>
+        <div id="claim-metrics"></div>
+        <div class="result-foot">
+          <p>Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/">GeckoTerminal</a>. These are observed buys, not the full market.</p>
         </div>
       </section>
     </div>
@@ -119,8 +125,11 @@
       <h2 id="transaction-heading">Transaction receipts</h2>
       <p>These examples link back to exact transactions. Select one to inspect its classification.</p>
       <div class="ledger">
-        <nav id="claim-receipts" aria-label="Choose a receipt"></nav>
         <div id="claim-receipt" role="region" aria-label="Selected receipt" tabindex="-1"></div>
+        <div class="receipt-picker">
+          <h3>Choose a receipt</h3>
+          <nav id="claim-receipts" aria-label="Choose a receipt"></nav>
+        </div>
       </div>
     </section>
 
