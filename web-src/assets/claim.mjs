@@ -50,13 +50,13 @@ export function readThreshold(value){
 export function ruleResult(summary, threshold){
  const t=readThreshold(threshold);
  const b=bounds(summary);
- if(!b)return {status:"NO_OBSERVATIONS",state:"No observations",detail:"No observed buy volume in this window. The result does not imply zero market activity."};
+ if(!b)return {status:"NO_OBSERVATIONS",verdict:"NO_OBSERVATIONS",state:"No observations",detail:"No observed buy volume in this window. The result does not imply zero market activity."};
  if(!t)return null;
  const [a,frac=""]=t.split(".");
  const min=BigInt(a)*100n+BigInt(frac.padEnd(2,"0"));
- if(b.low*10000n>=min*b.d)return {status:"SUPPORTED",state:"Supported for this saved sample",detail:"The reported confirmed matches meet the threshold under the recorded onward rule. This is not a statement about all trading or buyer intent."};
+ if(b.low*10000n>=min*b.d)return {status:"SUPPORTED",verdict:"SUPPORTED",state:"Supported for this saved sample",detail:"The reported confirmed matches meet the threshold under the recorded onward rule. This is not a statement about all trading or buyer intent."};
  const even=b.high*10000n<min*b.d;
- return {status:"INSUFFICIENT_EVIDENCE",state:"Not supported by the available evidence",detail:even?"Even treating every unresolved recorded buy as a match would not meet the threshold. The captured data do not establish a broader negative.":"Confirmed input is below the threshold, but unresolved volume could raise it above. The recorded evidence does not decide the claim."};
+ return {status:"INSUFFICIENT_EVIDENCE",verdict:even?"ABOVE_RECORDED_RANGE":"UNCERTAIN",state:even?"Above this sample’s recorded range":"Inconclusive for this saved sample",detail:even?"Even treating every unresolved recorded buy as a match would not meet the threshold. The captured data do not establish a broader negative.":"Confirmed input is below the threshold, but unresolved volume could raise it above. The recorded evidence does not decide the claim."};
 }
 const idOK=id=>typeof id==="string"&&id.length<=100&&/^[a-z][a-z0-9]*(?:-[a-z0-9]+)+$/.test(id);
 export async function loadArchivedClaim(entries,id,{resolveFetch=globalThis.fetch,crypt=globalThis.crypto}={}){
@@ -191,7 +191,35 @@ async function boot(){
  let state=scopeState(packet,{scope:startURL.searchParams.get("scope")??packet.defaultScope??"tslax",window:startURL.searchParams.get("window")??packet.defaultWindow??"B",receipt:startURL.searchParams.get("receipt"),premise:startURL.searchParams.get("premise"),threshold:startURL.searchParams.get("threshold"),anchor:startURL.hash});
  if(!state){fail("The link does not identify a valid scope, window, receipt or threshold in this snapshot.");return;}
  if(state.threshold)ruleInput.value=state.threshold;
+
  scopeSel.value=state.scope;windowSel.value=state.window;
+ const copyButton=$("copy"),exportButton=$("export");
+ let thresholdDraft=false;
+ const hasDraft=()=>thresholdDraft||ruleInput.value!==(state.threshold??"");
+ const currentSummary=()=>packet.scopes[state.scope].windows[state.window];
+ function renderVerdict(){
+  const draft=hasDraft(), verdict=draft?null:ruleResult(currentSummary(),state.threshold);
+  copyButton.disabled=exportButton.disabled=draft;
+  $("verdict").textContent=draft
+   ? ruleInput.getAttribute("aria-invalid")==="true"
+    ? "Enter a percentage above 0 and at most 100, with up to two decimal places. Check the claim before sharing."
+    : "Threshold changed. Check the claim again before copying or saving it."
+   : verdict?verdict.state+". "+verdict.detail:"";
+ }
+ function invalidateThreshold(){
+  if(thresholdDraft){renderVerdict();return;}
+  thresholdDraft=true;
+  // The previous threshold must also disappear from current and related replay links.
+  const {threshold:previous,...selection}=state;
+  state=selection;
+  draw();
+ }
+ function readyToShare(){
+  if(!hasDraft())return true;
+  invalidateThreshold();
+  ruleInput.focus();
+  return false;
+ }
  const metrics=[
  ["Gross observed buy input","totalMicroUsdc","buyCount"],
  ["Matched onward","matchedMicroUsdc","matchedCount"],
@@ -204,12 +232,12 @@ async function boot(){
  };
  function cite(){
   const x=packet.scopes[state.scope],s=x.windows[state.window],w=packet.windows[state.window],b=bounds(s);
-  const proof=packet.receipts[state.receipt];
-  const headline=b?x.title+", "+tlabel(w)+" on "+dateLabel(w)+": "+percent(b.low,b.d)+" of "+coin(s.totalMicroUsdc)+" USDC in observed buy input matched the strict onward-route test; "+coin(s.unresolvedMicroUsdc)+" USDC remains unresolved.":"No buys were observed in this feed window for "+x.title+". This is not proof of zero market activity.";
-  const note=b?"Across observed rows, the sensitivity bounds are "+interval(s)+". These are conditional on recorded labels, not a confidence interval or a correction for missed instructions or trades.":"This window has no observed buy denominator, so a share cannot be calculated.";
-  const extra=state.premise!=="original"&&state.scope==="tslax"?"Separate, later-only eight-transaction sensitivity check ("+state.premise+"); the original observations and earlier window above are unchanged.":null;
+  const scope=x.title+" · "+dateLabel(w)+" · "+tlabel(w);
+  const share=b?interval(s)+" of observed buy input under the recorded third-mint rule":"no observed buys, which does not establish zero trading activity";
   const check=state.threshold?ruleResult(s,state.threshold):null;
-  return [headline,note,check?"Claim of at least "+state.threshold+"% under the recorded rule: "+check.state+". "+check.detail:null,extra,"Source: "+sampleSource(packet)+". "+pinnedURL(origins,packet.snapshot,state).href,proof?"Selected transaction: "+proof.sourceExplorer:null].filter(Boolean).join("\n");
+  const claim=check?"Claim of at least "+state.threshold+"%: "+check.state.toLowerCase()+"; ":"";
+  const overlay=state.premise!=="original"&&state.scope==="tslax"?" (the separate later-only sensitivity check is in the replay)":"";
+  return scope+": "+claim+share+overlay+".\n"+pinnedURL(origins,packet.snapshot,state).href;
  }
  const buys=n=>commas.format(n)+(n===1?" buy":" buys");
  function draw(){
@@ -220,8 +248,7 @@ async function boot(){
   $("identity").innerHTML=p.map(x=>'<p class="claim-identity-row"><strong>'+esc(x.label)+'</strong> <a href="https://www.geckoterminal.com/solana/pools/'+esc(x.address)+'" title="'+esc(x.address)+'">Pool '+esc(short(x.address))+'</a> <a href="https://explorer.solana.com/address/'+esc(x.mint)+'" title="'+esc(x.mint)+'">Mint '+esc(short(x.mint))+'</a></p>').join("");
   const observation=s.buyCount?commas.format(s.matchedCount)+" of "+commas.format(s.buyCount)+" observed buys matched the onward rule.":"No buys observed in this feed window.";
   $("caption").innerHTML='<strong class="claim-observation">'+esc(observation)+'</strong> <span>'+esc((isSunday?"Replayed Sunday sample":scope.primary?"Primary study":"Exploratory scope")+" · "+dateLabel(w)+" · "+tlabel(w)+(s.buyCount?" · observed "+s.first.slice(11,19)+" to "+s.last.slice(11,19)+" UTC.":"."))+'</span>';
-  const verdict=ruleResult(s,state.threshold);
-  $("verdict").textContent=verdict?(verdict.state+". "+verdict.detail):"";
+  renderVerdict();
   if(s.buyCount && state.scope==="tslax"&&!isSunday){
     const context=document.createElement("p");
     context.className="claim-scope-context";
@@ -323,20 +350,29 @@ async function boot(){
    if(receipt)$("receipt").focus({preventScroll:true});
   });
  }
+ ruleInput.addEventListener("input",()=>{
+  ruleInput.removeAttribute("aria-invalid");
+  invalidateThreshold();
+ });
  $("rule").addEventListener("submit",event=>{
   event.preventDefault();
   const t=readThreshold(ruleInput.value.trim());
-  if(!t){ruleInput.setAttribute("aria-invalid","true");$("verdict").textContent="Enter a percentage above 0 and at most 100, with up to two decimal places.";return;}
+  if(!t){ruleInput.setAttribute("aria-invalid","true");invalidateThreshold();ruleInput.focus();return;}
   ruleInput.removeAttribute("aria-invalid");
   ruleInput.value=t;
+  thresholdDraft=false;
   update({...state,threshold:t});
  });
- $("copy").addEventListener("click",async()=>{
-  const c=cite();
-  try{await navigator.clipboard.writeText(c);$("status").textContent="Copied finding and exact replay link.";}
-  catch{$("status").textContent=c;}
+ copyButton.addEventListener("click",async()=>{
+  if(!readyToShare())return;
+  const c=cite(),checked=state;
+  let message;
+  try{await navigator.clipboard.writeText(c);message="Copied finding and exact replay link.";}
+  catch{message=c;}
+  if(state===checked&&!hasDraft())$("status").textContent=message;
  });
- $("export").addEventListener("click",()=>{
+ exportButton.addEventListener("click",()=>{
+  if(!readyToShare())return;
   const receipt=caseExport(packet,state,origins);
   const url=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)+"\n"],{type:"application/json"}));
   const a=document.createElement("a");a.href=url;a.download="access-"+packet.snapshot+"-"+state.scope+"-"+state.window+".json";a.click();

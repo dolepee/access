@@ -9,8 +9,9 @@
   <title>Access · Read past the buy</title>
   <meta name="description" content="Trace observed stock token buys on Solana, verify each receipt and compare quoted exits across issuers.">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="stylesheet" href="/assets/claim.20c712ca977521008914638b71606d54e9f1386960b372fbc09d23de08c6401a.css">
+  <link rel="stylesheet" href="/assets/claim.1dd8d2fe5fe9ccec951dbccfcd4e9e732cee0ca496d39b576e764a2229bbbf6a.css">
   <link rel="stylesheet" href="/assets/claim-home.css?v=access-private-combined">
+  <link rel="stylesheet" href="/assets/apple-hours.css?v=access-private-combined">
   <script defer src="/assets/claim-replay.js?v=access-private-combined"></script>
   <script>{const q=new URLSearchParams(location.search);if(q.has("size")||q.has("th"))location.replace("/explore/"+location.search+location.hash);}</script>
   <link rel="stylesheet" href="/assets/journey.css?v=journey-1">
@@ -43,10 +44,10 @@
       </div>
       <div class="frame hero-inner">
         <h1 id="hero-title">Read past<br><span>the buy.</span></h1>
-        <p>Trace tokenised stock buys on Solana, then check what moved next and what the evidence cannot tell you.</p>
+        <p>A tokenised stock buy can be one step in a longer trade. Follow the Solana receipts before calling it investor demand.</p>
         <div class="hero-actions">
           <a class="action filled" href="#route" data-trigger-replay>Replay the Apple case <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10H18m-6-6 6 6-6 6"/></svg></a>
-          <a class="action quiet" href="/claim/">Open the claim checker <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10H18m-6-6 6 6-6 6"/></svg></a>
+          <a class="action quiet" href="#apple-hours">Compare both Apple hours <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10H18m-6-6 6 6-6 6"/></svg></a>
         </div>
         <p class="hero-source">Trade data provided by <a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/">GeckoTerminal</a></p>
       </div>
@@ -83,9 +84,62 @@
           <ol><li><span>Buy input</span><strong>514.524615 USDC</strong></li><li><span>Stock credited</span><strong>1.50470708 AAPLx</strong></li><li><span>Next swap</span><strong>Hotd0g<code>8bo2Wh…jhaB</code></strong></li></ol>
           <p>Stock received and stock sent to the next vault differ. This stock amount is raw units divided by 10 to the eighth power, before any display multiplier. The receipt shows both raw amounts.</p>
           <div class="receipt-actions"><a class="inline-action" href="/claim/?snapshot=monday-v1-175db1fb63ea-5434a2-5be6744c-f332315b&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-372#transactions">Open exact receipt <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10H18m-6-6 6 6-6 6"/></svg></a>
-          <a class="inline-action" href="/claim/?snapshot=monday-v1-175db1fb63ea-5434a2-5be6744c-f332315b&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-372#transactions">Inspect the Apple case <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10H18m-6-6 6 6-6 6"/></svg></a>
+          <a class="inline-action" href="#apple-hours">Compare both Apple hours <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10H18m-6-6 6 6-6 6"/></svg></a>
         </div></aside>
       </div>
+    </section>
+
+    <section class="frame" id="apple-hours" aria-labelledby="apple-comparison">
+      <header>
+        <h2 id="apple-comparison">Apple across two hours</h2>
+        <p>Exploratory case · AAPLx / USDC · 14 Dec 2026 · One Solana pool</p>
+      </header>
+      <div class="apple-pair">
+        <div>
+          <table aria-label="Observed Apple buys by hour, 14 December 2026">
+            <thead>
+              <tr><th scope="col">Hour · UTC</th>
+                <th scope="col"><a href="/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&amp;scope=aaplx&amp;window=A" aria-label="Inspect the Apple hour from 10:30 to 11:30 UTC">10:30 to 11:30</a></th>
+                <th scope="col"><a href="/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&amp;scope=aaplx&amp;window=B" aria-label="Inspect the Apple hour from 14:30 to 15:30 UTC">14:30 to 15:30</a></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="apple-count"><th scope="row">Strict matches</th><td>12 of 12</td><td>0 of 47</td></tr>
+              <tr><th scope="row">Buy input (USDC)</th><td>1,532.382620</td><td>6,793.459768</td></tr>
+              <tr><th scope="row">Unresolved (USDC)</th><td>0</td><td>269.053411</td></tr>
+              <tr class="apple-share"><th scope="row">Possible matched share of input</th>
+                <td>100%<span aria-hidden="true"><i style="width:100%"></i></span></td>
+                <td>0% to 3.9605%<span aria-hidden="true"><i style="width:3.9605%"></i></span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="apple-rule">A strict match links a buy to a second swap for a third mint in the same transaction. Returns to USDC do not count.</p>
+        </div>
+        <div class="apple-read">
+          <h3>Why is there a range?</h3>
+          <p>In 46 later buys we saw no onward transfer of AAPLx. In <a href="/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&amp;scope=aaplx&amp;window=B&amp;receipt=aaplx-B-1509#transactions">one unresolved buy</a>, three inflows merged. We cannot tie the single outflow to that buy alone.</p>
+          <p>Counting that buy as a match raises the share to <strong>3.9605%</strong>. Neither hour tells us who kept the tokens or why they traded.</p>
+          <a class="inline-action" href="/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&amp;scope=aaplx&amp;window=B&amp;threshold=10">Test a 10% claim for the later hour <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10H18m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <details class="apple-receipts">
+        <summary>12 early receipts · 5 mints named Hotd0g</summary>
+        <p>Open any receipt in the checker. All five destination mints displayed the name Hotd0g. Their addresses distinguish them.</p>
+        <div class="apple-columns" aria-hidden="true"><span>Time · UTC</span><span>Input · USDC</span><span>Next mint</span></div>
+        <ol><li><a href="/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-272#transactions" aria-label="Receipt at 10:57:38 UTC, 85.772096 USDC, next mint DsXzZh…pump"><time datetime="2026-12-14T10:57:38.000Z">10:57:38</time><span>85.772096</span><code>DsXzZh…pump</code></a></li><li><a href="/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-270#transactions" aria-label="Receipt at 10:57:56 UTC, 45.704567 USDC, next mint 71eaRc…8Xeu"><time datetime="2026-12-14T10:57:56.000Z">10:57:56</time><span>45.704567</span><code>71eaRc…8Xeu</code></a></li><li><a href="/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-271#transactions" aria-label="Receipt at 10:57:56 UTC, 39.203051 USDC, next mint 71eaRc…8Xeu"><time datetime="2026-12-14T10:57:56.000Z">10:57:56</time><span>39.203051</span><code>71eaRc…8Xeu</code></a></li><li><a href="/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-269#transactions" aria-label="Receipt at 10:58:25 UTC, 200.147259 USDC, next mint 8GtBiJ…pump"><time datetime="2026-12-14T10:58:25.000Z">10:58:25</time><span>200.147259</span><code>8GtBiJ…pump</code></a></li><li><a href="/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-268#transactions" aria-label="Receipt at 10:59:17 UTC, 171.736846 USDC, next mint BY57nr…Hf1M"><time datetime="2026-12-14T10:59:17.000Z">10:59:17</time><span>171.736846</span><code>BY57nr…Hf1M</code></a></li><li><a href="/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-372#transactions" aria-label="Receipt at 11:18:13 UTC, 514.524615 USDC, next mint 8bo2Wh…jhaB"><time datetime="2026-12-14T11:18:13.000Z">11:18:13</time><span>514.524615</span><code>8bo2Wh…jhaB</code></a></li><li><a href="/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-370#transactions" aria-label="Receipt at 11:18:15 UTC, 193.747235 USDC, next mint 8bo2Wh…jhaB"><time datetime="2026-12-14T11:18:15.000Z">11:18:15</time><span>193.747235</span><code>8bo2Wh…jhaB</code></a></li><li><a href="/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-371#transactions" aria-label="Receipt at 11:18:15 UTC, 66.516145 USDC, next mint 8bo2Wh…jhaB"><time datetime="2026-12-14T11:18:15.000Z">11:18:15</time><span>66.516145</span><code>8bo2Wh…jhaB</code></a></li><li><a href="/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-378#transactions" aria-label="Receipt at 11:18:18 UTC, 16.974186 USDC, next mint 8bo2Wh…jhaB"><time datetime="2026-12-14T11:18:18.000Z">11:18:18</time><span>16.974186</span><code>8bo2Wh…jhaB</code></a></li><li><a href="/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-376#transactions" aria-label="Receipt at 11:18:21 UTC, 95.055279 USDC, next mint 8bo2Wh…jhaB"><time datetime="2026-12-14T11:18:21.000Z">11:18:21</time><span>95.055279</span><code>8bo2Wh…jhaB</code></a></li><li><a href="/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-377#transactions" aria-label="Receipt at 11:18:21 UTC, 79.713462 USDC, next mint 8bo2Wh…jhaB"><time datetime="2026-12-14T11:18:21.000Z">11:18:21</time><span>79.713462</span><code>8bo2Wh…jhaB</code></a></li><li><a href="/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-375#transactions" aria-label="Receipt at 11:18:21 UTC, 23.287879 USDC, next mint 8bo2Wh…jhaB"><time datetime="2026-12-14T11:18:21.000Z">11:18:21</time><span>23.287879</span><code>8bo2Wh…jhaB</code></a></li></ol>
+      </details>
+      <details class="apple-sources">
+        <summary>Sources and limits</summary>
+        <p><a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/solana/pools/CKwJZwm7oj3nu4653N1EpDrqXbXAYXoPFiPeEnLouF8y">GeckoTerminal</a> supplies the recorded buys. Each share divides matched USDC input by all observed buy input in that hour. The upper value includes unresolved input. It does not account for missed trades or instructions.</p>
+        <p>This is an exploratory comparison. We checked the later hour retrospectively against finalized Solana transactions. Its saved results support arithmetic checks, but the raw inputs needed to repeat that scan are not included.</p>
+        <div>
+          <a href="/claim/snapshots/apple-v1-9703618e7cd1349ca891c8b9/packet.json" download>Both hours</a>
+          <a href="/claim/snapshots/apple-v1-9703618e7cd1349ca891c8b9/apple-proof.json" download>Early routes</a>
+          <a href="/claim/snapshots/apple-v1-9703618e7cd1349ca891c8b9/apple-one-hour-denominator.json" download>Early trade count</a>
+          <a href="/claim/snapshots/apple-v1-9703618e7cd1349ca891c8b9/apple-late-snapshot.json" download>Later summary</a>
+          <a href="/claim/snapshots/apple-v1-9703618e7cd1349ca891c8b9/apple-late-evidence.json" download>Later evidence</a>
+        </div>
+      </details>
     </section>
 
     <section class="analysis" id="uncertainty">
@@ -93,7 +147,7 @@
         <div class="signal-analysis-copy"><div class="analysis-intro">
           <h2>Could unresolved volume<br>change the TSLAx story?</h2>
           <p class="sample-context"><strong>TSLAx / USDC · 14 Dec 2026.</strong> In the later captured hour, GeckoTerminal recorded 1,112 buys, 56 unresolved. A separate saved Solana index counted 1,121. The strict match requires a second swap to a distinct third mint in the same transaction; USDC returns are excluded. Historical pool sample, not the full market.</p>
-          <p>The share of input matching the strict onward rule fell in the later TSLAx hour. But when you include unresolved volume, the ranges overlap. The observed buys do not establish a fall in onward share.</p>
+          <p>The confirmed share was lower in the later recorded hour. When we account for unresolved buys, the possible ranges overlap, so these windows do not establish a drop in onward routing.</p>
         </div><div class="analysis-actions">
             <a class="action filled" href="/claim/?snapshot=monday-v1-175db1fb63ea-5434a2-5be6744c-f332315b&amp;scope=tslax&amp;window=B">Test the finding <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10H18m-6-6 6 6-6 6"/></svg></a>
             <a class="inline-action" href="/flow/#monday">Read the study <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10H18m-6-6 6 6-6 6"/></svg></a>

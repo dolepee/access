@@ -12,6 +12,10 @@
     {
       "name": "position.js",
       "sha256": "8bb49ee3b13949b057f6413e9ac6e4bd6675b6238fb80ad90ef597f636e04bf5"
+    },
+    {
+      "name": "flow.js",
+      "sha256": "46585e3ac101c10ce7ec67808adaa6e35c922c1d3efe5fd6fd1f152e8c684dcc"
     }
   ],
   "content": [
@@ -26,6 +30,18 @@
     {
       "name": "position.js",
       "sha256": "ff8cbde276648fe19f3065290a81d5806c0e4fbab93bf4c26c1231d0ee1de887"
+    },
+    {
+      "name": "claim.mjs",
+      "sha256": "07597de70664c964cd9fd7671c7ba49e4657c4694e16a058ec8bee63c734361d"
+    },
+    {
+      "name": "claim.css",
+      "sha256": "1dd8d2fe5fe9ccec951dbccfcd4e9e732cee0ca496d39b576e764a2229bbbf6a"
+    },
+    {
+      "name": "flow.js",
+      "sha256": "1522660d4d48b4936f6b5083686cc220f5a18df18dd42b3fdaeb4bc0251779c3"
     }
   ]
 }

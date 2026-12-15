@@ -50,7 +50,7 @@ $('wide').onclick=()=>{wide=true;chart();sync(true)}
 $('hour').onclick=()=>{wide=false;chart();sync(true)}
 $('share-monday').onclick=async()=>{
  const target=new URL("/flow/#monday",location.origin);
- const line="Access, 14 Dec. TSLAx / USDC: recorded buy volume rose 30× between two hours. Confirmed same-transaction swap share fell from 3.15% to 0.0008%; 3.78% of opening-hour volume was unresolved. These are confirmed matches, not actual routing or demand. "+target.href;
+ const line="Access, 14 Dec 2026, TSLAx / USDC: confirmed third-mint matches were 3.1545% and 0.0008% of observed buy input. The recorded bounds overlap: 3.1545% to 16.0829% early and 0.0008% to 3.7814% later. These samples do not establish a change in onward share or demand. "+target.href;
  try{await navigator.clipboard.writeText(line);$('status-monday').textContent='Copied'}catch{$('status-monday').textContent=line}
 }
 $('share').onclick=async()=>{

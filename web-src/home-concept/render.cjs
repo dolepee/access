@@ -48,7 +48,6 @@ const fields = {
   SHEET:claim.match(/<link rel="stylesheet" href="([^"]+)"/)[1],
   SITE_NAV_CSS:navigationCSS,
   SITE_NAV:primaryNavigation(),
-  CASE:link(p.apple.strongest),
   ROUTES:'<svg aria-hidden="true" viewBox="0 0 300 370" preserveAspectRatio="none">'+routes+'</svg>',
   MINTS:mints,
   ARROW:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10H18m-6-6 6 6-6 6"/></svg>',
@@ -59,7 +58,12 @@ const fields = {
 const version=process.env.ACCESS_BUILD||"claim-"+p.snapshot;
 assert.match(version,/^[a-zA-Z0-9-]+$/);
 fields.BUILD=version;
-const output=fs.readFileSync(path.join(__dirname,'source.html'),'utf8').replace(/\{\{([A-Z_]+)\}\}/g,(_,key)=>{assert(fields[key]);return fields[key]});
-if(/\{\{[A-Z_]+\}\}/.test(output))throw Error('Unresolved Signal template field');
-fs.writeFileSync(path.resolve(process.argv[3]||'web/index.html'),output);
-console.log('Home concept pinned to',p.snapshot,'|',i,'verified buy links in 5 groups');
+async function render() {
+  const {appleHours} = await import('./apple-hours.mjs');
+  Object.assign(fields, appleHours(path.dirname(path.resolve(process.argv[2])), claim, p));
+  const output=fs.readFileSync(path.join(__dirname,'source.html'),'utf8').replace(/\{\{([A-Z_]+)\}\}/g,(_,key)=>{assert(fields[key]);return fields[key]});
+  if(/\{\{[A-Z_]+\}\}/.test(output))throw Error('Unresolved Signal template field');
+  fs.writeFileSync(path.resolve(process.argv[3]||'web/index.html'),output);
+  console.log('Home concept pinned to',p.snapshot,'|',i,'verified buy links in 5 groups');
+}
+render().catch(error => { console.error(error); process.exitCode = 1; });

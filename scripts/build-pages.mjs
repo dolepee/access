@@ -406,6 +406,7 @@ const copyTree = (from, to) => {
 copyTree("web-src/assets", join(OUT, "assets"));
 retainImmutableHistory(join(OUT,"assets"));
 const POSITION_JS=currentAssetURL("position.js","web-src/assets/position.js",join(OUT,"assets"));
+const FLOW_JS=currentAssetURL("flow.js","web-src/assets/flow.js",join(OUT,"assets"));
 
 const panelCompanies = [...byCompany.entries()]
   .filter(([, v]) => v.items.some((i) => i.at1000.state === "TWO_WAY"))
@@ -485,7 +486,7 @@ writeFileSync(join(OUT, "index.html"), `${head("Market intelligence")}
   <section class="lede">
     <p class="kicker">Solana · TSLAx / USDC · 14 Dec 2026</p>
     <h1>Buy volume rose 30×.<br><em>What went onward?</em></h1>
-    <p class="standfirst">In the first hour of US trading, just 2 of 1,112 observed TSLAx buys matched a second swap in the same transaction. Their share of buy volume fell from 3.15% in an earlier hour to 0.0008%.</p>
+    <p class="standfirst">In the first hour of US trading, just 2 of 1,112 observed TSLAx buys matched a second swap in the same transaction. The confirmed share was 3.15% in an earlier hour and 0.0008% later. The recorded ranges overlap: 3.1545% to 16.0829% early and 0.0008% to 3.7814% later.</p>
     <p class="disclaimer">Confirmed matches only. 14,207.68 USDC (3.78%) of opening-hour buy volume remained unresolved, enough to outweigh the change. This cannot establish a fall in actual routing or investor demand.</p>
     <p class="lede-cta"><a class="pos-go" href="/claim/">Test the finding →</a><a class="pos-alt" href="/flow/#monday">Read the findings</a><a class="pos-alt" href="/flow/check/">Check a USDC pool</a></p>
     <p class="disclaimer">10:30–11:30 and 14:30–15:30 UTC · Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/">GeckoTerminal</a> and Solana.</p>
@@ -1061,7 +1062,7 @@ const rows=JSON.parse(readFileSync('evidence/flow/results.json'));
 const {buys}=JSON.parse(readFileSync('evidence/flow/window.json'));
 const embedded=JSON.stringify({rows,buys}).replaceAll('<',String.fromCharCode(92)+'u003c');
 writeFileSync(join(flowDir,'index.html'),head('Follow the stock','../').replace('</head>','<link rel="stylesheet" href="../assets/flow.css"/></head>')+
- readFileSync('web-src/flow.html','utf8')+'<script type="application/json" id="flowdata">'+embedded+'</script><script src="../assets/flow.js?v=routes3-'+BUILD+'"></script>'+foot('../'));
+ readFileSync('web-src/flow.html','utf8')+'<script type="application/json" id="flowdata">'+embedded+'</script><script src="'+FLOW_JS+'"></script>'+foot('../'));
 }
 
 // The check page is part of the site, so building the site must produce it.
