@@ -107,3 +107,40 @@ for(const [body,re] of [[{data:[]},/No buys returned/],[null,/Trade data unavail
  assert.match(note,/last 2 hours.*to.*UTC/);
  assert.match(note,re);
 }
+
+// The desktop-control helper may not attach an action wrapper to a different section.
+const signalHome=txt("web/index.html");
+const emittedSection=id=>{
+ const found=signalHome.match(new RegExp('<section\\b[^>]*\\bid="'+id+'"[^>]*>[\\s\\S]*?</section>'));
+ assert(found, "Missing emitted homepage section "+id);
+ const html=found[0];
+ assert.equal([...html.matchAll(/<div\b/g)].length,[...html.matchAll(/<\/div>/g)].length,"Unbalanced div in homepage section "+id);
+ return html;
+};
+const appleHours=emittedSection("apple-hours"), appleRoutes=emittedSection("route");
+assert(!appleHours.includes('class="receipt-actions"'),"Apple hour action moved into the specimen wrapper");
+for(const cl of ["apple-receipts","apple-sources"]){
+ const disclosure=appleHours.indexOf('<details class="'+cl+'"');
+ assert(disclosure>0&&appleHours.lastIndexOf("</div>",disclosure)>appleHours.indexOf('class="apple-pair"'),"Misplaced disclosure "+cl);
+}
+const holder=appleRoutes.match(/<aside class="specimen"[^>]*>([\s\S]*?)<\/aside>/);
+assert(holder,"Specimen missing");
+const actions=holder[1].match(/<div class="receipt-actions">([\s\S]*?)<\/div>\s*$/);
+assert(actions,"Expected a balanced receipt action group inside the specimen");
+assert.equal([...signalHome.matchAll(/class="receipt-actions"/g)].length,1);
+const findLink=(html,text)=>{
+ const link=[...html.matchAll(/<a\b[^>]* href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].find(a=>a[2].startsWith(text));
+ assert(link,"Missing homepage action: "+text);
+ return new URL(link[1].replaceAll("&amp;","&"),"https://access.dolepee.com/");
+};
+const exactReceipt=findLink(actions[1],"Open exact receipt");
+assert.equal(exactReceipt.pathname,"/claim/");
+assert(exactReceipt.searchParams.get("snapshot").startsWith("monday-v1-"));
+assert.equal(exactReceipt.searchParams.get("receipt"),"aaplx-A-372");
+assert.equal(exactReceipt.hash,"#transactions");
+assert.equal(findLink(actions[1],"Compare both Apple hours").hash,"#apple-hours");
+const threshold=findLink(appleHours,"Test a 10% claim");
+assert.equal(threshold.pathname,"/claim/");
+assert(threshold.searchParams.get("snapshot").startsWith("apple-v1-"));
+for(const [k,v] of Object.entries({scope:"aaplx",window:"B",threshold:"10"}))assert.equal(threshold.searchParams.get(k),v);
+console.log("Homepage Apple comparison and specimen wrappers are independently balanced and retain exact citation targets.");
