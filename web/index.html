@@ -57,7 +57,7 @@
       <div class="route-intro">
         <div>
           <h2 id="apple-title">12 buys. 5 mints.<br>One displayed name.</h2>
-          <p>Each of the 12 observed buys in this Apple stock token pool matched a second swap to a third mint in the same transaction. Five distinct destination tokens all displayed the name <strong>Hotd0g</strong>.</p>
+          <p>Each of the 12 observed buys in this Apple stock token pool matched a second swap to a third mint in the same transaction. Five distinct destination tokens all displayed the name <strong>Hotd0g</strong>. Match by mint address, not by name.</p>
         </div>
         <div class="sample">
           <strong>Exploratory case</strong>
@@ -69,7 +69,7 @@
         <figure class="playback" aria-labelledby="map-caption">
           <div class="map-labels"><span>Observed AAPLx buys</span><span>Destination mints</span></div>
           <div class="map" id="route-map"><svg aria-hidden="true" viewBox="0 0 300 370" preserveAspectRatio="none"><g><circle cx="10" cy="20" r="3.6"/><path d="M10 20H33 C150 20 145 37 276 37H288"/><circle cx="10" cy="50" r="3.6"/><path d="M10 50H33 C150 50 145 37 276 37H288"/><circle cx="10" cy="80" r="3.6"/><path d="M10 80H33 C150 80 145 37 276 37H288"/><circle cx="10" cy="110" r="3.6"/><path d="M10 110H33 C150 110 145 37 276 37H288"/><circle cx="10" cy="140" r="3.6"/><path d="M10 140H33 C150 140 145 37 276 37H288"/><circle cx="10" cy="170" r="3.6"/><path d="M10 170H33 C150 170 145 37 276 37H288"/><circle cx="10" cy="200" r="3.6"/><path d="M10 200H33 C150 200 145 37 276 37H288"/><circle cx="288" cy="37" r="5"/></g><g><circle cx="10" cy="230" r="3.6"/><path d="M10 230H33 C150 230 145 111 276 111H288"/><circle cx="10" cy="260" r="3.6"/><path d="M10 260H33 C150 260 145 111 276 111H288"/><circle cx="288" cy="111" r="5"/></g><g><circle cx="10" cy="290" r="3.6"/><path d="M10 290H33 C150 290 145 185 276 185H288"/><circle cx="288" cy="185" r="5"/></g><g><circle cx="10" cy="320" r="3.6"/><path d="M10 320H33 C150 320 145 259 276 259H288"/><circle cx="288" cy="259" r="5"/></g><g><circle cx="10" cy="350" r="3.6"/><path d="M10 350H33 C150 350 145 333 276 333H288"/><circle cx="288" cy="333" r="5"/></g></svg><ol><li><a href="/claim/?snapshot=monday-v1-175db1fb63ea-5434a2-5be6744c-f332315b&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-372#transactions" aria-label="Open a recorded buy for Hotd0g mint 8bo2Wh…jhaB"><span>Hotd0g<small>8bo2Wh…jhaB</small></span><b>7 buys</b></a></li><li><a href="/claim/?snapshot=monday-v1-175db1fb63ea-5434a2-5be6744c-f332315b&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-270#transactions" aria-label="Open a recorded buy for Hotd0g mint 71eaRc…8Xeu"><span>Hotd0g<small>71eaRc…8Xeu</small></span><b>2 buys</b></a></li><li><a href="/claim/?snapshot=monday-v1-175db1fb63ea-5434a2-5be6744c-f332315b&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-269#transactions" aria-label="Open a recorded buy for Hotd0g mint 8GtBiJ…pump"><span>Hotd0g<small>8GtBiJ…pump</small></span><b>1 buy</b></a></li><li><a href="/claim/?snapshot=monday-v1-175db1fb63ea-5434a2-5be6744c-f332315b&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-268#transactions" aria-label="Open a recorded buy for Hotd0g mint BY57nr…Hf1M"><span>Hotd0g<small>BY57nr…Hf1M</small></span><b>1 buy</b></a></li><li><a href="/claim/?snapshot=monday-v1-175db1fb63ea-5434a2-5be6744c-f332315b&amp;scope=aaplx&amp;window=A&amp;receipt=aaplx-A-272#transactions" aria-label="Open a recorded buy for Hotd0g mint DsXzZh…pump"><span>Hotd0g<small>DsXzZh…pump</small></span><b>1 buy</b></a></li></ol></div>
-          <figcaption id="map-caption">Each line is one recorded buy. Select a mint address to open one of its exact Solana receipts.</figcaption>
+          <figcaption id="map-caption">Each line is one recorded buy. Select a mint address to open an exact Solana receipt and follow the next swap.</figcaption>
           <div class="play-tools">
             <button type="button" id="case-replay" aria-controls="route-map" hidden>
               <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3 17 10 6 17Z" fill="currentColor"/></svg>
@@ -98,12 +98,13 @@
         <div>
           <table aria-label="Observed Apple buys by hour, 14 December 2026">
             <thead>
-              <tr><th scope="col">Hour · UTC</th>
+              <tr><th scope="col">Fixed hour · UTC</th>
                 <th scope="col"><a href="/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&amp;scope=aaplx&amp;window=A" aria-label="Inspect the Apple hour from 10:30 to 11:30 UTC">10:30 to 11:30</a></th>
                 <th scope="col"><a href="/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&amp;scope=aaplx&amp;window=B" aria-label="Inspect the Apple hour from 14:30 to 15:30 UTC">14:30 to 15:30</a></th>
               </tr>
             </thead>
             <tbody>
+              <tr><th scope="row">First to last recorded buy · UTC</th><td><time datetime="2026-12-14T10:57:38.000Z">10:57:38</time> to <time datetime="2026-12-14T11:18:21.000Z">11:18:21</time></td><td><time datetime="2026-12-14T14:38:32.000Z">14:38:32</time> to <time datetime="2026-12-14T14:55:54.000Z">14:55:54</time></td></tr>
               <tr class="apple-count"><th scope="row">Strict matches</th><td>12 of 12</td><td>0 of 47</td></tr>
               <tr><th scope="row">Buy input (USDC)</th><td>1,532.382620</td><td>6,793.459768</td></tr>
               <tr><th scope="row">Unresolved (USDC)</th><td>0</td><td>269.053411</td></tr>
@@ -113,12 +114,13 @@
               </tr>
             </tbody>
           </table>
+          <p class="apple-rule">The 47 later buys span about 17 minutes within the fixed hour. The first and last timestamps don’t establish what traded outside that span or whether any records are missing.</p>
           <p class="apple-rule">A strict match links a buy to a second swap for a third mint in the same transaction. Returns to USDC do not count.</p>
         </div>
         <div class="apple-read">
           <h3>Why is there a range?</h3>
           <p>In 46 later buys we saw no onward transfer of AAPLx. In <a href="/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&amp;scope=aaplx&amp;window=B&amp;receipt=aaplx-B-1509#transactions">one unresolved buy</a>, three inflows merged. We cannot tie the single outflow to that buy alone.</p>
-          <p>Counting that buy as a match raises the share to <strong>3.9605%</strong>. Neither hour tells us who kept the tokens or why they traded.</p>
+          <p>Counting that buy as a match raises the share to <strong>3.9605%</strong>. These counts describe routes in this pool. They do not measure investor demand.</p>
           <a class="inline-action" href="/claim/?snapshot=apple-v1-9703618e7cd1349ca891c8b9&amp;scope=aaplx&amp;window=B&amp;threshold=10">Test a 10% claim for the later hour <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10H18m-6-6 6 6-6 6"/></svg></a>
         </div>
       </div>
@@ -131,7 +133,7 @@
       <details class="apple-sources">
         <summary>Sources and limits</summary>
         <p><a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/solana/pools/CKwJZwm7oj3nu4653N1EpDrqXbXAYXoPFiPeEnLouF8y">GeckoTerminal</a> supplies the recorded buys. Each share divides matched USDC input by all observed buy input in that hour. The upper value includes unresolved input. It does not account for missed trades or instructions.</p>
-        <p>This is an exploratory comparison. We checked the later hour retrospectively against finalized Solana transactions. Its saved results support arithmetic checks, but the raw inputs needed to repeat that scan are not included.</p>
+        <p>An independent scan reconciled all 38 saved early trades against the selected vault pair, including 12 buys. The later hour uses a saved extract and derived results from a retrospective check of finalized transactions. You can verify the arithmetic from the saved files, but they omit the raw inputs needed to repeat that scan.</p>
         <div>
           <a href="/claim/snapshots/apple-v1-9703618e7cd1349ca891c8b9/packet.json" download>Both hours</a>
           <a href="/claim/snapshots/apple-v1-9703618e7cd1349ca891c8b9/apple-proof.json" download>Early routes</a>
