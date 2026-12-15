@@ -1,11 +1,13 @@
 // Matched-panel two-way quotes. Quotes only; nothing is executed.
-// Usage: node pipeline/panel.mjs   (writes evidence/panel-<label>.json)
+// New provider capture only: RUN_LABEL=unique-label node pipeline/panel.mjs
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
+import { panelOutput } from "./panel-output.mjs";
 import { jupOrder, cg, USDC } from "./lib.mjs";
 
-const LABEL = process.env.RUN_LABEL || "saturday";
-const OUT = `evidence/panel-${LABEL}.json`;
+const LABEL = process.env.RUN_LABEL;
+const capture = panelOutput("evidence", LABEL);
+try {
 
 // --- universe: CoinGecko RWA families on Solana, grouped by underlying company ---
 const list = await cg("/coins/list?include_platform=true");
@@ -131,14 +133,16 @@ for (const p of matched) {
   }
 }
 
-writeFileSync(OUT, JSON.stringify({
+capture.publish({
   run: LABEL,
   methodology: "0.2.0",
   quoted_at: new Date().toISOString(),
   ticket_sizes_usd: [100, 1000],
   note: "Jupiter V2 order, no taker. The exact raw buy output is passed to the reverse quote. Quotes only; nothing executed.",
   rows,
-}, null, 1));
+});
 
 const counts = rows.reduce((a, r) => { a[r.state] = (a[r.state] || 0) + 1; return a; }, {});
 console.log("states", counts);
+
+} finally { capture.release(); }

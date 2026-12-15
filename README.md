@@ -19,6 +19,9 @@ node scripts/verify-routes.mjs  # replay 125 buys and reject mismatched evidence
 node scripts/audit.mjs         # structural and selected consistency checks
 node scripts/verify-access.mjs # verify the Monday totals, screen states and README
 node scripts/verify-claim-check.mjs
+node scripts/verify-claim-workbench.mjs
+node scripts/verify-immutable-assets.mjs
+node scripts/verify-provider-safety.mjs
 node scripts/verify-scaled-display.mjs
 node scripts/verify-oracle-research.mjs
 node claim-evidence/verify-monday-coverage.mjs .
@@ -27,6 +30,8 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory web
 ```
 
 Open [the local site](http://127.0.0.1:8080/), then [Claim Checker](http://127.0.0.1:8080/claim/) or [recorded buys](http://127.0.0.1:8080/flow/check/). The recorded examples work without API keys. Checking a pool live requires internet access to GeckoTerminal and Solana RPC. For live issuer refreshes use [the hosted app](https://access.dolepee.com/): a static Python server does not run Cloudflare Pages Functions. The [environment template](.env.example) is for **new** pipeline captures only. Do not put secrets in the site or commit a populated environment file.
+
+The study picker includes the exact Monday record, the saved Sunday Tesla instructions, and a separate retrospective check of two Apple pool-hours. Enter a minimum percentage of observed buy input and the checker reports whether the scoped evidence supports the claim. A copied link pins the study, window, threshold and optional receipt. An unverified snapshot does not silently fall back to new data. These are bounded saved studies, not arbitrary mint history or full market coverage. The later Apple packet can be inspected and checked against its digest and arithmetic; it does not include the raw scan inputs to rebuild the complete review.
 
 ## How Coingecko API is used
 

@@ -12,7 +12,7 @@ const reason=q=>({ABOVE_SUPPLY:'Quantity exceeds observed Solana supply',HOURS:'
 const make=(tag,value,parent)=>{const el=document.createElement(tag);el.textContent=value;parent.append(el);return el};
 const validGoal=()=>/^\d{1,9}(\.\d{1,2})?$/.test(goal.value)&&Number(goal.value)>0;
 const validQty=()=>/^\d{1,9}(\.\d{1,8})?$/.test(qty.value)&&Number(qty.value)>0;
-let current=null,live=false,seq=0,controller;
+let current=null,live=false,seq=0,controller,quotePauseUntil=0;
 const arriving=new URL(location.href);
 const archiveContext=arriving.searchParams.get('view')==='archive'||arriving.hash==='#archived-quotes';
 const base=new URL(location.href);base.search='';base.hash='';
@@ -26,7 +26,7 @@ function invalidate(){
  seq++;controller?.abort();$('check').disabled=false;current=null;$('output').hidden=true;
  $('share-status').textContent='';setURL(base.href);
  for(const b of $('samples').querySelectorAll('button'))b.setAttribute('aria-pressed','false');
- $('progress').textContent='Check live twice for this balance, or choose a recorded example.';
+ $('progress').textContent='Check live quotes for this balance, or choose a recorded example.';
 }
 function load(s){
  invalidate();sym.value=s;qty.value='10';current=saved(s);live=false;
@@ -49,6 +49,9 @@ function render(){
  $('stamp').textContent=(live?'Live check':'Recorded')+' · '+d.observed.slice(0,10)+' · '+r.units+' '+r.symbol.toUpperCase();
  $('pos-total').textContent=known?money(Math.min(a,b))+' USDC':a!=null?money(a)+' USDC':'Unknown';
  $('context').textContent=known?'Lower of two quotes, '+lag.toFixed(1)+' seconds apart. Neither is guaranteed.':a!=null?'One full quote only. A second result is missing.':reason(d.full||d)+'. No zero assumed.';
+ if(live && d.repeatStatus?.attempted===false){
+   $('context').textContent=(d.full?.out?'One full quote only. ':'')+'No repeat was requested after the '+d.repeatStatus.step+' returned '+reason(d.repeatStatus).toLowerCase()+'.';
+ }
  let verdict='Enter a positive target with up to two decimal places.';
  if(target!==null){
    if(!known)verdict='Coverage unconfirmed';
@@ -103,14 +106,22 @@ $('holding').onsubmit=async e=>{
  e.preventDefault();invalidate();
  if(!token(sym.value)){$('progress').textContent='Choose the exact token you hold first.';return}
  if(!validQty()||!validGoal()){$('progress').textContent='Use positive numbers with up to 8 token decimals and 2 USDC decimals.';return}
+ if(Date.now()<quotePauseUntil){
+  $('progress').textContent='This tab is waiting until '+new Date(quotePauseUntil).toISOString().slice(11,19)+' UTC before another live request. Recorded examples are available now.';
+  return;
+ }
  const n=seq,t=token(sym.value),units=qty.value;
  controller=new AbortController();const own=controller;const timer=setTimeout(()=>own.abort(),42000);
- $('check').disabled=true;$('progress').textContent='Checking Solana supply, then requesting two sell quotes. This may take up to 42 seconds.';
+ $('check').disabled=true;$('progress').textContent='Checking Solana supply, then the first quote. A repeat depends on the first result and provider limits.';
  try{
   const res=await fetch('/api/position?'+new URLSearchParams({mint:t.mint,units}),{signal:controller.signal});
   const data=await res.json();if(n!==seq)return;
   if(data.reason||data.mint!==t.mint||data.units!==units){$('progress').textContent=reason(data)+'. Check the quantity or try a recorded example.';return}
-  current=data;live=true;$('progress').textContent='';render();
+  const at=Date.parse(data.retryAt);
+  if(Number.isFinite(at))quotePauseUntil=Math.max(quotePauseUntil,at);
+  current=data;live=true;
+  $('progress').textContent=quotePauseUntil>Date.now()?'Provider rate limit. No further quote was requested. Try the recorded examples now or check again after '+new Date(quotePauseUntil).toISOString().slice(11,19)+' UTC.':'';
+  render();
  }catch{if(n===seq)$('progress').textContent='Live check unavailable. Try again or choose a recorded example.'}
  finally{clearTimeout(timer);if(n===seq)$('check').disabled=false}
 };

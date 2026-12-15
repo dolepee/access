@@ -28,11 +28,14 @@
       <section aria-labelledby="question" class="lead">
         <div>
           <h1 id="question">Where did the buys <em>go?</em></h1>
-          <p>Compare a pool and an hour. Check which stock token buys matched a second swap to a third mint in the same Solana transaction.</p>
+          <p>Choose a saved study, a pool and a time window. Test whether the recorded buys support a claim about another swap to a third mint in the same transaction.</p>
         </div>
         <div class="filters">
-          <div class="dateline"><span>Captured trades</span><time datetime="2026-12-14">14 Dec 2026</time></div>
+          <div class="dateline"><span>Captured trades</span><time id="claim-date" datetime="2026-12-14">14 Dec 2026</time></div>
           <div class="pickers">
+            <label for="claim-study">Saved study
+              <select id="claim-study" aria-controls="result"></select>
+            </label>
             <label for="claim-scope">Pool or group
               <select id="claim-scope" aria-controls="result"></select>
             </label>
@@ -54,6 +57,15 @@
             <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg>
           </a>
         </div>
+        <form id="claim-rule" class="claim-rule">
+          <label for="claim-threshold">Was at least this share of observed buy input matched?</label>
+          <div>
+            <input id="claim-threshold" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="10" aria-describedby="claim-rule-help claim-verdict">
+            <span aria-hidden="true">%</span> <button type="submit">Check claim</button>
+          </div>
+          <p id="claim-rule-help">Choose a percentage above 0 and up to 100. The check uses the original recorded classification for this sample, not a broader market or the separate Tesla stress test.</p>
+          <p id="claim-verdict" role="status" aria-atomic="true"></p>
+        </form>
         <div id="claim-metrics"></div>
         <div class="result-foot">
           <p>Data provided by <a href="https://www.coingecko.com/">CoinGecko</a> via <a href="https://www.geckoterminal.com/">GeckoTerminal</a>. These are observed buys, not the full market.</p>
@@ -80,7 +92,7 @@
           <div id="claim-bounds"></div>
         </div>
         <div>
-          <h3>Compare both hours</h3>
+          <h3 id="claim-comparison-title">Compare both hours</h3>
           <div id="claim-control"></div>
         </div>
       </div>
@@ -119,6 +131,7 @@
     {{SITE_RESEARCH}}
   </footer>
   <script type="application/json" id="claim-data">{{CLAIM_DATA}}</script>
+  <script type="application/json" id="claim-archives">{{CLAIM_ARCHIVES}}</script>
   <script type="module" src="{{CLAIM_JS}}"></script>
 </body>
 </html>
