@@ -184,8 +184,10 @@
           <h3 id="receipt-title">Follow one buy</h3>
           {{ROUTE_DETAIL}}
           <p>Stock received and stock sent to the next vault differ. This stock amount is raw units divided by 10 to the eighth power, before any display multiplier. The receipt shows both raw amounts.</p>
-          <a class="inline-action" href="{{RECEIPT}}">Open exact receipt {{ARROW}}</a>
-          <a class="inline-action" href="#apple-hours">Compare both Apple hours {{ARROW}}</a>
+          <div class="receipt-actions">
+            <a class="inline-action" href="{{RECEIPT}}">Open exact receipt {{ARROW}}</a>
+            <a class="inline-action" href="#apple-hours">Compare both Apple hours {{ARROW}}</a>
+          </div>
         </aside>
       </div>
     </section>

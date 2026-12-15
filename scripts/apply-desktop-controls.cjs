@@ -16,8 +16,6 @@ for(const [route,kind] of Object.entries(pages)){
    s=add(s,'<div class="frame analysis-inner">\n        <div>','<div class="frame analysis-inner">\n        <div class="signal-analysis-copy"><div class="analysis-intro">');
    s=add(s,'          <div class="analysis-actions">','        </div><div class="analysis-actions">');
    s=add(s,'          </div>\n        </div>\n        <figure class="bands">','          </div></div>\n        <figure class="bands">');
-   s=add(s,'          <a class="inline-action" href="/claim/?','          <div class="receipt-actions"><a class="inline-action" href="/claim/?');
-   s=add(s,'        </aside>','        </div></aside>');
  }
  if(kind==='flow'){
   s=add(s,'<label>Token <select id="ticker">','<div class="flow-filter-row"><label>Token <select id="ticker">');
