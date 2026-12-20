@@ -404,6 +404,7 @@ const copyTree = (from, to) => {
   }
 };
 copyTree("web-src/assets", join(OUT, "assets"));
+copyTree("web-src/writing", join(OUT, "writing"));
 retainImmutableHistory(join(OUT,"assets"));
 const POSITION_JS=currentAssetURL("position.js","web-src/assets/position.js",join(OUT,"assets"));
 const FLOW_JS=currentAssetURL("flow.js","web-src/assets/flow.js",join(OUT,"assets"));
@@ -1046,6 +1047,7 @@ const urls = ["/", "/flow/", "/flow/check/", "/size/", "/study/", "/compare/", "
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>https://access.dolepee.com${u}</loc><lastmod>2026-12-13</lastmod></url>`).join("\n")}
+  <url><loc>https://access.dolepee.com/writing/apple-token-buy/</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>`);
 
 writeFileSync(join(OUT, "_headers"), `/*
